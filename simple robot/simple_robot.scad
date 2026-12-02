@@ -86,38 +86,39 @@ if (layout_mode == "ledtest") {
     assert(joint_style=="kulled", "Select kulled for the calibration plate.");
     joint_test_plate();
 } else if (layout_mode == "utskrift") {
-    pad = max(s(del_avstand), joint_style=="kulled" ? ball_center+ball_r+s(3) : s(del_avstand));
-    
-    // Överkropp
-    translate([0, 0, td/2]) rotate([90,0,0]) color(armor_color) part_torso();
-    
-    // Huvud (Ovanför)
-    translate([0, th/2 + head_h/2 + pad, head_d/2]) rotate([90,0,0]) color(armor_color) part_head();
-    
-    // Höft (Nedanför)
-    translate([0, -(th/2 + pelvis_h/2 + pad), pelvis_d/2]) rotate([90,0,0]) color(armor_color) part_pelvis();
-    
-    // Armar (På sidorna)
-    arm_x = tw/2 + uarm_w/2 + pad;
-    translate([-arm_x, 0, uarm_d/2]) rotate([90,0,0]) color(armor_color) part_upper_arm(1);
-    translate([arm_x, 0, uarm_d/2]) rotate([90,0,0]) color(armor_color) part_upper_arm(-1);
-    
-    larm_y = -(uarm_h/2 + larm_h/2 + pad);
-    translate([-arm_x, larm_y, larm_d*0.55]) rotate([90,0,0]) color(armor_color) part_lower_arm(1);
-    translate([arm_x, larm_y, larm_d*0.55]) rotate([90,0,0]) color(armor_color) part_lower_arm(-1);
-    
-    // Ben (Längre ut)
-    leg_x = arm_x + max(uarm_w/2, larm_w/2) + thigh_w/2 + pad;
-    translate([-leg_x, 0, thigh_d/2]) rotate([90,0,0]) color(armor_color) part_thigh(1);
-    translate([leg_x, 0, thigh_d/2]) rotate([90,0,0]) color(armor_color) part_thigh(-1);
-    
-    calf_y = -(thigh_h/2 + calf_h/2 + pad);
-    translate([-leg_x, calf_y, calf_d/2]) rotate([90,0,0]) color(armor_color) part_calf(1);
-    translate([leg_x, calf_y, calf_d/2]) rotate([90,0,0]) color(armor_color) part_calf(-1);
-
+    print_robot();
 } else {
-    // Visa roboten monterad i 3D
     color(armor_color) assembled_robot();
+}
+
+// Face-up anatomical layout: every part has its top toward +Y.
+// The front view reverses X, so the right limb is on the left of the plate.
+// Use connector envelopes, not just nominal body widths, when spacing rows.
+module print_pose(x,y,d) {
+    translate([x,y,d/2]) rotate([0,0,180]) rotate([90,0,0]) children();
+}
+module print_robot() {
+    protrusion = joint_style=="kulled" ? ball_center+ball_r :
+        joint_style=="lankled" ? s(12) : s(8);
+    pad = max(s(del_avstand), protrusion+s(3));
+    arm_x = tw/2 + uarm_w/2 + pad;
+    arm_outer = max(uarm_w*0.8, larm_w/2);
+    foot_offset = max(0,(calf_w*1.1-tw/2+0.8)/2);
+    leg_outer = max(thigh_w/2,calf_w/2,calf_w*0.55+foot_offset);
+    leg_x = arm_x + arm_outer + leg_outer + max(s(3),s(del_avstand)/2);
+    larm_y = -(uarm_h/2+larm_h/2+pad);
+    calf_y = -(thigh_h/2+calf_h/2+pad);
+    color(armor_color) {
+        print_pose(0,0,td) part_torso();
+        print_pose(0,th/2+head_h/2+pad,head_d) part_head();
+        print_pose(0,-th/2-pelvis_h/2-pad,pelvis_d) part_pelvis();
+        for(side=[-1,1]) {
+            print_pose(-side*arm_x,0,uarm_d) part_upper_arm(side);
+            print_pose(-side*arm_x,larm_y,larm_d) part_lower_arm(side);
+            print_pose(-side*leg_x,0,thigh_d) part_thigh(side);
+            print_pose(-side*leg_x,calf_y,calf_d) part_calf(side);
+        }
+    }
 }
 
 module assembled_robot() {
@@ -240,17 +241,9 @@ module ratchet_gear(r_in, r_out, teeth) {
 // ==========================================
 module body_block(w, d, h, r) {
     safe_r = min(r, w/2-0.01, d/2-0.01, h/2-0.01);
-    hull() {
-        // Framsidans hörn
-        translate([ w/2-safe_r,  d/2-safe_r,  h/2-safe_r]) sphere(r=safe_r, $fn=24);
-        translate([-w/2+safe_r,  d/2-safe_r,  h/2-safe_r]) sphere(r=safe_r, $fn=24);
-        translate([ w/2-safe_r,  d/2-safe_r, -h/2+safe_r]) sphere(r=safe_r, $fn=24);
-        translate([-w/2+safe_r,  d/2-safe_r, -h/2+safe_r]) sphere(r=safe_r, $fn=24);
-        // Baksidans hörn (mot byggplattan)
-        translate([ w/2-safe_r, -d/2+safe_r,  h/2-safe_r]) sphere(r=safe_r, $fn=24);
-        translate([-w/2+safe_r, -d/2+safe_r,  h/2-safe_r]) sphere(r=safe_r, $fn=24);
-        translate([ w/2-safe_r, -d/2+safe_r, -h/2+safe_r]) sphere(r=safe_r, $fn=24);
-        translate([-w/2+safe_r, -d/2+safe_r, -h/2+safe_r]) sphere(r=safe_r, $fn=24);
+    minkowski() {
+        cube([w-2*safe_r,d-2*safe_r,h-2*safe_r],center=true);
+        sphere(r=safe_r,$fn=24);
     }
 }
 
@@ -325,7 +318,8 @@ module part_lower_arm(side) {
     union() {
         body_block(larm_w, larm_d, larm_h, br);
         // Hand
-        translate([0, 0, -larm_h/2]) body_block(larm_w*0.8, larm_d*1.1, larm_h*0.35, br*0.8);
+        // Keep the hand and forearm rear surfaces coplanar on the print bed.
+        translate([0, larm_d*0.05, -larm_h/2]) body_block(larm_w*0.8, larm_d*1.1, larm_h*0.35, br*0.8);
         translate([0, 0, larm_h/2]) color(joint_color) plug_add();
     }
 }

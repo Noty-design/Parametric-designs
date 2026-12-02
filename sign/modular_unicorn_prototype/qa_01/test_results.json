@@ -1,0 +1,173 @@
+{
+  "base": {
+    "ok": true,
+    "info": {
+      "faces": 4830,
+      "components": 1,
+      "nonmanifold_edges": 0,
+      "zmin": 0.0,
+      "zmax": 4.55
+    },
+    "log": "Geometries in cache: 469\nGeometry cache size in bytes: 1190968\nCGAL Polyhedrons in cache: 3\nCGAL cache size in bytes: 6934080\nTotal rendering time: 0:00:02.221\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:     2561\n   Halfedges:    7736\n   Edges:        3868\n   Halffacets:   2636\n   Facets:       1318\n   Volumes:         2\n"
+  },
+  "mane": {
+    "ok": false,
+    "info": {
+      "faces": 1238,
+      "components": 1,
+      "nonmanifold_edges": 2,
+      "zmin": -0.0,
+      "zmax": 1.9
+    },
+    "log": "Geometries in cache: 299\nGeometry cache size in bytes: 840936\nCGAL Polyhedrons in cache: 12\nCGAL cache size in bytes: 7600456\nTotal rendering time: 0:00:01.932\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      624\n   Halfedges:    1924\n   Edges:         962\n   Halffacets:    682\n   Facets:        341\n   Volumes:         2\n"
+  },
+  "tail": {
+    "ok": true,
+    "info": {
+      "faces": 1120,
+      "components": 1,
+      "nonmanifold_edges": 0,
+      "zmin": -0.0,
+      "zmax": 1.9
+    },
+    "log": "Geometries in cache: 422\nGeometry cache size in bytes: 986456\nCGAL Polyhedrons in cache: 12\nCGAL cache size in bytes: 7879512\nTotal rendering time: 0:00:02.176\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      562\n   Halfedges:    1724\n   Edges:         862\n   Halffacets:    606\n   Facets:        303\n   Volumes:         2\n"
+  },
+  "name": {
+    "ok": true,
+    "info": {
+      "faces": 1636,
+      "components": 1,
+      "nonmanifold_edges": 0,
+      "zmin": -0.0,
+      "zmax": 2.2
+    },
+    "log": "Geometries in cache: 24\nGeometry cache size in bytes: 412136\nCGAL Polyhedrons in cache: 3\nCGAL cache size in bytes: 3314928\nTotal rendering time: 0:00:00.241\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      820\n   Halfedges:    2460\n   Edges:        1230\n   Halffacets:    842\n   Facets:        421\n   Volumes:         2\n"
+  },
+  "mane_color_0": {
+    "ok": true,
+    "info": {
+      "faces": 476,
+      "components": 1,
+      "nonmanifold_edges": 0,
+      "zmin": 1.1,
+      "zmax": 1.9
+    },
+    "log": "Geometries in cache: 110\nGeometry cache size in bytes: 212712\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 646304\nTotal rendering time: 0:00:00.041\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      240\n   Halfedges:     720\n   Edges:         360\n   Halffacets:    244\n   Facets:        122\n   Volumes:         2\n"
+  },
+  "mane_color_1": {
+    "ok": true,
+    "info": {
+      "faces": 840,
+      "components": 5,
+      "nonmanifold_edges": 0,
+      "zmin": 1.1,
+      "zmax": 1.9
+    },
+    "log": "Geometries in cache: 196\nGeometry cache size in bytes: 334696\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 1160992\nTotal rendering time: 0:00:00.071\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      430\n   Halfedges:    1290\n   Edges:         645\n   Halffacets:    450\n   Facets:        225\n   Volumes:         6\n"
+  },
+  "mane_color_2": {
+    "ok": true,
+    "info": {
+      "faces": 720,
+      "components": 5,
+      "nonmanifold_edges": 0,
+      "zmin": 1.1,
+      "zmax": 1.9
+    },
+    "log": "Geometries in cache: 196\nGeometry cache size in bytes: 308056\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 999712\nTotal rendering time: 0:00:00.060\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      370\n   Halfedges:    1110\n   Edges:         555\n   Halffacets:    390\n   Facets:        195\n   Volumes:         6\n"
+  },
+  "mane_color_3": {
+    "ok": true,
+    "info": {
+      "faces": 1156,
+      "components": 1,
+      "nonmanifold_edges": 0,
+      "zmin": -0.0,
+      "zmax": 1.9
+    },
+    "log": "Geometries in cache: 115\nGeometry cache size in bytes: 307536\nCGAL Polyhedrons in cache: 4\nCGAL cache size in bytes: 3072008\nTotal rendering time: 0:00:00.343\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      583\n   Halfedges:    1758\n   Edges:         879\n   Halffacets:    598\n   Facets:        299\n   Volumes:         2\n"
+  },
+  "tail_color_0": {
+    "ok": true,
+    "info": {
+      "faces": 600,
+      "components": 1,
+      "nonmanifold_edges": 0,
+      "zmin": 1.1,
+      "zmax": 1.9
+    },
+    "log": "Geometries in cache: 151\nGeometry cache size in bytes: 257864\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 812960\nTotal rendering time: 0:00:00.051\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      302\n   Halfedges:     906\n   Edges:         453\n   Halffacets:    306\n   Facets:        153\n   Volumes:         2\n"
+  },
+  "tail_color_1": {
+    "ok": true,
+    "info": {
+      "faces": 1036,
+      "components": 1,
+      "nonmanifold_edges": 0,
+      "zmin": 1.1,
+      "zmax": 1.9
+    },
+    "log": "Geometries in cache: 278\nGeometry cache size in bytes: 415256\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 1398944\nTotal rendering time: 0:00:00.091\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      520\n   Halfedges:    1560\n   Edges:         780\n   Halffacets:    524\n   Facets:        262\n   Volumes:         2\n"
+  },
+  "tail_color_2": {
+    "ok": true,
+    "info": {
+      "faces": 724,
+      "components": 4,
+      "nonmanifold_edges": 0,
+      "zmin": 1.1,
+      "zmax": 1.9
+    },
+    "log": "Geometries in cache: 278\nGeometry cache size in bytes: 345368\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 998720\nTotal rendering time: 0:00:00.062\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      370\n   Halfedges:    1110\n   Edges:         555\n   Halffacets:    386\n   Facets:        193\n   Volumes:         5\n"
+  },
+  "tail_color_3": {
+    "ok": true,
+    "info": {
+      "faces": 1204,
+      "components": 1,
+      "nonmanifold_edges": 0,
+      "zmin": -0.0,
+      "zmax": 1.9
+    },
+    "log": "Geometries in cache: 156\nGeometry cache size in bytes: 342688\nCGAL Polyhedrons in cache: 4\nCGAL cache size in bytes: 3125528\nTotal rendering time: 0:00:00.429\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      607\n   Halfedges:    1832\n   Edges:         916\n   Halffacets:    624\n   Facets:        312\n   Volumes:         2\n"
+  },
+  "name_AVA": {
+    "ok": true,
+    "info": {
+      "faces": 1472,
+      "components": 1,
+      "nonmanifold_edges": 0,
+      "zmin": -0.0,
+      "zmax": 2.2
+    },
+    "log": "Geometries in cache: 24\nGeometry cache size in bytes: 377880\nCGAL Polyhedrons in cache: 3\nCGAL cache size in bytes: 2985072\nTotal rendering time: 0:00:00.241\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      738\n   Halfedges:    2214\n   Edges:        1107\n   Halffacets:    762\n   Facets:        381\n   Volumes:         2\n"
+  },
+  "fit_mane": {
+    "ok": true,
+    "log": "Geometries in cache: 26\nGeometry cache size in bytes: 83712\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.011\nCurrent top level object is empty.\n"
+  },
+  "fit_tail": {
+    "ok": true,
+    "log": "Geometries in cache: 26\nGeometry cache size in bytes: 82368\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.010\nCurrent top level object is empty.\n"
+  },
+  "fit_name": {
+    "ok": true,
+    "log": "Geometries in cache: 16\nGeometry cache size in bytes: 63200\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.009\nCurrent top level object is empty.\n"
+  },
+  "render_assembly": {
+    "ok": true,
+    "log": ""
+  },
+  "render_base": {
+    "ok": true,
+    "log": ""
+  },
+  "render_parts": {
+    "ok": true,
+    "log": ""
+  },
+  "render_exploded": {
+    "ok": true,
+    "log": ""
+  }
+}

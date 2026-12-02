@@ -1,0 +1,284 @@
+{
+  "mane_color_0": {
+    "ok": true,
+    "info": {
+      "faces": 476,
+      "components": 1,
+      "bad_edges": 0,
+      "bounds": [
+        [
+          -47.4667,
+          21.8667,
+          1.1
+        ],
+        [
+          -2.66666,
+          59.1609,
+          1.9
+        ]
+      ]
+    },
+    "log": "Geometries in cache: 110\nGeometry cache size in bytes: 212712\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 646304\nTotal rendering time: 0:00:00.044\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      240\n   Halfedges:     720\n   Edges:         360\n   Halffacets:    244\n   Facets:        122\n   Volumes:         2\n"
+  },
+  "mane_color_1": {
+    "ok": true,
+    "info": {
+      "faces": 840,
+      "components": 5,
+      "bad_edges": 0,
+      "bounds": [
+        [
+          -50.0203,
+          19.5901,
+          1.1
+        ],
+        [
+          -0.635391,
+          61.7885,
+          1.9
+        ]
+      ]
+    },
+    "log": "Geometries in cache: 196\nGeometry cache size in bytes: 334696\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 1160992\nTotal rendering time: 0:00:00.070\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      430\n   Halfedges:    1290\n   Edges:         645\n   Halffacets:    450\n   Facets:        225\n   Volumes:         6\n"
+  },
+  "mane_color_2": {
+    "ok": true,
+    "info": {
+      "faces": 720,
+      "components": 5,
+      "bad_edges": 0,
+      "bounds": [
+        [
+          -53.0169,
+          19.6657,
+          1.1
+        ],
+        [
+          1.06667,
+          62.3374,
+          1.9
+        ]
+      ]
+    },
+    "log": "Geometries in cache: 196\nGeometry cache size in bytes: 308056\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 999712\nTotal rendering time: 0:00:00.060\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      370\n   Halfedges:    1110\n   Edges:         555\n   Halffacets:    390\n   Facets:        195\n   Volumes:         6\n"
+  },
+  "mane_color_3": {
+    "ok": true,
+    "info": {
+      "faces": 1156,
+      "components": 1,
+      "bad_edges": 0,
+      "bounds": [
+        [
+          -56.8163,
+          19.5901,
+          -0.0
+        ],
+        [
+          1.06667,
+          62.3374,
+          1.9
+        ]
+      ]
+    },
+    "log": "Geometries in cache: 115\nGeometry cache size in bytes: 307536\nCGAL Polyhedrons in cache: 4\nCGAL cache size in bytes: 3072008\nTotal rendering time: 0:00:00.364\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      583\n   Halfedges:    1758\n   Edges:         879\n   Halffacets:    598\n   Facets:        299\n   Volumes:         2\n"
+  },
+  "mane_band_coverage": {
+    "ok": true,
+    "log": "Geometries in cache: 286\nGeometry cache size in bytes: 208800\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.018\nCurrent top level object is empty.\n"
+  },
+  "mane_band_overlap": {
+    "ok": true,
+    "log": "Geometries in cache: 293\nGeometry cache size in bytes: 202848\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.032\nCurrent top level object is empty.\n"
+  },
+  "tail_color_0": {
+    "ok": true,
+    "info": {
+      "faces": 600,
+      "components": 1,
+      "bad_edges": 0,
+      "bounds": [
+        [
+          34.6667,
+          -25.5437,
+          1.1
+        ],
+        [
+          79.3348,
+          21.7899,
+          1.9
+        ]
+      ]
+    },
+    "log": "Geometries in cache: 151\nGeometry cache size in bytes: 257864\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 812960\nTotal rendering time: 0:00:00.052\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      302\n   Halfedges:     906\n   Edges:         453\n   Halffacets:    306\n   Facets:        153\n   Volumes:         2\n"
+  },
+  "tail_color_1": {
+    "ok": true,
+    "info": {
+      "faces": 1036,
+      "components": 1,
+      "bad_edges": 0,
+      "bounds": [
+        [
+          32.0199,
+          -22.5867,
+          1.1
+        ],
+        [
+          79.6627,
+          24.2171,
+          1.9
+        ]
+      ]
+    },
+    "log": "Geometries in cache: 278\nGeometry cache size in bytes: 415256\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 1398944\nTotal rendering time: 0:00:00.093\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      520\n   Halfedges:    1560\n   Edges:         780\n   Halffacets:    524\n   Facets:        262\n   Volumes:         2\n"
+  },
+  "tail_color_2": {
+    "ok": true,
+    "info": {
+      "faces": 724,
+      "components": 4,
+      "bad_edges": 0,
+      "bounds": [
+        [
+          30.4,
+          -19.2892,
+          1.1
+        ],
+        [
+          78.4641,
+          24.2653,
+          1.9
+        ]
+      ]
+    },
+    "log": "Geometries in cache: 278\nGeometry cache size in bytes: 345368\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 998720\nTotal rendering time: 0:00:00.063\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      370\n   Halfedges:    1110\n   Edges:         555\n   Halffacets:    386\n   Facets:        193\n   Volumes:         5\n"
+  },
+  "tail_color_3": {
+    "ok": true,
+    "info": {
+      "faces": 1204,
+      "components": 1,
+      "bad_edges": 0,
+      "bounds": [
+        [
+          30.4,
+          -25.5437,
+          -0.0
+        ],
+        [
+          79.6635,
+          24.2653,
+          1.9
+        ]
+      ]
+    },
+    "log": "Geometries in cache: 156\nGeometry cache size in bytes: 342688\nCGAL Polyhedrons in cache: 4\nCGAL cache size in bytes: 3125528\nTotal rendering time: 0:00:00.427\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      607\n   Halfedges:    1832\n   Edges:         916\n   Halffacets:    624\n   Facets:        312\n   Volumes:         2\n"
+  },
+  "tail_band_coverage": {
+    "ok": true,
+    "log": "Geometries in cache: 409\nGeometry cache size in bytes: 267760\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.024\nCurrent top level object is empty.\n"
+  },
+  "tail_band_overlap": {
+    "ok": true,
+    "log": "Geometries in cache: 416\nGeometry cache size in bytes: 261904\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.042\nCurrent top level object is empty.\n"
+  },
+  "base_collision_mane": {
+    "ok": false,
+    "log": "Geometries in cache: 482\nGeometry cache size in bytes: 1421448\nCGAL Polyhedrons in cache: 7\nCGAL cache size in bytes: 8953040\nTotal rendering time: 0:00:03.622\n   Top level object is a 3D object:\n   Simple:         no\n   Vertices:      305\n   Halfedges:     610\n   Edges:         305\n   Halffacets:      2\n   Facets:          1\n   Volumes:         1\nWARNING: Object may not be a valid 2-manifold and may need repair!\nEXPORT-WARNING: Exported object may not be a valid 2-manifold and may need repair\n"
+  },
+  "base_collision_tail": {
+    "ok": false,
+    "log": "Geometries in cache: 482\nGeometry cache size in bytes: 1409928\nCGAL Polyhedrons in cache: 7\nCGAL cache size in bytes: 8799376\nTotal rendering time: 0:00:03.627\n   Top level object is a 3D object:\n   Simple:         no\n   Vertices:      277\n   Halfedges:     554\n   Edges:         277\n   Halffacets:      2\n   Facets:          1\n   Volumes:         1\nWARNING: Object may not be a valid 2-manifold and may need repair!\nEXPORT-WARNING: Exported object may not be a valid 2-manifold and may need repair\n"
+  },
+  "base_collision_name": {
+    "ok": true,
+    "log": "Geometries in cache: 487\nGeometry cache size in bytes: 1516144\nCGAL Polyhedrons in cache: 6\nCGAL cache size in bytes: 8858672\nTotal rendering time: 0:00:02.508\nCurrent top level object is empty.\n"
+  },
+  "base_collision_horn": {
+    "ok": false,
+    "log": "Geometries in cache: 484\nGeometry cache size in bytes: 1190432\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 7157520\nTotal rendering time: 0:00:02.249\n   Top level object is a 3D object:\n   Simple:         no\n   Vertices:       44\n   Halfedges:      88\n   Edges:          44\n   Halffacets:      2\n   Facets:          1\n   Volumes:         1\nWARNING: Object may not be a valid 2-manifold and may need repair!\nEXPORT-WARNING: Exported object may not be a valid 2-manifold and may need repair\n"
+  },
+  "part_collision_mane_tail": {
+    "ok": true,
+    "log": "Geometries in cache: 41\nGeometry cache size in bytes: 600032\nCGAL Polyhedrons in cache: 7\nCGAL cache size in bytes: 4109664\nTotal rendering time: 0:00:01.541\nCurrent top level object is empty.\n"
+  },
+  "part_collision_mane_name": {
+    "ok": true,
+    "log": "Geometries in cache: 40\nGeometry cache size in bytes: 693912\nCGAL Polyhedrons in cache: 6\nCGAL cache size in bytes: 4333328\nTotal rendering time: 0:00:01.002\nCurrent top level object is empty.\n"
+  },
+  "part_collision_mane_horn": {
+    "ok": false,
+    "log": "Geometries in cache: 262\nGeometry cache size in bytes: 470488\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 2612432\nTotal rendering time: 0:00:00.825\n   Top level object is a 3D object:\n   Simple:         no\n   Vertices:        8\n   Halfedges:      20\n   Edges:          10\n   Halffacets:      6\n   Facets:          3\n   Volumes:         1\nWARNING: Object may not be a valid 2-manifold and may need repair!\nEXPORT-WARNING: Exported object may not be a valid 2-manifold and may need repair\n"
+  },
+  "part_collision_tail_name": {
+    "ok": true,
+    "log": "Geometries in cache: 40\nGeometry cache size in bytes: 681496\nCGAL Polyhedrons in cache: 6\nCGAL cache size in bytes: 4196240\nTotal rendering time: 0:00:00.950\nCurrent top level object is empty.\n"
+  },
+  "part_collision_tail_horn": {
+    "ok": true,
+    "log": "Geometries in cache: 262\nGeometry cache size in bytes: 458072\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 2468656\nTotal rendering time: 0:00:00.776\nCurrent top level object is empty.\n"
+  },
+  "part_collision_name_horn": {
+    "ok": true,
+    "log": "Geometries in cache: 260\nGeometry cache size in bytes: 551040\nCGAL Polyhedrons in cache: 7\nCGAL cache size in bytes: 2692320\nTotal rendering time: 0:00:00.247\nCurrent top level object is empty.\n"
+  },
+  "fit_coupon_plate": {
+    "ok": true,
+    "info": {
+      "faces": 280,
+      "components": 1,
+      "bad_edges": 0,
+      "bounds": [
+        [
+          -20.6093,
+          -6.524,
+          0.0
+        ],
+        [
+          10.6193,
+          81.7365,
+          2.4
+        ]
+      ]
+    },
+    "log": "Geometries in cache: 27\nGeometry cache size in bytes: 149344\nCGAL Polyhedrons in cache: 3\nCGAL cache size in bytes: 711216\nTotal rendering time: 0:00:00.103\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      142\n   Halfedges:     426\n   Edges:         213\n   Halffacets:    150\n   Facets:         75\n   Volumes:         2\n"
+  },
+  "fit_coupon_insert": {
+    "ok": true,
+    "info": {
+      "faces": 276,
+      "components": 1,
+      "bad_edges": 0,
+      "bounds": [
+        [
+          -18.2612,
+          -4.17682,
+          0.0
+        ],
+        [
+          8.2695,
+          15.3884,
+          1.9
+        ]
+      ]
+    },
+    "log": "Geometries in cache: 15\nGeometry cache size in bytes: 80776\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 189008\nTotal rendering time: 0:00:00.020\n   Top level object is a 3D object:\n   Simple:        yes\n   Vertices:      140\n   Halfedges:     420\n   Edges:         210\n   Halffacets:    146\n   Facets:         73\n   Volumes:         2\n"
+  },
+  "render_assembly": {
+    "ok": true,
+    "log": ""
+  },
+  "render_coupon_plate": {
+    "ok": true,
+    "log": ""
+  },
+  "render_coupon_insert": {
+    "ok": true,
+    "log": ""
+  },
+  "render_coupon_preview": {
+    "ok": true,
+    "log": ""
+  }
+}

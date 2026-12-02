@@ -82,8 +82,11 @@ manual_width = 140; // [50:5:250]
 manual_height = 48; // [20:2:100]
 // Thickness of the backing plate (mm).
 base_thickness = 3.2; // [2.0:0.2:8.0]
-// Maximum height of raised text and decoration above the backing plate (mm).
+// Height reference for raised decoration above the backing plate (mm).
 relief_height = 1.5; // [0.6:0.2:3.0]
+// Thickness of the raised name above the backing plate for all three themes (mm).
+text_height = 1.5; // [0.2:0.1:6.0]
+text_frame_ratio = 0.75; // [0:0.10:0.9]
 // Add two countersunk mounting holes to a door sign; ignored for keychains.
 mount_holes = false;
 // Through-hole diameter (mm).
@@ -161,8 +164,8 @@ function text_position() = theme == "spiderman" ? [0, 0] : [
 
 assert(plate_w > 2 * corner_radius && plate_h > 2 * corner_radius,
        "Plate dimensions must exceed twice the corner radius.");
-assert(base_thickness > 0 && relief_height > 0,
-       "Both extrusion heights must be positive.");
+assert(base_thickness > 0 && relief_height > 0 && text_height > 0,
+       "Base, decoration, and text extrusion heights must be positive.");
 assert(hole_diameter > 0 && hole_diameter < plate_h,
        "Mounting-hole diameter must fit within the plate height.");
 
@@ -194,12 +197,12 @@ module nametag() {
                 if (theme == "spiderman")
                     color(detail_color)
                         translate([0, 0, base_thickness])
-                            linear_extrude(height = relief_height * 0.88)
+                            linear_extrude(height = text_height * text_frame_ratio)
                                 text_outline_2d();
 
                 color(text_color)
                     translate([0, 0, base_thickness])
-                        linear_extrude(height = relief_height)
+                        linear_extrude(height = text_height)
                             text_core_2d();
             }
         }
@@ -275,12 +278,12 @@ module minecraft_plate_inner_2d() {
 module cutouts() {
     if (is_keychain) {
         translate([-plate_w / 2 - 2, 0, -1])
-            cylinder(h = base_thickness + relief_height + 2, d = 4.5);
+            cylinder(h = base_thickness + max(relief_height, text_height) + 2, d = 4.5);
     } else if (mount_holes) {
         hole_x = plate_w / 2 - 9;
         for (sx = [-1, 1])
             translate([sx * hole_x, 0, -1]) {
-                cylinder(h = base_thickness + 2, d = hole_diameter);
+                cylinder(h = base_thickness + max(relief_height, text_height) + 2, d = hole_diameter);
                 // Two-level conical recess, measured from its bottom.
                 translate([0, 0, base_thickness - 1.2])
                     cylinder(h = relief_height + 2,
@@ -739,11 +742,11 @@ module u_highlights() {
 module u_holes() {
     if(is_keychain)
         translate(concat(u_keyhole_xy(),[-1]))
-            cylinder(h=base_thickness+relief_height+2,d=4.5,$fn=64);
+            cylinder(h=base_thickness+max(relief_height,text_height)+2,d=4.5,$fn=64);
     else if(mount_holes)
         for(x=u_full?[-23*u_fs,23*u_fs]:[-u_width/2+9,u_width/2-9])
             translate([x,u_full?-2*u_fs:0,-1])
-                cylinder(h=base_thickness+relief_height+2,d=hole_diameter);
+                cylinder(h=base_thickness+max(relief_height,text_height)+2,d=hole_diameter);
 }
 module u_clipped() {
     intersection() { u_base(); children(); }
@@ -766,7 +769,7 @@ module unicorn_nametag() {
             if(has_text)
                 color(u_name_color)
                     translate([0,0,base_thickness])
-                    linear_extrude(height=relief_height) u_clipped() u_name();
+                    linear_extrude(height=text_height) u_clipped() u_name();
         }
         u_holes();
     }
