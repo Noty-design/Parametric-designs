@@ -1,3 +1,0 @@
-Fit coupon: print fit_coupon_plate.stl and fit_coupon_insert.stl flat with the same material and settings as the sign. Pockets bottom to top in OpenSCAD coordinates are 0.10, 0.20, 0.30 mm per-side clearance. Try the same insert in each dry before glue.
-Hair: import the four registered STLs for ONE hair part together as one multipart object, keeping relative coordinates; assign four filaments. Index 3 includes the common carrier. Do not auto-center volumes individually. Single solid STL is for single-colour printing or manual painting.
-Physical fit and slicer import are not verified by geometry tests.
