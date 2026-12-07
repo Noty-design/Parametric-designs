@@ -33,6 +33,8 @@ modular_output = "standard"; // [standard:Standard complete sign, assembly:Modul
 modular_hair_style = "rainbow"; // [rainbow:Four colours, classic:Original hair colours]
 // Print the horn separately with a locating tongue.
 modular_separate_horn = true;
+// Print the name on a removable carrier; disable to print raised letters directly on the base.
+modular_separate_name = true;
 // Pocket depth in mm (limited by base thickness).
 modular_pocket_depth = 0.8; // [0.4:0.1:1.6]
 // Radial fit clearance, per side, in mm.
@@ -41,7 +43,7 @@ modular_fit_clearance = 0.2; // [0:0.05:0.5]
 modular_glue_gap = 0.1; // [0:0.05:0.25]
 // Height of the separate hair relief above the base.
 modular_hair_height = 1.2; // [0.6:0.1:2.0]
-// Colour volume index: hair 0-3; base/name 0-2; horn 0-1.
+// Colour volume index: hair 0-3; base 0-2 (3 = fixed name face); separate name 0-2; horn 0-1.
 modular_color_index = 0; // [0:Colour 1,1:Colour 2,2:Colour 3,3:Colour 4]
 
 /* [Unicorn graphics] */
@@ -946,7 +948,7 @@ module m_hair_cap(which) {
     }
 }
 module m_tongue(which) {
-    if(which=="name") m_name_seat();
+    if(which=="name") { if(modular_separate_name) m_name_seat(); }
     else if(which=="horn") { if(modular_separate_horn) offset(delta=-m_inset) m_horn_cap(); }
     else offset(delta=-m_inset) m_hair_cap(which);
 }
@@ -960,7 +962,7 @@ module m_reserved() {
     offset(delta=0.04) union() {
         m_hair_cap("mane");
         m_hair_cap("tail");
-        m_name_seat();
+        if(modular_separate_name) m_name_seat();
         if(modular_separate_horn) m_horn_cap();
     }
 }
@@ -968,10 +970,16 @@ module m_remaining() {
     difference() { children(); m_reserved(); }
 }
 module m_pocket_cut() {
-    for(which=modular_separate_horn?["mane","tail","name","horn"]:["mane","tail","name"])
+    for(which=concat(["mane","tail"],modular_separate_name?["name"]:[],modular_separate_horn?["horn"]:[]))
         translate([0,0,base_thickness-m_depth])
             linear_extrude(height=m_depth+m_cap_h+relief_height+2)
                 m_pocket(which);
+}
+// The integrated name uses the original text position, height and face colour.
+module m_fixed_name_face() {
+    if(!modular_separate_name && has_text)
+        translate([0,0,base_thickness]) linear_extrude(height=text_height)
+            m_remaining() u_clipped() u_name();
 }
 module m_base_3d() {
     difference() {
@@ -986,6 +994,7 @@ module m_base_3d() {
             color(u_base_color) translate([0,0,base_thickness])
                 linear_extrude(height=relief_height*.9)
                     m_remaining() u_clipped() u_highlights();
+            color(u_name_color) m_fixed_name_face();
         }
         m_pocket_cut();
         u_holes();
@@ -1060,7 +1069,7 @@ module m_hair_piece(which) {
     }
 }
 module m_name_piece() {
-    difference() {
+    if(modular_separate_name) difference() {
         union() {
             color(u_base_color) translate([0,0,m_z])
                 linear_extrude(height=base_thickness-m_z+m_eps) m_name_seat();
@@ -1117,7 +1126,7 @@ module m_part(which,visual=false) {
 module m_parts_layout() {
     translate([-u_width*.12,0,0]) m_part("mane",true);
     translate([u_width*.12,0,0]) m_part("tail",true);
-    translate([0,-u_width*.22,0]) m_part("name");
+    if(modular_separate_name) translate([0,-u_width*.22,0]) m_part("name");
     if(modular_separate_horn) translate([0,u_width*.16,0]) m_part("horn");
 }
 module m_assembly() {
@@ -1131,7 +1140,7 @@ module m_exploded() {
     m_base_3d();
     translate([-u_width*.12,0,12]) m_hair_piece("mane");
     translate([u_width*.12,0,12]) m_hair_piece("tail");
-    translate([0,-u_width*.20,12]) m_name_piece();
+    if(modular_separate_name) translate([0,-u_width*.20,12]) m_name_piece();
     if(modular_separate_horn) translate([-u_width*.16,u_width*.10,12]) m_horn_piece();
 }
 module modular_unicorn() {
@@ -1143,11 +1152,13 @@ module modular_unicorn() {
     else if(modular_output=="base") m_base_3d();
     else if(modular_output=="parts") m_parts_layout();
     else if(modular_output=="exploded") m_exploded();
+    else if(!modular_separate_name && (modular_output=="name" || modular_output=="name_color"))
+        echo("Name is integrated in Base; no separate name part.");
     else if(modular_output=="mane" || modular_output=="tail" || modular_output=="name" || modular_output=="horn")
         m_part(modular_output);
     else if(modular_output=="base_color" || modular_output=="name_color" || modular_output=="horn_color") {
         part=modular_output=="base_color"?"base":modular_output=="name_color"?"name":"horn";
-        assert(modular_color_index>=0 && modular_color_index<(part=="horn"?2:3),"Colour volume index out of range");
+        assert(modular_color_index>=0 && modular_color_index<(part=="horn"?2:part=="base" && !modular_separate_name?4:3),"Colour volume index out of range");
         p_color(part,modular_color_index);
     }
     else if(modular_output=="mane_color" || modular_output=="tail_color")
@@ -1171,14 +1182,17 @@ module p_high_raw() {
 }
 module p_base_dark() {
     difference() { intersection() { m_base_3d(); p_dark_raw(); }
-        p_gold_raw(); p_high_raw(); }
+        p_gold_raw(); p_high_raw(); m_fixed_name_face(); }
 }
 module p_base_gold() {
     difference() { intersection() { m_base_3d(); p_gold_raw(); }
-        p_high_raw(); }
+        p_high_raw(); m_fixed_name_face(); }
+}
+module p_base_name() {
+    intersection() { m_base_3d(); m_fixed_name_face(); }
 }
 module p_base_body() {
-    difference() { m_base_3d(); p_base_dark(); p_base_gold(); }
+    difference() { m_base_3d(); p_base_dark(); p_base_gold(); p_base_name(); }
 }
 module p_name_face() {
     intersection() {
@@ -1213,7 +1227,7 @@ module p_horn_gold() {
 }
 module p_color(part,i) {
     if(part=="base") {
-        if(i==0) p_base_body(); else if(i==1) p_base_dark(); else p_base_gold();
+        if(i==0) p_base_body(); else if(i==1) p_base_dark(); else if(i==2) p_base_gold(); else p_base_name();
     } else translate([0,0,-m_z]) {
         if(part=="name") {
             if(i==0) p_name_carrier(); else if(i==1) p_name_dark(); else p_name_face();
