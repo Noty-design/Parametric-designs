@@ -28,10 +28,8 @@ plate_type = "door_sign"; // [door_sign:Door sign, keychain:Keychain]
 theme = "unicorn"; // [spiderman:Spider-Man, minecraft:Minecraft, unicorn:Unicorn]
 
 /* [Modular printing] */
-// Standard prints the complete sign; Modular enables separate glue-in parts for full-horse door signs.
-modular_mode = "standard"; // [standard:Standard, modular:Modular]
-// Assembly preview, base, flat parts or individually registered colour volumes.
-modular_output = "assembly"; // [assembly:Assembly, base:Base, parts:Separate parts, exploded:Exploded view, mane:Mane, tail:Tail, name:Name, horn:Horn, base_color:Base colour volume, name_color:Name colour volume, horn_color:Horn colour volume, mane_color:Mane colour volume, tail_color:Tail colour volume]
+// Standard prints the complete sign. Other outputs directly activate modular printing for full-horse door signs.
+modular_output = "standard"; // [standard:Standard complete sign, assembly:Modular assembly, base:Base, parts:Separate parts, exploded:Exploded view, mane:Mane, tail:Tail, name:Name, horn:Horn, base_color:Base colour volume, name_color:Name colour volume, horn_color:Horn colour volume, mane_color:Mane colour volume, tail_color:Tail colour volume]
 modular_hair_style = "rainbow"; // [rainbow:Four colours, classic:Original hair colours]
 // Print the horn separately with a locating tongue.
 modular_separate_horn = true;
@@ -192,7 +190,7 @@ assert(hole_diameter > 0 && hole_diameter < plate_h,
 // Model assembly: combine color-coded layers before subtracting all holes.
 // --------------------------------------------------------------------------
 if (theme == "unicorn") {
-    if(modular_mode=="modular") modular_unicorn();
+    if(modular_output!="standard") modular_unicorn();
     else unicorn_nametag();
 }
 else nametag();
