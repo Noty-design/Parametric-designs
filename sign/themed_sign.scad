@@ -27,6 +27,25 @@ plate_type = "door_sign"; // [door_sign:Door sign, keychain:Keychain]
 // Select the theme used for the base outline and raised graphics.
 theme = "unicorn"; // [spiderman:Spider-Man, minecraft:Minecraft, unicorn:Unicorn]
 
+/* [Modular printing] */
+// Standard prints the complete sign; Modular enables separate glue-in parts for full-horse door signs.
+modular_mode = "standard"; // [standard:Standard, modular:Modular]
+// Assembly preview, base, flat parts or individually registered colour volumes.
+modular_output = "assembly"; // [assembly:Assembly, base:Base, parts:Separate parts, exploded:Exploded view, mane:Mane, tail:Tail, name:Name, horn:Horn, base_color:Base colour volume, name_color:Name colour volume, horn_color:Horn colour volume, mane_color:Mane colour volume, tail_color:Tail colour volume]
+modular_hair_style = "rainbow"; // [rainbow:Four colours, classic:Original hair colours]
+// Print the horn separately with a locating tongue.
+modular_separate_horn = true;
+// Pocket depth in mm (limited by base thickness).
+modular_pocket_depth = 0.8; // [0.4:0.1:1.6]
+// Radial fit clearance, per side, in mm.
+modular_fit_clearance = 0.2; // [0:0.05:0.5]
+// Space under each locating tongue for adhesive.
+modular_glue_gap = 0.1; // [0:0.05:0.25]
+// Height of the separate hair relief above the base.
+modular_hair_height = 1.2; // [0.6:0.1:2.0]
+// Colour volume index: hair 0-3; base/name 0-2; horn 0-1.
+modular_color_index = 0; // [0:Colour 1,1:Colour 2,2:Colour 3,3:Colour 4]
+
 /* [Unicorn graphics] */
 // Select the complete unicorn silhouette, a head above the sign, or an inset motif.
 unicorn_variant = "full_horse"; // [full_horse:Full unicorn, head_top:Head above sign, inside:Unicorn inside sign]
@@ -172,7 +191,10 @@ assert(hole_diameter > 0 && hole_diameter < plate_h,
 // --------------------------------------------------------------------------
 // Model assembly: combine color-coded layers before subtracting all holes.
 // --------------------------------------------------------------------------
-if (theme == "unicorn") unicorn_nametag();
+if (theme == "unicorn") {
+    if(modular_mode=="modular") modular_unicorn();
+    else unicorn_nametag();
+}
 else nametag();
 
 module nametag() {
@@ -886,4 +908,319 @@ module u_head_gold() {
 }
 module u_head_highlights() {
     u_head_local() u_horse_highlights();
+}
+
+
+// ==========================================================================
+// MODULAR UNICORN - full horse door sign
+// ==========================================================================
+m_eps = 0.02;
+m_depth = min(modular_pocket_depth,base_thickness-0.8);
+m_glue = min(modular_glue_gap,m_depth/2);
+m_z = base_thickness-m_depth+m_glue;
+m_cap_h = modular_hair_height;
+m_skin = min(0.4,m_cap_h/2);
+m_fit = modular_fit_clearance;
+m_inset = max(0.65,m_fit+0.45);
+m_rainbow = ["#E991B7","#F3C76C","#70C9CA","#9C73C7"];
+
+module m_name_seat() {
+    if(has_text) intersection() {
+        offset(delta=-m_inset) u_base();
+        hull() offset(r=u_outline+0.45) u_name();
+    }
+}
+module m_hair_raw(which) {
+    intersection() {
+        u_base();
+        u_scaled_horse()
+            difference() {
+                if(which=="mane") u_horse_mane();
+                else u_horse_tail();
+                u_horse_horn();
+            }
+    }
+}
+module m_hair_cap(which) {
+    difference() {
+        m_hair_raw(which);
+        offset(delta=m_fit+0.10) m_name_seat();
+    }
+}
+module m_tongue(which) {
+    if(which=="name") m_name_seat();
+    else if(which=="horn") { if(modular_separate_horn) offset(delta=-m_inset) m_horn_cap(); }
+    else offset(delta=-m_inset) m_hair_cap(which);
+}
+module m_pocket(which) {
+    intersection() {
+        offset(delta=-0.35) u_base();
+        offset(delta=m_fit) m_tongue(which);
+    }
+}
+module m_reserved() {
+    offset(delta=0.04) union() {
+        m_hair_cap("mane");
+        m_hair_cap("tail");
+        m_name_seat();
+        if(modular_separate_horn) m_horn_cap();
+    }
+}
+module m_remaining() {
+    difference() { children(); m_reserved(); }
+}
+module m_pocket_cut() {
+    for(which=modular_separate_horn?["mane","tail","name","horn"]:["mane","tail","name"])
+        translate([0,0,base_thickness-m_depth])
+            linear_extrude(height=m_depth+m_cap_h+relief_height+2)
+                m_pocket(which);
+}
+module m_base_3d() {
+    difference() {
+        union() {
+            color(u_base_color) linear_extrude(height=base_thickness) u_base();
+            color(u_dark_color) translate([0,0,base_thickness])
+                linear_extrude(height=relief_height*.72)
+                    m_remaining() u_clipped() u_dark();
+            color(u_gold_color) translate([0,0,base_thickness])
+                linear_extrude(height=relief_height*.8)
+                    m_remaining() u_clipped() u_gold();
+            color(u_base_color) translate([0,0,base_thickness])
+                linear_extrude(height=relief_height*.9)
+                    m_remaining() u_clipped() u_highlights();
+        }
+        m_pocket_cut();
+        u_holes();
+    }
+}
+// Nested flowing bands. All four colour volumes share a continuous carrier.
+function m_curve_points(p0,p1,p2,p3) =
+    [for(t=[0:0.05:1]) u_bezier(p0,p1,p2,p3,t)];
+module m_flow(which,w) {
+    u_scaled_horse() {
+        if(which=="mane")
+            u_stroke(concat(
+                m_curve_points([-43,51],[-30,59],[-18,51],[-15,38]),
+                m_curve_points([-15,38],[-14,29],[-12,25],[-4,22])
+            ),w);
+        else
+            u_stroke(concat(
+                m_curve_points([34,17],[47,24],[48,10],[55,6]),
+                m_curve_points([55,6],[65,2],[54,-9],[66,-16]),
+                m_curve_points([66,-16],[70,-18],[73,-17],[73,-23])
+            ),w);
+    }
+}
+module m_band(which,i) {
+    intersection() {
+        m_hair_cap(which);
+        if(i==0) m_flow(which,3);
+        else if(i==1) difference() { m_flow(which,8); m_flow(which,3); }
+        else if(i==2) difference() { m_flow(which,14); m_flow(which,8); }
+        else difference() { m_hair_cap(which); m_flow(which,14); }
+    }
+}
+module m_hair_carrier(which) {
+    union() {
+        translate([0,0,m_z]) linear_extrude(height=base_thickness-m_z+m_eps)
+            m_tongue(which);
+        translate([0,0,base_thickness]) linear_extrude(height=m_skin)
+            m_hair_cap(which);
+    }
+}
+module m_hair_color(which,i) {
+    difference() {
+        union() {
+            if(i==3) m_hair_carrier(which);
+            translate([0,0,base_thickness+m_skin])
+                linear_extrude(height=m_cap_h-m_skin)
+                    m_band(which,i);
+        }
+        u_holes();
+    }
+}
+module m_hair_piece(which) {
+    if(modular_hair_style=="rainbow")
+        for(i=[0:3]) color(m_rainbow[i]) m_hair_color(which,i);
+    else difference() {
+        union() {
+            color(u_dark_color) union() {
+                m_hair_carrier(which);
+                translate([0,0,base_thickness+m_skin])
+                    linear_extrude(height=m_cap_h-m_skin)
+                        m_hair_cap(which);
+            }
+            color(u_base_color)
+                translate([0,0,base_thickness+m_cap_h])
+                    linear_extrude(height=0.15)
+                        intersection() {
+                            m_hair_cap(which);
+                            u_highlights();
+                        }
+        }
+        u_holes();
+    }
+}
+module m_name_piece() {
+    difference() {
+        union() {
+            color(u_base_color) translate([0,0,m_z])
+                linear_extrude(height=base_thickness-m_z+m_eps) m_name_seat();
+            color(u_dark_color) translate([0,0,base_thickness])
+                linear_extrude(height=relief_height*.72)
+                    intersection() { m_name_seat(); offset(r=u_outline) u_name(); }
+            color(u_name_color) translate([0,0,base_thickness])
+                linear_extrude(height=text_height)
+                    intersection() { m_name_seat(); u_name(); }
+        }
+        u_holes();
+    }
+}
+module m_horn_cap() {
+    intersection() {
+        u_base();
+        u_scaled_horse() u_horse_horn();
+    }
+}
+module m_horn_piece() {
+    if(modular_separate_horn) difference() {
+        union() {
+            color(u_gold_color) union() {
+                translate([0,0,m_z])
+                    linear_extrude(height=base_thickness-m_z+m_eps) m_tongue("horn");
+                translate([0,0,base_thickness])
+                    linear_extrude(height=m_cap_h) m_horn_cap();
+            }
+            // Retain the existing spiral markings in a contrasting relief.
+            color(u_base_color) translate([0,0,base_thickness+m_cap_h-m_eps])
+                linear_extrude(height=0.15+m_eps)
+                    intersection() { m_horn_cap(); u_highlights(); }
+        }
+        u_holes();
+    }
+}
+module m_hair_solid(which) {
+    difference() {
+        union() {
+            m_hair_carrier(which);
+            translate([0,0,base_thickness+m_skin-m_eps])
+                linear_extrude(height=m_cap_h-m_skin+m_eps) m_hair_cap(which);
+        }
+        u_holes();
+    }
+}
+module m_part(which,visual=false) {
+    translate([0,0,-m_z])
+        if(which=="name") m_name_piece();
+        else if(which=="horn") m_horn_piece();
+        else if(visual || modular_hair_style=="classic") m_hair_piece(which);
+        else m_hair_solid(which);
+}
+module m_parts_layout() {
+    translate([-u_width*.12,0,0]) m_part("mane",true);
+    translate([u_width*.12,0,0]) m_part("tail",true);
+    translate([0,-u_width*.22,0]) m_part("name");
+    if(modular_separate_horn) translate([0,u_width*.16,0]) m_part("horn");
+}
+module m_assembly() {
+    m_base_3d();
+    m_hair_piece("mane");
+    m_hair_piece("tail");
+    m_name_piece();
+    m_horn_piece();
+}
+module m_exploded() {
+    m_base_3d();
+    translate([-u_width*.12,0,12]) m_hair_piece("mane");
+    translate([u_width*.12,0,12]) m_hair_piece("tail");
+    translate([0,-u_width*.20,12]) m_name_piece();
+    if(modular_separate_horn) translate([-u_width*.16,u_width*.10,12]) m_horn_piece();
+}
+module modular_unicorn() {
+    assert(u_full && !is_keychain,"Modular mode supports full unicorn door signs only");
+    assert(m_depth>=0.4,"Increase base thickness for the pockets");
+    assert(modular_fit_clearance>=0 && modular_fit_clearance<=0.5,"Fit clearance must be 0 to 0.5 mm");
+    assert(has_text,"Set name text for modular mode");
+    if(modular_output=="assembly") m_assembly();
+    else if(modular_output=="base") m_base_3d();
+    else if(modular_output=="parts") m_parts_layout();
+    else if(modular_output=="exploded") m_exploded();
+    else if(modular_output=="mane" || modular_output=="tail" || modular_output=="name" || modular_output=="horn")
+        m_part(modular_output);
+    else if(modular_output=="base_color" || modular_output=="name_color" || modular_output=="horn_color") {
+        part=modular_output=="base_color"?"base":modular_output=="name_color"?"name":"horn";
+        assert(modular_color_index>=0 && modular_color_index<(part=="horn"?2:3),"Colour volume index out of range");
+        p_color(part,modular_color_index);
+    }
+    else if(modular_output=="mane_color" || modular_output=="tail_color")
+        translate([0,0,-m_z])
+            m_hair_color(modular_output=="mane_color"?"mane":"tail",modular_color_index);
+}
+
+// Registered print colour volumes for the modular base, name and horn.
+
+module p_dark_raw() {
+    translate([0,0,base_thickness]) linear_extrude(height=relief_height*.72)
+        m_remaining() u_clipped() u_dark();
+}
+module p_gold_raw() {
+    translate([0,0,base_thickness]) linear_extrude(height=relief_height*.8)
+        m_remaining() u_clipped() u_gold();
+}
+module p_high_raw() {
+    translate([0,0,base_thickness]) linear_extrude(height=relief_height*.9)
+        m_remaining() u_clipped() u_highlights();
+}
+module p_base_dark() {
+    difference() { intersection() { m_base_3d(); p_dark_raw(); }
+        p_gold_raw(); p_high_raw(); }
+}
+module p_base_gold() {
+    difference() { intersection() { m_base_3d(); p_gold_raw(); }
+        p_high_raw(); }
+}
+module p_base_body() {
+    difference() { m_base_3d(); p_base_dark(); p_base_gold(); }
+}
+module p_name_face() {
+    intersection() {
+        m_name_piece();
+        translate([0,0,base_thickness]) linear_extrude(height=text_height)
+            intersection() { m_name_seat(); u_name(); }
+    }
+}
+module p_name_dark() {
+    difference() {
+        intersection() {
+            m_name_piece();
+            translate([0,0,base_thickness]) linear_extrude(height=relief_height*.72)
+                intersection() { m_name_seat(); offset(r=u_outline) u_name(); }
+        }
+        p_name_face();
+    }
+}
+module p_name_carrier() {
+    difference() { m_name_piece(); p_name_face(); p_name_dark(); }
+}
+module p_horn_spiral() {
+    intersection() {
+        m_horn_piece();
+        translate([0,0,base_thickness+m_cap_h])
+            linear_extrude(height=0.15+m_eps)
+                intersection() { m_horn_cap(); u_highlights(); }
+    }
+}
+module p_horn_gold() {
+    difference() { m_horn_piece(); p_horn_spiral(); }
+}
+module p_color(part,i) {
+    if(part=="base") {
+        if(i==0) p_base_body(); else if(i==1) p_base_dark(); else p_base_gold();
+    } else translate([0,0,-m_z]) {
+        if(part=="name") {
+            if(i==0) p_name_carrier(); else if(i==1) p_name_dark(); else p_name_face();
+        } else {
+            if(i==0) p_horn_gold(); else p_horn_spiral();
+        }
+    }
 }
