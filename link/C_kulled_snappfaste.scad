@@ -17,73 +17,75 @@
    ========================================================================== */
 
 /* [Preview and layouts] */
-// Preview: single, gallery, pair, print_pair
-// Select a single customizable link or a fixed gallery, paired preview, or print layout.
-view_mode = "single"; // [single, gallery, shape_gallery, decoration_gallery, alphabet_gallery, pair, print_pair, top_pair, top_print_pair]
+// Choose Single to edit ports. Pair views check fit and galleries compare designs.
+view_mode = "single"; // [single:Single, gallery:Gallery, shape_gallery:Shape gallery, decoration_gallery:Decoration gallery, alphabet_gallery:Alphabet gallery, pair:Pair, print_pair:Print pair, top_pair:Top pair, top_print_pair:Top print pair]
+
 /* [Connections] */
-// Independent port selections for a single link:
-// LEFT (+Y) port of a single link: none, ball (male) or socket (female).
-left = "male"; // [none, male, female]
+// Independent port selections for a single link: LEFT (+Y) port of a single link: none, ball (male) or socket (female).
+left = "male"; // [none:None, male:Ball, female:Socket]
 // FRONT (+X) port. A front decoration needs this connection set to none.
-front  = "female"; // [none, male, female]
+front = "female"; // [none:None, male:Ball, female:Socket]
 // RIGHT (-Y) port: none, ball (male) or socket (female).
-right = "none"; // [none, male, female]
+right = "none"; // [none:None, male:Ball, female:Socket]
 // BACK (-X) port: none, ball (male) or socket (female).
-back  = "male"; // [none, male, female]
+back = "male"; // [none:None, male:Ball, female:Socket]
 // TOP (+Z) port. Top decorations require this port to be none.
-top   = "male"; // [none, male, female]
+top = "male"; // [none:None, male:Ball, female:Socket]
+
 /* [Body and Decoration] */
 // Selects a rounded cube, cylindrical, spheroid or truncated-pyramid body.
 body_shape = "Cube"; // [Cube, Cylinder, Sphere, Pyramid]
 // No decoration, one Swedish letter, or a stylized snake, shark or dragon head.
 decoration_mode = "None"; // [None, Letter, Snake Head, Shark Head, Dragon Head]
-// A single uppercase Swedish letter when decoration_mode is Letter.
-letter_text = "A"; // A-Z, Å, Ä, Ö
-// Places the requested decoration on top or at the front (+X).
+// Enter one capital letter from A to Z or Å, Ä, Ö.
+letter_text = "A";
+// Set the port on the chosen face to None before adding a decoration.
 decoration_position = "Top"; // [Top, Front]
-// Letter extrusion height; animal heads have fixed dimensions.
+// Letter extrusion height. Animal heads have fixed dimensions.
 decoration_height = 1.1; // [0.6:0.1:2.0]
-// Letter size multiplier; animal heads have fixed dimensions.
+// Letter size multiplier. Animal heads have fixed dimensions.
 decoration_scale = 1.0; // [0.7:0.1:1.4]
 
 /* [Body dimensions] */
 // Nominal link-body length along X, excluding the external connectors (mm).
-body_length=14;
+body_length = 14; // 0.1
 // Nominal width along Y (mm).
-body_width=12;
+body_width = 12; // 0.01
 // Nominal body height along Z (mm).
-body_height=5.6;
+body_height = 5.6; // 0.1
 // Rounding radius used only by the Cube body option.
-body_corner_r=2.0;
+body_corner_r = 2.0; // 0.1
 
 /* [Joint fit and socket dimensions] */
 // Outside radius of the spherical male connector (mm).
-ball_radius=2.8;
-// Height of the male ball's centre from the build plane (mm).
-ball_center_z=2.3;
-// Fit modes; "Firm" targets angle retention via light radial preload.
-// Choose Firm (-0.05 mm), Loose (+0.15 mm) or Very Loose (+0.35 mm) nominal radial fit.
+ball_radius = 2.8; // 0.01
+// Height of the ball centre in mm. Keep below the ball radius.
+ball_center_z = 2.3; // 0.1
+// Nominal radial fit in mm. Firm -0.05, Loose +0.15, Very Loose +0.35.
 joint_fit = "Firm"; // [Firm, Loose, Very Loose]
-// Outside radius of the receiving socket body (mm).
-socket_outer_radius=4.9;
+// Allow more than 1 mm of wall outside the ball and radial clearance.
+socket_outer_radius = 4.9; // 0.01
 // Z height of the socket (mm).
-socket_height=5.6;
+socket_height = 5.6; // 0.1
 // Radius of the opening through the upper and lower socket surfaces.
-socket_top_hole_radius=2.05;
-// Half-width of the side-entry mouth into the female socket.
-mouth_half_width=2.30;
-// Radius of the neck joining the male ball to its link body.
-stem_radius=1.45;
+socket_top_hole_radius = 2.05; // 0.01
+// Half the side opening in mm. Keep smaller than the ball radius for retention.
+mouth_half_width = 2.30; // 0.01
+// Stem radius in mm. Keep below half the socket mouth width.
+stem_radius = 1.45; // 0.01
+
 /* [Connector placement and render quality] */
-// Connector offset beyond the link body's edge (mm).
-neighbor_attach=5.5;
-// Fragment count for rounded surfaces; higher values increase render cost.
-resolution=64;
+// Distance in mm from the body edge. Use more than the outer socket radius.
+neighbor_attach = 5.5; // 0.1
+// Fragment count for rounded surfaces. Higher values increase render cost.
+resolution = 64; // [12:1:192]
+// Centre spacing in mm between separated test parts.
+print_pitch = 39; // 0.01
+
+/* [Hidden] */
 $fn=resolution;
 // Derived distance from the body centre to the connector centre.
 joint_offset=body_length/2+neighbor_attach;
-// Separation distance between independent parts in gallery/print layouts (mm).
-print_pitch=39;
 
 /* [Hidden] */
 // Radial difference socket radius minus ball radius (mm).

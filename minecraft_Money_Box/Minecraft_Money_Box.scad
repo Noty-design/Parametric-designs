@@ -28,101 +28,93 @@
    changes are easier to understand and make safely.
    ========================================================================== */ 
 
+/* [View and print layout] */
+// Inspect the assembled bank or lay out the parts with the lid upside down.
+display_mode = "print_layout"; // [assembled:Assembled, print_layout:Print layout]
+
 /* [Size] */
-
-// Outside body dimensions along X, Y, and Z.
-body_width = 120;                 // [60:5:140]
-body_depth = 120;                 // [60:5:140]
-body_height = 120;               // [70:5:170]
-
+// Outside width along X in mm.
+body_width = 120; // [60:5:140]
+// Outside depth along Y in mm.
+body_depth = 120; // [60:5:140]
+// Height of the box in mm before fitting the lid.
+body_height = 120; // [70:5:170]
 // Thickness of the four vertical body walls.
-wall_thickness = 3;            // [2.4:0.2:6]
-
+wall_thickness = 3; // [2.4:0.2:6]
 // Thickness retained beneath the hollow money compartment.
-bottom_thickness = 3;            // [3:0.5:8]
+bottom_thickness = 3; // [3:0.5:8]
 
 /* [Removable Lid] */
-
 // Thickness of the flat top plate.
-lid_thickness = 4;               // [3:0.5:7]
-
+lid_thickness = 4; // [3:0.5:7]
 // Distance the lid extends beyond each outside body wall.
-lid_overhang = 1.5;              // [0.5:0.5:4]
-
+lid_overhang = 1.5; // [0.5:0.5:4]
 // Depth of the locating plug that enters the body opening.
-lid_plug_depth = 5;              // [2:0.5:8]
-
+lid_plug_depth = 5; // [2:0.5:8]
 // Wall thickness of the hollow locating plug.
-lid_plug_wall = 2.4;             // [1.6:0.2:4]
-
+lid_plug_wall = 2.4; // [1.6:0.2:4]
 // Per-side fit clearance between plug and inside body walls.
-lid_clearance = 0.35;            // [0.15:0.05:0.7]
-
+lid_clearance = 0.35; // [0.15:0.05:0.7]
 // Length and width of the rectangular coin opening through the lid.
-coin_slot_length = 50;           // [25:1:60]
-coin_slot_width = 6;             // [3:0.5:10]
+coin_slot_length = 50; // [25:1:60]
+// Narrow dimension of the slot in mm. Allow room for your thickest coin.
+coin_slot_width = 6; // [3:0.5:10]
 
 /* [Minecraft Patterns] */
-
-// Independently selected eight-by-eight pixel motif for each vertical wall.
-// plain suppresses pattern geometry on that wall.
-front_pattern = "creeper";       // [plain,creeper,grass,stone,diamond_ore,crafting]
-back_pattern = "creeper";    // [plain,creeper,grass,stone,diamond_ore,crafting]
-left_pattern = "crafting";          // [plain,creeper,grass,stone,diamond_ore,crafting]
-right_pattern = "crafting";         // [plain,creeper,grass,stone,diamond_ore,crafting]
-
-// raised adds external relief; recessed cuts pixels into the wall and leaves a
-// thin contrasting floor at the back of each recess.
-pattern_mode = "raised";          // [raised,recessed]
-
+// Design on the front wall. Choose Plain for a smooth face.
+front_pattern = "creeper"; // [plain:Plain, creeper:Creeper, grass:Grass, stone:Stone, diamond_ore:Diamond ore, crafting:Crafting]
+// Design on the back wall. Choose Plain for a smooth face.
+back_pattern = "creeper"; // [plain:Plain, creeper:Creeper, grass:Grass, stone:Stone, diamond_ore:Diamond ore, crafting:Crafting]
+// Design on the left wall. Choose Plain for a smooth face.
+left_pattern = "crafting"; // [plain:Plain, creeper:Creeper, grass:Grass, stone:Stone, diamond_ore:Diamond ore, crafting:Crafting]
+// Design on the right wall. Choose Plain for a smooth face.
+right_pattern = "crafting"; // [plain:Plain, creeper:Creeper, grass:Grass, stone:Stone, diamond_ore:Diamond ore, crafting:Crafting]
+// Raise the pixels above the wall or recess them into the surface.
+pattern_mode = "raised"; // [raised:Raised, recessed:Recessed]
 // Overall square span occupied by each wall's eight-by-eight pattern grid.
-pattern_size = 76;                // [60:2:76]
-
-// Gap removed between adjacent pixel cells.
-pattern_gap = 3;                // [0.5:0.1:1.8]
-
+pattern_size = 76; // [60:2:76]
+// Gap between pixels in mm. Keep it smaller than the pixel pitch.
+pattern_gap = 3; // [0.5:0.1:3]
 // Embed depth inside the wall for raised pixels, ensuring a reliable union.
-pattern_depth = 0.7;              // [0.3:0.1:2]
-
-// Distance raised relief projects outside the wall.  Its bevel is shaped for
-// support-conscious printing rather than as a vertical-sided block.
-pattern_protrusion = 2;         // [0.3:0.1:3]
-
+pattern_depth = 0.7; // [0.3:0.1:2]
+// Distance in mm that raised pixels project beyond the wall.
+pattern_protrusion = 2; // [0.3:0.1:3]
 // Cutter depth used when recessed pattern mode is selected.
-pattern_recess_depth = 1.2;       // [0.5:0.1:2.4]
+pattern_recess_depth = 1.2; // [0.5:0.1:2.4]
 
 /* [Arms and Legs] */
-
 // Independently enable block-style arm and leg pairs.
-include_arms = false;              //
-include_legs = false;              //
-
+include_arms = false;
+// Add a pair of feet under the box.
+include_legs = false;
 // Arm dimensions: outward width, front-to-back depth, and vertical height.
-arm_width = 14;                   // [8:1:22]
-arm_depth = 20;                   // [10:1:30]
-arm_height = 68;                  // [35:2:95]
-
+arm_width = 14; // [8:1:22]
+// Front to back arm size in mm.
+arm_depth = 20; // [10:1:30]
+// Arm height in mm when arms are enabled.
+arm_height = 68; // [35:1:95]
 // Leg dimensions: side-to-side width, outward depth, and vertical height.
-leg_width = 22;                   // [12:1:32]
-leg_depth = 15;                   // [8:1:25]
-leg_height = 36;                  // [20:2:55]
+leg_width = 22; // [12:1:32]
+// Front to back foot size in mm.
+leg_depth = 15; // [8:1:25]
+// Height of each foot in mm when legs are enabled.
+leg_height = 36; // [20:2:55]
 
 /* [Display and Colour] */
-
-// assembled places the lid on the body; print_layout places both parts
-// separately with the lid inverted onto a printable face.
-display_mode = "print_layout";       // [assembled,print_layout]
-
 // Preview colours assigned to the body, lid, limbs, and pixel details.
-body_color = "ForestGreen";       //
-lid_color = "DarkGreen";         //
-limb_color = "SeaGreen";         //
-pattern_color = "LimeGreen";      //
+body_color = "ForestGreen";
+// Lid preview colour.
+lid_color = "DarkGreen";
+// Preview colour for the arms and legs.
+limb_color = "SeaGreen";
+// Contrasting colour of the pixel details.
+pattern_color = "LimeGreen";
 
-// Global curved-primitive resolution.  Most geometry is deliberately blocky,
-// but this setting remains available for any future rounded additions.
-$fn = 50;
+/* [Resolution] */
+// Segments per circle. Lower for faster previews or raise for smoother curves.
+$fn = 50; // [12:1:256]
 
+/* [Hidden] */
 // Tiny overlap/overcut distance used to avoid coincident boolean surfaces.
 preview_epsilon = 0.05;
 

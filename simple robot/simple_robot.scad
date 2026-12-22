@@ -1,33 +1,54 @@
-/* [Utskrift & Layout] */
-layout_mode = "utskrift"; // [monterad, utskrift, ledtest]
-// Material profile for ball joints; Manual uses joint_clearance.
-material_profile = "PLA"; // [PLA,PETG,Manual]
-// Retention at the entrance, independent of bearing clearance.
-joint_fit = "Medium"; // [Loose,Medium,Tight]
-// Radial bearing clearance in Manual, and clearance for the other joint types (mm).
-joint_clearance = 0.2; // [0.1:0.05:0.6]
+/* [Utskrift och montering] */
+// Välj ledtest med kulled för att prova passformen. Utskrift lägger ut alla delar.
+layout_mode = "utskrift"; // [monterad:Monterad, utskrift:Utskrift, ledtest:Ledtest]
+// Avstånd mellan delarna i utskriftsläget i mm.
 del_avstand = 16; // [5:1:40]
 
-/* [Dimensioner & Form] */
+/* [Leder och passform] */
+// Välj hur armar och ben ska fästas i kroppen.
+joint_style = "kulled"; // [kulled:Kulled, utan_leder:Utan leder, lankled:Länkled, snappled:Snäppled]
+// Välj material för kullederna. Manuellt läge använder ditt eget ledspel.
+material_profile = "PLA"; // [PLA:PLA, PETG:PETG, Manual:Manuellt]
+// Hur hårt kulan hålls kvar i öppningen. Löst gör leden lättare att montera.
+joint_fit = "Medium"; // [Loose:Löst, Medium:Medel, Tight:Hårt]
+// Radiellt spel i mm för manuella kulleder och övriga ledtyper.
+joint_clearance = 0.2; // [0.1:0.05:0.6]
+
+/* [Mått och form] */
+// Skalfaktor för figuren. 1 ger originalstorlek och 0,5 ger halv storlek.
 skala = 1; // [0.5:0.1:2.0]
+// Rundningsradie i mm före skalning.
 kant_avrundning = 3; // [1.0:0.5:6.0]
+// Bålens bredd i mm före skalning.
 kropps_bredd = 36; // [20:2:60]
+// Bålens höjd i mm före skalning.
 kropps_hojd = 46; // [30:2:80]
+// Bålens djup i mm före skalning.
 kropps_djup = 24; // [16:2:40]
+// Armens tjocklek i mm. Lämna plats för leden.
 arm_tjocklek = 14; // [8:2:24]
+// Benets tjocklek i mm. Lämna plats för leden.
 ben_tjocklek = 16; // [10:2:30]
 
-/* [Megabot Detaljer] */
-face_style = "visir"; // [visir, vanlig, cyklop, gas_mask]
-joint_style = "kulled"; // [kulled, utan_leder, lankled, snappled]
+/* [Ansikte och detaljer] */
+// Välj ansiktet på hjälmen.
+face_style = "visir"; // [visir:Visir, vanlig:Vanlig, cyklop:Cyklop, gas_mask:Gasmask]
+// Visa emblemet på bröstet.
 show_chest_emblem = true;
 
-/* [Färger (endast för montering)] */
+/* [Färger vid montering] */
+// Färg på kropp och rustning i förhandsvisningen.
 armor_color = "SteelBlue";
+// Färg på leder i förhandsvisningen.
 joint_color = "DimGray";
+// Färg på ansiktet i förhandsvisningen.
 face_color = "DeepSkyBlue";
-$fn = 100;
 
+/* [Kvalitet] */
+// Antal segment per cirkel. Sänk värdet för snabbare förhandsvisning.
+$fn = 100; // [12:1:256]
+
+/* [Hidden] */
 // Dynamiska storleksberäkningar
 function s(x) = x * skala;
 tw = s(kropps_bredd);

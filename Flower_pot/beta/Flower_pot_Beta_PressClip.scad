@@ -27,108 +27,142 @@
    changes are easier to understand and make safely.
    ========================================================================== */ 
    
-/* [Dimensions] */
-// Outside top radius, outside bottom radius, and assembled pot height.
-pot_top_radius = 100;     // [30:5:300]
-pot_bottom_radius = 70;   // [20:5:250]
-pot_height = 150;         // [50:5:400]
-// Requested wall thickness and retained solid base thickness.
-wall_thickness = 10;      // [4:1:30]
-bottom_thickness = 8;     // [2:1:30]
-// Radius of the central drainage hole; zero disables the hole.
-drain_hole_radius = 15;   // [0:1:50]
+/* [View and export] */
+// Inspect the assembly, arrange parts for printing or isolate one section.
+display_mode = "assembled"; // [assembled:Assembled, print_layout:Print layout, single_piece:Single piece, pegs_only:Pegs only, press_clips_only:Press clips only, press_recesses_only:Press recesses only]
+// Separation in mm for inspection. Use 0 to check mating faces.
+explode_distance = 10; // [0:1:100]
+// Single piece only. Count sectors around the pot starting at 0.
+single_piece_radial_index = 0; // [0:1:15]
+// Single piece only. Count levels from the bottom starting at 0.
+single_piece_height_index = 0; // [0:1:9]
 
-/* [Smooth Rim and Lip] */
-// Additional lip radius, straight lip height, support-conscious transition
-// height, and inside rim bevel size.
-lip_width = 8;            // [0:1:40]
-lip_height = 10;          // [0:1:50]
-lip_transition_height = 14; // [0:1:60]
-inner_rim_bevel = 3;      // [0:0.5:12]
+/* [Dimensions] */
+// Outside radius in mm below the rim. Double it for the top diameter.
+pot_top_radius = 100; // [30:5:300]
+// Outside radius of the base in mm. Use the top radius for straight walls.
+pot_bottom_radius = 70; // [20:5:250]
+// Assembled height in mm.
+pot_height = 150; // [50:5:400]
+// Wall thickness in mm. Allow room for the selected connectors.
+wall_thickness = 10; // [4:1:30]
+// Thickness of the floor in mm.
+bottom_thickness = 8; // [2:1:30]
+// Radius of the drain hole in mm. Set to 0 for a closed floor.
+drain_hole_radius = 15; // [0:1:50]
 
 /* [Sections] */
-// Number of angular sectors and vertically stacked layers.
-radial_pieces = 4;        // [1:1:16]
-height_pieces = 3;        // [1:1:10]
+// Number of sectors around the pot. Use 1 for an unbroken ring.
+radial_pieces = 4; // [1:1:16]
+// Number of stacked levels. Use 1 for the full height.
+height_pieces = 3; // [1:1:10]
+
+/* [Smooth Rim and Lip] */
+// Width of the rim in mm.
+lip_width = 8; // [0:1:40]
+// Height of the rim in mm.
+lip_height = 10; // [0:1:50]
+// Height of the slope under the rim in mm. Increase for a gentler overhang.
+lip_transition_height = 14; // [0:1:60]
+// Bevel on the inside edge of the opening in mm.
+inner_rim_bevel = 3; // [0:0.5:12]
 
 /* [Connector Systems] */
 // Master switches for dowels, clips on radial seams, and clips on layer seams.
 use_socket_pegs = true;
+// Enable the clip system, then choose which seams receive clips.
 use_inner_press_clips = true;
+// Join neighbouring sectors along the upright seams.
 use_vertical_seam_press_clips = true;
+// Join stacked levels across the horizontal seams.
 use_horizontal_seam_press_clips = true;
 
 /* [Separate Peg Connectors] */
 // Dowel radius, straight length, socket clearance, and counts per seam family.
-connector_radius = 3;     // [1.5:0.25:8]
-connector_length = 18;    // [8:1:50]
+connector_radius = 3; // [1.5:0.25:8]
+// Peg length in mm. Check the available socket depth.
+connector_length = 18; // [8:1:50]
+// Fit allowance in mm around the peg. Increase if the peg binds.
 connector_clearance = 0.25; // [0:0.05:1.5]
+// Number of pegs joining a section to the level above it.
 vertical_pegs_per_section = 2; // [1:1:5]
+// Number of pegs across the side seam of a section.
 side_pegs_per_section = 2; // [1:1:5]
 // Automatically positions socket centres halfway through the general wall.
 socket_auto_center = true;
 // Shared radial correction followed by vertical-socket-specific adjustments.
 socket_radial_offset = 0; // [-20:0.5:20]
-vertical_socket_angle_offset = 0; // [-30:0.5:30]
-vertical_socket_radial_offset = 0; // [-20:0.5:20]
-vertical_socket_tangent_offset = 0; // [-20:0.5:20]
-vertical_socket_length_extra = 0.4; // [0:0.1:20]
-// Radial-seam socket position, orientation, and cutter-length adjustments.
-side_socket_radial_offset = 0; // [-20:0.5:20]
-side_socket_tangent_offset = 0; // [-20:0.5:20]
-side_socket_z_offset = 0; // [-30:0.5:30]
-side_socket_axis_angle_offset = 0; // [-30:0.5:30]
-side_socket_length_extra = 0.4; // [0:0.1:20]
 // Displays the calculated number of separately printable dowels.
 show_loose_pegs = true;
 
-/* [Local Connector Reinforcements] */
-// Add local pads on the inside wall around peg sockets.
-// Intended to allow a thin general wall, for example 3 mm.
-use_connector_bosses = true;
+/* [Vertical socket alignment] */
+// Rotate the vertical sockets around the pot axis in degrees.
+vertical_socket_angle_offset = 0; // [-30:0.5:30]
+// Shift vertical sockets in mm along the radius.
+vertical_socket_radial_offset = 0; // [-20:0.25:20]
+// Shift vertical sockets sideways along the tangent in mm.
+vertical_socket_tangent_offset = 0; // [-20:0.5:20]
+// Extra depth in mm for each vertical socket.
+vertical_socket_length_extra = 0.4; // [0:0.1:20]
 
+/* [Side socket alignment] */
+// Radial-seam socket position, orientation, and cutter-length adjustments.
+side_socket_radial_offset = 0; // [-20:0.5:20]
+// Shift side sockets along the tangent in mm.
+side_socket_tangent_offset = 0; // [-20:0.5:20]
+// Move the side sockets vertically in mm.
+side_socket_z_offset = 0; // [-30:0.5:30]
+// Rotate the side socket axis in degrees.
+side_socket_axis_angle_offset = 0; // [-30:0.5:30]
+// Extra depth in mm for the side sockets.
+side_socket_length_extra = 0.4; // [0:0.1:20]
+
+/* [Local Connector Reinforcements] */
+// Thicken the wall locally around the peg sockets.
+use_connector_bosses = true;
 // Distance each connector reinforcement extends inward from the inner wall.
 connector_boss_inward_depth = 2.4; // [0.5:0.1:8]
-
 // Extra material around each socket, measured from its edge.
 connector_boss_margin = 1.8; // [0.5:0.1:6]
-
 // Small overlap into the existing wall that guarantees a solid union.
 connector_boss_wall_overlap = 0.6; // [0.2:0.1:2]
-
 // Reinforcement height around vertical sockets at horizontal seams.
 vertical_connector_boss_height = 8; // [3:0.5:20]
-
 // Additional tangential reinforcement length beyond side socket ends.
 side_connector_boss_length_margin = 2; // [0:0.5:10]
 
 /* [Local Press Clip Reinforcements] */
 // Add local pads behind the recessed press-clip pockets.
 use_press_clip_bosses = true;
-
 // Additional inward wall thickness behind each press-clip recess.
 press_clip_boss_inward_depth = 1.8; // [0.5:0.1:8]
-
 // Extra material around the complete press-clip recess outline.
 press_clip_boss_margin = 1.5; // [0.5:0.1:6]
-
 // Overlap into the original wall that guarantees a solid union.
 press_clip_boss_wall_overlap = 0.6; // [0.2:0.1:2]
 
 /* [Inner Press Clips] */
 // Selects a capsule-like rounded bar or an O---O dogbone silhouette.
-press_clip_style = "rounded_bar"; // [rounded_bar, dogbone]
+press_clip_style = "rounded_bar"; // [rounded_bar:Rounded bar, dogbone:Dog bone]
 // End radius, neck width, total length, and extruded depth of each clip.
 press_clip_end_radius = 4; // [2:0.5:12]
+// Width of the narrow bridge between clip ends in mm.
 press_clip_neck_width = 4; // [1.5:0.5:12]
+// Overall clip length in mm.
 press_clip_length = 24; // [10:1:70]
-press_clip_depth = 2.2; // [1:0.5:8]
+// Clip depth in mm. Check the recess against the wall thickness.
+press_clip_depth = 2.2; // [1:0.1:8]
+// Gap in mm between clip and recess. Increase for easier insertion.
 press_clip_clearance = 0.35; // [0:0.05:1.5]
 // Horizontal split in each end of the loose clip for spring compression. 0 disables it.
 press_clip_split_gap = 0.7; // [0:0.1:3]
+
+/* [Clip alignment] */
 // Fine radial, tangential, and angular corrections for clip recess placement.
 press_clip_radial_offset = 0; // [-10:0.5:10]
+// Shift the clip along the tangent in mm.
 press_clip_tangent_offset = 0; // [-10:0.5:10]
+// Adjust the clip angle in degrees.
 press_clip_angle_offset = 0; // [-30:0.5:30]
 // Extra twist of the recess outline within the wall plane.
 press_clip_recess_twist_angle = 0; // [-30:0.5:30]
@@ -138,33 +172,40 @@ press_clip_auto_wall_tilt = true;
 press_clip_wall_tilt_offset = 0; // [-15:0.1:15]
 // Fixed tilt used only when automatic wall tilt is disabled.
 press_clip_wall_tilt_angle = 0; // [-30:0.1:30]
+// Minimum vertical margin for clip placement in mm.
 press_clip_z_margin = 10; // [0:1:40]
+
+/* [Clip count and inspection] */
 // Number of clips distributed across each enabled seam family.
 vertical_press_clips_per_seam = 1; // [1:1:5]
+// Number of clips per section along a horizontal seam.
 horizontal_press_clips_per_section = 1; // [1:1:5]
+// Show the clips in the preview when the clip system is enabled.
 show_press_clips = true;
 // Show the recess cutter geometry as solid debug shapes together with the pot.
 show_press_clip_recess_debug = false;
 
-/* [Display] */
-// Explosion distance, output mode, and zero-based single-piece indices.
-explode_distance = 10;    // [0:1:100]
-display_mode = "assembled"; // [assembled, print_layout, single_piece, pegs_only, press_clips_only, press_recesses_only]
-single_piece_radial_index = 0; // [0:1:15]
-single_piece_height_index = 0; // [0:1:9]
-
 /* [Colors] */
-// Preview colours for pot pieces, loose connectors, and debug cutters.
+// Preview colour 1 in the repeating section palette. Use #RRGGBB.
 piece_color_1 = "#4E79A7"; // 7
+// Preview colour 2 in the repeating section palette. Use #RRGGBB.
 piece_color_2 = "#F28E2B"; // 7
+// Preview colour 3 in the repeating section palette. Use #RRGGBB.
 piece_color_3 = "#59A14F"; // 7
+// Preview colour 4 in the repeating section palette. Use #RRGGBB.
 piece_color_4 = "#B07AA1"; // 7
-peg_color = "#DDDDDD";     // 7
+// Preview colour of loose pegs in #RRGGBB.
+peg_color = "#DDDDDD"; // 7
+// Preview colour of the clips in #RRGGBB.
 press_clip_color = "#CCCCCC"; // 7
+// Highlight the clip recesses in the inspection view.
 press_recess_debug_color = "#FF3333"; // 7
-// Global fragment count used by curved primitives.
-$fn = 48;
 
+/* [Resolution] */
+// Segments per circle. Lower for faster previews or raise for smoother curves.
+$fn = 48; // [12:1:256]
+
+/* [Hidden] */
 // ---------------------------------------------------------------------------
 // Derived dimensions
 // ---------------------------------------------------------------------------

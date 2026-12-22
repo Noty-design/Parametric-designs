@@ -20,47 +20,48 @@
    ========================================================================== */
 
 /* [Layout] */
-// Five Sides: independently configurable connectors on five faces.
-// Array: multiple hinge stations evenly distributed along a common axis.
+// Configure individual faces with Five Sides or repeat hinges along an Array.
 layout_mode = "Five Sides"; // [Five Sides, Array]
-// Set all faces alike, or choose Custom to configure them individually.
+// Choose Custom to set each face independently in Five Sides mode.
 all_sides = "Custom"; // [Custom, None, Male, Female]
+
 /* [Connections (Five Sides)] */
-front = "female"; // [none, male, female]
-back = "male"; // [none, male, female]
-left = "male"; // [none, male, female]
-right = "none"; // [none, male, female]
-top = "none"; // [none, male, female]
+// Custom only. Choose a shaft, a socket or no connector on the front face.
+front = "female"; // [none:None, male:Shaft, female:Socket]
+// Custom only. Choose a shaft, a socket or no connector on the back face.
+back = "male"; // [none:None, male:Shaft, female:Socket]
+// Custom only. Choose a shaft, a socket or no connector on the left face.
+left = "male"; // [none:None, male:Shaft, female:Socket]
+// Custom only. Choose a shaft, a socket or no connector on the right face.
+right = "none"; // [none:None, male:Shaft, female:Socket]
+// Custom only. Choose a shaft, a socket or no connector on the top face.
+top = "none"; // [none:None, male:Shaft, female:Socket]
+
 /* [Hinge configuration] */
-// Array view/export choice; Five Sides displays the selected face ports.
+// Array view/export choice. Five Sides displays the selected face ports.
 view_mode = "Assembly"; // [Male, Female, Assembly, Print Male, Print Female]
-// Array shaft orientation; in Five Sides this sets the lateral-port axes.
-// The Top port always has a horizontal bending axis.
+// Axis for the array and side connectors. The top axis stays horizontal.
 hinge_axis = "Horizontal"; // [Horizontal, Vertical]
-// Array: one shaft per station, or one continuous shaft across the array.
-// In Five Sides each face has an independent shaft.
+// Array only. Use separate pins or a single shaft across the stations.
 shaft_mode = "Separate"; // [Separate, Continuous]
-// Five Sides: one central cube. Array: an optional cube on each carrier.
-// Disable to use standalone hinge mounting features in another model.
-include_cube_body = true; // [false, true]
+// Include a cube on the carrier or export just the mounting features.
+include_cube_body = true;
 
 /* [Station distribution] */
-// Width of ONE station along its shaft. In Five Sides mode this is
-// the width of EACH port; count and total_width are Array-only.
+// Width in mm along the shaft of each station or face connector.
 link_width = 10; // [6:0.5:40]
 // Number of stations, in Array mode only.
 link_count = 5; // [1:1:30]
-// Array mode: OUTSIDE width from the first hinge station's outer face (Y=0)
-// to the last hinge station's outer face (Y=total_width).
-// Five 10 mm stations over 200 mm -> centres at 5, 52.5, 100, 147.5, 195.
-// For one station, only link_width determines its width.
+// Array only. Outside span in mm across all stations. Leave space between neighbours.
 total_width = 200; // [0:1:400]
 
 /* [Joint dimensions] */
+// Pin radius in mm. The socket mouth must be narrower than the pin diameter.
 shaft_radius = 2.6; // [1.5:0.1:6]
+// Outer bearing radius in mm. Allow the shaft radius, positive clearance and over 1.1 mm of wall.
 socket_outer_radius = 4.8; // [3.5:0.1:10]
-// Narrower than shaft radius so the C-ring retains the pin.
-mouth_half_width = 2.32; // [1:0.05:5]
+// Half the opening in mm. Keep more than 0.20 mm below the shaft radius.
+mouth_half_width = 2.32; // [1:0.01:5]
 // Thickness of each outer male supporting arm along the shaft.
 fork_arm_thickness = 1.1; // [0.8:0.1:3]
 // Gap between fork inner faces and the female bearing ends.
@@ -71,20 +72,24 @@ fork_end_radius = 3.6; // [2.5:0.1:8]
 joint_fit = "Loose"; // [Firm, Loose, Very Loose]
 
 /* [Mount and optional cube] */
-// From shaft centre to mounting-bar centre along X.
-mount_offset = 7.2;
-mount_bar_thickness = 2.4;
-mount_bar_height = 6.5;
-// Array mode: cube projects away from the hinge.
-// Five Sides mode: a single central cube has dimensions
-// [cube_length, link_width, cube_height]; mount rails overlap its faces.
-cube_length = 12;
-cube_height = 7;
-// Used only by the Array Assembly preview; rotates around the shaft.
+// Distance in mm from the mount. Allow the outer socket radius plus at least 1.6 mm.
+mount_offset = 7.2; // 0.01
+// Thickness of the carrier bar in mm.
+mount_bar_thickness = 2.4; // 0.01
+// Height of the carrier bar in mm.
+mount_bar_height = 6.5; // 0.1
+// Length of the optional body in mm. Link width sets the other horizontal dimension.
+cube_length = 12; // 0.1
+// Height of the optional cube in mm.
+cube_height = 7; // 0.1
+// Used only by the Array Assembly preview. Rotates around the shaft.
 assembly_angle = 0; // [-90:5:90]
 
 /* [Quality] */
+// Segment count for circular faces. Reduce for faster editing.
 resolution = 64; // [32:16:128]
+
+/* [Hidden] */
 $fn = resolution;
 
 /* [Hidden] */

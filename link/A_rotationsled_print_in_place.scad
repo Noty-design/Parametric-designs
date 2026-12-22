@@ -19,55 +19,59 @@
    ========================================================================== */
 
 /* [Chain and body] */
-// Number of articulated bodies printed together. Begin with three for a fit test.
-segments = 3;            // Start with 3; change to 6, 10, ... later
-// 2D body outline: rounded rectangle, tapered polygon, or six-sided profile.
-body_shape = "rounded"; // ["rounded", "tapered", or "hex"]
+// Number of links. Start with three to test the fit before printing a chain.
+segments = 3; // [2:1:100]
+// Cross section of each link. The hinge remains the same.
+body_shape = "rounded"; // [rounded:Rounded rectangle, tapered:Tapered, hex:Hexagon]
 // Length of an individual link body along X, excluding the hinge.
-body_length = 12;
+body_length = 12; // 0.1
 // Maximum link-body width in Y.
-body_width = 13.5;
+body_width = 13.5; // 0.01
 // Z extrusion height of each link body (mm).
-body_height = 6.2;
-// Centre-to-centre distance between adjacent link bodies along X.
-segment_pitch = 20;      // Center-to-center spacing along X
+body_height = 6.2; // 0.1
+// Centre distance in mm from one link to the next along X.
+segment_pitch = 20; // 0.01
 
 /* [Print-in-place clearances] */
-// Radial clearance around the captive hinge parts in the build plane (mm).
-clearance_xy = 0.35;     // Radial clearance for FDM; test 0.30-0.45
-// Vertical gap above the female bearing before the male retaining bridge (mm).
-clearance_z = 0.40;      // Axial clearance above bearing
+// Radial gap in mm. Keep the pin and gap inside the retainer radius.
+clearance_xy = 0.35; // [0.21:0.01:0.6]
+// Vertical gap in mm. Leave more than 0.7 mm above the ring and gap for the bridge.
+clearance_z = 0.40; // [0.1:0.01:0.7]
 
 /* [Hinge and bearing dimensions] */
 // Radius of the rotating centre pin.
-pin_radius = 1.70;
+pin_radius = 1.70; // 0.01
 // Radius of the retaining flange that prevents the pin pulling out.
-retainer_radius = 2.60;
+retainer_radius = 2.60; // 0.01
 // Outside radius of the stationary female bearing.
-ring_outer_radius = 4.25;
+ring_outer_radius = 4.25; // 0.01
 // Height of the female bearing ring from the build plate.
-ring_height = 4.75;
+ring_height = 4.75; // 0.1
 // Height of the lower flange at the build plate.
-retainer_base_height = 0.85;
+retainer_base_height = 0.85; // 0.1
 // Z height where the female bearing's internal taper begins.
-bevel_start_z = 1.00;
+bevel_start_z = 1.00; // 0.01
 // Z height where the taper finishes at the narrow pin bore.
-bevel_end_z = 1.90;
-// Calculated thickness above the bearing; derived from other dimensions.
-bridge_thickness = body_height - ring_height - clearance_z;
+bevel_end_z = 1.90; // 0.01
 // Width of the neck joining the male hinge assembly to the link body.
-neck_width = 2.7;
+neck_width = 2.7; // 0.01
 
 /* [Pivot placement] */
-// X offset from link centre to the male pivot.
-male_offset = 10.8; // Pivot location to the right of segment center
+// Pivot distance in mm to the right of the link centre.
+male_offset = 10.8; // 0.01
+// Corner rounding radius used by the rounded body option.
+corner_radius = 1.6; // 0.01
+
+/* [Resolution] */
+// Segments per circle. Lower for faster previews or raise for smoother curves.
+$fn = 72; // [12:1:256]
+
+/* [Hidden] */
+// Calculated thickness above the bearing; derived from other dimensions.
+bridge_thickness = body_height - ring_height - clearance_z;
+
 // Derived offset from the next body's centre to the matching female bearing.
 female_offset = segment_pitch - male_offset;
-// Corner rounding radius used by the rounded body option.
-corner_radius = 1.6;
-
-/* [Render quality] */
-$fn = 72;
 
 // Parameter safety checks. Clearances protect the captive moving parts.
 assert(segments >= 2, "At least two links are required.");

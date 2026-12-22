@@ -43,108 +43,100 @@
 //   construct the Customizer interface. Keep those annotations intact when
 //   renaming or extending parameters.
 
-/* [Head Shape & Expression] */
-// Selects the outer head silhouette. Detailed skull and robot options bypass
-// the generic head-profile system and use dedicated 3D geometry.
-head_shape = "circle"; // [circle, square, hexagon, triangle, cat, bear, enderman, dragon, trex, triceratops, brachiosaurus, stegosaurus, dilophosaurus, creature_skull, robot_helmet]
-// Rotates the complete head and face around local Z. This changes visual
-// orientation in the flat print layout; use -90 degrees for an upright-facing
-// head after the flexible figure is stood on its base.
+/* [Head and expression] */
+// Choose a silhouette. The skull and robot helmet use their own 3D profiles.
+head_shape = "circle"; // [circle:Circle, square:Square, hexagon:Hexagon, triangle:Triangle, cat:Cat, bear:Bear, enderman:Enderman, dragon:Dragon, trex:Trex, triceratops:Triceratops, brachiosaurus:Brachiosaurus, stegosaurus:Stegosaurus, dilophosaurus:Dilophosaurus, creature_skull:Creature skull, robot_helmet:Robot helmet]
+// Rotate the head in degrees to orient the face on the standing figure.
 head_rotation = 0; // [-180:15:180]
-// Selects the expression used by simple head shapes. Creature and dinosaur
-// heads use shape-specific facial details instead.
-face_expression = "happy"; // [surprised, happy, sad, angry, neutral, winking]
+// Choose the expression for faces that support it. Some heads use fixed features.
+face_expression = "happy"; // [surprised:Surprised, happy:Happy, sad:Sad, angry:Angry, neutral:Neutral, winking:Winking]
 // Master radius used by both generic and detailed head geometry.
-head_radius = 20;        // [10:1:50]
+head_radius = 20; // [10:1:50]
+
+/* [Flexible body] */
+// Choose straight zigzags or a curved wave for the flexible body.
+spring_style = "zigzag"; // [zigzag:Zigzag, wave:Wave]
+// End-to-end body length along X, excluding the head radius.
+spring_length = 80; // [30:5:200]
+// Peak-to-peak lateral range of the main spring along Y.
+spring_width = 30; // [10:1:100]
+// Number of complete zigzags or sine-wave periods along spring_length.
+zigzags = 10; // [2:1:40]
+// Diameter of the overlapping circles used to create flexible struts.
+strut_width = 3; // [1:0.5:10]
+// Shared Z thickness for spring, torso, arms, hands, and generic head base.
+print_thickness = 10; // [2:1:30]
 
 /* [Head 3D Profile] */
 // Selects how a generic 2D head silhouette gains depth above print_thickness.
-head_profile = "half_sphere";  // [flat, half_sphere, contoured_curve, chamfered]
+head_profile = "half_sphere"; // [flat:Flat, half_sphere:Half sphere, contoured_curve:Contoured curve, chamfered:Chamfered]
 // Additional vertical height of the dome, contour, or chamfer above the base.
 head_profile_height = 8; // [1:1:30]
 // Maximum inward offset used by contoured_curve and chamfered profiles.
-head_profile_inset = 6;  // [1:1:30]
-// Number of stacked transition layers. Higher values improve smoothness but
-// increase preview/render time and mesh complexity.
+head_profile_inset = 6; // [1:1:30]
+// Increase for smoother curves at the cost of a slower preview.
 head_profile_steps = 16; // [5:1:64]
 // Height added to eyes, mouths, and other face details above the head surface.
-face_extrusion = 1.0;    // [0.2:0.2:5.0]
+face_extrusion = 1.0; // [0.2:0.2:5.0]
 
 /* [Body & Arms] */
 // Adds a rigid rectangular torso around the flexible spring path.
 add_center_body = true;
-// none removes arms, solid creates straight arms, and springy creates zigzags.
-arm_style = "springy";   // [none, solid, springy]
+// Choose straight arms, flexible zigzags or no arms.
+arm_style = "springy"; // [none:None, solid:Solid, springy:Springy]
 // X position of the torso and both arm roots along the main spring.
-body_position = 40;      // [10:5:150]
+body_position = 40; // [10:5:150]
 // Independent X adjustment for the rigid center-body block.
-body_offset_x = 0;       // [-30:1:30]
+body_offset_x = 0; // [-30:1:30]
 // Independent X adjustment for both arm roots and all arm path points.
-arm_offset_x = 0;        // [-30:1:30]
-// Torso size along Y; half this value also determines arm root spacing.
-body_width = 20;         // [10:1:60]
+arm_offset_x = 0; // [-30:1:30]
+// Torso size along Y. Half this value also determines arm root spacing.
+body_width = 20; // [10:1:60]
 // Torso size along X.
-body_length = 15;        // [5:1:40]
+body_length = 15; // [5:1:40]
 // Distance from each arm root to its hand along the Y direction.
-arm_reach = 30;          // [10:5:80]
+arm_reach = 30; // [10:5:80]
 // Number of full lateral folds in each springy arm.
-arm_zigzags = 3;         // [1:1:10]
+arm_zigzags = 3; // [1:1:10]
 
 /* [Base & Feet Settings] */
 // Adds mirrored rounded shoes beside the main base.
 add_feet = true;
 // Length of each shoe from its spherical root to its tapered tip.
-shoe_height = 20;        // [5:1:60]
-// Radius of the shoe root; the tip uses 80 percent of this radius.
-shoe_size = 6;           // [2:1:20]
+shoe_height = 20; // [5:1:60]
+// Radius of the shoe root. The tip uses 80 percent of this radius.
+shoe_size = 6; // [2:1:20]
 // Moves both shoes along X relative to the main base.
-shoe_offset_x = 0;       // [-30:1:30]
+shoe_offset_x = 0; // [-30:1:30]
 // Half-spacing between the two shoe centerlines along Y.
-shoe_offset_y = 15;      // [0:1:50]
+shoe_offset_y = 15; // [0:1:50]
 // Places the shoe origins along Z in the printed orientation.
-shoe_offset_z = 12;      // [0:1:40]
+shoe_offset_z = 12; // [0:1:40]
 // Tilts each shoe around X.
-shoe_rot_x = 0;          // [-90:1:90]
+shoe_rot_x = 0; // [-90:1:90]
 // Tilts each shoe around Y.
-shoe_rot_y = 0;          // [-90:1:90]
+shoe_rot_y = 0; // [-90:1:90]
 // Rotates the shoe direction in the XY plane. Mirroring makes the pair symmetric.
-shoe_rot_z = 15;         // [-90:1:90]
-// Adds a detached secondary base with two pegs matching holes in the main base.
-two_piece_base = true; 
+shoe_rot_z = 15; // [-90:1:90]
+// Enable the detachable base to use the peg and hole settings.
+two_piece_base = true;
 // Main and secondary base width along Y.
-base_width = 40;         // [20:1:100]
+base_width = 40; // [20:1:100]
 // Base depth along X.
-base_depth = 15;         // [5:1:50]
+base_depth = 15; // [5:1:50]
 // Base thickness along Z in the print orientation.
-base_height = 12;        // [2:1:40]
+base_height = 12; // [2:1:40]
 
 /* [Base Assembly Fit] */
-// Radius of receiving holes in the main base. Keep larger than base_peg_radius.
-base_hole_radius = 1.7;  // [1.0:0.1:4.0]
-// Radius of pegs on the secondary base.
-base_peg_radius = 1.5;   // [1.0:0.1:4.0]
+// Socket radius in mm. Leave clearance above the peg radius.
+base_hole_radius = 1.7; // [1.0:0.1:4.0]
+// Peg radius in mm. Reduce slightly if the base is too tight.
+base_peg_radius = 1.5; // [1.0:0.1:4.0]
 // Engagement depth/height of the two assembly pegs.
-base_peg_length = 4.0;   // [1.0:0.5:10.0]
-
-/* [Spring Pattern] */
-// zigzag uses sharp alternating folds; wave samples a sinusoidal centerline.
-spring_style = "zigzag"; // [zigzag, wave]
-// End-to-end body length along X, excluding the head radius.
-spring_length = 80;      // [30:5:200]
-// Peak-to-peak lateral range of the main spring along Y.
-spring_width = 30;       // [10:1:100]
-// Number of complete zigzags or sine-wave periods along spring_length.
-zigzags = 10;            // [2:1:40]
-// Diameter of the overlapping circles used to create flexible struts.
-strut_width = 3;         // [1:0.5:10]
-
-/* [Global Dimensions] */
-// Shared Z thickness for spring, torso, arms, hands, and generic head base.
-print_thickness = 10;    // [2:1:30]
+base_peg_length = 4.0; // [1.0:0.5:10.0]
 
 /* [Colors] */
-// Colors affect OpenSCAD preview only; regular STL export is geometry-only.
-// Main and secondary base color.
+// Colors affect OpenSCAD preview only. Regular STL export is geometry-only. Main and secondary base color.
 base_color = "SteelBlue";
 // Flexible spring and arm-strut color.
 spring_color = "Silver";
@@ -155,6 +147,7 @@ eye_color = "Black";
 // Rigid center-body color.
 body_color = "SteelBlue";
 
+/* [Hidden] */
 // =============================================================================
 // PATH HELPERS AND DERIVED GEOMETRY
 // =============================================================================

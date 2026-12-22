@@ -20,20 +20,41 @@
    ========================================================================== */
 
 /* [Main settings] */
-// The displayed name; leave empty for a sign with decorative graphics only.
+// The displayed name. Leave empty for a sign with decorative graphics only.
 name_text = "ELLA";
 // Select a wall/door sign or a keychain with an integral attachment tab.
 plate_type = "door_sign"; // [door_sign:Door sign, keychain:Keychain]
 // Select the theme used for the base outline and raised graphics.
 theme = "unicorn"; // [spiderman:Spider-Man, minecraft:Minecraft, unicorn:Unicorn]
 
+/* [Dimensions and mounting] */
+// Fit the sign to the name. Turn off to set the width and height manually.
+auto_size = true;
+// Sign width in mm when automatic sizing is off.
+manual_width = 140; // [50:5:250]
+// Sign height in mm when automatic sizing is off.
+manual_height = 48; // [20:2:100]
+// Thickness of the backing plate (mm).
+base_thickness = 3.2; // [2.0:0.2:8.0]
+// Height reference for raised decoration above the backing plate (mm).
+relief_height = 1.5; // [0.6:0.1:3]
+// Thickness of the raised name above the backing plate for all three themes (mm).
+text_height = 1.5; // [0.2:0.1:6.0]
+// Frame height as a fraction of text height. A value of 0.75 gives three quarters.
+text_frame_ratio = 0.75; // [0:0.05:0.9]
+// Add two countersunk mounting holes to a door sign. Ignored for keychains.
+mount_holes = false;
+// Through-hole diameter (mm).
+hole_diameter = 4; // [2.5:0.5:6.0]
+
 /* [Modular printing] */
-// Standard prints the complete sign. Other outputs directly activate modular printing for full-horse door signs.
+// Modular export requires a full unicorn door sign with a name. Choose Standard for all other designs.
 modular_output = "standard"; // [standard:Standard complete sign, assembly:Modular assembly, base:Base, parts:Separate parts, exploded:Exploded view, mane:Mane, tail:Tail, name:Name, horn:Horn, base_color:Base colour volume, name_color:Name colour volume, horn_color:Horn colour volume, mane_color:Mane colour volume, tail_color:Tail colour volume]
+// Choose the colour layout for the modular mane and tail.
 modular_hair_style = "rainbow"; // [rainbow:Four colours, classic:Original hair colours]
 // Print the horn separately with a locating tongue.
 modular_separate_horn = true;
-// Print the name on a removable carrier; disable to print raised letters directly on the base.
+// Make the name a separate insert in modular output. Turn off to keep it on the base.
 modular_separate_name = true;
 // Pocket depth in mm (limited by base thickness).
 modular_pocket_depth = 0.8; // [0.4:0.1:1.6]
@@ -43,7 +64,7 @@ modular_fit_clearance = 0.2; // [0:0.05:0.5]
 modular_glue_gap = 0.1; // [0:0.05:0.25]
 // Height of the separate hair relief above the base.
 modular_hair_height = 1.2; // [0.6:0.1:2.0]
-// Colour volume index: hair 0-3; base 0-2 (3 = fixed name face); separate name 0-2; horn 0-1.
+// Select a colour for the chosen part. The horn has two colours. Rainbow hair has four.
 modular_color_index = 0; // [0:Colour 1,1:Colour 2,2:Colour 3,3:Colour 4]
 
 /* [Unicorn graphics] */
@@ -55,12 +76,16 @@ unicorn_show_stars = true;
 unicorn_eye_style = "closed"; // [closed:Closed eyes, open:Open eyes]
 // Add a small swept eyelash to either eye expression.
 unicorn_eye_lashes = true;
+
+/* [Unicorn - keyring hole] */
 // Choose an attached loop or a hole in the mane. Auto uses the mane for a full unicorn and a loop for a sign.
 unicorn_keyhole_position = "auto"; // [auto:Automatic, loop:External loop, mane:Mane]
 // Move the hole or loop horizontally (mm). Near an edge, the base grows locally to support the hole.
 unicorn_keyhole_offset_x = 0; // [-30:0.5:30]
 // Move the hole or loop vertically (mm).
 unicorn_keyhole_offset_y = 0; // [-30:0.5:30]
+
+/* [Unicorn - placement] */
 // Horizontal name position adjustment (mm).
 unicorn_text_offset_x = 0; // [-40:0.5:40]
 // Vertical name position adjustment (mm).
@@ -71,7 +96,7 @@ unicorn_motif_scale = 100; // [70:5:120]
 /* [Spider-Man graphics] */
 // Select the stylized spider emblem or mask motif.
 spiderman_motif = "emblem"; // [emblem:Spider emblem, mask:Mask]
-// Motif size relative to its theme-specific reference size; zero hides it.
+// Motif size relative to its theme-specific reference size. Zero hides it.
 motif_scale_percent = 0; // [0:5:220]
 // Horizontal offset of the motif (mm).
 motif_offset_x = 0; // [-70:1:70]
@@ -79,6 +104,8 @@ motif_offset_x = 0; // [-70:1:70]
 motif_offset_y = 0; // [-20:1:20]
 // Show the clipped radial web behind the name and motif.
 show_spider_web = true;
+
+/* [Spider-Man - text] */
 // Horizontal adjustment of the name (mm).
 spiderman_text_offset_x = 0; // [-40:0.5:40]
 // Vertical adjustment of the name (mm).
@@ -89,30 +116,11 @@ spiderman_text_offset_y = 0; // [-25:0.5:25]
 minecraft_text_offset_x = 0; // [-40:0.5:40]
 // Vertical adjustment of the name (mm).
 minecraft_text_offset_y = 0; // [-25:0.5:25]
-// Keep moved text within the reserved text zone; disable for free placement.
+// Keep moved text within the reserved text zone. Disable for free placement.
 minecraft_limit_text_position = true;
 
-/* [Dimensions and mounting] */
-// Derive plate width from the text-length estimate and use a preset height.
-auto_size = true;
-// Plate width when automatic sizing is disabled (mm).
-manual_width = 140; // [50:5:250]
-// Plate height when automatic sizing is disabled (mm).
-manual_height = 48; // [20:2:100]
-// Thickness of the backing plate (mm).
-base_thickness = 3.2; // [2.0:0.2:8.0]
-// Height reference for raised decoration above the backing plate (mm).
-relief_height = 1.5; // [0.6:0.2:3.0]
-// Thickness of the raised name above the backing plate for all three themes (mm).
-text_height = 1.5; // [0.2:0.1:6.0]
-text_frame_ratio = 0.75; // [0:0.10:0.9]
-// Add two countersunk mounting holes to a door sign; ignored for keychains.
-mount_holes = false;
-// Through-hole diameter (mm).
-hole_diameter = 4; // [2.5:0.5:6.0]
-
 /* [Colors and appearance] */
-// Apply the theme's default palette instead of the custom colors below.
+// Use the theme colours. Turn off to edit the four custom colours below.
 use_theme_palette = true;
 // Custom backing-plate color.
 custom_base_color = "#C62828";

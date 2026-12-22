@@ -39,217 +39,140 @@
 
 
 /* [Chain] */
-
-// Number of complete insulator units in the vertical chain.
-// Increasing this value repeats the ceramic stack, fittings, and applicable
-// connector components while preserving insulator_gap between adjacent units.
-insulator_count = 1;              // [1:1:20]
-
+// Number of complete insulators in the chain.
+insulator_count = 1; // [1:1:20]
 // Number of ceramic plates, or sheds, in each repeated insulator unit.
-plates_per_insulator = 4;         // [1:1:14]
-
-// Clear axial distance reserved between the bodies of adjacent units.
-// Connector geometry is centred inside this gap.
-insulator_gap = 26;               // [8:1:60]
-
-// Selects how neighbouring units are connected:
-// - full_rings: one complete torus and central joining pin per internal gap;
-// - half_donuts: complementary semicircular links attached to unit ends;
-// - none: no generated connector links.
-link_style = "half_donuts";       // [full_rings, half_donuts, none]
-
-// Adds otherwise-unpaired half links to the outermost ends of the chain.
-// Internal half links are generated regardless of this setting when required.
-show_end_half_links = false;      // [true, false]
+plates_per_insulator = 4; // [1:1:14]
+// Distance in mm between adjacent units. The links sit in this space.
+insulator_gap = 26; // [8:1:60]
+// Choose full rings, paired half rings or no printed connectors.
+link_style = "half_donuts"; // [full_rings:Full rings, half_donuts:Half donuts, none:None]
+// Add half rings to the two outer ends of the chain.
+show_end_half_links = false;
 
 /* [Dimension Display] */
-
-// Controls the optional printable/visible dimension annotations:
-// - off: no annotations;
-// - first_insulator: annotate only the first unit;
-// - all_insulators: repeat the annotations for every unit.
-dimension_display = "first_insulator"; // [off, first_insulator, all_insulators]
-
+// Annotate the first unit, every unit or none. Switch off for a clean export.
+dimension_display = "first_insulator"; // [off:Off, first_insulator:First insulator, all_insulators:All insulators]
 // Clearance between the model envelope and its dimension lines.
-dimension_offset = 9;             // [3:1:40]
-
+dimension_offset = 9; // [3:1:40]
 // Character size used for generated height and width labels.
-dimension_text_size = 3;          // [1.5:0.5:12]
-
-// Radius of the cylindrical dimension lines and ticks.
-// The leading underscore marks this as an advanced/internal-style control.
-_dimension_line_radius = 0.18;    // [0.08:0.02:1]
-
+dimension_text_size = 3; // [1.5:0.5:12]
+// Radius of the annotation lines in mm.
+_dimension_line_radius = 0.18; // [0.08:0.02:1]
 // Length of the perpendicular ticks at dimension endpoints.
-_dimension_tick_length = 2.5;     // [1:0.5:10]
-
-// Number of decimal places shown in generated dimension text.
-// Supported values are zero, one, or two decimal places.
-_dimension_decimals = 1;          // [0:1:2]
-
+_dimension_tick_length = 2.5; // [1:0.5:10]
+// Number of decimal places shown in measurements.
+_dimension_decimals = 1; // [0:1:2]
 // Preview colour shared by all dimension lines, ticks, and labels.
-dimension_color = "DeepSkyBlue";  // 24
+dimension_color = "DeepSkyBlue"; // 24
 
 /* [Holes for Custom Links] */
-
-// Subtracts transverse through-holes from selected end caps so external rings,
-// wire, cord, or user-designed links can be fitted after printing.
-custom_link_holes_enabled = true; // [true, false]
-
-// Chooses whether holes appear only at the two chain extremities or at both
-// end caps of every individual insulator unit.
-custom_link_hole_placement = "chain_ends"; // [chain_ends, every_insulator_end]
-
-// Radius of each custom-link hole; the finished diameter is twice this value.
-custom_link_hole_radius = 1.8;    // [0.8:0.1:8]
-
+// Cut holes in the end caps for separate connectors or cord.
+custom_link_holes_enabled = true;
+// Drill just the chain ends or both ends of each unit.
+custom_link_hole_placement = "chain_ends"; // [chain_ends:Chain ends, every_insulator_end:Every insulator end]
+// Radius of each custom-link hole. The finished diameter is twice this value.
+custom_link_hole_radius = 1.8; // [0.8:0.1:8]
 // Rotates the horizontal hole axis around Z when viewed from above.
-custom_link_hole_rotation_z = 0;  // [0:5:175]
-
-// Normalized axial position within an end cap: 0.5 places the hole halfway
-// through the cap height, while lower or higher values shift it toward an edge.
+custom_link_hole_rotation_z = 0; // [0:5:175]
+// Height within the cap as a fraction. Use 0.5 for the centre.
 custom_link_hole_cap_position = 0.5; // [0.15:0.05:0.85]
-
-// Extra cutter length beyond the cap diameter, ensuring a clean through-hole
-// even when cap dimensions or hole direction are changed.
-custom_link_hole_extra_cut = 6;   // [1:1:20]
+// Extend the drill cut in mm to pass fully through the cap.
+custom_link_hole_extra_cut = 6; // [1:1:20]
 
 /* [Half-Link Rotation] */
-
-// Global X rotation applied to every half link.  This tilts the link forward or
-// backward relative to the chain axis.
-half_link_rotation_x = 0;         // [-90:5:90]
-
+// Tilt the half rings about X in degrees.
+half_link_rotation_x = 0; // [-90:5:90]
 // Global Y rotation applied to every half link, providing a sideways tilt.
-half_link_rotation_y = 0;         // [-90:5:90]
-
+half_link_rotation_y = 0; // [-90:5:90]
 // Global rotation around the chain's Z axis.
-half_link_rotation_z = 0;         // [0:5:355]
-
-// Additional Z rotation accumulated for each successive unit.  Non-zero values
-// can produce a progressively twisted or helical-looking chain.
+half_link_rotation_z = 0; // [0:5:355]
+// Add this many degrees of rotation for each successive unit.
 half_link_rotation_step_per_insulator = 0; // [-90:5:90]
 
+/* [Individual end rotations] */
 // Lower-link-only X adjustment, added after the global X rotation.
 lower_half_link_extra_rotation_x = 0; // [-90:5:90]
-
 // Lower-link-only Y adjustment, added after the global Y rotation.
 lower_half_link_extra_rotation_y = 0; // [-90:5:90]
-
 // Lower-link-only Z adjustment, added to the global and per-unit rotations.
 lower_half_link_extra_rotation_z = 0; // [-180:5:180]
-
 // Upper-link-only X adjustment, added after the global X rotation.
 upper_half_link_extra_rotation_x = 0; // [-90:5:90]
-
 // Upper-link-only Y adjustment, added after the global Y rotation.
 upper_half_link_extra_rotation_y = 0; // [-90:5:90]
-
 // Upper-link-only Z adjustment, added to the global and per-unit rotations.
 upper_half_link_extra_rotation_z = 0; // [-180:5:180]
 
 /* [Ceramic Insulator Plates] */
-
 // Maximum outside radius of each ceramic plate or shed.
-plate_outer_radius = 4;           // [4:1:70]
-
+plate_outer_radius = 4; // [4:1:70]
 // Radius of the central ceramic neck running through the plate stack.
-plate_neck_radius = 2;            // [2:1:28]
-
+plate_neck_radius = 2; // [2:1:28]
 // Axial thickness of the outer rim in the classic plate profile.
-plate_rim_thickness = 1;          // [1:0.5:9]
-
+plate_rim_thickness = 1; // [1:0.5:9]
 // Overall axial height allocated to one ceramic plate profile.
-plate_height = 2;                 // [3:1:24]
-
+plate_height = 2; // [2:1:24]
 // Centre-to-centre axial spacing of neighbouring plates in one stack.
-plate_spacing = 3;                // [4:1:28]
+plate_spacing = 3; // [3:1:28]
+// Rounded edge radius in mm for the classic plate profile.
+edge_bead_radius = 0.5; // [0.4:0.1:4]
 
-// Radius of the rounded bead around a classic plate's outer edge.
-// This parameter is unused when support_friendly_plates is enabled.
-edge_bead_radius = 0.5;           // [0.4:0.1:4]
-
-// Selects the continuously curved, support-conscious FDM plate profile instead
-// of the classic polygon-and-bead construction.
-support_friendly_plates = true;   // [true, false]
-
-// Shapes the lower transition of support-friendly plates.  A value of 1.0 is
-// approximately equivalent to a 45-degree radial increase per millimetre.
-plate_underside_slope = 1.0;      // [0.4:0.1:1.4]
-
-// Exponent controlling how gently the outer radius expands upward.
-// Higher values create a smoother, more convex upper transition.
-plate_upward_rounding = 1.45;     // [0.8:0.05:2.5]
-
+/* [Plate profile] */
+// Use sloped undersides in place of the classic beaded profile.
+support_friendly_plates = true;
+// Adjust the underside curve together with Plate bowl curve.
+plate_underside_slope = 1.0; // [0.4:0.1:1.4]
+// Adjust the curvature of the raised plate edge.
+plate_upward_rounding = 1.45; // [0.8:0.05:2.5]
 // Vertical depth of the bowl/cone from the upper rim toward the central neck.
-plate_cone_depth = 1.65;          // [0.4:0.05:12]
-
+plate_cone_depth = 1.65; // [0.4:0.05:12]
 // Small blending distance used around the neck, cone, and outer rim corners.
-plate_cone_rounding = 0.22;       // [0:0.02:2]
-
+plate_cone_rounding = 0.22; // [0:0.02:2]
 // Axial thickness of the nearly vertical outer rim in support-friendly mode.
 plate_support_rim_thickness = 0.55; // [0.1:0.05:4]
-
-// Curvature exponent for the underside and inner bowl transitions.
-// Higher values make the bowl appear deeper and more gently scooped.
-plate_bowl_curve = 1.65;          // [0.7:0.05:3]
-
-// Controls how filled the bowl is: 0 retains the deepest cavity, while 1 moves
-// the inner low point close to the top and produces an almost flat upper bowl.
-plate_bowl_fill = 0.12;           // [0:0.02:1]
-
-// Number of sampled points in each curved section of the revolved profile.
-// More steps improve smoothness at the cost of additional mesh complexity.
-plate_profile_steps = 10;         // [5:1:24]
+// Increase to make the bowl profile steeper.
+plate_bowl_curve = 1.65; // [0.7:0.05:3]
+// Adjust the amount of material filling the bowl.
+plate_bowl_fill = 0.12; // [0:0.02:1]
+// More samples give a smoother plate cross section.
+plate_profile_steps = 10; // [5:1:24]
 
 /* [Metal Hardware] */
-
 // Radius of the continuous metal rod passing through each insulator unit.
-center_rod_radius = 2;            // [1.5:0.1:10]
-
+center_rod_radius = 2; // [1.5:0.1:10]
 // Main radius of the cylindrical metal fitting at each end of a unit.
-end_cap_radius = 3;               // [5:1:30]
-
+end_cap_radius = 3; // [3:1:30]
 // Axial height of each end cap.
-end_cap_height = 4;               // [3:1:22]
-
+end_cap_height = 4; // [3:1:22]
 // Radius of the terminal pin projecting beyond each end cap.
-end_terminal_radius = 2.7;        // [0.8:0.1:20]
-
+end_terminal_radius = 2.7; // [0.8:0.1:20]
 // Visible length of the terminal pin outside its end cap.
-end_terminal_height = 2;          // [0.2:0.1:30]
-
-// Deliberate overlap between adjoining solids.  It prevents coincident faces
-// and helps boolean union operations produce connected printable geometry.
-connection_overlap = 1;           // [0.2:0.1:5]
+end_terminal_height = 2; // [0.2:0.1:30]
+// Embed adjoining parts by this distance in mm for a solid union.
+connection_overlap = 1; // [0.2:0.1:5]
 
 /* [Links] */
-
 // Major radius from a link's centre to the centreline of its round section.
-link_ring_radius = 3;             // [5:1:40]
-
+link_ring_radius = 3; // [3:1:40]
 // Minor radius, or material thickness, of full and partial torus links.
-link_ring_thickness = 2;          // [1:0.2:10]
-
-// Extra angular sweep added where complementary half links meet.  The overlap
-// reduces gaps caused by exact semicircle boundaries.
-half_link_overlap_angle = 8;      // [0:1:24]
-
+link_ring_thickness = 2; // [1:0.2:10]
+// Extend each half ring beyond a semicircle by this angle in degrees.
+half_link_overlap_angle = 8; // [0:1:24]
 // Radius of the reinforcing lug joining each half link to an end fitting.
-link_lug_radius = 2;              // [2:0.2:12]
+link_lug_radius = 2; // [2:0.2:12]
 
 /* [Printing and Colour] */
+// Increase the segment count to smooth round parts.
+curve_resolution = 72; // [24:12:144]
+// Preview colour of the ceramic plates.
+ceramic_color = "Ivory"; // 24
+// Preview colour of caps and hardware.
+metal_color = "DimGray"; // 24
+// Preview colour of the connector rings.
+link_color = "SlateGray"; // 24
 
-// Global fragment count used by circles, cylinders, spheres, and toroidal
-// shapes unless a primitive explicitly supplies its own resolution.
-curve_resolution = 72;            // [24:12:144]
-
-// Preview colours for ceramic, metal hardware, and connector components.
-// These affect OpenSCAD display only and are not preserved in ordinary STL.
-ceramic_color = "Ivory";          // 24
-metal_color = "DimGray";          // 24
-link_color = "SlateGray";         // 24
-
+/* [Hidden] */
 // Apply the selected circular resolution globally to subsequent primitives.
 $fn = curve_resolution;
 

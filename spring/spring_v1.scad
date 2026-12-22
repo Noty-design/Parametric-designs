@@ -29,51 +29,48 @@
 // Cylindrical mode uses a constant round body lying along X, with the same thin
 // zig-zag wall pattern clipped inside it.
 
+/* [Spring shape] */
+// Selects the lying-cylinder envelope when true or original flat wall when false.
+cylindrical_shape = true;
+
+/* [Wall spring] */
+// Number of folds along the spring. More folds reduce the gaps between links.
+zig_zags = 45; // [2:1:400]
+// Width of the zigzag wall in mm. A thicker wall resists bending.
+wall_thickness = 0.8; // [0.05:0.05:5]
+// Extra length in mm at each end of a link to join neighbouring folds.
+link_overlap = 0.15; // 0.01
+
 /* [Spring size] */
-// End-to-end spring length along X.
-spring_length = 100;
+// End to end length in mm for straight springs.
+spring_length = 100; // 0.1
+// Width in mm of the flat strip or diameter of the straight cylinder.
+spring_max_width = 26; // 0.01
 
-// Diameter of the cylindrical envelope and width of the flat clipping volume.
-spring_max_width = 26;
+/* [Spring section] */
+// Height of the flat strip in mm.
+spring_height = 11.5; // 0.1
+// Depth removed from the cylinder underside to create a printable flat contact.
+flat_bottom_depth = 0.45; // 0.01
+// Inset in mm from each side of the cylinder to the zigzag path.
+side_margin = 1.0; // [-5:0.01:5]
 
+/* [Preview] */
+// Preview colour assigned to the selected spring mode.
+spring_color = "YellowGreen";
+// Segment count for curved surfaces. Increase for a smoother final export.
+preview_fn = 16; // [8:1:192]
+
+/* [Hidden] */
 // Legacy taper parameters retained for compatibility with older presets.
 // The current path calculations do not consume either value.
 spring_start_width = 14.5;
 spring_end_width = 8;
 
-// Number of individual links across the complete spring length.
-zig_zags = 45;
-
-/* [Spring section] */
 // Legacy diameter retained for preset compatibility; current geometry uses
 // wall_thickness instead.
 spring_diameter = 1.6;
 
-// Z extrusion height used by the original flat-wall mode.
-spring_height = 11.5;
-
-// Selects the lying-cylinder envelope when true or original flat wall when false.
-cylindrical_shape = true;
-
-// Depth removed from the cylinder underside to create a printable flat contact.
-flat_bottom_depth = 0.45;
-
-// Inward distance from each cylinder side to alternating path centrelines.
-side_margin = 1.0;
-
-/* [Wall spring] */
-// Diameter of endpoint cylinders and resulting wall thickness.
-wall_thickness = 0.8;
-
-// Extension beyond each endpoint so neighbouring links overlap robustly.
-link_overlap = 0.15;
-
-/* [Preview] */
-// Preview colour assigned to the selected spring mode.
-spring_color = "YellowGreen";
-
-// Global fragment count for the circular link and envelope sections.
-preview_fn = 16;
 $fn = preview_fn;
 
 // Restricts v to the inclusive interval lo..hi.

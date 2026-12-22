@@ -31,69 +31,57 @@
 // same thin zig-zag wall pattern clipped inside it.
 
 /* [Spring shape] */
-// Selects a horizontal cylindrical envelope, the original flat wall, or a closed
-// donut/ring path.
-spring_shape = "cylinder"; // ["cylinder", "flat", "donut"]
-
-// Selects a straight Z extrusion or a round toroidal envelope in donut mode.
-donut_profile = "flat"; // ["flat", "round"]
-
-/* [Spring size] */
-// End-to-end length along X in cylinder and flat modes.
-spring_length = 100;
-
-// Diameter of the cylindrical clipping envelope and flat-mode cut width.
-spring_max_width = 26;
-
-// Legacy taper values retained for compatibility with older Customizer presets.
-// The current wall-path functions do not use either value.
-spring_start_width = 14.5;
-spring_end_width = 8;
-
-// Number of links in the alternating path.  Donut mode rounds odd values up to
-// the next even number so alternating offsets meet cleanly at the loop closure.
-zig_zags = 46;
-
-/* [Spring section] */
-// Legacy section diameter retained for preset compatibility; current geometry
-// uses wall_thickness instead.
-spring_diameter = 1.6;
-
-// Z extrusion height used by flat mode and the flat donut profile.
-spring_height = 11.5;
-
-// Amount removed from the lower round envelope to create build-plate contact.
-flat_bottom_depth = 0.45;
-
-// Radial/Y distance between the envelope side and alternating path centreline.
-// Negative values push the path toward or beyond the nominal envelope boundary;
-// the final intersection still clips geometry to the selected envelope.
-side_margin = -1.1;
+// Choose a straight cylinder, a flat strip or a closed ring.
+spring_shape = "cylinder"; // [cylinder:Horizontal cylinder, flat:Flat strip, donut:Closed ring]
+// Ring only. Choose a flat strip or a rounded tube.
+donut_profile = "flat"; // [flat:Flat, round:Round]
 
 /* [Wall spring] */
-// Diameter of endpoint cylinders and resulting zig-zag wall thickness.
-wall_thickness = 1.1;
+// Number of folds. A closed ring rounds odd counts up to the next even number.
+zig_zags = 46; // [2:1:400]
+// Width of the zigzag wall in mm. A thicker wall resists bending.
+wall_thickness = 1.1; // [0.05:0.05:5]
+// Extra length in mm at each end of a link to join neighbouring folds.
+link_overlap = 0.25; // 0.01
 
-// Extension beyond each link endpoint so adjacent hulls overlap robustly.
-link_overlap = 0.25;
+/* [Spring size] */
+// End to end length in mm for straight springs.
+spring_length = 100; // 0.1
+// Width in mm of the flat strip or diameter of the straight cylinder.
+spring_max_width = 26; // 0.01
+
+/* [Spring section] */
+// Height in mm for a flat spring or a flat ring.
+spring_height = 11.5; // 0.1
+// Amount removed from the lower round envelope to create build-plate contact.
+flat_bottom_depth = 0.45; // 0.01
+// Inset in mm at each edge. For rings, twice this value plus the wall must fit inside the ring width.
+side_margin = -1.1; // [-5:0.01:5]
 
 /* [Round donut spring] */
-// Outside diameter of the complete donut spring.
-donut_outer_diameter = 100;
-
-// Radial width of the flat ring and nominal diameter of the round tube envelope.
-donut_ring_thickness = 10.1;
-
-// Debug switch: false intersects the donut wall with its round envelope; true
-// unions both solids so their complete overlap relationship remains visible.
+// Outside diameter of the closed ring in mm.
+donut_outer_diameter = 100; // 0.01
+// Radial band width in mm. Keep it below half the outer diameter.
+donut_ring_thickness = 10.1; // 0.01
+// Debug round rings only. Turn off for the normal clipped spring.
 show_donut_intersektion = false;
 
 /* [Preview] */
 // Preview colour of the complete selected spring.
 spring_color = "YellowGreen";
+// Segment count for curved surfaces. Increase for a smoother final export.
+preview_fn = 16; // [8:1:192]
 
-// Fragment count used for circular sections and revolved envelope geometry.
-preview_fn = 16;
+/* [Hidden] */
+// Legacy taper values retained for compatibility with older Customizer presets.
+// The current wall-path functions do not use either value.
+spring_start_width = 14.5;
+spring_end_width = 8;
+
+// Legacy section diameter retained for preset compatibility; current geometry
+// uses wall_thickness instead.
+spring_diameter = 1.6;
+
 $fn = preview_fn;
 
 // Restricts v to the inclusive numeric interval lo..hi.

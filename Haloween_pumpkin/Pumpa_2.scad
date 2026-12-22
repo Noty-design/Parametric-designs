@@ -55,6 +55,10 @@ include <BOSL2/rounding.scad>
 // Customizable Parameters
 // =============================================================================
 
+/* [View and print layout] */
+// Inspect the assembly or arrange parts for printing. Arms only isolates the arm pair.
+layout = "Print layout"; // [Assembled, Print layout, Arms only]
+
 /* [Dimensions] */
 // The pumpkin's maximum width along the X axis.
 pumpkin_width = 150; // [80:5:280]
@@ -80,12 +84,14 @@ pattern_depth = 4; // [1:0.5:8]
 removable_top = true;
 // Portions of the lower section as a separate bottom plate.
 removable_bottom = false;
-// Radial clearance between lid collar and locking ring; larger value yields looser fit.
+// Radial clearance between lid collar and locking ring. Larger value yields looser fit.
 fit_clearance = 0.35; // [0.15:0.05:0.8]
 // Height of the collar that guides and holds a removable lid.
 lip_height = 10; // [8:1:12]
-// Bayonet provides twist lock; Slip_fit offers a simpler straight sliding fit.
-lid_fastening = "Bayonet"; // [Bayonet, Slip_fit]
+// Choose a twist lock or a sliding fit for the removable lids.
+lid_fastening = "Bayonet"; // [Bayonet, Slip_fit:Slip fit]
+
+/* [Bayonet lock] */
 // How far the bayonet lug is rotated from entry hole to locked position.
 locking_turn_angle = 20; // [15:1:30]
 // Diameter of the three cylindrical bayonet lugs.
@@ -98,8 +104,7 @@ locking_ring_thickness = 3; // [3:0.5:5]
 locking_clearance = 0.3; // [0.15:0.05:0.6]
 
 /* [FDM settings] */
-// Steepest allowed overhang measured from the horizontal plane. This value
-// directly controls the permanently enabled self-supporting transitions.
+// Angle limit in degrees for the sloped printing transitions.
 maximum_overhang_angle = 40; // [30:1:45]
 
 /* [Cable hole] */
@@ -107,7 +112,7 @@ maximum_overhang_angle = 40; // [30:1:45]
 cable_hole_enabled = false;
 // Diameter of the cable hole's round main section.
 cable_hole_diameter = 8; // [4:0.5:20]
-// Desired center height; automatically constrained by lid and wall thickness.
+// Desired center height. Automatically constrained by lid and wall thickness.
 cable_hole_height = 30; // [15:1:80]
 
 /* [Stem] */
@@ -119,16 +124,15 @@ stem_base_radius = 6; // [5:0.5:10]
 stem_peg_diameter = 5; // [3:0.5:8]
 // How far the stem's lug extends into its mounting hole.
 stem_peg_length = 6; // [4:1:10]
-// Side offset at the stem tip; higher value yields stronger bend.
+// Side offset at the stem tip. Higher value yields stronger bend.
 stem_curve = 8; // [0:1:15]
-// Radial clearance in arm, foot, and stem attachments.
-attachment_clearance = 0.25; // [0.1:0.05:0.6]
+// Radial gap in mm for the stem, arms and feet. Increase if the pins bind.
+attachment_clearance = 0.25; // [0.01:0.01:0.6]
 
-/* [Round handle with two flat cuts] */
+/* [Handle and pins] */
 // Enables handle plus the two holes in the pumpkin body.
 print_handle = true;
-// Width between the handle's center lines relative to the pumpkin's width.
-// A smaller percentage pulls the handle sides closer to the pumpkin body.
+// Handle width as a percentage of the pumpkin width.
 handle_width_percent = 103; // [90:0.5:125]
 // Diameter of the round grip before top and bottom faces are flattened.
 handle_thickness = 8; // [6:0.5:14]
@@ -146,11 +150,19 @@ handle_mount_fraction = 0.73; // [0.65:0.01:0.78]
 /* [Arms and feet] */
 // Enables arms plus arm holes in the pumpkin body.
 print_arms = true;
-// Lay flat keeps base angle; Reaching up rotates profile by 25 degrees.
+// Lay flat keeps base angle. Reaching up rotates profile by 25 degrees.
 arm_pose = "Lay flat"; // [Lay flat, Reaching up]
+// Enables feet plus foot mounts in the pumpkin's bottom.
+print_feet = true;
+// Common diameter for detachable arm and foot lugs.
+attachment_diameter = 8; // [6:1:12]
+// Length of the arm's horizontal lug into the pumpkin body.
+attachment_length = 7; // [5:1:10]
+
+/* [Arm style and details] */
 // Selects the arm's and hand's 2D silhouette.
 arm_type = "Normal"; // [Normal, Claws, Skeleton, Holding lantern]
-// For multi-color printing, black base and white details can be shown separately.
+// For skeleton arms, export the base and details separately for two colours.
 arm_part = "Complete arm"; // [Complete arm, Black base, White details]
 // Enables raised bone markings on skeleton arms and feet.
 skeleton_details = true;
@@ -162,16 +174,8 @@ skeleton_detail_color = "White"; // [White, Ivory, GhostWhite, LightGray]
 skeleton_detail_height = 0.8; // [0.4:0.1:1.2]
 // Minkowski radius that rounds the skeleton arm's edges.
 arm_edge_radius = 1; // [0.5:0.1:1.4]
-// Enables feet plus foot mounts in the pumpkin's bottom.
-print_feet = true;
-// Common diameter for detachable arm and foot lugs.
-attachment_diameter = 8; // [6:1:12]
-// Length of the arm's horizontal lug into the pumpkin body.
-attachment_length = 7; // [5:1:10]
 
 /* [View and colors] */
-// Assembled shows the figure; Print layout spreads parts; Arms only isolates the arms.
-layout = "Print layout"; // [Assembled, Print layout, Arms only]
 // Preview color for the pumpkin shell and removable lids.
 body_color = "DarkOrange"; // 24
 // Preview color for the detachable stem.
@@ -182,16 +186,16 @@ handle_color = "OliveDrab"; // 24
 limb_color = "DarkOrange"; // 24
 
 /* [Resolution] */
-// Number of points around each pumpkin cross-section; affects roundness and file size.
+// Number of points around each pumpkin cross-section. Affects roundness and file size.
 profile_points = 96; // [64:16:128]
-// Number of cross-sections along the pumpkin's height; affects vertical roundness.
+// Number of cross-sections along the pumpkin's height. Affects vertical roundness.
 vertical_slices = 40; // [28:4:56]
 // Number of slices through the handle's thickness.
 handle_cross_section_slices = 32; // [24:8:64]
+// Segments per circle. Lower for faster previews or raise for smoother curves.
+$fn = 64; // [12:1:256]
 
-// Default resolution for circles and cylinders that do not specify their own $fn.
-$fn = 64;
-
+/* [Hidden] */
 // =============================================================================
 // Derived Dimensions and Base Profile
 // =============================================================================

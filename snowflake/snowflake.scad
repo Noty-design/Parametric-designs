@@ -23,106 +23,127 @@
   ========================================================================== */
 
 /* [Ornament and display] */
+// Make one flat snowflake or two slotted panels that fit together.
 ornament_type = "flat"; // [flat:Flat ornament, interlocking:Two-panel 3D ornament]
 // View mode applies to an individual design and to the selected gallery.
 view_mode = "print"; // [print:Print layout, assembled:Assembly preview]
-// Select a gallery independently; None shows the single chosen design.
+// Select a gallery independently. None shows the single chosen design.
 gallery = "none"; // [none:No gallery, gallery_1:Gallery 1 - Classic, gallery_2:Gallery 2 - Crystalline, gallery_3:Gallery 3 - Intricate]
+// For interlocking designs, export both panels or choose the slot direction.
 part_selection = "both"; // [both:Both panels, panel_a:Top-slotted panel A, panel_b:Bottom-slotted panel B]
 // Catalog uses design_number (1-36). Named styles and procedural remain available.
 snowflake_style = "catalog"; // [catalog:36 numbered designs, procedural:Seeded generator, classic:Classic, crystal:Crystal, fern:Fern, dendrite:Dendrite, stellar:Stellar, needle:Needle, lace:Lace, plate:Plate, geometric:Geometric, coral:Coral, willow:Willow]
+// Catalogue only. Select a design from 1 to 36. Turn off Gallery to see it alone.
 design_number = 1; // [1:1:36]
+// In procedural mode, reuse the same number to reproduce a branch pattern.
 variation_seed = 17; // [0:1:99999]
+// For through-body colour, export Base and Accent at the same origin. Side exports use Overlay.
+export_component = "all"; // [all:Show both materials, base:Base only, accent:Through-body accent only, accent_top:Overlay top only, accent_bottom:Overlay bottom only]
 
 /* [Snowflake dimensions] */
-// Diameter is the primary size setting; everything decorative follows it.
+// Diameter is the primary size setting. Everything decorative follows it.
 snowflake_diameter = 90; // [30:5:300]
 // Keep material thickness independent: it controls printed strength and slot fit.
 panel_thickness = 2.4; // [1.6:0.2:4]
-// Minimum printable line width; default supports three 0.4 mm extrusion lines.
+// Minimum printable line width. Default supports three 0.4 mm extrusion lines.
 minimum_feature_width = 1.2; // [0.8:0.2:2.0]
+// Gap in mm between parts in the print layout.
 print_spacing = 12; // [4:1:30]
 
 /* [Geometry proportions] */
-// 1.00 reproduces the original 90 mm reference proportions. Smaller/larger
-// diameters change the geometry automatically; these factors tune its style.
+// Main arm width multiplier. Use 1 for the original proportions.
 arm_thickness_factor = 1.00; // [0.60:0.05:1.60]
+// Branch width multiplier relative to the selected design.
 branch_thickness_factor = 1.00; // [0.60:0.05:1.60]
+// Branch length multiplier. Reduce if neighbouring branches touch.
 branch_length_factor = 1.00; // [0.60:0.05:1.60]
+// Increase to fit more branches along each arm.
 branch_density_factor = 1.00; // [0.60:0.05:1.50]
+// Scale the centre decoration relative to the snowflake.
 center_size_factor = 1.00; // [0.65:0.05:1.35]
+// Line width multiplier for the centre decoration.
 center_line_factor = 1.00; // [0.65:0.05:1.40]
 
 /* [Procedural branching] */
+// Angle in degrees between the main arm and its branches.
 branch_angle = 45; // [20:1:75]
+// Amount of procedural variation. Set to 0 for a more regular pattern.
 branch_variation = 0.25; // [0:0.05:0.45]
-// Automatic detail reduction for small snowflakes prevents clogged branches.
-// Factor 1.00 is recommended; more detail is only added when space permits.
+// Secondary branch detail. Reduce for small prints.
 detail_factor = 1.00; // [0.00:0.25:1.50]
+// Segment count for curves. Higher values smooth the outline.
 resolution = 28; // [12:4:64]
 
 /* [Center decoration] */
+// Enable the centre frame selected below, including circular and star frames.
 show_hexagon = true;
+// Frame around the centre. Requires Show hexagon.
 center_pattern = "hexagon"; // [hexagon:Hexagonal ring, double_hexagon:Two hexagonal rings, circle:Circular ring, star:Six-point star, none:No frame]
+// Centre frame radius as a fraction of the snowflake radius.
 hexagon_radius_ratio = 0.40; // [0.25:0.01:0.55]
+// Open the centre of a flat ornament. Slotted panels keep their centre.
 flat_center_cutout = false;
 
 /* [Hanging feature] */
 // The hanging feature is always attached directly to a selected radial arm.
 hanger_style = "arm_hole"; // [arm_hole:Reinforced hole in arm, arm_loop:Ring on arm tip, none:No hanging feature]
+// Choose the hanging arm. The six arms are numbered 0 to 5.
 hanger_arm_index = 1; // [0:1:5]
-// Hanger dimensions are also scaled to the chosen ornament size.
-// The hole retains a 2.2 mm minimum for thin cord at miniature sizes.
+// Scale the hanging hole or loop relative to the arm.
 hanger_size_factor = 1.00; // [0.75:0.05:1.40]
 
 /* [Surface finish] */
 // Convex clips the complete snowflake against a single spherical-cap lens.
 surface_finish = "flat"; // [flat:Flat upper surface, convex:Convex raised upper surface]
+// Extra height in mm at the peak of the convex surface.
 convex_height = 1.0; // [0.2:0.2:2.6]
-// Number of radial slices in the continuous spherical-cap roof.
-// More slices improve finish but make the 3D Boolean slower.
+// More layers in the convex profile smooth the surface and slow rendering.
 convex_steps = 18; // [8:2:32]
 
-/* [Colored accent / multi-material inlay] */
-// Color follows the narrow branch centerlines, not a filled hub disk.
-// Through-body mode creates TWO COMPLEMENTARY printable material bodies,
-// without overlapping volumes. Import exported Base and Accent as parts of
-// one object in the slicer, keeping their shared coordinates unchanged.
-// Overlay mode retains the optional old top/bottom surface icing.
+/* [Coloured accent] */
+// Add a second material along the branches. Choose its construction below.
 accent_enabled = false;
+// Accent colour in the preview. Use a colour name or #RRGGBB.
 accent_color = "#6EC9EF";
-accent_sides = "both"; // [top:Top side, bottom:Bottom side, both:Both sides]
 // Through-body is the recommended mode for precise multi-material slicing.
 accent_construction = "through"; // [through:Through-body material, overlay:Surface-only icing]
+
+/* [Surface overlay] */
+// Overlay only. Choose which faces receive the surface detail.
+accent_sides = "both"; // [top:Top side, bottom:Bottom side, both:Both sides]
+// Automatic accent height: a fraction of the structural panel thickness.
+accent_height_factor = 0.25; // [0.05:0.05:0.50]
+// Overlay thickness in mm. Use 0 for automatic sizing from the height factor.
+accent_thickness = 0; // [0:0.01:2.00]
+
+/* [Through-body relief] */
 // Follow matches the base surface and its convex lens. Raised adds extra height.
 accent_height_mode = "follow"; // [follow:Same thickness as snowflake, raised:Raised color]
+// Raised through-body colour only. Choose the faces it extends beyond.
 accent_raise_sides = "both"; // [top:Top side, bottom:Bottom side, both:Both sides]
 // Raised extension on selected face(s), relative to the panel thickness.
 accent_raise_factor = 0.10; // [0:0.05:0.75]
-// Automatic accent height: a fraction of the structural panel thickness.
-accent_height_factor = 0.25; // [0.05:0.05:0.50]
-// 0 uses automatic height; any positive value overrides it in millimeters.
-// Extremely thin values (e.g. 0.01 mm) are preview-only for most FDM printers.
-accent_thickness = 0; // [0:0.01:2.00]
+
+/* [Accent line widths] */
 // Relative length of the branch tracing, retaining the same design topology.
 accent_scale = 0.99; // [0.80:0.01:1.00]
-// Relative narrowing of the accent lines: 0.45 means 55% of the branch width.
-// Unlike a millimeter offset, this ratio scales with snowflake diameter.
+// Fraction removed from the line width. At 0.45 the accent keeps 55 percent.
 accent_inset = 0.45; // [0:0.05:0.75]
 // Minimum width of the color trace (mm), typically 0.45-0.50 for a 0.4 nozzle.
 accent_min_line_width = 0.44; // [0.40:0.02:1.20]
 // Further reduce the tracing over the thicker six main arms and central hub.
 accent_main_arm_factor = 0.75; // [0.40:0.05:1.00]
+// Width multiplier for the tracing over the central hub.
 accent_center_factor = 0.75; // [0.40:0.05:1.00]
-// In Through mode, export Base and Accent separately as two slicer parts.
-// The two legacy side exports work only in Overlay mode.
-export_component = "all"; // [all:Show both materials, base:Base only, accent:Through-body accent only, accent_top:Overlay top only, accent_bottom:Overlay bottom only]
 
 /* [Interlocking fit] */
+// Extra slot width in mm for interlocking panels. Increase if assembly is tight.
 slot_clearance = 0.30; // [0.10:0.05:0.80]
 
 /* [Assembly preview] */
+// Preview colour of panel A.
 assembled_first_color = "#93D2F3";
+// Preview colour of panel B.
 assembled_second_color = "#93D2F3";
 
 /* [Hidden] */

@@ -27,7 +27,7 @@
             "link_overlap": "5.1900000000000004",
             "preview_fn": "40",
             "show_donut_intersektion": "false",
-            "side_margin": "36",
+            "side_margin": "0.36",
             "spring_color": "YellowGreen",
             "spring_diameter": "1.7",
             "spring_end_width": "8",
@@ -37,7 +37,7 @@
             "spring_shape": "donut",
             "spring_start_width": "14.5",
             "wall_thickness": "0.59999999999999998",
-            "zig_zags": "71"
+            "zig_zags": "72"
         },
         "New set 3": {
             "donut_profile": "round",
@@ -46,7 +46,7 @@
             "link_overlap": "5.1900000000000004",
             "preview_fn": "16",
             "show_donut_intersektion": "true",
-            "side_margin": "35",
+            "side_margin": "0.35",
             "spring_color": "YellowGreen",
             "spring_diameter": "1.7",
             "spring_end_width": "8",
@@ -56,7 +56,7 @@
             "spring_shape": "donut",
             "spring_start_width": "14.5",
             "wall_thickness": "0.29999999999999999",
-            "zig_zags": "251"
+            "zig_zags": "252"
         },
         "New set 4": {
             "donut_profile": "round",
@@ -65,7 +65,7 @@
             "link_overlap": "5.1900000000000004",
             "preview_fn": "40",
             "show_donut_intersektion": "true",
-            "side_margin": "37",
+            "side_margin": "0.37",
             "spring_color": "YellowGreen",
             "spring_diameter": "1.7",
             "spring_end_width": "8",

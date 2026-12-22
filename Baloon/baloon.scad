@@ -1,32 +1,56 @@
 include <BOSL2/std.scad>
 
-/* [Balloon] */
-total_height = 250; // [100:1:350]
-balloon_radius = 100; // [35:1:140]
-wall_thickness = 1.2; // [0.8:0.2:2.4]
-fit_clearance = 0.3; // [0.1:0.05:0.6]
-closure_length = 8; // [4:1:9]
-upper_height_ratio = 1.05; // [1.05:0.01:1.4]
-/* [Crown printing transition] */
-// Maximum internal roof angle measured away from vertical.
-// Lower values add more material but reduce unsupported layer offsets.
-roof_overhang_angle = 49; // [45:1:65]
-// Smoothly blend the thin curved shell into the reinforced crown.
-transition_blend = 3; // [1:0.5:6]
-crown_thickness = 1.6; // [1.2:0.2:3]
-/* [Stick socket] */
-stick_diameter = 5.5; // [3:0.5:12]
-socket_clearance = 0.2; // [0:0.1:0.8]
-neck_radius = 10; // [8:1:15]
-neck_height = 14; // [10:1:24]
-/* [Display] */
-layout = "print"; // [print, assembled, exploded, section]
+/* [View and print layout] */
+// Use Section to inspect the lip, socket and crown before printing.
+layout = "print"; // [print:Print, assembled:Assembled, exploded:Exploded, section:Section]
+// Gap between parts in the print layout in mm.
 part_spacing = 14; // [5:1:35]
-body_color = "#DD0000"; //
-lid_color = "#DD0000"; //
-curve_steps = 160; // [80:16:240]
-$fn = 128;
 
+/* [Balloon] */
+// Overall height in mm. Changing it also scales the neck and closure vertically.
+total_height = 250; // [100:1:350]
+// Radius in mm at the widest point. Double it for the diameter.
+balloon_radius = 100; // [35:1:140]
+// Shell thickness in mm. Leave room inside the neck for the stick.
+wall_thickness = 1.2; // [0.8:0.2:2.4]
+// Radial gap in mm between the halves. Increase it if the lid binds.
+fit_clearance = 0.3; // [0.1:0.05:0.6]
+// Length of the mating lip in mm before height scaling.
+closure_length = 8; // [4:1:9]
+// Increase to give the upper half more of the total height.
+upper_height_ratio = 1.05; // [1.05:0.01:1.4]
+
+/* [Crown printing transition] */
+// Roof angle in degrees. Check the crown in Section view.
+roof_overhang_angle = 49; // [45:1:65]
+// Smooth the transition into the crown over this distance in mm.
+transition_blend = 3; // [1:0.5:6]
+// Thickness at the closed top in mm.
+crown_thickness = 1.6; // [1.2:0.2:3]
+
+/* [Stick socket] */
+// Measured diameter of the support stick in mm.
+stick_diameter = 5.5; // [3:0.5:12]
+// Added to the stick diameter in mm. Increase for a looser fit.
+socket_clearance = 0.2; // [0:0.1:0.8]
+// Outside radius in mm. Keep it larger than the socket radius plus the wall.
+neck_radius = 10; // [8:1:15]
+// Neck height in mm before the total height is applied.
+neck_height = 14; // [10:1:24]
+
+/* [Preview colours] */
+// Lower shell preview colour. Use a colour name or #RRGGBB.
+body_color = "#DD0000";
+// Upper shell preview colour. Use a colour name or #RRGGBB.
+lid_color = "#DD0000";
+
+/* [Resolution] */
+// More profile samples give a smoother outline and a slower preview.
+curve_steps = 160; // [80:16:240]
+// Segments per circle. Lower for faster previews or raise for smoother curves.
+$fn = 128; // [12:1:256]
+
+/* [Hidden] */
 reference_upper_height = max(upper_height_ratio*balloon_radius,closure_length+fit_clearance+balloon_radius);
 reference_lower_height = neck_height+1.12*balloon_radius;
 height_scale = total_height/(reference_lower_height+reference_upper_height);

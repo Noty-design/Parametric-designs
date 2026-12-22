@@ -16,64 +16,103 @@
 // All dimensions in this file are millimeters. 
 // X is width, Y is depth/thickness, and Z is height. 
 
-/* [Display options] */ // Groups settings that control preview visibility.
-show_dovetail = true; // Shows the male dovetail part.
-show_bracket = true; // Shows the female bracket part.
-mirror_backstop = false; // Rotates the preview 180 degrees around the Y axis so the stop is mirrored.
-color = "#4682B4"; // Sets the preview color for both generated parts.
+/* [Display options] */
+// Shows the male dovetail part.
+show_dovetail = true;
+// Shows the female bracket part.
+show_bracket = true;
+// Rotates the preview 180 degrees around the Y axis so the stop is mirrored.
+mirror_backstop = false;
+// Preview color for both generated parts.
+color = "#4682B4";
+// Offset the socket along Y in mm to separate the parts in the preview.
+distance_between_brackets = -5.0; // 0.1
 
-/* [Dovetail male parameters] */ // Groups the main dimensions for the male dovetail.
-dovetail_width_wide = 22; // Sets the widest width of the dovetail profile at the outer face.
-dovetail_width_narrow = 15; // Sets the narrowest width of the dovetail profile near the plate.
-dovetail_depth = 4.5; // Sets how far the dovetail profile projects in the Y direction.
-dovetail_tolerance = 0.25; // Sets clearance between the male and female parts for 3D printing fit.
-dovetail_plate_width = 24; // Sets the width of the male mounting plate.
-dovetail_plate_thickness = 2.4; // Sets the thickness of the male mounting plate.
-dovetail_plate_height = 70; // Sets the total height of the male dovetail part.
+/* [Rail dimensions] */
+// Outer width in mm. Use a larger value than the neck width.
+dovetail_width_wide = 22; // 0.01
+// Neck width in mm where the rail meets the plate.
+dovetail_width_narrow = 15; // 0.01
+// Sets how far the dovetail profile projects in the Y direction (mm).
+dovetail_depth = 4.5; // 0.01
+// Fit allowance in mm. Increase if the rail is difficult to insert.
+dovetail_tolerance = 0.25; // 0.01
+// Width of the male mounting plate (mm).
+dovetail_plate_width = 24; // 0.01
+// Thickness of the male mounting plate (mm).
+dovetail_plate_thickness = 2.4; // 0.01
+// Total height of the male dovetail part (mm).
+dovetail_plate_height = 70; // 0.1
 
-/* [Dovetail male screw hole parameters] */ // Groups screw-hole settings for the male part.
-show_dovetail_screw_holes = true; // Enables through screw holes in the male part.
-dovetail_screw_count = 2; // Sets the number of screw holes per row in the X direction.
-dovetail_screw_row_count = 1; // Sets the number of screw rows in the Z direction.
-dovetail_screw_row_spacing = 20; // Sets the center-to-center spacing between screw rows.
-dovetail_screw_edge_margin = 6; // Sets the margin from each side edge to the outermost screw hole.
-mount_screw_hole_diameter = 4; // Sets the diameter of the male screw holes.
+/* [Rail screw holes] */
+// Enables through screw holes in the male part.
+show_dovetail_screw_holes = true;
+// Number of screw holes per row in the X direction.
+dovetail_screw_count = 2;
+// Number of screw rows in the Z direction.
+dovetail_screw_row_count = 1;
+// Center-to-center spacing between screw rows (mm).
+dovetail_screw_row_spacing = 20; // 0.1
+// Margin from each side edge to the outermost screw hole (mm).
+dovetail_screw_edge_margin = 6; // 0.01
+// Diameter of the male screw holes (mm).
+mount_screw_hole_diameter = 4; // 0.01
 
-/* [Dovetail male countersink parameters] */ // Groups countersink settings for the male screw holes.
-male_screw_countersink_style = "none"; // [none, cone, cylinder, nut]
-male_screw_countersink_side = "back"; // Selects the countersink side: front, back, or both.
-male_screw_countersink_diameter = 8; // Sets the outer diameter of the male countersink.
-male_screw_countersink_depth = 1.6; // Sets how deep the male countersink cuts into the part.
+/* [Rail recesses] */
+// Choose a flat head, cylindrical head or captured hex nut on the rail.
+male_screw_countersink_style = "none"; // [none:None, cone:Conical, cylinder:Cylindrical, nut:Hex nut]
+// Face of the rail to recess around each screw hole.
+male_screw_countersink_side = "back"; // [front:Front, back:Back, both:Both faces]
+// Outer diameter of the male countersink (mm).
+male_screw_countersink_diameter = 8; // 0.01
+// Sets how deep the male countersink cuts into the part (mm).
+male_screw_countersink_depth = 1.6; // 0.01
+// Nominal metric thread for a hexagonal nut pocket in the rail.
 male_screw_nut_size = "M4"; // [M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14]
 
-/* [Dovetail female parameters] */ // Groups the main dimensions for the female bracket.
-dovetail_female_extra_height = 5; // Adds extra height above the nominal male-part height.
-dovetail_female_extra_width = 0; // Adds extra side material to the female block.
-dovetail_female_rail_rib_depth = 0; // Adds outside 45-degree strengthening ribs when greater than zero.
-dovetail_female_backstop_bridge_height = 0.6; // Keeps a small solid bridge above the stop so the bracket remains one connected body.
-female_backstop = 5.0; // Sets the stop height below the slot so the male part cannot slide through.
+/* [Socket dimensions] */
+// Adds extra height above the nominal male-part height (mm).
+dovetail_female_extra_height = 5; // 0.1
+// Adds extra side material to the female block (mm).
+dovetail_female_extra_width = 0; // 0.01
+// Adds outside 45-degree strengthening ribs when greater than zero (mm).
+dovetail_female_rail_rib_depth = 0; // 0.01
+// Keeps a small solid bridge above the stop so the bracket remains one connected body (mm).
+dovetail_female_backstop_bridge_height = 0.6; // 0.1
+// Stop height below the slot so the male part cannot slide through (mm).
+female_backstop = 5.0; // 0.1
 
-/* [Dovetail female screw hole parameters] */ // Groups screw-hole settings for the female part.
-show_female_screw_holes = true; // Enables through screw holes in the female part.
-dovetail_female_screw_count = 2; // Sets the number of female screw holes per row in the X direction.
-dovetail_female_screw_row_count = 1; // Sets the number of female screw rows in the Z direction.
-dovetail_female_screw_row_spacing = 20; // Sets the center-to-center spacing between female screw rows.
-dovetail_female_screw_edge_margin = 6; // Sets the margin from each female side edge to the outermost screw hole.
-dovetail_female_mount_screw_hole_diameter = 4; // Sets the diameter of the female screw holes.
+/* [Socket screw holes] */
+// Enables through screw holes in the female part.
+show_female_screw_holes = true;
+// Number of female screw holes per row in the X direction.
+dovetail_female_screw_count = 2;
+// Number of female screw rows in the Z direction.
+dovetail_female_screw_row_count = 1;
+// Center-to-center spacing between female screw rows (mm).
+dovetail_female_screw_row_spacing = 20; // 0.1
+// Margin from each female side edge to the outermost screw hole (mm).
+dovetail_female_screw_edge_margin = 6; // 0.01
+// Diameter of the female screw holes (mm).
+dovetail_female_mount_screw_hole_diameter = 4; // 0.01
 
-/* [Metric nut countersink parameters] */ // Groups settings for hexagonal metric-nut-shaped countersinks.
-metric_nut_countersink_clearance = 0.25; // Adds extra flat-to-flat clearance to metric nut pockets for printer tolerance.
+/* [Nut fit] */
+// Extra space across the flats of the nut in mm. Increase for a looser fit.
+metric_nut_countersink_clearance = 0.25; // 0.01
 
-/* [Dovetail female countersink parameters] */ // Groups countersink settings for the female screw holes.
-female_screw_countersink_style = "none"; // [none, cone, cylinder, nut]
-female_screw_countersink_side = "front"; // Selects the countersink side: front, back, or both.
-female_screw_countersink_diameter = 8; // Sets the outer diameter of the female countersink.
-female_screw_countersink_depth = 1.6; // Sets how deep the female countersink cuts into the part.
+/* [Socket recesses] */
+// Choose a flat head, cylindrical head or captured hex nut on the socket.
+female_screw_countersink_style = "none"; // [none:None, cone:Conical, cylinder:Cylindrical, nut:Hex nut]
+// Face of the socket to recess around each screw hole.
+female_screw_countersink_side = "front"; // [front:Front, back:Back, both:Both faces]
+// Outer diameter of the female countersink (mm).
+female_screw_countersink_diameter = 8; // 0.01
+// Sets how deep the female countersink cuts into the part (mm).
+female_screw_countersink_depth = 1.6; // 0.01
+// Nominal metric thread for a hexagonal nut pocket in the socket.
 female_screw_nut_size = "M4"; // [M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14]
 
-/* [Helper variables] */ // Groups internal helper values.
-distance_between_brackets = -5.0; // Offsets the female bracket in Y so both parts are visible in preview.
-
+/* [Hidden] */
 /* Main preview */ // Starts the top-level rendering logic.
 if (mirror_backstop) { // Uses a rotated render group when the mirrored view is enabled.
     translate([0, 0, dovetail_plate_height]) // Moves the model upward before rotation so it stays near the work plane.

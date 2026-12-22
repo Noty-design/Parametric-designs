@@ -28,66 +28,67 @@
    ========================================================================== */ 
 
 
-/* [Dimensions] */
-// Outside radius at the top of the tapered wall, before the lip is added.
-pot_top_radius = 100;     // [30:5:300]
-// Outside radius at the bottom of the pot.
-pot_bottom_radius = 70;   // [20:5:250]
-// Total assembled pot height from the base to the upper rim.
-pot_height = 150;         // [50:5:400]
-// Requested radial thickness of the side wall.  A derived safety limit prevents
-// it from consuming the entire bottom radius.
-wall_thickness = 10;      // [4:1:30]
-// Thickness of the solid base retained beneath the hollow interior.
-bottom_thickness = 8;     // [2:1:30]
-// Radius of the central drainage hole; set to zero to keep a closed base.
-drain_hole_radius = 15;   // [0:1:50]
+/* [View and export] */
+// Inspect the assembly, arrange parts for printing or isolate one section.
+display_mode = "assembled"; // [assembled:Assembled, print_layout:Print layout, single_piece:Single piece]
+// Separation in mm for inspection. Use 0 to check mating faces.
+explode_distance = 10; // [0:1:100]
+// Single piece only. Count sectors around the pot starting at 0.
+single_piece_radial_index = 0; // [0:1:15]
+// Single piece only. Count levels from the bottom starting at 0.
+single_piece_height_index = 0; // [0:1:9]
 
-/* [Smooth Rim and Lip] */
-// Additional radial width of the reinforced top lip.
-lip_width = 8;            // [0:1:40]
-// Vertical height of the straight cylindrical upper lip band.
-lip_height = 10;          // [0:1:50]
-// Height of the tapered outside transition into the wider lip.  The ramp avoids
-// a sudden horizontal ledge that would otherwise require support.
-lip_transition_height = 14; // [0:1:60]
-// Radial depth and vertical height of the small bevel inside the pot mouth.
-inner_rim_bevel = 3;      // [0:0.5:12]
+/* [Dimensions] */
+// Outside radius in mm below the rim. Double it for the top diameter.
+pot_top_radius = 100; // [30:5:300]
+// Outside radius of the base in mm. Use the top radius for straight walls.
+pot_bottom_radius = 70; // [20:5:250]
+// Assembled height in mm.
+pot_height = 150; // [50:5:400]
+// Wall thickness in mm. Allow room for the selected connectors.
+wall_thickness = 10; // [4:1:30]
+// Thickness of the floor in mm.
+bottom_thickness = 8; // [2:1:30]
+// Radius of the drain hole in mm. Set to 0 for a closed floor.
+drain_hole_radius = 15; // [0:1:50]
 
 /* [Sections] */
-// Number of detachable angular sections around the circumference.
-radial_pieces = 4;        // [1:1:16]
-// Number of detachable horizontal layers stacked along Z.
-height_pieces = 3;        // [1:1:10]
+// Number of sectors around the pot. Use 1 for an unbroken ring.
+radial_pieces = 4; // [1:1:16]
+// Number of stacked levels. Use 1 for the full height.
+height_pieces = 3; // [1:1:10]
+
+/* [Smooth Rim and Lip] */
+// Width of the rim in mm.
+lip_width = 8; // [0:1:40]
+// Height of the rim in mm.
+lip_height = 10; // [0:1:50]
+// Height of the slope under the rim in mm. Increase for a gentler overhang.
+lip_transition_height = 14; // [0:1:60]
+// Bevel on the inside edge of the opening in mm.
+inner_rim_bevel = 3; // [0:0.5:12]
 
 /* [Connectors] */
 // Radial clearance added to receiving sockets relative to their matching pegs.
-clearance = 0.25;         // [0:0.05:1.5]
+clearance = 0.25; // [0:0.05:1.5]
 // Requested radius of each spherical alignment connector.
-connector_radius = 3;     // [1.5:0.25:8]
-
-/* [Display] */
-// Visual separation between neighbouring pieces in assembled preview mode.
-// Set to zero to show all pieces in their true assembled positions.
-explode_distance = 10;    // [0:1:100]
-// Selects an exploded assembly, a tiled print arrangement, or one chosen piece.
-display_mode = "assembled"; // [assembled, print_layout, single_piece]
-// Zero-based angular index displayed in single_piece mode.
-single_piece_radial_index = 0; // [0:1:15]
-// Zero-based layer index displayed in single_piece mode.
-single_piece_height_index = 0; // [0:1:9]
+connector_radius = 3; // [1.5:0.25:8]
 
 /* [Colors] */
-// Four preview colours alternate according to radial and vertical piece indices.
-// Colour assignments aid assembly inspection but are not stored in an STL file.
+// Preview colour 1 in the repeating section palette. Use #RRGGBB.
 piece_color_1 = "#4E79A7"; // 7
+// Preview colour 2 in the repeating section palette. Use #RRGGBB.
 piece_color_2 = "#F28E2B"; // 7
+// Preview colour 3 in the repeating section palette. Use #RRGGBB.
 piece_color_3 = "#59A14F"; // 7
+// Preview colour 4 in the repeating section palette. Use #RRGGBB.
 piece_color_4 = "#B07AA1"; // 7
 
-// Global fragment count used for curved primitives in this model.
-$fn = 44;
+/* [Resolution] */
+// Segments per circle. Lower for faster previews or raise for smoother curves.
+$fn = 44; // [12:1:256]
 
+/* [Hidden] */
 // Clamp the wall so at least 6 mm of usable radial space remains at the base.
 effective_wall_thickness = min(wall_thickness, pot_bottom_radius - 6);
 

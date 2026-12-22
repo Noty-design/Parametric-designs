@@ -28,82 +28,71 @@
    changes are easier to understand and make safely.
    ========================================================================== */ 
 
-/* [Settings] */
+/* [View and assembly] */
 // Selects the complete assembly or a layout of separately printable components.
-view_mode = "print_layout"; // [assembled, print_layout]
-
+view_mode = "print_layout"; // [assembled:Assembled, print_layout:Print layout]
 // Selects the visual motif generated on the curved face plate.
-face_style = "happy"; // [happy, angry, surprised, robot]
-
-// magnet creates matching recesses in face and head; fixed leaves no recess.
-face_mount = "magnet"; // [magnet, fixed]
-
-// Selects the connection system used by body sections and limbs:
-// magnet recesses, ball connectors, fixed unions, straight links, or slotted
-// snap-ball connectors.
-joint_style = "magnet"; // [magnet, ball, fixed, link, snap]
-
-// Separates detachable parts in assembled view to reveal their connection points.
+face_style = "happy"; // [happy:Happy, angry:Angry, surprised:Surprised, robot:Robot]
+// Choose Magnet for matching recesses in the face and head or Fixed for solid surfaces.
+face_mount = "magnet"; // [magnet:Magnet, fixed:Fixed]
+// Select how the limbs attach. Match the connectors to the chosen joint.
+joint_style = "magnet"; // [magnet:Magnet, ball:Ball, fixed:Fixed, link:Straight link, snap:Snap fit]
+// Separates detachable parts in assembled view to reveal their connection points (mm).
 explode_distance = 0; // [0:2:50]
 
-/* [Body Parameters] */
-// Diameter shared by the head, torso, and pelvis spheres.
+/* [Body and face] */
+// Diameter shared by the head, torso, and pelvis spheres (mm).
 body_diameter = 50; // [10:1:80]
-
-// Vertical centre-to-centre spacing between adjacent body spheres.
+// Vertical centre-to-centre spacing between adjacent body spheres (mm).
 body_z_offset = 40; // [20:1:60]
-
-/* [Limb Parameters] */
-// Depth removed from a sphere to create each flat body/limb contact surface.
-flat_cut_depth = 1.5; // [0:0.5:10]
-
-// Additional outward spacing between limb bases and body contact surfaces.
-limb_outward_offset = 5; // [0:1:30]
-
-// Diameter of the rounded limb base.
-limb_base_diameter = 22; // [5:1:50]
-
-// Base diameter of the tapered eight-sided limb shaft.
-limb_cone_base_diameter = 30; // [5:1:50]
-
-// Axial length of the smooth hulled transition from spherical base to shaft.
-limb_transition_length = 10; // [0:1:30]
-
-// Diameter at the narrow distal limb tip.
-limb_tip_diameter = 9; // [2:1:30]
-
-// Overall limb length from its build-plane base to the tip centre.
-limb_length = 80; // [30:1:120]
-
-// Diameter of the circular curved face-plate boundary.
+// Diameter of the circular curved face-plate boundary (mm).
 face_diameter = 28; // [10:1:50]
 
-/* [Joint & Magnet Parameters] */
-// Diameter and insertion depth of cylindrical magnet recesses.
-magnet_diameter = 4.96; // [3:0.1:15]
-magnet_depth = 4.94; // [1:0.1:10]
+/* [Arms and legs] */
+// Depth removed from a sphere to create each flat body/limb contact surface (mm).
+flat_cut_depth = 1.5; // [0:0.5:10]
+// Additional outward spacing between limb bases and body contact surfaces (mm).
+limb_outward_offset = 5; // [0:1:30]
+// Diameter of the rounded limb base (mm).
+limb_base_diameter = 22; // [5:1:50]
+// Base diameter of the tapered eight-sided limb shaft (mm).
+limb_cone_base_diameter = 30; // [5:1:50]
+// Axial length of the smooth hulled transition from spherical base to shaft (mm).
+limb_transition_length = 10; // [0:1:30]
+// Diameter at the narrow distal limb tip (mm).
+limb_tip_diameter = 9; // [2:1:30]
+// Overall limb length from its build-plane base to the tip centre (mm).
+limb_length = 80; // [30:1:120]
 
-// Diameter of ball-connector ends and their narrower joining neck.
+/* [Joints and magnets] */
+// Magnet diameter in mm before the print tolerance is added.
+magnet_diameter = 4.96; // [3:0.01:15]
+// Depth of the magnet pocket in mm. Check the measured magnet thickness.
+magnet_depth = 4.94; // [1:0.01:10]
+// Diameter of ball-connector ends and their narrower joining neck (mm).
 joint_ball_diameter = 9; // [4:0.2:20]
+// Narrow stem diameter in mm. Keep it smaller than the joint ball.
 joint_neck_diameter = 6; // [2:0.2:16]
 
-/* [FDM 3D Printing Optimization] */
-// Radial clearance added to magnet holes, ball sockets, and link sockets.
+/* [Print fit] */
+// Extra radial clearance in mm for sockets and magnet holes. Increase if tight.
 fdm_tolerance = 0.2; // [0:0.05:0.5]
-
-// Depth removed from loose connector bottoms to create stable print surfaces.
+// Depth removed from loose connector bottoms to create stable print surfaces (mm).
 connector_print_flat_cut = 1.5; // [0:0.1:4.5]
 
 /* [Colors] */
-// Preview colours for the body and layered face details.  Ordinary STL export
-// does not retain OpenSCAD colour assignments.
+// Main body preview colour. Use a name or #RRGGBB.
 body_color = "#1E66AE";
+// Light face details in the preview.
 feature_white = "#FFFFFF";
+// Dark face details in the preview.
 feature_black = "#111111";
 
-// Global fragment count for smooth body and face spheres.
-$fn = 100;
+/* [Resolution] */
+// Segments per circle. Lower for faster previews or raise for smoother curves (mm).
+$fn = 100; // [12:1:256]
 
+/* [Hidden] */
 // ---------------------------------------------------------------------------
 // Derived connection geometry
 // ---------------------------------------------------------------------------

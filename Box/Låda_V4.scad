@@ -12,149 +12,277 @@
    ========================================================================== */ 
 
 
-/* [Show / Hide Parts] */
-show_box = true;              // Render the main storage bin body.
-show_bracket = false;         // Render the optional wall-mount plate/bracket.
-show_mounting_rails = true;   // Render the external L-shaped mounting rails.
-show_lid = true;              // Render the separate lid beside the bin.
+/* [Parts to show] */
+// Render the main storage bin body.
+show_box = true;
+// Show the bracket after enabling the wall mount and selecting a bracket type.
+show_bracket = false;
+// Show the separate fixed rails. Enable sliding rails to add the matching runners.
+show_mounting_rails = true;
+// Render the separate lid beside the bin.
+show_lid = true;
 
 /* [Box Dimensions] */
-box_length = 150;             // Overall outside length of the bin along Y.
-box_width = 100;              // Overall outside width of the bin along X.
-box_height = 70;              // Maximum outside height of the rear/top area.
-wall_thickness = 1.6;         // Nominal printed wall thickness.
-front_lip_height = 70;        // Height of the front rim/lip before the top slope.
-front_lip_angle = 20;         // Backward lean angle of the front wall and matching lid footprint.
-top_flat_length = 83;         // Rear flat-top section length; the slope starts before this area.
+// Overall outside length of the bin along Y (mm).
+box_length = 150; // 0.1
+// Overall outside width of the bin along X (mm).
+box_width = 100; // 0.01
+// Maximum outside height of the rear/top area (mm).
+box_height = 70; // 0.1
+// Nominal printed wall thickness (mm).
+wall_thickness = 1.6; // 0.01
+// Front rim height in mm. Set below the box height to create a sloping top.
+front_lip_height = 70; // 0.01
+// Backward lean angle of the front wall and matching lid footprint (degrees).
+front_lip_angle = 20; // 0.01
+// Rear flat-top section length. The slope starts before this area (mm).
+top_flat_length = 83; // 0.01
 
 /* [Lid] */
-lid_thickness = 2;            // Main lid panel thickness.
-lid_clearance = 0.3;          // Clearance around the inner lip so the lid fits after printing.
-lid_chamfer = 2;              // Chamfer amount around the lid perimeter.
-lid_follow_box_top = true;    // Split the lid so it follows the sloped and flat box-top sections.
-lid_show_flat_lid = false;    // Show lid flat instead of the following geometry.
-lid_flex_hinge_width = 3;     // Width of the thin living-hinge zone when snap/knuckle hinges are disabled.
-lid_flex_hinge_thickness = 0.8; // Thickness of the flexible living-hinge membrane.
-lid_flex_hinge_gap = 0.6;     // Relief gap beside the living-hinge membrane.
-lid_flex_hinge_overlap = 0.4; // Extra membrane overlap into the two rigid lid panels.
-lid_show_snap_hinge = true;   // Add snap-together hinge clusters at the lid split line.
-lid_show_knuckle_hinge = false; // Add a conventional barrel/knuckle hinge instead of the snap hinge.
-lid_hinge_knuckle_diameter = 5; // Outer diameter for hinge barrels and snap reference geometry.
-lid_hinge_pin_diameter = 2;   // Diameter of hinge pins/rods.
-lid_hinge_knuckle_count = 7;  // Number of segments for the conventional knuckle hinge.
-lid_hinge_gap = 0.35;         // Small gap between hinge segments to prevent fused parts.
-lid_hinge_leaf_depth = 5;     // Depth of the hinge mounting leaves on each lid panel.
-lid_snap_socket_count = 3;    // Number of snap-hinge clusters along the lid split line.
-lid_snap_socket_length = 12;  // Length of each snap socket cluster along X.
-lid_snap_socket_wall = 1.2;   // Wall thickness around each C-shaped snap socket.
-lid_snap_socket_clearance = 0.25; // Radial clearance around the snap pin.
-lid_snap_mouth_width = 1.7;   // Opening width in the C-shaped socket.
-lid_snap_end_knob_diameter = 5; // Larger end knob diameter on each snap pin.
-lid_snap_gap = 2;             // Assembly preview gap between snap pin and snap socket.
-lid_inner_lip_height = 0;     // Height of the lid plug/lip that fits down inside the bin.
-lid_inner_lip_chamfer = 0;    // 0 means "automatically follow lid_chamfer".
-lid_inner_lip_into_lid = 2.5; // How far the inner lip overlaps upward into the lid body.
-lid_grip_width = 34;          // Width of the small raised grip handle.
-lid_grip_depth = 8;           // Front-back depth of the grip handle.
-lid_grip_height = 4;          // Height of the grip handle above the lid.
+// Main lid panel thickness (mm).
+lid_thickness = 2; // 0.01
+// Clearance around the inner lip so the lid fits after printing (mm).
+lid_clearance = 0.3; // 0.01
+// Chamfer amount around the lid perimeter (mm).
+lid_chamfer = 2; // 0.01
+// Follow the box slope and enable the hinge at the bend.
+lid_follow_box_top = true;
+// Lay the lid flat for printing.
+lid_show_flat_lid = false;
 
-/* [Sliding Drawer / Rails on Box] */
-enable_sliding_rails = true;  // Add side rails to the bin so it can slide in external rail brackets.
-slider_rail_width = 5.7;      // Rail protrusion width away from the side wall.
-slider_rail_height = 8.1;     // Rail height below the top edge.
-slider_rail_length = 140;     // Rail length; set to 0 to derive from box geometry.
-slider_rail_offset_y = 3.4;   // Rear offset from the box back edge.
+/* [Lid - hinge type] */
+// Use snap joints at the lid split. This takes priority over the knuckle hinge.
+lid_show_snap_hinge = true;
+// Turn off the snap hinge to use barrels. Turn both off for a flexible hinge.
+lid_show_knuckle_hinge = false;
 
-/* [L-Shaped Mounting Rails / Fixed Rails] */
-mount_rail_tolerance = 1;     // Extra clearance between sliding rails and fixed mounting rails.
-mount_rail_horizontal_width = 34; // Width of the top horizontal part of the fixed rail.
-mount_rail_horizontal_thickness = 3.2; // Thickness of the rail top plate.
-mount_rail_vertical_thickness = 2.65; // Thickness of the vertical rail wall.
-mount_rail_slot_height = 9.5; // Height of the slot that receives the bin rail.
-mount_rail_lip_width = 8;     // Width of the lower retaining lip.
-mount_rail_lip_thickness = 3.6; // Thickness of the lower retaining lip.
-mount_rail_length_extra = 0.02; // Tiny extension to avoid coincident faces.
-mount_screw_hole_diameter = 4; // Through-hole diameter for mounting screws.
-mount_screw_head_diameter = 9.8; // Countersink/counterbore diameter for screw heads.
-mount_screw_count = 3;        // Number of screw holes per fixed rail.
-mount_back_stopper = true;    // Add a rear stop so the bin cannot slide too far back.
-mount_front_chamfer = 8;      // Chamfer at the front lip for easier insertion.
+/* [Lid - flexible hinge] */
+// Width of the thin living-hinge zone when snap/knuckle hinges are disabled (mm).
+lid_flex_hinge_width = 3; // 0.01
+// Thickness of the flexible living-hinge membrane (mm).
+lid_flex_hinge_thickness = 0.8; // 0.01
+// Relief gap beside the living-hinge membrane (mm).
+lid_flex_hinge_gap = 0.6; // 0.01
+// Extra membrane overlap into the two rigid lid panels (mm).
+lid_flex_hinge_overlap = 0.4; // 0.01
 
-/* [Wall Rail / Back Indent] */
-enable_rail_indent = false;   // Cut a centered indentation in the back wall.
-rail_indent_depth_val = 26.5; // Depth of the back-wall indentation.
-rail_indent_width = 28;       // Width of the back-wall indentation.
+/* [Lid - barrels and pin] */
+// Outer diameter for hinge barrels and snap reference geometry (mm).
+lid_hinge_knuckle_diameter = 5; // 0.01
+// Diameter of hinge pins/rods (mm).
+lid_hinge_pin_diameter = 2; // 0.01
+// Number of segments for the conventional knuckle hinge.
+lid_hinge_knuckle_count = 7;
+// Small gap between hinge segments to prevent fused parts (mm).
+lid_hinge_gap = 0.35; // 0.01
+// Depth of the hinge mounting leaves on each lid panel (mm).
+lid_hinge_leaf_depth = 5; // 0.01
 
-/* [Wall-Mount Bracket / Dovetail] */
-enable_wall_mount = false;    // Enable the female dovetail cutout in the box.
-wall_mount_mode = "None";    // [None, Dovetail only, Dovetail with screw holes, Elfa hook with dovetail]
-dovetail_width_wide = 22;     // Wide side of the dovetail profile.
-dovetail_width_narrow = 15;   // Narrow side of the dovetail profile.
-dovetail_depth = 4.5;         // Depth of the dovetail into the back wall.
-dovetail_tolerance = 0.25;    // Clearance for the mating dovetail bracket.
-dovetail_screw_count = 2;     // Number of screw holes per row in the dovetail mounting plate.
-dovetail_screw_row_count = 1; // Number of horizontal rows of screw holes.
-dovetail_screw_row_spacing = 20; // Vertical spacing between screw-hole rows.
-dovetail_screw_edge_margin = 6; // Margin from the plate edge for screw hole centers.
+/* [Lid - snap sockets] */
+// Number of snap-hinge clusters along the lid split line.
+lid_snap_socket_count = 3;
+// Length of each snap socket cluster along X (mm).
+lid_snap_socket_length = 12; // 0.1
+// Wall thickness around each C-shaped snap socket (mm).
+lid_snap_socket_wall = 1.2; // 0.01
+// Radial clearance around the snap pin (mm).
+lid_snap_socket_clearance = 0.25; // 0.01
+// Opening width in the C-shaped socket (mm).
+lid_snap_mouth_width = 1.7; // 0.01
+// Larger end knob diameter on each snap pin (mm).
+lid_snap_end_knob_diameter = 5; // 0.01
+// Assembly preview gap between snap pin and snap socket (mm).
+lid_snap_gap = 2; // 0.01
+
+/* [Lid - plug and grip] */
+// Height of the lid plug/lip that fits down inside the bin (mm).
+lid_inner_lip_height = 0; // 0.01
+// Inner edge bevel in mm. Set to 0 to use the lid chamfer.
+lid_inner_lip_chamfer = 0; // 0.01
+// How far the inner lip overlaps upward into the lid body (mm).
+lid_inner_lip_into_lid = 2.5; // 0.01
+// Width of the small raised grip handle (mm).
+lid_grip_width = 34; // 0.01
+// Front-back depth of the grip handle (mm).
+lid_grip_depth = 8; // 0.01
+// Height of the grip handle above the lid (mm).
+lid_grip_height = 4; // 0.1
+
+/* [Sliding rails] */
+// Add side rails to the bin so it can slide in external rail brackets.
+enable_sliding_rails = true;
+// Rail protrusion width away from the side wall (mm).
+slider_rail_width = 5.7; // 0.01
+// Rail height below the top edge (mm).
+slider_rail_height = 8.1; // 0.1
+// Runner length in mm. Set to 0 to calculate it from the box.
+slider_rail_length = 140; // 0.1
+// Rear offset from the box back edge (mm).
+slider_rail_offset_y = 3.4; // 0.01
+
+/* [Fixed mounting rails] */
+// Extra clearance between sliding rails and fixed mounting rails (mm).
+mount_rail_tolerance = 1; // 0.01
+// Width of the top horizontal part of the fixed rail (mm).
+mount_rail_horizontal_width = 34; // 0.01
+// Thickness of the rail top plate (mm).
+mount_rail_horizontal_thickness = 3.2; // 0.01
+// Thickness of the vertical rail wall (mm).
+mount_rail_vertical_thickness = 2.65; // 0.01
+// Height of the slot that receives the bin rail (mm).
+mount_rail_slot_height = 9.5; // 0.1
+// Width of the lower retaining lip (mm).
+mount_rail_lip_width = 8; // 0.01
+// Thickness of the lower retaining lip (mm).
+mount_rail_lip_thickness = 3.6; // 0.01
+// Tiny extension to avoid coincident faces (mm).
+mount_rail_length_extra = 0.02; // 0.1
+
+/* [Fixed rails - screws and stops] */
+// Through-hole diameter for mounting screws (mm).
+mount_screw_hole_diameter = 4; // 0.01
+// Countersink/counterbore diameter for screw heads (mm).
+mount_screw_head_diameter = 9.8; // 0.01
+// Number of screw holes per fixed rail.
+mount_screw_count = 3;
+// Add a rear stop so the bin cannot slide too far back.
+mount_back_stopper = true;
+// Chamfer at the front lip for easier insertion (mm).
+mount_front_chamfer = 8; // 0.01
+
+/* [Back recess] */
+// Cut a centered indentation in the back wall.
+enable_rail_indent = false;
+// Depth of the back-wall indentation (mm).
+rail_indent_depth_val = 26.5; // 0.01
+// Width of the back-wall indentation (mm).
+rail_indent_width = 28; // 0.01
+
+/* [Wall mount and dovetail] */
+// Enable the female dovetail cutout in the box.
+enable_wall_mount = false;
+// Select the bracket to generate with Show bracket and Enable wall mount on.
+wall_mount_mode = "None"; // [None, Dovetail only, Dovetail with screw holes, Elfa hook with dovetail]
+// Wide side of the dovetail profile (mm).
+dovetail_width_wide = 22; // 0.01
+// Narrow side of the dovetail profile (mm).
+dovetail_width_narrow = 15; // 0.01
+// Depth of the dovetail into the back wall (mm).
+dovetail_depth = 4.5; // 0.01
+// Clearance for the mating dovetail bracket (mm).
+dovetail_tolerance = 0.25; // 0.01
+// Number of screw holes per row in the dovetail mounting plate.
+dovetail_screw_count = 2;
+// Number of horizontal rows of screw holes.
+dovetail_screw_row_count = 1;
+// Vertical spacing between screw-hole rows (mm).
+dovetail_screw_row_spacing = 20; // 0.1
+// Margin from the plate edge for screw hole centers (mm).
+dovetail_screw_edge_margin = 6; // 0.01
 
 /* [Stacking Optimizations] */
-stacking_lip_height = 5;      // Bottom plug height for stacking into another bin.
-stacking_tolerance = 0.4;     // Clearance around the stacking plug.
-stacking_transition_height = 6; // Height of the tapered transition from plug to full box.
-base_chamfer = 1;             // Small bottom chamfer to reduce elephant-foot sensitivity.
-corner_radius = 5;            // Outside corner radius used by most rounded profiles.
-include_label_holder = false; // Add a small front label holder.
+// Bottom plug height for stacking into another bin (mm).
+stacking_lip_height = 5; // 0.01
+// Clearance around the stacking plug (mm).
+stacking_tolerance = 0.4; // 0.01
+// Height of the tapered transition from plug to full box (mm).
+stacking_transition_height = 6; // 0.1
+// Small bottom chamfer to reduce elephant-foot sensitivity (mm).
+base_chamfer = 1; // 0.01
+// Outside corner radius used by most rounded profiles (mm).
+corner_radius = 5; // 0.01
+// Add a small front label holder.
+include_label_holder = false;
 
 /* [Exterior Surface Pattern] */
-enable_exterior_pattern = false; // Add decorative/functional wall texture.
-pattern_style = "Extrude";   // "Extrude" adds material; "Cut" removes material.
-maintain_wall_thickness = false; // If cutting, compensate the wall so final thickness is preserved.
-// Exterior pattern dropdown. Keep the bracket list directly after the variable for OpenSCAD Customizer.
-pattern_type = "Hexagon (Honeycomb)"; // [Dots, Hexagon (Honeycomb), Diamonds, Triangles, Vertical Ribs, Horizontal Ribs, Grid, Diagonal Grid, ZigZag, Brick]
-pattern_depth = 1.2;          // Pattern extrusion/cut depth.
-pattern_scale = 11;           // Size of each pattern unit.
-pattern_spacing = 13;         // Center-to-center spacing between pattern units.
+// Add decorative/functional wall texture.
+enable_exterior_pattern = false;
+// Choose raised features or cut into the wall. Check the remaining thickness.
+pattern_style = "Extrude"; // [Extrude:Raised, Cut:Recessed]
+// If cutting, compensate the wall so final thickness is preserved.
+maintain_wall_thickness = false;
+// Choose the repeating surface texture when the exterior pattern is enabled.
+pattern_type = "Hexagon (Honeycomb)"; // [Dots, "Hexagon (Honeycomb)":Honeycomb, Diamonds, Triangles, Vertical Ribs, Horizontal Ribs, Grid, Diagonal Grid, ZigZag, Brick]
+// Pattern extrusion/cut depth (mm).
+pattern_depth = 1.2; // 0.01
+// Size of each pattern unit (mm).
+pattern_scale = 11; // 0.1
+// Center-to-center spacing between pattern units (mm).
+pattern_spacing = 13; // 0.1
 
-/* [Design Holes / Hole Pattern] */
-enable_holes_left = true;     // Cut design holes in the left side wall.
-enable_holes_right = true;    // Cut design holes in the right side wall.
-enable_holes_front = true;    // Cut design holes in the front wall.
-enable_holes_back = true;     // Cut design holes in the back wall.
-enable_holes_bottom = true;   // Cut design holes in the bottom.
-hole_diameter = 8;            // Base hole diameter before shape-specific stretching.
-hole_spacing = 14;            // Spacing between hole centers.
-// Hole shape dropdown. Keep the bracket list directly after the variable for OpenSCAD Customizer.
+/* [Ventilation holes] */
+// Cut design holes in the left side wall.
+enable_holes_left = true;
+// Cut design holes in the right side wall.
+enable_holes_right = true;
+// Cut design holes in the front wall.
+enable_holes_front = true;
+// Cut design holes in the back wall.
+enable_holes_back = true;
+// Cut design holes in the bottom.
+enable_holes_bottom = true;
+// Base hole diameter before shape-specific stretching (mm).
+hole_diameter = 8; // 0.01
+// Spacing between hole centers (mm).
+hole_spacing = 14; // 0.1
+// Profile of the cutouts on the enabled faces.
 hole_shape = "Slot"; // [Circle, Slot, Teardrop, Hexagon, Diamond, Triangle]
-slot_rotation_angle = 25;     // Rotation angle used only by Slot-shaped holes.
+// Rotation angle used only by Slot-shaped holes (degrees).
+slot_rotation_angle = 25; // 0.1
 
-/* [Elfa Hook Parameters] */
-number_of_teeth = 2;          // Number of Elfa hook teeth in the bracket.
-bracket_width = 24;           // Overall width of the bracket body.
-backplate_thickness = 2.4;    // Thickness of the bracket backplate.
-tooth_pitch_y = 31;           // Vertical spacing between hook teeth.
-tooth_vertical_offset = 2.5;  // Bottom offset before the first tooth begins.
-bracket_top_margin = 14;      // Extra top margin above the last tooth.
-tooth_depth = 8;              // Hook tooth depth.
-tooth_top_y_front = 15;       // Front top reference of the hook tooth profile.
-tooth_top_y_back = 12;        // Back top reference of the hook tooth profile.
-tooth_hook_height = 20;       // Downward hook height.
-notch_depth = 4;              // Retaining notch depth.
-notch_distance_from_bottom = 6.8; // Notch position from the hook bottom.
-base_bottom_y = 9.7;          // Lower base reference for the tooth polygon.
-hook_tip_chamfer = 1.5;       // Chamfer on the hook tip to ease insertion.
-tooth_inner_distance = 8.3;   // Inner spacing between the two tooth columns.
-tooth_outer_distance = 13.5;  // Outer spacing across the tooth columns.
-tooth_root_chamfer = 2.5;     // Chamfer at the tooth root for strength.
+/* [Elfa mounting] */
+// Number of Elfa hook teeth in the bracket.
+number_of_teeth = 2;
+// Overall width of the bracket body (mm).
+bracket_width = 24; // 0.01
+// Thickness of the bracket backplate (mm).
+backplate_thickness = 2.4; // 0.01
+// Vertical spacing between hook teeth (mm).
+tooth_pitch_y = 31; // 0.01
+// Bottom offset before the first tooth begins (mm).
+tooth_vertical_offset = 2.5; // 0.01
+// Extra top margin above the last tooth (mm).
+bracket_top_margin = 14; // 0.01
+
+/* [Elfa hook profile] */
+// Hook tooth depth (mm).
+tooth_depth = 8; // 0.01
+// Front top reference of the hook tooth profile (mm).
+tooth_top_y_front = 15; // 0.1
+// Back top reference of the hook tooth profile (mm).
+tooth_top_y_back = 12; // 0.1
+// Downward hook height (mm).
+tooth_hook_height = 20; // 0.1
+// Retaining notch depth (mm).
+notch_depth = 4; // 0.01
+// Notch position from the hook bottom (mm).
+notch_distance_from_bottom = 6.8; // 0.1
+// Lower base reference for the tooth polygon (mm).
+base_bottom_y = 9.7; // 0.1
+// Chamfer on the hook tip to ease insertion (mm).
+hook_tip_chamfer = 1.5; // 0.01
+// Inner spacing between the two tooth columns (mm).
+tooth_inner_distance = 8.3; // 0.1
+// Outer spacing across the tooth columns (mm).
+tooth_outer_distance = 13.5; // 0.1
+// Chamfer at the tooth root for strength (mm).
+tooth_root_chamfer = 2.5; // 0.01
 
 /* [Print Reinforcement] */
-hook_base_width_fillet = 2;   // Extra width around hook base fillets.
-hook_base_height_fillet = 0.5; // Extra height around hook base fillets.
-hook_base_fillet_depth = 3;   // Fillet depth that blends teeth into the backplate.
+// Extra width around hook base fillets (mm).
+hook_base_width_fillet = 2; // 0.01
+// Extra height around hook base fillets (mm).
+hook_base_height_fillet = 0.5; // 0.01
+// Fillet depth that blends teeth into the backplate (mm).
+hook_base_fillet_depth = 3; // 0.01
 
 /* [Colors] */
-box_color = "#02C1D1";        // Main bin and lid color in preview.
-bracket_color = "#4682B4";    // Elfa bracket color in preview.
-mount_color = "#D6C9BF";      // Fixed mounting rail color in preview.
+// Main bin and lid color in preview.
+box_color = "#02C1D1";
+// Elfa bracket color in preview.
+bracket_color = "#4682B4";
+// Fixed mounting rail color in preview.
+mount_color = "#D6C9BF";
 
 /* [Hidden] */
 // Effective wall thickness. Cutting patterns can optionally preserve final wall thickness.

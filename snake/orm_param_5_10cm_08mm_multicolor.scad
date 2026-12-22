@@ -52,12 +52,72 @@
    ========================================================================== */ 
 
 
-/* [Render Quality / Performance] */
-// Higher values make the outside shell smoother but increase OpenSCAD render time.
-// Note: every colour band re-evaluates the shell, so preview cost scales with the
-// number of bands. Lower this to ~50 while designing, raise it for the export.
-envelope_steps = 110;
-// Cylinders used in the zig-zag body..
+/* [Material export] */
+// Choose one material at a time for export. Keep the same origin in the slicer.
+part = "all"; // [all:All parts, body:Body, belly:Belly, stripe:Stripe, eyes:Eyes, tongue:Tongue]
+
+/* [Body size] */
+// Length of the flexible body in mm, excluding the head and tail.
+body_length = 100; // 0.1
+// Widest part of the flexible body in mm.
+body_max_width = 26; // 0.01
+// Width at the head joint in mm.
+neck_width = 14.5; // 0.01
+// Width where the tail meets the body in mm.
+tail_start_width = 8; // 0.01
+// Number of folds along the body. More folds reduce the space between ribs.
+zig_zags = 45; // [1:1:250]
+// Width of each flexible rib in mm. Check the gaps when increasing it.
+wall_thickness = 0.8; // 0.01
+// Overall body height in mm including the curved back.
+snake_height = 11.5; // 0.1
+
+/* [Head shape] */
+// Length in mm from the neck to the base of the snout.
+head_length = 20; // 0.1
+// Additional length in mm from the snout base to its tip.
+snout_length = 14; // 0.1
+// Width of the main jaw area at its widest point. This controls how wide the head looks and how big the mouth can open.
+head_jaw_width = 22; // 0.01
+// Width across the snout in mm.
+snout_width = 16; // 0.01
+// Height at the snout in mm. Leave enough material above the jaw slit.
+snout_height = 8; // 0.1
+// Position of the widest part of the head. 0 is the snout base and 1 is the neck.
+head_flare_pos = 0.65; // [0:0.01:1]
+
+/* [Colour bands] */
+// Choose how many height bands to use on the body.
+color_scheme = 2; // [0:One colour,1:Two colours,2:Three colours]
+// Lower band height from the build plate in mm. Keep within the straight side wall.
+belly_height = 2.6; // 0.1
+// Height of the upper band in mm for a three-colour body.
+stripe_height = 3.0; // 0.1
+
+/* [Preview colours] */
+// Choose Egen to use the four custom colours below.
+color_preset = "Ormgrön"; // [Egen, Ormgrön, Majsgul, Korallröd, Isblå, Koppar, Gråsvar]
+// Main body colour when the palette is Egen.
+body_color_custom = "YellowGreen";
+// Lower band colour when the palette is Egen.
+belly_color_custom = "LightYellow";
+// Upper band colour when the palette is Egen.
+stripe_color_custom = "DarkOliveGreen";
+// Eye colour when the palette is Egen.
+eye_color_custom = "DarkSlateGray";
+// Preview colour when the tongue is enabled.
+tongue_color = "Crimson";
+
+/* [Tail] */
+// Length of the flexible tail beyond the body in mm.
+tail_length = 30; // 0.1
+// Taper exponent. A value of 1 gives a linear transition along the tail.
+tail_taper_curve = 1.4; // 0.01
+
+/* [Resolution] */
+// Samples along the body. Reduce while editing for a faster preview.
+envelope_steps = 110; // [12:1:300]
+// Segments around each rounded fold. Lower this value for a faster preview.
 body_cylinder_fn = 24;
 // Spheres used for eyes and eye sockets.
 eye_sphere_fn = 32;
@@ -66,152 +126,83 @@ profile_curve_fn = 64;
 // Scale bumps are intentionally low-poly so dense scale coats do not become too heavy.
 scale_sphere_fn = 12;
 
-/* [Jaw parameters] */
-
-// Gap clearance around the moving jaw (0.4mm guarantees free movement without welding)
-jaw_clearance = 0.2;
-// How far the mouth cuts into the head -> determines the length of the jaw bone
-jaw_slit_depth = 17;
-// Adjustable taper in the lower jaw near the hinge. Longer = softer bend,
-// thinner = more flexible but weaker.
+/* [Jaw and lower taper] */
+// Gap in mm between the jaws. Increase if they fuse during printing.
+jaw_clearance = 0.2; // [0.05:0.01:1.5]
+// Distance in mm from the snout tip to the jaw hinge.
+jaw_slit_depth = 17; // 0.01
+// Thin the lower jaw near the hinge to let it flex.
 lower_jaw_taper_enabled = true;
-// Length of the tapered section where the jaw thins into the hinge.
-lower_jaw_taper_length = 14; 
-// Minimum thickness at the hinge point. Keep above 0.8mm for durability, or set to 0 for maximum flexibility. Adjust taper length accordingly.
-lower_jaw_taper_min_thickness = 0.5; 
-// Extra side skin keeps the taper from cutting all the way through the jaw. Set to 0 for maximum flexibility, 
-// or higher to keep more material in the tapered area for strength.
-lower_jaw_taper_side_skin = 0;  
-// Extra length beyond the hinge point where the taper gradually fades out. 
-//This creates a smoother transition between the tapered hinge area and the thicker jaw tip, improving durability without sacrificing much flexibility.
-lower_jaw_taper_fade_length = 9.5; 
-// Downward thickening of the upper jaw underside to make the mouth gap follow
-// the lower jaw taper more evenly.
+// Length of the flexible taper in mm.
+lower_jaw_taper_length = 14; // 0.01
+// Minimum thickness in mm at the bend. Very thin sections may tear.
+lower_jaw_taper_min_thickness = 0.5; // 0.01
+// Material in mm left on each side of the taper. Use 0 for a full-width cut.
+lower_jaw_taper_side_skin = 0; // 0.01
+// Length in mm over which the jaw returns to its full thickness.
+lower_jaw_taper_fade_length = 9.5; // 0.01
+// Height of the jaw slit above the build plate in mm. Leave room for the hinge underneath.
+mouth_z_eval = 2.8; // 0.1
+
+/* [Upper jaw] */
+// Extend the top lip down to follow the lower taper.
 upper_jaw_lip_enabled = true;
-// Length of the upper lip extension that thickens the underside of the upper jaw. 
-//This helps maintain a consistent mouth gap even as the lower jaw tapers, improving the appearance and function of the print-in-place hinge.
-upper_jaw_lip_length = 13.6;
-// Thickness of the upper lip extension. A thicker lip can help keep the mouth gap more even as the lower jaw tapers, but may reduce flexibility if too thick.
-// Adjust this based on the taper settings to find the best balance of flexibility and a consistent mouth gap.
-upper_jaw_lip_gap = 0.33;
-// Extra side skin on the upper lip extension to prevent it from becoming too fragile as it extends forward. 
-//Set to 0 for maximum flexibility, or higher to keep more material in the tapered area for strength.
-upper_jaw_lip_overlap = 0.22;
-// Extra length beyond the upper lip where the thickening gradually fades out. This creates a smoother transition and 
-// prevents a sudden change in thickness that could be prone to breaking.
-upper_jaw_lip_side_skin = 0;
+// Length of the upper lip along the jaw in mm.
+upper_jaw_lip_length = 13.6; // 0.01
+// Gap in mm between the lip and the tapered lower jaw.
+upper_jaw_lip_gap = 0.33; // 0.01
+// Embed the lip this far into the upper jaw in mm.
+upper_jaw_lip_overlap = 0.22; // 0.01
+// Inset each side of the lip in mm. Increase for a narrower lip.
+upper_jaw_lip_side_skin = 0; // 0.01
 
-/* [Tongue parameters] */
-// Adds a simple flat tongue. It breaks easy, but it adds a fun visual element to the snake. 
-// NOTE for multi-colour: the tongue root is a dovetail that sits *inside* the lower
-// jaw, so when you export parts it overlaps the body part. Either print the tongue
-// in the body colour, or accept the slicer's overlap warning for that small volume.
+/* [Tongue] */
+// Add a thin projecting tongue. Leave off for a less fragile print.
 enable_tongue = false;
-tongue_width = 2.0;
-length_from_snout_tip = 0;
+// Width of the tongue in mm when enabled.
+tongue_width = 2.0; // 0.01
+// Shift the tongue forward from the snout tip in mm.
+length_from_snout_tip = 0; // 0.1
 
-/* [Hinge parameters] */
-// Keep this at 2-3 layer heights for PETG/TPU; PLA may need a slightly longer flex section.
-living_hinge_length = 1.2;
-// Thickness of the living hinge web. Thinner = more flexible but weaker. 0.6-0.8mm is usually a good balance.
-living_hinge_thickness = 0.6;
-// Width of the living hinge web. Wider = stronger but less flexible. 8-12mm is a good range to experiment with.
-living_hinge_width = 14;
-// Extra length beyond the hinge where the web gradually fades out. 
-//This creates a smoother transition and reduces stress concentration at the hinge ends, improving durability without sacrificing much flexibility.
-living_hinge_anchor_length = 2.9;
-// Thickness of the anchor sections on either side of the hinge. These keep the web securely attached to the jaw and head, 
-// preventing it from peeling off during flexing.
-living_hinge_anchor_thickness = 1.0;
-// Overlap of the living hinge web onto the jaw and head. This extra material helps ensure the hinge stays securely attached and reduces 
-// the risk of tearing, especially under heavy flexing.
-living_hinge_overlap = 0.2;
-// Extra side skin on the living hinge to prevent it from cutting all the way through the jaw and head.
-living_hinge_side_skin = 0.8;
+/* [Flexible hinge] */
+// Length of the flexible web in mm.
+living_hinge_length = 1.2; // 0.01
+// Web thickness in mm. A thinner web bends more easily.
+living_hinge_thickness = 0.6; // 0.01
+// Width of the web in mm. A wider web resists bending.
+living_hinge_width = 14; // 0.01
+// Length of each reinforced hinge end in mm.
+living_hinge_anchor_length = 2.9; // 0.01
+// Thickness of the hinge anchors in mm.
+living_hinge_anchor_thickness = 1.0; // 0.01
+// Overlap between the flexible web and its anchors in mm.
+living_hinge_overlap = 0.2; // 0.01
+// Material left on either side of the hinge in mm.
+living_hinge_side_skin = 0.8; // 0.01
 
-/* [BODY PARAMETERS] */
-// Total length of the zig-zag flexible body
-body_length = 100;
-// Maximum outer width of the body (middle)
-body_max_width = 26;
-// Width at the neck hook-up (connects to head)
-neck_width = 14.5;
-// Width at the tail start (connects to tail)
-tail_start_width = 8;
-// Number of zig-zags (70 gives perfect density for this body length)
-zig_zags = 45;
-// Thickness of the extruded zig-zag wall (1.2mm gives amazing multi-directional flex)
-wall_thickness = 0.8;
-// Total base height of the snake body - Lowered to 11.5mm to allow beautiful vertical wave flexibility!
-snake_height = 11.5;
-
-/* [HEAD PARAMETERS] */
-// Length from the neck joint to the snout tip. The head will be longer overall due to the jaw and hinge geometry, 
-// but this controls the main head block size.
-head_length = 20;
-//  Width of the neck where the head connects to the body. This should match neck_width for a smooth transition, 
-// but can be adjusted for a more tapered or flared neck.
-snout_length = 14;
-// Width of the main jaw area at its widest point. This controls how wide the head looks and how big the mouth can open.
-head_jaw_width = 22;
-// Height of the head at the snout base. This controls how tall the head looks and how much vertical space the jaw has to open.
-snout_width = 16;
-// Increased slightly so the top lip doesn't become too fragile above the slit
-snout_height = 8;
-// Position of the head flare that creates the jaw widening. This is a value from 0 to 1 where 0 is at the snout base and 1 is at the neck.
-head_flare_pos = 0.65;
-
-/* [Eye PARAMETERS] */
+/* [Eyes] */
 // Higher values move the eye socket deeper into the head.
-eye_depth_into_head = 0.7;
-// Higher values move the eye position up towards the top of the head.
-eye_vertical_pos = 0.47; // 0 = at center height, 1 = at top of head, 0.5 = perfectly centered in vertical space of the head
-// postion in steps of 0.01, higher values move the eye towards the tongue.
-eye_horizontal_pos = 10.0; 
+eye_depth_into_head = 0.7; // 0.01
+// Fraction of head height. Use 0.5 for the middle and 1 for the top.
+eye_vertical_pos = 0.47; // [0:0.01:1]
+// Position along the head. A value of 10 uses the reference eye position.
+eye_horizontal_pos = 10.0; // 0.01
 
-/* [TAIL PARAMETERS] */
-// Total length of the tail section after the body. This is the flexible part of the tail; 
-// the anchor section that connects to the body is controlled by head_tail_anchor_length.
-tail_length = 30;
-// Width of the tail at the point where it connects to the body. This should match tail_start_width for a smooth transition, 
-// but can be adjusted for a more tapered or flared tail base.
-tail_taper_curve = 1.4;
+/* [Back profile] */
+// Fraction of the back that stays flat. Use 0 for a dome or 1 for a flat top.
+back_flatness = 0; // [0:0.01:1]
+// Straight side height in mm before the back starts to curve.
+vertical_wall_height = 3.5; // 0.01
 
-
-/* [BACK/TOP SHAPE PARAMETERS] */
-// Back_flatness controls the shape of the back /topp of the snake. 0 = fully rounded dome, 1 = completely flat top. 
-back_flatness = 0;
-// Height of the straight vertical sides before the back curve starts (Lowered for vertical flex)
-vertical_wall_height = 3.5;
-
-/* [SCALE TEXTURE PARAMETERS] */
+/* [Scales] */
+// Add scales to the body. Turn off while adjusting dimensions to speed up previews.
 enable_scales = false;
-// Base size of the scales. Higher values create larger scales, lower values create smaller scales. 
-// Adjust this along with scale_overlap to find the best balance of coverage and printability.
-scale_size = 4.8;
-// How much each scale overlaps the previous one. Higher values create more overlap and fuller coverage, but can lead to heavier models and more print challenges.
-scale_overlap = 0.55;
+// Size of individual scales in mm.
+scale_size = 4.8; // 0.1
+// Spacing as a fraction of scale size. Lower values place the scales closer together.
+scale_overlap = 0.55; // [0.1:0.01:1]
 
-/* [STYLING & COLORS] */
-// Ready-made palettes. Every one of them keeps the countershading (pale belly,
-// mid-tone body, dark back), so the band heights below fit all of them and the
-// print time is identical no matter which you pick. "Egen" uses the four
-// manual colours underneath.
-color_preset = "Ormgrön"; // [Egen, Ormgrön, Majsgul, Korallröd, Isblå, Koppar, Gråsvar]
-
-// Manual palette, only used when color_preset = "Egen".
-// body  = flanks, back, head and tail. Does most of the work.
-// belly = the pale underside band. Snakes are countershaded (dark back, light
-//         belly), so a light belly reads as correct anatomy - and it is the
-//         cheapest possible second colour (one tool change).
-// stripe = the dark band over the spine.
-// eye   = the two lens beads.
-body_color_custom   = "YellowGreen";
-belly_color_custom  = "LightYellow";
-stripe_color_custom = "DarkOliveGreen";
-eye_color_custom    = "DarkSlateGray";
-tongue_color = "Crimson";
-
+/* [Hidden] */
 // The presets are just colour names for the on-screen preview. What actually
 // reaches the printer is the part split in the EXPORT section, so swap in
 // whatever filament you have on the toolheads.
@@ -241,32 +232,6 @@ belly_color  = _pal[2];
 stripe_color = _pal[3];
 eye_color    = _pal[4];
 
-/* [MULTI-COLOUR LAYOUT (toolchanger friendly)] */
-// 0 = one colour, fastest possible print (body_color only, 0 swaps)
-// 1 = belly + back, two-tone (1 swap)
-// 2 = belly + back + dorsal band, three-tone (2 swaps)  <-- recommended
-color_scheme = 2;
-// Height of the pale belly band, measured up from the build plate (mm).
-// Keep it at or below vertical_wall_height (3.5) so the colour seam lands on the
-// straight side wall instead of in the middle of the dome - that gives a crisp,
-// perfectly horizontal seam all the way from snout to tail.
-belly_height = 2.6;
-// Height of the dark band over the back (mm).
-// Because the body is a serpentine rib wall, this band colours the *tops of the
-// ribs* (plus, at 3.0 mm and up, a smooth cap over the head), which reads as a
-// dark banded back. 1.2-1.5 = thin chevrons, 3.0 = broad dark back.
-stripe_height = 3.0;
-
-/* [EXPORT] */
-// OpenSCAD cannot store colours in an STL, so export one file per colour.
-// "all"        = single coloured preview, or one-piece single-colour export
-// "body"       = flanks/back/head/tail (body_color)
-// "belly"      = pale underside band (belly_color)
-// "stripe"     = dark dorsal band (stripe_color)
-// "eyes"       = the two lens beads (eye_color)
-// "tongue"     = only useful if enable_tongue = true
-part = "all"; // [all, body, belly, stripe, eyes, tongue]
-
 // --- CALCULATED REFERENCE POINTS ---
 // Effective values after applying constraints to prevent invalid geometry. 
 // These are used throughout the model to ensure all math remains valid even with extreme Customizer inputs.
@@ -288,9 +253,6 @@ snout_tip_x = -head_length - snout_length;
 // The head flare position is calculated based on the head_length and the head_flare_pos parameter, which determines where along the head length the flare occurs.
 flare_x = -head_length * (1 - head_flare_pos);
 
-// Hinge system tracking.
-// The hinge is designed to be a flexible web that connects the lower jaw to the head, allowing it to bend without a traditional pin joint.
-mouth_z_eval = 2.8; 
 // The hinge is positioned so the center of the living hinge web is located at the mouth gap when the jaw is closed. 
 // This allows for a natural bending motion when the jaw opens.
 hx = snout_tip_x + jaw_slit_depth;

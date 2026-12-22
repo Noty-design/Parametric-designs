@@ -1,95 +1,82 @@
-/* [Visningsläge och Layout] */
-// Välj visning av foderdelarna
+/* [Visning och utskrift] */
+// Visa hela montaget, välj en provbit eller lägg ut alla delar för utskrift.
 view_mode = "print_layout"; // [assembly: Komplett fodermontage, print_layout: Utskriftslayout alla delar, corner: Enskild hörnbit, straight: Enskild rak sektion, splice_key: Enskilt skarvkex]
 
 /* [Uppdelningsmetod] */
-// Hur de raka bitarna delas upp
+// Välj lika långa delar eller maximala längder med en kortare passbit.
 split_mode = "max_plus_passbit"; // [max_plus_passbit: Maxlängd med passbit, jamn_fordelning: Jämnt fördelade bitar]
 
 /* [Val av sidor] */
-// Ta med överstycke topp
+// Ta med det övre fodret.
 include_top = true;
-
-// Ta med understycke botten
+// Ta med det nedre fodret.
 include_bottom = false;
-
-// Ta med vänster sida
+// Ta med vänster sida.
 include_left = true;
-
-// Ta med höger sida
+// Ta med höger sida.
 include_right = true;
 
-/* [Fönsterstorlek och Automatisk beräkning] */
-// Fönstrets dagmått öppningsbredd mm
-window_width = 900; // [300:50:2000]
-
-// Fönstrets dagmått öppningshöjd mm
-window_height = 830; // [300:50:2200]
-
-// Maxlängd per utskriven bit mm
-max_piece_length = 260; // [100:10:300]
-
-// Hörnbitens benlängd mm
+/* [Fönstermått och delning] */
+// Öppningens fria bredd i mm. Mät mellan karmens insidor.
+window_width = 900; // [300:1:2000]
+// Öppningens fria höjd i mm.
+window_height = 830; // [300:1:2200]
+// Längsta raka del i mm. Anpassa till skrivarens byggplatta.
+max_piece_length = 260; // [100:1:300]
+// Längd i mm på varje hörnben. Kontrollera att hörnet ryms på byggplattan.
 corner_arm_length = 130; // [70:5:200]
 
-/* [Mått Profil] */
-// Fodrets totala bredd på väggen mm
+/* [Profilmått] */
+// Välj tvärsnitt. Klackens mått gäller endast klackfoder.
+profile_style = "klackfoder"; // [klackfoder: Klackfoder med ren 90 graders fals, slat_single: Slät med en rundad ytterkant, slat_double: Slät med två rundade kanter, allmoge: Klassisk allmogeprofil]
+// Fodrets totala bredd på väggen mm.
 casing_width = 60; // [40:1:120]
-
-// Fodrets tjocklek mm
+// Fodrets tjocklek mm.
 casing_thickness = 8; // [8:1:25]
-
-// Avrundningsradie på ytterkant framsida mm
+// Avrundningsradie på ytterkant framsida mm.
 edge_radius = 4; // [0.5:0.5:10]
-
-// Klackens djup in i fönsterkarm smyg mm
+// Hur långt klacken går in i smygen i mm.
 klack_depth = 30; // [4:1:35]
-
-// Klackens tjocklek bredd mm
+// Klackens bredd i mm.
 klack_thickness = 5; // [4:1:25]
-
-// Innerhörnets radie i falsen mm
+// Innerhörnets radie i falsen mm.
 inner_corner_radius = 0; // [0.0:0.5:3.0]
 
-// Profilstil
-profile_style = "klackfoder"; // [klackfoder: Klackfoder med ren 90 graders fals, slat_single: Slät med en rundad ytterkant, slat_double: Slät med två rundade kanter, allmoge: Klassisk allmogeprofil]
-
-/* [Klack Avfasning] */
-// Avfasad klack med mjuk övergång
+/* [Avfasning av klacken] */
+// Fasa av klackens kant på klackfoder.
 enable_klack_chamfer = true;
-
-// Avfasningens bredd i botten mm
+// Avfasningens bredd i botten mm.
 klack_chamfer_width = 15; // [1:0.5:15]
-
-// Avfasningens höjd på sidan mm
+// Avfasningens höjd på sidan mm.
 klack_chamfer_depth = 25; // [1:0.5:25]
-
-// Mjuk övergångsradie mm
+// Mjuk övergångsradie mm.
 chamfer_blend_radius = 1.5; // [0.5:0.5:4]
 
-/* [Skarvning och Montering] */
-// Invändiga fickor för skarvkex
+/* [Skarvning och montering] */
+// Gör fickor för att sammanfoga delarna med skarvkex.
 enable_splice_slots = true;
-
-// Toleransglapp för skarvkex mm
+// Öka om kexet kärvar. Måttet i mm vidgar fickan och minskar skarvkexet på varje sida.
 joint_clearance = 0.25; // [0.1:0.05:0.5]
-
-// Dekorativ 45 graders geringslinje på hörnet
+// Dekorativ 45 graders geringslinje på hörnet.
 decorative_miter_line = false;
-
-// Försänkta monteringshål
+// Försänkta monteringshål.
 enable_screw_holes = false;
-
-// Skruvhålsdiameter mm
+// Genomgående håldiameter i mm när monteringshål är aktiverade.
 screw_diameter = 4; // [3.0:0.5:6.0]
+// Fickans djup i mm från varje skarv. Ett 38 mm långt skarvkex behöver minst 19 mm per ände.
+pocket_depth = 270; // 0.01
 
 /* [Färger] */
-casing_color = "#F4F5F7"; // Vit foderfärg
-key_color = "#C88A4A";    // Träfärg kex
+// Fodrets färg i förhandsvisningen.
+casing_color = "#F4F5F7";
+// Skarvkexets färg i förhandsvisningen.
+key_color = "#C88A4A";
 
 /* [Kvalitet] */
-$fn = 64;
+// Antal segment per cirkel. Sänk värdet för snabbare förhandsvisning.
+$fn = 64; // [12:1:256]
 
+/* [Hidden] */
 // Bredd på den plana raka delen av fodret
 flat_portion_width = (profile_style == "klackfoder") ? (casing_width - klack_thickness) : casing_width;
 
@@ -99,7 +86,6 @@ slot_center_pos = flat_portion_width / 2;
 // Kexets dimensioner
 pocket_w = 14 + joint_clearance * 2;
 pocket_h = 5 + joint_clearance * 2;
-pocket_depth = 270;
 
 //-------------------------------------------------------------
 // LOGIK FÖR HÖRN OCH SIDOR

@@ -14,61 +14,85 @@
 
 
 
-/* [Orientation] */
-model_rotation_x = 180; // [-360:1:360]
-model_rotation_y = 0; // [-360:1:360]
-model_rotation_z = 90; // [-360:1:360]
-
 /* [Horizontal Layout] */
-number_of_columns = 1;            // Number of vertical standards (skenor) to mount to
-column_spacing_x = 85;            // Center-to-center distance between the columns (mm)
-
-/* [Elfa Slot Spacing (Horizontal)] */
-// Avstånd mellan insidorna på de två krokarna (mm)
-tooth_inner_distance = 8.3;  
-// Avstånd mellan utsidorna på de två krokarna (mm)
-tooth_outer_distance = 13.5;  
-
-/* [Information Display] */
-// Visa uträknade mått som 3D-text ovanför modellen (stäng av innan utskrift)
-show_measurement_text = false;
+// Number of vertical uprights spanned by the bracket.
+number_of_columns = 1; // [1:1:12]
+// Centre distance in mm between adjacent uprights.
+column_spacing_x = 85; // 0.1
 
 /* [Elfa Mount Settings] */
-number_of_teeth = 2;              // Number of teeth (vertical hooks) per column
-bracket_width_per_column = 24;    // The base width of the backplate covering one column group
-backplate_thickness = 3;
+// Number of teeth (vertical hooks) per column.
+number_of_teeth = 2; // [1:1:20]
+// The base width of the backplate covering one column group (mm).
+bracket_width_per_column = 24;
+// Thickness of the mounting plate in mm.
+backplate_thickness = 3; // 0.01
+
+/* [Elfa Slot Spacing (Horizontal)] */
+// Gap in mm between the inner edges of the two hook columns.
+tooth_inner_distance = 8.3; // 0.1
+// Outside span in mm. Keep it greater than the inner gap.
+tooth_outer_distance = 13.5; // 0.1
+
+/* [Orientation] */
+// Rotate around X in degrees to orient the mounting face.
+model_rotation_x = 180; // [-360:1:360]
+// Rotate around Y in degrees.
+model_rotation_y = 0; // [-360:1:360]
+// Rotate on the build plate in degrees.
+model_rotation_z = 90; // [-360:1:360]
+
+/* [Information Display] */
+// Show dimensions for inspection. Switch off before exporting the part.
+show_measurement_text = false;
 
 /* [Strength Optimization] */
-// How deep the hooks penetrate interiorly (mm)
-tooth_embed_depth = 3;     
-// Chamfer/fillet radius at the base of the hook inside the backplate (mm)
-tooth_root_chamfer = 2.5;    
+// How deep the hooks penetrate interiorly (mm).
+tooth_embed_depth = 3; // 0.01
+// Chamfer/fillet radius at the base of the hook inside the backplate (mm).
+tooth_root_chamfer = 2.5; // 0.01
 
 /* [Slicer Layer Overlap Optimization] */
-// To prevent the slicer from creating a weak flat layer joint, a 3D foundation taper forces intersecting perimeters.
-hook_base_width_fillet = 1;     // Taper lateral width left/right (adds total width at surface)
-hook_base_height_fillet = 0;  // Taper vertically up/down along the backplate
-hook_base_fillet_depth = 2;   // Length of taper transitioning outwards into the main hook
+// To prevent the slicer from creating a weak flat layer joint, a 3D foundation taper forces intersecting perimeters (mm).
+hook_base_width_fillet = 1; // 0.01
+// Taper vertically up/down along the backplate (mm).
+hook_base_height_fillet = 0; // 0.01
+// Length of taper transitioning outwards into the main hook (mm).
+hook_base_fillet_depth = 2; // 0.01
 
 /* [Spacing & Height] */
-tooth_pitch_y = 32;           // Standard Elfa pitch vertically (Center-to-Center distance)
-tooth_vertical_offset = 1;   // Distance from bottom of bracket to first tooth
-bracket_top_margin = 21;      // Margin above the top tooth
+// Standard Elfa pitch vertically (Center-to-Center distance) (mm).
+tooth_pitch_y = 32; // 0.01
+// Distance from bottom of bracket to first tooth (mm).
+tooth_vertical_offset = 1; // 0.01
+// Margin above the top tooth (mm).
+bracket_top_margin = 21; // 0.01
 
 /* [Hook Profile (Elfa Style)] */
-tooth_depth = 12;             // Depth penetrating the wall standard
-tooth_top_y_front = 15;       // Front top height of the hook
-tooth_top_y_back = 12;        // Sloped rear top height for insertion
-tooth_gap_size = 20;          // Avståndet MELLAN en tands botten och nästa tands topp
-notch_depth = 4.5;              // Clearance for standard wall thickness
-notch_distance_from_bottom = 7; // Avstånd från krokens lägsta spets upp till hacket (vilar på skenan)
-base_bottom_y = 8.8;            // Bottom angle thickness matching notch
-hook_tip_chamfer = 2.5;       // Angled tip for smoother insertion
+// Depth penetrating the wall standard (mm).
+tooth_depth = 12; // 0.01
+// Front top height of the hook (mm).
+tooth_top_y_front = 15; // 0.1
+// Sloped rear top height for insertion (mm).
+tooth_top_y_back = 12; // 0.1
+// Vertical gap in mm between teeth. Keep below the vertical pitch.
+tooth_gap_size = 20; // 0.01
+// Clearance for standard wall thickness (mm).
+notch_depth = 4.5; // 0.01
+// Distance in mm from the hook tip to the bearing notch.
+notch_distance_from_bottom = 7; // 0.1
+// Bottom angle thickness matching notch (mm).
+base_bottom_y = 8.8; // 0.1
+// Angled tip for smoother insertion (mm).
+hook_tip_chamfer = 2.5; // 0.01
 
-/* [Appearance] */
-bracket_color = "#4682B4"; // SteelBlue
-text_color = "#FFFFFF";    // White
+/* [Preview colours] */
+// Bracket preview colour.
+bracket_color = "#4682B4";
+// Colour of the measurement labels.
+text_color = "#FFFFFF";
 
+/* [Hidden] */
 // --- Calculations ---
 tooth_width = (tooth_outer_distance - tooth_inner_distance) / 2;
 calculated_tooth_pitch_x = tooth_inner_distance + tooth_width;

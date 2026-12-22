@@ -16,32 +16,38 @@ include <BOSL2/skin.scad>
 /* ========================================================================== */ 
 
 /* [Ringens mått] */
-// Ytterdiameter på nyckelringen.
-ring_outer_diameter = 5;       // [2:1:100]
-// Diameter på den runda tråden som bildar ringen.
-wire_diameter = 1.5;              // [0.4:0.25:10]
-// Antal spiralvarv/loopar i nyckelringen.
-loop_count = 1.4;                 // [1:1:5]
-// Öppningsvinkel mellan spiralens ändar för att likna en split-ring.
-end_gap_angle = 5;             // [5:1:90]
-// Extra radialt avstånd mellan varven, som andel av tråddiametern.
-loop_clearance_factor = 2.6;   // [0:0.02:5]
+// Önskad ytterdiameter i mm. Ringen växer om tråden och varven kräver mer plats.
+ring_outer_diameter = 5; // [2:1:100]
+// Trådens diameter i mm. Tjockare tråd ökar ringens minsta mått.
+wire_diameter = 1.5; // [0.4:0.05:10]
+// Antal varv. En tiondel motsvarar 36 grader.
+loop_count = 1.4; // [1:0.1:5]
+// Vinkel i grader som tas bort från spiralens sista varv.
+end_gap_angle = 5; // [5:1:90]
+// Extra avstånd mellan varven som andel av tråddiametern.
+loop_clearance_factor = 2.6; // [0:0.02:5]
 
-/* [Utskrifts- och detaljinställningar] */
+/* [Utskrift och detaljnivå] */
 // Antal punkter per varv längs spiralen.
-segments_per_loop = 96;         // [32:8:192]
+segments_per_loop = 96; // [32:8:192]
 // Upplösning på trådens runda tvärsnitt.
-cross_section_segments = 16;    // [12:4:48]
-// Liten platt undersida för stabilare 3D-utskrift.
-flat_print_base = true;         // [true,false]
-// Hur stor del av tråddiametern som planas av undertill.
-base_flatten_amount = 0.1;     // [0:0.02:0.45]
+cross_section_segments = 16; // [12:4:48]
+// Plana av undersidan för större kontaktyta mot byggplattan.
+flat_print_base = true;
+// Justerar snittplanet som en andel av tråddiametern när plan botten är aktiv.
+base_flatten_amount = 0.1; // [0:0.02:0.45]
 
 /* [Utseende] */
-ring_color = "DarkSlateGray";   // 24
-end_cap_color = "SlateGray";    // 24
-$fn = 64;
+// Ringens färg i förhandsvisningen.
+ring_color = "DarkSlateGray"; // 24
+// Färg på spiralens ändar i förhandsvisningen.
+end_cap_color = "SlateGray"; // 24
 
+/* [Kvalitet] */
+// Antal segment per cirkel. Sänk värdet för snabbare förhandsvisning.
+$fn = 64; // [12:1:256]
+
+/* [Hidden] */
 minimum_center_radius = max(0.01, wire_diameter / 2);
 loop_pitch = wire_diameter * (1 + loop_clearance_factor);
 required_radial_width = wire_diameter + max(0, loop_count - 1) * loop_pitch;
