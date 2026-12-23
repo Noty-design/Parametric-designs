@@ -15,7 +15,7 @@
 
 /* [View and export] */
 // Choose a part to export, a cutaway to inspect or a small test before a full print.
-display_mode = "assembled"; // [assembled:Assembled, section:Section, button_section:Button section, spring_section:Spring section, fit_test:Fit test, retrofit:Replacement rings and spring, spring_test:Spring test, spring_pair_test:Spring pair test, snap_section:Snap section, print_layout:Print layout, ring_pair:Ring pair, latch_test:Latch test, button:Button, button_core:Button core, face_collar:Face collar, upper_ring:Upper ring, lower_ring:Lower ring, shell_pair:Shell pair, upper_shell:Upper shell, lower_shell:Lower shell, pin:Pin, keeper:Button keeper, spring_axles:Spring axles, lid_spring:Lid spring, mount:Mount]
+display_mode = "assembled"; // [assembled:Assembled, section:Section, button_section:Button section, spring_section:Spring section, fit_test:Fit test, retrofit:Replacement rings and spring, spring_test:Spring test, spring_pair_test:Spring pair test, snap_section:Snap section, print_layout:Print layout, ring_pair:Ring pair, latch_test:Latch test, button:Button, button_core:Button core, face_collar:Face collar, upper_ring:Upper ring, lower_ring:Lower ring, shell_pair:Shell pair, upper_shell:Upper shell, lower_shell:Lower shell, pin:Pin, keeper:Button keeper, spring_axles:Spring axles, lid_spring:Lid spring, stand:Stand only]
 // Opening in degrees in assembly and section views. Spring stops limit travel to 80 degrees.
 lid_open_angle = 0; // [0:1:180]
 // Preview the latch from 0% at rest to 100% pressed. Part exports stay relaxed.
@@ -24,10 +24,24 @@ button_press = 0; // [0:1:100]
 exploded_offset = 0; // [0:1:35]
 
 /* [Ball design] */
-// Select a design. Classic uses the editable colours below.
-ball_type = "classic"; // [classic:Classic - Poke Ball,great:Great Ball,ultra:Ultra Ball,master:Master Ball,premier:Premier Ball,luxury:Luxury Ball,love:Love Ball,quick:Quick Ball,moon:Moon Ball,friend:Friend Ball,level:Level Ball,lure:Lure Ball,heavy:Heavy Ball,fast:Fast Ball,sport:Sport Ball,repeat:Repeat Ball,timer:Timer Ball,nest:Nest Ball,net:Net Ball,dive:Dive Ball,heal:Heal Ball,dusk:Dusk Ball,cherish:Cherish Ball,park:Park Ball,dream:Dream Ball,safari:Safari Ball]
+// Gallery shows all 26 designs in Assembled view. Choose Front to read labels.
+ball_type = "classic"; // [gallery:Gallery - all balls,classic:Classic - Poke Ball,great:Great Ball,ultra:Ultra Ball,master:Master Ball,premier:Premier Ball,luxury:Luxury Ball,love:Love Ball,quick:Quick Ball,moon:Moon Ball,friend:Friend Ball,level:Level Ball,lure:Lure Ball,heavy:Heavy Ball,fast:Fast Ball,sport:Sport Ball,repeat:Repeat Ball,timer:Timer Ball,nest:Nest Ball,net:Net Ball,dive:Dive Ball,heal:Heal Ball,dusk:Dusk Ball,cherish:Cherish Ball,park:Park Ball,dream:Dream Ball,safari:Safari Ball]
 // Show the markings on the shells. Use Shell pair and Brepia Color for multicolour 3MF. STL keeps geometry only. Disable for a smooth single-colour print.
 show_markings = true;
+
+/* [Stand design] */
+// Gallery compares all stands. Select Stand only under View and export to print one.
+stand_style = "orbit"; // [gallery:Gallery - all stands,none:No stand,orbit:A - Orbit,crown:B - Krona,vortex:C - Virvel,wing:D - Vinge wall shelf]
+// In the stand gallery, turn off to see the cradles on their own.
+gallery_balls = true;
+// Colour in OpenSCAD. The STL is a single solid.
+stand_color = "#323640";
+// Add a contrasting stripe to Orbit. Turn off for a single colour.
+orbit_band = true;
+// Full depth clears the opening lid. Lift the ball off the compact shelf before opening.
+wall_depth = "full"; // [full:Full opening,compact:Closed display]
+// Shank clearance in mm. Choose the anchor to suit your wall.
+screw_hole = 4.5; // [3.5:0.5:5.0]
 
 /* [Ball size] */
 // Nominal shell diameter in mm, excluding the raised button and hinge.
@@ -101,14 +115,6 @@ spring_mouth = 3.40; // [3.3:0.05:3.55]
 // Inward only. Increase to reduce preload. The free tip spacing must exceed the widest opening.
 free_half_angle = 50; // [46:1:52]
 
-/* [Mounting bracket] */
-// Include the surface and wall mounting cradle.
-include_mount = true;
-// Choose the desk stand, wall bracket or combined mount.
-mount_style = "desk_and_wall"; // [desk_and_wall:Desk and wall, desk_flange:Desk flange, wall_bracket:Wall bracket]
-// Mounting screw hole diameter in mm.
-mount_screw_diameter = 4.5; // [3.0:0.5:8.0]
-
 /* [Colors] */
 // Preview colour of the lid.
 top_shell_color = "#E3350D";
@@ -120,8 +126,6 @@ band_color = "#22252A";
 button_color = "#FFFFFF";
 // Preview colour of the removable spring.
 lid_spring_color = "#E8B130";
-// Preview colour of the stand or wall bracket.
-mount_color = "#5A6578";
 
 /* [Hidden] */
 $fn=80;
@@ -220,15 +224,6 @@ module profile(w) {
 module lid(a) {
     translate([0,axis_y,0]) rotate([-a,0,0]) translate([0,-axis_y,0]) children();
 }
-module countersunk_hole(hole_d, depth, head_d, head_depth) {
-    translate([0, 0, -0.1]) {
-        cylinder(d = hole_d, h = depth + 0.2, $fn = 32);
-        translate([0, 0, depth - head_depth])
-            cylinder(d1 = hole_d, d2 = head_d, h = head_depth + 0.2, $fn = 32);
-    }
-}
-
-
 // Matching shells with four shallow ramped catches. Front latch lives on the ring.
 // Revolve just the wall, so the two previews never share a full sphere.
 function arc_pt(r,i)=let(a=asin(split_z/r)+(90-asin(split_z/r))*i/32)
@@ -379,10 +374,7 @@ module artwork(t,top,j) {
 // In F5 the shell is partitioned for OpenCSG. In F6, trim the outer
 // surface once for each ink so the exported shell remains a single solid.
 // The 0.025 / 0.050 mm recess is radial. All attachment features stay put.
-function inks(t,top)= !show_markings ? [] :
-    top ? (t=="dream" ? [1] : len(ink)==6 ? [1,2] : len(ink)==5 ? [1] : []) :
-    t=="dive" || t=="dream" ? [2] :
-    t=="quick" || t=="fast" || t=="dusk" || t=="heal" || t=="cherish" ? [1] : [];
+function inks(t,top)=ink_ids(t,top,ink);
 module paint_mask(top,j) {
     scale(ball_diameter/100) union() artwork(ball_type,top,j);
 }
@@ -980,7 +972,9 @@ module button_core(d=0) {
 // Preloaded bow spring. Each C eye rotates on a round crossbar.
 // Geometry is a constant-length circular-arc approximation, not an FEA model.
 // Angle q is the half angle subtended by the centre line between journal axes.
-function opening(a)=include_lid_spring ? min(a,stop_angle) : a;
+function opening(a)=stand_style=="wing" && wall_depth=="compact" &&
+    (display_mode=="assembled" || display_mode=="section") ? 0 :
+    include_lid_spring ? min(a,stop_angle) : a;
 function half_chord(a)=(hinge_y-post_y)*sin(a/2)+post_z*cos(a/2);
 function spring_q(c,lo=0,hi=110,k=24)=
     let(m=(lo+hi)/2, r=bow_len*90/(PI*m))
@@ -1069,99 +1063,219 @@ module spring_on_bed(direction=spring_direction) {
     }
 }
 
-// Mounting bracket
+// Display stands. Keep the 100 mm master geometry local to each instance.
+function stand_lift(style)=style=="crown"?11:style=="vortex"?25:6;
+function stand_drop(style)=ball_r+stand_lift(style)*ball_diameter/100;
+function accent_colour(t)=let(p=ball_palette(t))
+    t=="classic" ? "#df3022" : t=="premier" ? p[2] :
+    (t=="ultra" || t=="luxury" || t=="moon" || t=="dusk") ? p[4] : p[0];
 
-module mounting_bracket() {
-    base_z = -ball_r - 5.8;
-    cradle_top_z = -ball_r + 6.2;
-    cradle_h = cradle_top_z - base_z;
-    ear_span_x = max(ball_r*0.94,26+0.95*mount_screw_diameter);
-    wall_y = ball_r + 12.0;
-    // Keep an open lid clear of the wall ears on small sizes.
-    wall_drop=max(0,36-ball_r);
-    rib_h=18.5-wall_drop-max(0,0.95*(mount_screw_diameter-4.5));
-    // Maintain material outside the spherical seat as its chord grows.
-    seat_extra=max(0,chord_y(ball_r+0.15,ball_r-6.2)-chord_y(ref_r+0.15,ref_r-6.2));
-
-    difference() {
+module display_stand(style,depth,t,diameter,small=false) {
+    k=diameter/100;
+    lift=stand_lift(style);
+    wall_offset=depth=="full"?99:61;
+    $fn=small?48:128;
+    // The cone is tangent to the lower hemisphere at r=30, z=lift+10.
+    // Lower the bearing by 0.2 mm for the preview. The ball settles by that
+    // amount, with minor variation from the facets of the two prints.
+    function seat(r)=lift-12.5+0.75*r-0.20/k;
+    module turn(points) {rotate_extrude(convexity=10)polygon(points);}
+    module orbit_plain() {
+        turn([[21.3,0],[36.9,0],[38.8,1.9],[38.8,3.8],[38.0,4.6],
+              [38.0,6.6],[38.8,7.4],[38.8,10.4],[35.8,13.4],[34.6,13.4],
+              [34.6,seat(32.3)-1.0],[33.6,seat(32.3)],[32.3,seat(32.3)],
+              [20.4,seat(20.4)],[20.4,0.9]]);
+    }
+    // A coloured outer wall with the same profile as the plain stand.
+    // With lazy union enabled, keep the three axial sections in one solid.
+    module orbit_coloured() {
         union() {
-            translate([0, 0, base_z])
-                cylinder(r1 = 25.0+seat_extra, r2 = 24.0+seat_extra, h = cradle_h, $fn = 80);
-
-            if (mount_style == "desk_and_wall" || mount_style == "desk_flange") {
-                hull() {
-                    translate([-ear_span_x, 0, base_z])
-                        cylinder(r = 9.0, h = 5.0, $fn = 40);
-                    translate([ear_span_x, 0, base_z])
-                        cylinder(r = 9.0, h = 5.0, $fn = 40);
-                    translate([0, 0, base_z])
-                        cylinder(r = 24.5+seat_extra, h = 5.0, $fn = 64);
-                }
+            color(stand_color) turn([[21.3,0],[36.9,0],[38.8,1.9],
+                [38.8,3.8],[38,4.6],[20.4,4.6],[20.4,0.9]]);
+            color(accent_colour(t)) turn([[20.4,4.6],[38,4.6],
+                [38,6.6],[20.4,6.6]]);
+            color(stand_color) turn([[20.4,6.6],[38,6.6],[38.8,7.4],
+                [38.8,10.4],[35.8,13.4],[34.6,13.4],[34.6,seat(32.3)-1.0],
+                [33.6,seat(32.3)],[32.3,seat(32.3)],[20.4,seat(20.4)]]);
+        }
+    }
+    // Horizontal sections wound anticlockwise when viewed from above.
+    // Triangulate each quad deliberately so twisting profiles stay planar.
+    module loft(rows) {
+        n=len(rows[0]); m=len(rows);
+        polyhedron(points=[for(row=rows) each row],faces=concat(
+            [[for(j=[0:n-1])j]],
+            [for(i=[0:m-2],j=[0:n-1])let(a=i*n+j,b=i*n+(j+1)%n)
+                each [[a,a+n,b+n],[a,b+n,b]]],
+            [[for(j=[n-1:-1:0])(m-1)*n+j]]),convexity=12);
+    }
+    function spin(x,y,z,a)=[x*cos(a)-y*sin(a),x*sin(a)+y*cos(a),z];
+    module crown() {
+        turn([[24,0],[33.5,0],[34.6,1.1],[34.6,3.1],[33.2,4.5],[24.4,4.5],[23,3.1],[23,1]]);
+        for(a=[90,210,330])rotate([0,0,a])difference(){
+            loft([for(i=[0:40])let(t=i/40,h=36*t,
+                 round_tip=pow(max(0,(h-33)/3),3),
+                 d=29+15.2*t+1.15*sin(180*t)-0.6*round_tip, w=7.8-2.5*t-1.6*round_tip,
+                 b=17-10*t+1.2*sin(180*t)-2.4*round_tip,q=12*t-6)
+                 [for(j=[0:47])let(u=j*7.5)
+                     spin(d+w*cos(u),b*sin(u),h,q)]]);
+            translate([0,0,61])sphere(r=50+0.2/k,$fn=small?48:128);
+        }
+    }
+    // The flutes are part of the continuous outer wall. The centre is hollow.
+    module vortex() {
+        ribs=18;
+        module fluted() {
+            loft([for(i=[0:40])let(t=i/40,h=3.0+33*t,
+                  d=27+8.9*pow(abs(2*t-1),1.55),q=26*t*t*(3-2*t))
+                  [for(j=[0:ribs*10-1])let(u=360*j/(ribs*10),
+                   r=d+(1.45-0.45*t)*cos(ribs*u))
+                   spin(r,0,h,u+q)]]);
+        }
+        difference(){
+            union(){
+                fluted();
+                turn([[0,0],[38,0],[39.6,1.6],[39.6,3.5],[38.2,4.9],[0,4.9]]);
             }
-
-            if (mount_style == "desk_and_wall" || mount_style == "wall_bracket") {
-                hull() {
-                    translate([0, 0, base_z])
-                        cylinder(r = 18.5, h = 5.5, $fn = 48);
-                    translate([-20.5, wall_y - 5.0, base_z])
-                        cube([41.0, 5.0, 5.5]);
-                }
-                hull() {
-                    translate([-20.5, wall_y - 5.0, base_z])
-                        cube([41.0, 5.0, 10.0]);
-                    for (side_x = [-13.0, 13.0]) {
-                        translate([side_x, wall_y, base_z + 29.5-wall_drop])
-                            rotate([90, 0, 0])
-                            cylinder(r = 7.5, h = 5.0, $fn = 36);
+            turn([[0,-1],[31,-1],[31,2.4],[21.5,15.4],[21.5,24],
+                  [24,seat(24)],[36,seat(36)],[36,41],[0,41]]);
+        }
+    }
+    module wing() {
+        h=wall_offset;
+        pw=max(25,18/k);
+        thick=max(6,4.5/k);
+        screw_x=pw-8/k;
+        screw_z=27;
+        difference(){
+            union(){
+                turn([[21.2,0],[34.3,0],[36.5,2.2],[36.5,8],[34.3,10.2],
+                      [34.3,seat(32.0)-1.0],[33.3,seat(32.0)],[32.0,seat(32.0)],
+                      [20.2,seat(20.2)],[20.2,1]]);
+                // Rounded backplate. Both heads are accessible with the ball off.
+                translate([0,h,0])rotate([90,0,0])linear_extrude(thick)
+                    offset(r=6,$fn=48)translate([-pw+6,6])square([2*pw-12,26]);
+                translate([-pw,h-thick,0])cube([2*pw,thick,12]);
+                for(side=[-1,1]) {
+                    // Two tapered struts leave an open centre under the ball.
+                    hull(){
+                        translate([side*20,24,0])cylinder(h=6,r=4.8,$fn=40);
+                        translate([side*8,h-thick+1,0])cylinder(h=21,r=4.1,$fn=40);
                     }
                 }
-                for (rib_x = [-14.5, 11.0]) {
-                    hull() {
-                        translate([rib_x, 9.0, base_z + 4.5])
-                            cube([3.5, 6.0, 2.0]);
-                        translate([rib_x, wall_y - 5.2, base_z + 4.5])
-                            cube([3.5, 1.5, rib_h]);
-                    }
+            }
+            translate([0,0,56])sphere(r=50+0.33/k,$fn=small?48:128);
+            for(side=[-1,1]) translate([side*screw_x,h-thick-0.1,screw_z])
+                rotate([-90,0,0]){
+                    cylinder(h=thick+1,d=screw_hole/k,$fn=48);
+                    cylinder(h=2.4/k,d1=(screw_hole+5)/k,d2=screw_hole/k,$fn=48);
                 }
-            }
         }
+    }
+    module solid_stand(){
+        if(style=="orbit") orbit_plain();
+        else if(style=="crown") crown();
+        else if(style=="vortex") vortex();
+        else if(style=="wing") wing();
+        else assert(false,"Choose a stand style.");
+    }
 
-        sphere(r = ball_r + 0.15, $fn = 84);
-
-        difference() {
-            translate([0, 0, base_z - 0.1])
-                cylinder(r1 = 15.5, r2 = 13.5, h = 1.6, $fn = 64);
-            translate([0, 0, base_z - 0.2])
-                cylinder(r1 = 7.5, r2 = 9.0, h = 1.8, $fn = 48);
-        }
-
-        if (mount_style == "desk_and_wall" || mount_style == "desk_flange") {
-            for (side = [-1, 1]) {
-                translate([side * ear_span_x, 0, base_z])
-                    countersunk_hole(
-                        hole_d = mount_screw_diameter,
-                        depth = 5.0,
-                        head_d = mount_screw_diameter * 1.9,
-                        head_depth = 2.2
-                    );
-            }
-        }
-
-        if (mount_style == "desk_and_wall" || mount_style == "wall_bracket") {
-            for (side = [-1, 1]) {
-                translate([side * 13.0, wall_y + 0.1, base_z + 27.5-wall_drop])
-                    rotate([90, 0, 0])
-                    countersunk_hole(
-                        hole_d = mount_screw_diameter,
-                        depth = 5.2,
-                        head_d = mount_screw_diameter * 1.9,
-                        head_depth = 2.2
-                    );
-            }
-        }
+    if(!small && style=="orbit" && orbit_band)
+        echo(str("Optional accent from Z=",4.6*k," to ",6.6*k," mm."));
+    if(!small && style=="wing")
+        echo(str("Hole spacing ",2*k*(max(25,18/k)-8/k)," mm. Centre to wall ",wall_offset*k," mm."));
+    scale([k,k,k]) {
+        if(style=="orbit" && orbit_band) orbit_coloured();
+        else color(stand_color) solid_stand();
     }
 }
 
+module installed_stand() {
+    if(stand_style!="none" && stand_style!="gallery")
+        translate([0,0,-stand_drop(stand_style)-exploded_offset*1.1])
+            display_stand(stand_style,wall_depth,ball_type,ball_diameter);
+}
+
+// Catalogues use display models without internal fittings. Artwork and
+// palettes come from the printable model. Use Front view to read the names.
+gallery_names = ["Classic", "Great", "Ultra", "Master", "Premier", "Luxury", "Love", "Quick", "Moon", "Friend", "Level", "Lure", "Heavy", "Fast", "Sport", "Repeat", "Timer", "Nest", "Net", "Dive", "Heal", "Dusk", "Cherish", "Park", "Dream", "Safari"];
+gallery_types = ["classic", "great", "ultra", "master", "premier", "luxury", "love", "quick", "moon", "friend", "level", "lure", "heavy", "fast", "sport", "repeat", "timer", "nest", "net", "dive", "heal", "dusk", "cherish", "park", "dream", "safari"];
+function ink_ids(t,top,p)= !show_markings ? [] :
+    top ? (t=="dream" ? [1] : len(p)==6 ? [1,2] : len(p)==5 ? [1] : []) :
+    t=="dive" || t=="dream" ? [2] :
+    t=="quick" || t=="fast" || t=="dusk" || t=="heal" || t=="cherish" ? [1] : [];
+
+module gallery_ball(t) {
+    p=ball_palette(t);
+    $fn=40;
+    module dome(r) {
+        rotate_extrude(convexity=4)
+            polygon(concat([[0,3.3]], [for(i=[0:10])
+                let(a=asin(3.3/r)+(90-asin(3.3/r))*i/10)
+                i==10 ? [0,r] : [r*cos(a),r*sin(a)]]));
+    }
+    module cap(top) {
+        color(p[top?0:1]) dome(50);
+        for(j=ink_ids(t,top,p)) color(p[3+j]) intersection() {
+            dome(50+0.12*j);
+            union() artwork(t,top,j);
+        }
+    }
+    cap(true);
+    mirror([0,0,1]) cap(false);
+    color(p[2]) {
+        cylinder(h=6.6,r=49.25,center=true);
+        y_cyl(-50,4,13.2);
+    }
+    color(p[3]) {
+        y_cyl(-51.5,2.1,10.6);
+        y_cyl(-52.5,1.3,6.3);
+    }
+}
+module gallery_caption(label) {
+    rotate([90,0,0]) {
+        color("#202A39") linear_extrude(1.2) offset(r=6,$fn=20)
+            square([88,6],center=true);
+        color("#FAFAFC") translate([0,0,1.1]) linear_extrude(0.65,convexity=6)
+            text(label,size=8.5,halign="center",valign="center",$fn=12);
+    }
+}
+module ball_gallery() {
+    for(i=[0:len(gallery_types)-1]) {
+        // Six classics in the first row and four rows of five.
+        row=i<6 ? 0 : 1+floor((i-6)/5);
+        col=i<6 ? i-2.5 : (i-6)%5-2;
+        translate([col*116,0,(2-row)*135]) {
+            translate([0,0,10]) rotate([14,0,-8]) gallery_ball(gallery_types[i]);
+            translate([0,0,-53]) gallery_caption(gallery_names[i]);
+        }
+    }
+}
+module stand_gallery(with_ball=true,combined=false) {
+    styles=["orbit","crown","vortex","wing","wing"];
+    labels=["Orbit","Krona","Virvel","Vinge","Vinge mini"];
+    t=ball_type=="gallery"?"classic":ball_type;
+    for(i=[0:4]) {
+        wall=i>2;
+        x=combined ? (i-2)*144 : (wall ? (i-3.5)*191 : (i-1)*147);
+        z=combined ? 0 : (wall?-1:1)*(with_ball?94:66);
+        translate([x,0,z]) {
+            translate([wall?(i==3?-35:-20):0,0,with_ball?-48:-18])
+                rotate([with_ball?10:24,0,wall?-57:-16]) {
+                    display_stand(styles[i],i==4?"compact":"full",t,100,true);
+                    if(with_ball) translate([0,0,50+stand_lift(styles[i])]) gallery_ball(t);
+                }
+            translate([0,0,with_ball?-68:-48]) gallery_caption(labels[i]);
+        }
+    }
+}
+module gallery_view(with_ball) {
+    balls=ball_type=="gallery";
+    stands=stand_style=="gallery";
+    echo("Gallery for comparison. Choose a single design before printing.");
+    if(balls) translate([0,0,stands?82:0]) ball_gallery();
+    if(stands) translate([0,0,balls?-338:0]) stand_gallery(with_ball && !balls,balls);
+}
 
 module maybe_color(c) {
     if(is_undef(c)) children();
@@ -1181,7 +1295,7 @@ module assembled_pokeball(a=opening(lid_open_angle),d=button_travel*button_press
     color(ink[3]) translate([0,-e*0.85,e*0.45]) front_station() compact_cantilever_button(d);
     translate([0,0,e]) installed_keeper();
     installed_rods(a);
-    if(include_mount) color(mount_color) translate([0,0,-e*1.1]) mounting_bracket();
+    installed_stand();
 }
 module on_bed(part) {
     if(part=="button" || part=="button_core") color(ink[3])
@@ -1206,8 +1320,10 @@ module on_bed(part) {
         translate([0,5,-26.71]) rotate([-90,0,0]) keeper();
     if(part=="spring_axles") color("#669ABC")
         for(i=[-1,1]) translate([0,i*3.4,1.47]) eye_rod();
-    if(part=="mount") color(mount_color)
-        translate([0,0,ball_r+5.8]) mounting_bracket();
+    if(part=="stand") {
+        assert(stand_style!="none","Select a stand design first.");
+        display_stand(stand_style,wall_depth,ball_type,ball_diameter);
+    }
 }
 // Open book layout. Each ring sits on its skirt. Assemble after printing.
 module ring_pair() {
@@ -1226,7 +1342,8 @@ module flat_print_layout() {
     if(include_lid_spring) translate([76+dr,85+2*dr,0]) on_bed("lid_spring");
     if(button_lock) translate([-78-dr,136+2*dr,0]) on_bed("keeper");
     if(pinned) translate([76+dr,108+2*dr,0]) on_bed("spring_axles");
-    if(include_mount) translate([0,86+2*dr,0]) on_bed("mount");
+    // The stand has a separate plate so the wall shelf cannot overlap the mechanisms.
+    if(stand_style!="none") echo("Print the stand separately with Stand only.");
 }
 // Partial ring prints lack the rear hinge. Use the same keys, shelf and stop.
 module latch_test() {
@@ -1280,7 +1397,7 @@ module section_view() {
     cut_part("#8C96A6") rear_station() hinge_pin_printable();
     if(include_lid_spring)
         cut_part(lid_spring_color) rear_station() printable_internal_lid_spring(opening(lid_open_angle));
-    if(include_mount) cut_part(mount_color) mounting_bracket();
+    cut_part(undef) installed_stand();
 }
 // Section through the right-hand key. The left one is mirrored.
 function tab_shift(h)=
@@ -1385,7 +1502,10 @@ if((include_lid_spring && (display_mode=="fit_test" || display_mode=="retrofit" 
     if(blade_t<0.75) echo("Thin blade: check continuous paths in the slicer, use variable line width.");
     if(blade_t>1.2) echo("Thick blade: test flex and latch return on a sample before use.");
 }
-if(display_mode=="fit_test") fit_test();
+if(display_mode=="assembled" && (ball_type=="gallery" || stand_style=="gallery"))
+    gallery_view(gallery_balls);
+else if(display_mode=="stand" && stand_style=="gallery") stand_gallery(false);
+else if(display_mode=="fit_test") fit_test();
 else if(display_mode=="retrofit") retrofit();
 else if(display_mode=="spring_test") spring_test();
 else if(display_mode=="spring_pair_test") spring_test(true);
