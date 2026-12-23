@@ -15,13 +15,19 @@
 
 /* [View and export] */
 // Choose a part to export, a cutaway to inspect or a small test before a full print.
-display_mode = "assembled"; // [assembled:Assembled, section:Section, button_section:Button section, spring_section:Spring section, fit_test:Fit test, retrofit:Replacement rings and spring, spring_test:Spring test, spring_pair_test:Spring pair test, snap_section:Snap section, print_layout:Print layout, ring_pair:Ring pair, latch_test:Latch test, button:Button, button_core:Button core, face_collar:Face collar, upper_ring:Upper ring, lower_ring:Lower ring, upper_shell:Upper shell, lower_shell:Lower shell, pin:Pin, keeper:Button keeper, spring_axles:Spring axles, lid_spring:Lid spring, mount:Mount]
+display_mode = "assembled"; // [assembled:Assembled, section:Section, button_section:Button section, spring_section:Spring section, fit_test:Fit test, retrofit:Replacement rings and spring, spring_test:Spring test, spring_pair_test:Spring pair test, snap_section:Snap section, print_layout:Print layout, ring_pair:Ring pair, latch_test:Latch test, button:Button, button_core:Button core, face_collar:Face collar, upper_ring:Upper ring, lower_ring:Lower ring, shell_pair:Shell pair, upper_shell:Upper shell, lower_shell:Lower shell, pin:Pin, keeper:Button keeper, spring_axles:Spring axles, lid_spring:Lid spring, mount:Mount]
 // Opening in degrees in assembly and section views. Spring stops limit travel to 80 degrees.
 lid_open_angle = 0; // [0:1:180]
 // Preview the latch from 0% at rest to 100% pressed. Part exports stay relaxed.
 button_press = 0; // [0:1:100]
 // Separate the assembly in mm to inspect the fit. Use 0 for normal assembly.
 exploded_offset = 0; // [0:1:35]
+
+/* [Ball design] */
+// Select a design. Classic uses the editable colours below.
+ball_type = "classic"; // [classic:Classic - Poke Ball,great:Great Ball,ultra:Ultra Ball,master:Master Ball,premier:Premier Ball,luxury:Luxury Ball,love:Love Ball,quick:Quick Ball,moon:Moon Ball,friend:Friend Ball,level:Level Ball,lure:Lure Ball,heavy:Heavy Ball,fast:Fast Ball,sport:Sport Ball,repeat:Repeat Ball,timer:Timer Ball,nest:Nest Ball,net:Net Ball,dive:Dive Ball,heal:Heal Ball,dusk:Dusk Ball,cherish:Cherish Ball,park:Park Ball,dream:Dream Ball,safari:Safari Ball]
+// Show the markings on the shells. Use Shell pair and Brepia Color for multicolour 3MF. STL keeps geometry only. Disable for a smooth single-colour print.
+show_markings = true;
 
 /* [Ball size] */
 // Nominal shell diameter in mm, excluding the raised button and hinge.
@@ -42,13 +48,17 @@ spring_lock = false;
 /* [Button and catch] */
 // Choose a complete button. Use button_section and button_press to check travel.
 button_style = "separate_collar"; // [separate_collar:Separate collar,one_piece:One piece - moving rim,integrated_ring:Integrated ring - fixed rim]
+// Visible gap per side in mm around the centre. Extra clearance at the top allows tilt. One piece uses a decorative groove.
+button_face_gap = 0.30; // [0.25:0.05:0.75]
+// Gap per side in mm for a 20.8 mm white rim. A smaller moving rim adds clearance. Reprint both black rings after changes.
+button_clearance = 0.30; // [0.25:0.05:0.65]
 // Integrated ring only. Raised spherical cap, or a flat centre flush with the rim.
 domed_button = true;
 // Integrated ring with domed_button. Centre height from the fixed rim in mm.
 button_standout = 2.45; // [1.00:0.05:4.00]
 // Rise of the spherical face from edge to centre in mm. Zero gives a flat top.
 button_dome_rise = 0.45; // [0.00:0.05:1.00]
-// Air gap in mm above the hook and blade. Allow at least two print layers.
+// Hidden vertical gap above the hook and blade on the print bed. Allow at least two print layers.
 button_bridge_gap = 0.40; // [0.30:0.05:0.65]
 // One piece only. The outer rim moves with the pad.
 button_rim_radius = 10.35; // [9.50:0.05:10.4]
@@ -66,8 +76,6 @@ key_clearance = 0.20; // [0.12:0.02:0.32]
 snap_overlap = 0.48; // [0.40:0.02:0.60]
 // Key height above its seat in snap_section only (0 = clicked in).
 snap_lift = 0; // [0:0.1:11]
-// Radial clearance of the white disc.
-button_clearance = 0.45; // [0.30:0.05:0.65]
 // Positive overlap with the black ledge at rest.
 hook_engagement = 0.70; // [0.45:0.05:0.85]
 // Hook travel at the pad stop. The centre travels less.
@@ -226,7 +234,191 @@ module countersunk_hole(hole_d, depth, head_d, head_depth) {
 function arc_pt(r,i)=let(a=asin(split_z/r)+(90-asin(split_z/r))*i/32)
     i==32 ? [0,r] : [r*cos(a), i==0 ? split_z : r*sin(a)];
 
+// Palette order: lid, base, belt, button, then up to two inks.
+function ball_palette(t)=
+    t=="great" ? ["#0077DF", "#F4F5F7", "#22252A", "#F4F5F7", "#E82737"] :
+    t=="ultra" ? ["#1F222B", "#F4F5F7", "#22252A", "#F4F5F7", "#FFD32A"] :
+    t=="master" ? ["#5023A2", "#F4F5F7", "#22252A", "#F4F5F7", "#EC3696", "#F4F5F7"] :
+    t=="premier" ? ["#F4F5F7", "#F4F5F7", "#D32634", "#F4F5F7"] :
+    t=="luxury" ? ["#18191F", "#18191F", "#E2AA31", "#FFE290", "#F6C758", "#D32237"] :
+    t=="love" ? ["#EC409C", "#F4F5F7", "#22252A", "#F4F5F7", "#F4F5F7", "#FF9DAF"] :
+    t=="quick" ? ["#1964CC", "#1964CC", "#22252A", "#F4F5F7", "#FFDB25"] :
+    t=="moon" ? ["#171B29", "#F4F5F7", "#22252A", "#F4F5F7", "#009AAE", "#FFDB37"] :
+    t=="friend" ? ["#19AE57", "#F4F5F7", "#22252A", "#F4F5F7", "#ED3726", "#FFDA33"] :
+    t=="level" ? ["#FFC51E", "#F4F5F7", "#22252A", "#F4F5F7", "#242435", "#E43038"] :
+    t=="lure" ? ["#0396C3", "#F4F5F7", "#22252A", "#F4F5F7", "#D92C39", "#FFA436"] :
+    t=="heavy" ? ["#777481", "#F4F5F7", "#22252A", "#F4F5F7", "#1653A8"] :
+    t=="fast" ? ["#EB342A", "#F4F5F7", "#22252A", "#F4F5F7", "#FFCE1C"] :
+    t=="sport" ? ["#F66914", "#F4F5F7", "#22252A", "#F4F5F7", "#FFE25E"] :
+    t=="repeat" ? ["#DC2630", "#F4F5F7", "#22252A", "#F4F5F7", "#FFCA21", "#242431"] :
+    t=="timer" ? ["#F4F5F7", "#F4F5F7", "#22252A", "#F4F5F7", "#393C48", "#E52B3B"] :
+    t=="nest" ? ["#41864A", "#F4F5F7", "#22252A", "#F4F5F7", "#D49348"] :
+    t=="net" ? ["#01A7A9", "#F4F5F7", "#22252A", "#F4F5F7", "#1E2436"] :
+    t=="dive" ? ["#51BFF5", "#51BFF5", "#22252A", "#F4F5F7", "#F4F5F7", "#1066BD"] :
+    t=="heal" ? ["#F6ABCE", "#F6ABCE", "#656EB5", "#A4B7F9", "#FFF1B3"] :
+    t=="dusk" ? ["#1F2431", "#1F2431", "#E45A24", "#FF8431", "#36913D"] :
+    t=="cherish" ? ["#E93231", "#E93231", "#352D39", "#C62929", "#443C49"] :
+    t=="park" ? ["#FFC61D", "#F4F5F7", "#1688B1", "#FFD642"] :
+    t=="dream" ? ["#F787C8", "#8C36AF", "#22252A", "#F4F5F7", "#EC1C97", "#D795F8"] :
+    t=="safari" ? ["#E8CD8B", "#F4F5F7", "#22252A", "#F4F5F7", "#597843", "#BF7139"] :
+    [top_shell_color,bottom_shell_color,band_color,button_color];
+ink=ball_palette(ball_type);
+// Artwork in a 100 mm master space. The second ink takes priority.
+// Project from a tangent plane onto the shell. Local +Y points up the dome.
+module badge(tilt=0,az=0) {
+    rotate([0,0,az]) rotate([90-tilt,0,0]) translate([0,0,9])
+        linear_extrude(55,convexity=12) children();
+}
+module oval(x,y,rx,ry,a=0) {
+    translate([x,y]) rotate(a) scale([rx,ry]) circle(1,$fn=56);
+}
+module radial_band(a,b) { translate([0,0,a]) cylinder(r=60,h=b-a); }
+module heart(s) {
+    // Smooth lobes, one point, no font dependency.
+    scale(s) polygon([for(i=[0:3:357])
+        [16*pow(sin(i),3),13*cos(i)-5*cos(2*i)-2*cos(3*i)-cos(4*i)+2]]);
+}
+module artwork(t,top,j) {
+    if(t=="great") {
+        // Two swept, round-ended stripes running over the shoulders.
+        both() rotate([0,0,54]) rotate([90,0,0]) linear_extrude(63)
+            hull() {oval(-21,17,4.4,4.4);oval(9,29,7,7);oval(21,34,6,6);}
+    } else if(t=="ultra") {
+        // Continuous H over the pole.
+        both() box(18,-60,-5,13,120,67);
+        box(-27,-7.5,23,54,15,40);
+    } else if(t=="master") {
+        if(j==1) both() badge(39,53) oval(0,0,17.4,19.5);
+        else badge(32) polygon([[-13,-7],[-7,9],[0,0],[7,9],[13,-7],
+          [9,-7],[6,2],[0,-6],[-6,2],[-9,-7]]);
+    } else if(t=="luxury") {
+        radial_band(j==1?34:35.8,j==1?42:40.2);
+        if(j==1) radial_band(4.5,5.9);
+    } else if(t=="love") {
+        badge(40) difference(){heart(j==1?1.28:1.07);if(j==2)oval(0,-1,1.8,6);}
+    } else if(t=="quick") {
+        both() rotate([90,0,0]) linear_extrude(120,center=true)
+            polygon([[-.7,-3],[31,-3],[25,4],[36,5],[29,10],[55,38],[42,49],
+                     [12,16],[9,27],[-.7,16]]);
+    } else if(t=="moon") {
+        if(j==1) rotate([90,0,0]) linear_extrude(120,center=true)
+            polygon([[-60,-3],[-1,-3],[4,10],[-3,16],[4,22],[-4,28],
+                     [4,35],[-2,42],[4,60],[-60,60]]);
+        else badge(46) difference(){oval(0,0,19,16);oval(7,4,15,11);}
+    } else if(t=="friend") {
+        if(j==1) both() for(i=[0,1]) badge(17+15*i,36-7*i)
+            hull(){oval(2,1.6,3.8,4.1);oval(-6,-4,1.05,1.05);}
+        else badge(48) circle(r=5.8);
+    } else if(t=="level") {
+        if(j==1) radial_band(28,60);
+        else badge(38) polygon([[-19,11],[-12,14],[0,-3],[12,14],
+                                [19,11],[0,-15]]);
+    } else if(t=="lure") {
+        if(j==1) badge(39) polygon([[-36,39],[36,39],[15,15],[24,3],
+                                    [0,-25],[-24,3],[-15,15]]);
+        else badge(38) for(x=[-8,0,8]) translate([x,0])
+            hull(){oval(0,-9,1.9,1.9);oval(0,9,1.9,1.9);}
+    } else if(t=="heavy") {
+        both() {badge(32,73) circle(15);badge(19,31) circle(5.5);}
+    } else if(t=="fast") {
+        both() badge(0,90) oval(0,0,13,22);
+        if(top) badge(41) polygon([[-14,-9],[-3,-1],[-12,5],[12,24],[19,16],
+                                [3,7],[12,0],[-10,-16]]);
+    } else if(t=="sport") {
+        badge(38) {
+            circle(4.8);
+            for(a=[0,180]) rotate(a) intersection() {
+                difference(){circle(15);circle(10);}
+                polygon([[-23,20],[0,0],[23,20]]);
+            }
+        }
+    } else if(t=="repeat") {
+        for(a=[9,39,69,99,129,159]) badge(a) circle(j==1?13.4:8.1);
+    } else if(t=="timer") {
+        if(j==1) radial_band(28,60);
+        else {
+            both() badge(12,75) oval(0,0,5,21,-24);
+            badge(60) hull(){oval(0,-30,3,3);oval(0,17,7,9);}
+        }
+    } else if(t=="nest") {
+        for(a=[0,180]) rotate([0,0,a]) badge(67)
+            difference(){circle(37);circle(26);}
+    } else if(t=="net") {
+        for(a=[-45,45]) rotate([0,a,0]) for(x=[-34,0,34])
+            translate([x,0,0]) cube([6.5,120,120],center=true);
+        box(-60,-3.25,-2,120,6.5,63);
+    } else if(t=="dive") {
+        if(j==1 || !top) {
+            // A continuous wave with six crests.
+            for(i=[0:5]) rotate([0,0,60*i-90])
+              for(n=[0:9]) hull() for(m=[n,n+1])
+                rotate([0,0,6*m]) translate([0,0,(top?25:14)+5*cos(36*m)])
+                    cube([56,.1,46]);
+        } else badge(55) oval(0,0,5.4,8.5);
+    } else if(t=="heal") {
+        both() badge(0,37) difference(){
+            oval(0,0,16,34,-9);oval(-12,0,16,35,-9);
+        }
+    } else if(t=="dusk") {
+        for(a=[0:90:270]) badge(0,a) oval(0,0,31,34);
+        radial_band(38,63);
+    } else if(t=="cherish") {
+        both() badge(0,90) difference(){oval(0,0,40,16);oval(3,0,36,9);}
+    } else if(t=="dream") {
+        if(top) badge(64,20) hull(){oval(0,0,16,15);oval(-9,-17,4,5);}
+        else for(a=[0:120:240]) badge(19,a) oval(0,0,14,18,24);
+    } else if(t=="safari") {
+        for(i=[0:6]) badge(15+(i*19+11*j)%39,51*i+j*29)
+          rotate(38*i+71*j) union(){
+            oval(0,0,14,7);oval(9,4,9,6,36);oval(-10,-2,8,8);
+          }
+        if(j==1) badge(82) oval(1,2,14,9,24);
+    }
+}
+
+// In F5 the shell is partitioned for OpenCSG. In F6, trim the outer
+// surface once for each ink so the exported shell remains a single solid.
+// The 0.025 / 0.050 mm recess is radial. All attachment features stay put.
+function inks(t,top)= !show_markings ? [] :
+    top ? (t=="dream" ? [1] : len(ink)==6 ? [1,2] : len(ink)==5 ? [1] : []) :
+    t=="dive" || t=="dream" ? [2] :
+    t=="quick" || t=="fast" || t=="dusk" || t=="heal" || t=="cherish" ? [1] : [];
+module paint_mask(top,j) {
+    scale(ball_diameter/100) union() artwork(ball_type,top,j);
+}
+module preview_region(top,j) {
+    if(j==0) difference() {
+        plain_shell(top);
+        for(i=inks(ball_type,top)) paint_mask(top,i);
+    } else difference() {
+        intersection(){plain_shell(top);paint_mask(top,j);}
+        if(j==1 && len(inks(ball_type,top))==2) paint_mask(top,2);
+    }
+}
 module upper_red_shell(top=true) {
+    base=ink[top?0:1];
+    if(len(inks(ball_type,top))==0) color(base) plain_shell(top);
+    else if(!$preview) difference() {
+        color(base) plain_shell(top);
+        for(j=inks(ball_type,top)) color(ink[j+3]) intersection() {
+            paint_mask(top,j);
+            rr=ball_r-0.025*j;
+            rotate_extrude(convexity=6) polygon(concat(
+                [[ball_r+2,0],[ball_r+2,ball_r+2],[0,ball_r+2]],
+                [for(i=[32:-1:0]) arc_pt(rr,i)],[[rr,0]]));
+        }
+    } else {
+        color(base) preview_region(top,0);
+        for(j=inks(ball_type,top)) color(ink[j+3]) preview_region(top,j);
+    }
+}
+module shell_pair() {
+    if(ball_diameter>129) echo("Check plate width. Use separate upper and lower exports if needed.");
+    translate([-ball_r-3,0,0]) on_bed("lower_shell");
+    translate([ ball_r+3,0,0]) on_bed("upper_shell");
+}
+
+module plain_shell(top=true) {
     difference() {
         rotate_extrude(convexity=6)
             polygon(concat([for(i=[0:32]) arc_pt(ball_r,i)],
@@ -419,6 +611,12 @@ module upper_black_ring() {
             if(include_lid_spring) rear_station() rear_socket();
         }
         if(pinned) rear_station() rod_hole();
+        // A tight front bezel must not narrow the path of the hook as
+        // the lid starts to swing. Preserve the old clearance at the back.
+        if(button_clearance<0.45) front_station() intersection() {
+            y_cyl(-33.60,6,disc_r+0.45);
+            box(-4.12,-33.70,8,8.24,6.20,3);
+        }
         // Clearance above the catch for the nose
         front_station() box(-4.20,-34.10,catch_z,8.4,8,4);
         // The steeper skirt of a small ball would bury the locking lip.
@@ -565,7 +763,16 @@ module face_collar() {
             y_cyl(-38.88,1.12,9.3,disc_r);
             y_cyl(-37.82,3.22,disc_r);
         }
-        y_cyl(-40,7,6.98);
+        // The small front opening flares into a larger bore. Only the
+        // upper edge needs extra room when a tall pad tilts into the rim.
+        mouth=pad_r+button_face_gap;
+        relief=max(0,min(0.94,0.65*button_projection)-button_face_gap+0.06);
+        hull() {
+            y_cyl(-39.25,0.37,mouth);
+            translate([0,0,relief]) y_cyl(-39.25,0.37,mouth);
+            y_cyl(-38.21,0.02,7.26);
+        }
+        y_cyl(-38.20,4.0,7.26);
         both() translate([8.33,0,-2.32]) y_cyl(-37.68,3.4,0.87+collar_fit);
     }
 }
@@ -585,8 +792,10 @@ module fixed_button_ring() {
         }
         // A 45 degree lip narrows the visible seam. The full bore behind
         // it clears the rising top edge of the pad as the catch releases.
-        y_cyl(face-0.40,1.00,6.20,7.20);
-        y_cyl(face+0.60,key_back-face+0.40,7.20);
+        mouth=6.06+button_face_gap;
+        depth=7.20-mouth;
+        y_cyl(face-0.25,depth+0.25,mouth-0.25,7.20);
+        y_cyl(face+depth,key_back-face+0.40,7.20);
         // The pad moves away from both roofs under pressure. Keep the
         // upper bridge flat. Only the lower end needs a relief for the root.
         profile(2*half_slot) polygon([
@@ -688,6 +897,7 @@ module separate_pad(d) {
 module integrated_face() {
     r=button_rim_radius;
     face=ref_r+button_projection;
+    groove=pad_r+button_face_gap;
     // Turn the groove into a solid disc so the taper and rim share
     // a single outer edge after STL export.
     difference() {
@@ -697,8 +907,7 @@ module integrated_face() {
             y_cyl(-39.00,0.44,r-0.44,r);
         }
         rotate([90,0,0]) rotate_extrude(convexity=6)
-            polygon([[0,38.48],[7.02,38.48],[7.02,38.74],
-                     [7.48,39.20],[0,39.20]]);
+            polygon([[0,38.48],[groove,38.48],[groove,39.20],[0,39.20]]);
     }
     rotate([90,0,0]) rotate_extrude(convexity=6)
         polygon([[0,38.40],[pad_r,38.40],[pad_r,face-0.34],
@@ -713,8 +922,11 @@ module domed_pad(front) {
     peak=button_standout;
     radius=rise>0 ? (edge*edge+rise*rise)/(2*rise) : 0;
     function cap_z(r)=rise>0 ? peak-r*r/(radius+sqrt(radius*radius-r*r)) : peak;
+    // Give the neck extra room only when projection increases the tilt.
+    shift=0.33+min(0.11,max(0,0.05*button_projection+0.25-button_face_gap));
+    flare=1.26+2*shift;
     module waist(z,h) {
-        translate([0,-0.33,z]) cylinder(h=h,r=edge-0.33);
+        translate([0,-shift,z]) cylinder(h=h,r=edge-shift);
     }
     translate([0,front,0]) rotate([90,0,0]) intersection() {
         union() {
@@ -726,9 +938,9 @@ module domed_pad(front) {
             waist(0.70,0.55);
             hull() {
                 waist(1.23,0.03);
-                translate([0,0,1.92]) cylinder(h=0.05,r=edge);
+                translate([0,0,flare]) cylinder(h=0.05,r=edge);
             }
-            translate([0,0,1.94]) cylinder(h=max(0.1,peak-1.80),r=edge);
+            translate([0,0,flare+0.02]) cylinder(h=max(0.1,peak-flare+0.12),r=edge);
         }
         rotate_extrude(convexity=6)
             polygon(concat([[0,-2],[6.3,-2]],
@@ -951,36 +1163,40 @@ module mounting_bracket() {
 }
 
 
+module maybe_color(c) {
+    if(is_undef(c)) children();
+    else color(c) children();
+}
 // Inspection and export. Keep the bed independent of assembly animation.
 module assembled_pokeball(a=opening(lid_open_angle),d=button_travel*button_press/100) {
     e=exploded_offset;
-    color(bottom_shell_color) translate([0,0,-e*0.5]) lower_white_shell();
-    color(band_color) lower_black_ring();
+    translate([0,0,-e*0.5]) lower_white_shell();
+    color(ink[2]) lower_black_ring();
     lid(a) {
-        color(band_color) upper_black_ring();
-        color(top_shell_color) translate([0,0,e*0.8]) upper_red_shell();
+        color(ink[2]) upper_black_ring();
+        translate([0,0,e*0.8]) upper_red_shell();
     }
     color("#8C96A6") translate([-e,0,0]) rear_station() hinge_pin_printable();
     if(include_lid_spring) color(lid_spring_color) rear_station() printable_internal_lid_spring(a);
-    color(button_color) translate([0,-e*0.85,e*0.45]) front_station() compact_cantilever_button(d);
+    color(ink[3]) translate([0,-e*0.85,e*0.45]) front_station() compact_cantilever_button(d);
     translate([0,0,e]) installed_keeper();
     installed_rods(a);
     if(include_mount) color(mount_color) translate([0,0,-e*1.1]) mounting_bracket();
 }
 module on_bed(part) {
-    if(part=="button" || part=="button_core") color(button_color)
+    if(part=="button" || part=="button_core") color(ink[3])
         rotate([-90,0,0]) translate([0,-key_back,0]) button_core();
     if(part=="face_collar" && !loose_collar)
         echo("The loose collar is only needed with separate_collar.");
-    if((part=="button" && loose_collar) || part=="face_collar") color(button_color)
+    if((part=="button" && loose_collar) || part=="face_collar") color(ink[3])
         translate([part=="button"?26:0,0,0]) rotate([90,0,0]) translate([0,38.88,0]) face_collar();
-    if(part=="upper_ring") color(band_color)
+    if(part=="upper_ring") color(ink[2])
         translate([0,0,rim_h]) rotate([180,0,0]) upper_black_ring();
-    if(part=="lower_ring") color(band_color)
+    if(part=="lower_ring") color(ink[2])
         translate([0,0,rim_h]) lower_black_ring();
-    if(part=="upper_shell") color(top_shell_color)
+    if(part=="upper_shell")
         translate([0,0,-split_z]) upper_red_shell();
-    if(part=="lower_shell") color(bottom_shell_color)
+    if(part=="lower_shell")
         translate([0,0,-split_z]) rotate([180,0,0]) lower_white_shell();
     if(part=="pin") color("#8C96A6")
         translate([0,-hinge_y,12.55]) rotate([0,-90,0]) hinge_pin_printable();
@@ -1016,18 +1232,18 @@ module flat_print_layout() {
 module latch_test() {
     if(button_lock) translate([0,30,0]) on_bed("keeper");
     translate([loose_collar?-13:0,-32,0]) on_bed("button");
-    color(band_color) translate([0,29,rim_h]) intersection() {
+    color(ink[2]) translate([0,29,rim_h]) intersection() {
         translate([0,front_shift,0]) lower_black_ring();
         box(-17,-43,-16,34,19,17);
     }
-    color(band_color) translate([0,-22,rim_h]) rotate([180,0,0]) intersection() {
+    color(ink[2]) translate([0,-22,rim_h]) rotate([180,0,0]) intersection() {
         translate([0,front_shift,0]) upper_black_ring();
         box(-19,-43,-1,38,16,17);
     }
 }
 // Clip each component individually to keep the part colours visible.
 module cut_part(c) {
-    color(c) intersection() {
+    maybe_color(c) intersection() {
         children();
         box(-2*ball_r-25,-3*ball_r-45,-2*ball_r-45,2*ball_r+25,7*ball_r+90,6*ball_r+110);
     }
@@ -1036,17 +1252,17 @@ module cut_part(c) {
 module button_section() {
     d=button_press*button_travel/100;
     module clip(c) {
-        color(c) intersection() {
+        maybe_color(c) intersection() {
             box(-0.75,-44,-14,0.75,20,31);
             children();
         }
     }
     rotate([0,0,-90]) translate([0,34,0]) {
-        clip(band_color) translate([0,front_shift,0]) lower_black_ring();
-        clip(band_color) translate([0,front_shift,0]) lid(opening(lid_open_angle)) upper_black_ring();
+        clip(ink[2]) translate([0,front_shift,0]) lower_black_ring();
+        clip(ink[2]) translate([0,front_shift,0]) lid(opening(lid_open_angle)) upper_black_ring();
         if(button_lock) clip("#19A695") keeper();
-        clip(button_color) button_carrier();
-        if(loose_collar) clip(button_color) face_collar();
+        clip(ink[3]) button_carrier();
+        if(loose_collar) clip(ink[3]) face_collar();
         clip("#079784") union() {
             button_blade(d);
             moving_pad(d);
@@ -1056,11 +1272,11 @@ module button_section() {
 module section_view() {
     cut_part("#19A695") installed_keeper();
     cut_part("#669ABC") installed_rods(opening(lid_open_angle));
-    cut_part(bottom_shell_color) lower_white_shell();
-    cut_part(band_color) lower_black_ring();
-    cut_part(band_color) lid(opening(lid_open_angle)) upper_black_ring();
-    cut_part(top_shell_color) lid(opening(lid_open_angle)) upper_red_shell();
-    cut_part(button_color) front_station() compact_cantilever_button(button_press*button_travel/100);
+    cut_part(undef) lower_white_shell();
+    cut_part(ink[2]) lower_black_ring();
+    cut_part(ink[2]) lid(opening(lid_open_angle)) upper_black_ring();
+    cut_part(undef) lid(opening(lid_open_angle)) upper_red_shell();
+    cut_part(ink[3]) front_station() compact_cantilever_button(button_press*button_travel/100);
     cut_part("#8C96A6") rear_station() hinge_pin_printable();
     if(include_lid_spring)
         cut_part(lid_spring_color) rear_station() printable_internal_lid_spring(opening(lid_open_angle));
@@ -1075,14 +1291,14 @@ function tab_shift(h)=
 module snap_section(h=snap_lift) {
     shift=tab_shift(h);
     module slice(c) {
-        color(c) intersection() {
+        maybe_color(c) intersection() {
             box(key_x-0.65,-36,-13,0.65,10,26);
             children();
         }
     }
-    slice(band_color) translate([0,front_shift,0]) lower_black_ring(shift);
+    slice(ink[2]) translate([0,front_shift,0]) lower_black_ring(shift);
     if(button_lock && h==0) slice("#19A695") keeper();
-    slice(button_color) translate([0,0,h]) compact_cantilever_button();
+    slice(ink[3]) translate([0,0,h]) compact_cantilever_button();
 }
 // Cut out just the hinge, both sockets and their connecting rim for a trial.
 module rear_sample(upper) {
@@ -1093,7 +1309,7 @@ module rear_sample(upper) {
 }
 module spring_test(pair=false) {
     assert(include_lid_spring,"Enable include_lid_spring to print the hinge test.");
-    color(band_color) {
+    color(ink[2]) {
         translate([-19,32,rim_h]) rotate([180,0,0]) rear_sample(true);
         translate([19,-32,rim_h]) rear_sample(false);
     }
@@ -1115,9 +1331,9 @@ module fit_test() {
             rotate([0,0,-lug_angles[0]]) children();
         }
     }
-    color(band_color) translate([0,-ball_r+24,rim_h]) rotate([180,0,0])
+    color(ink[2]) translate([0,-ball_r+24,rim_h]) rotate([180,0,0])
         coupon() upper_black_ring();
-    color(top_shell_color) translate([0,ball_r-25,-split_z]) coupon() upper_red_shell();
+    translate([0,ball_r-25,-split_z]) coupon() upper_red_shell();
 }
 // The fixed key dimensions allow an existing button and shells to be reused.
 // For large sizes export individual parts to suit the build plate.
@@ -1132,16 +1348,16 @@ module spring_section() {
     assert(include_lid_spring,"Enable include_lid_spring for the spring section.");
     a=opening(lid_open_angle);
     module clip(c) {
-        color(c) intersection() {
+        maybe_color(c) intersection() {
             rear_station() box(-3,12,-22,3,55,60);
             children();
         }
     }
     rotate([0,0,-90]) translate([0,-32-back_shift,0]) {
-        clip(band_color) lower_black_ring();
-        clip(band_color) lid(a) upper_black_ring();
-        clip(bottom_shell_color) lower_white_shell();
-        clip(top_shell_color) lid(a) upper_red_shell();
+        clip(ink[2]) lower_black_ring();
+        clip(ink[2]) lid(a) upper_black_ring();
+        clip(undef) lower_white_shell();
+        clip(undef) lid(a) upper_red_shell();
         clip("#8C96A6") rear_station() hinge_pin_printable();
         clip("#669ABC") installed_rods(a);
         clip(lid_spring_color) rear_station() printable_internal_lid_spring(a);
@@ -1178,6 +1394,7 @@ else if(display_mode=="assembled") assembled_pokeball();
 else if(display_mode=="snap_section") rotate([0,0,-90]) translate([-key_x,-key_back,5]) snap_section();
 else if(display_mode=="button_section") button_section();
 else if(display_mode=="section") section_view();
+else if(display_mode=="shell_pair") shell_pair();
 else if(display_mode=="ring_pair") ring_pair();
 else if(display_mode=="print_layout") flat_print_layout();
 else if(display_mode=="latch_test") latch_test();

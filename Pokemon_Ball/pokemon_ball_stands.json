@@ -1,0 +1,55 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "A - Orbit": {
+            "stand_style": "orbit",
+            "stand_diameter": "100",
+            "show_ball": "true",
+            "preview_angle": "0",
+            "stand_color": "#323640",
+            "orbit_band": "true",
+            "wall_depth": "full",
+            "screw_hole": "4.5"
+        },
+        "B - Krona": {
+            "stand_style": "crown",
+            "stand_diameter": "100",
+            "show_ball": "true",
+            "preview_angle": "0",
+            "stand_color": "#323640",
+            "orbit_band": "true",
+            "wall_depth": "full",
+            "screw_hole": "4.5"
+        },
+        "C - Virvel": {
+            "stand_style": "vortex",
+            "stand_diameter": "100",
+            "show_ball": "true",
+            "preview_angle": "0",
+            "stand_color": "#B16B40",
+            "orbit_band": "true",
+            "wall_depth": "full",
+            "screw_hole": "4.5"
+        },
+        "D - Vinge, öppningsbar": {
+            "stand_style": "wing",
+            "stand_diameter": "100",
+            "show_ball": "true",
+            "preview_angle": "0",
+            "stand_color": "#323640",
+            "orbit_band": "true",
+            "wall_depth": "full",
+            "screw_hole": "4.5"
+        },
+        "D - Vinge, kompakt": {
+            "stand_style": "wing",
+            "stand_diameter": "100",
+            "show_ball": "true",
+            "preview_angle": "0",
+            "stand_color": "#323640",
+            "orbit_band": "true",
+            "wall_depth": "compact",
+            "screw_hole": "4.5"
+        }
+    }
+}
