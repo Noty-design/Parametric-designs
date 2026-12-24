@@ -4,7 +4,9 @@
 
 ## Hitta en figur
 
-Välj en sparad förinställning eller sätt `display_mode` till `gallery` och välj en grupp med `gallery_series`. Galleriet visar formerna med förenklad insida. För en enskild figur väljer du `assembled` och `character`. Att byta galleri ändrar inte valet av enskild figur.
+Öppna **Character → Display Mode** och välj till exempel **Gallery - Sonic**. Varje galleri har en egen rad i samma meny. **Gallery - current character** följer gruppen som den valda figuren tillhör. Du kan också välja en sparad förinställning, exempelvis **10 Galleri Sonic**.
+
+Aktivera **Portrait Gallery** för två kolumner på en smal skärm. **Gallery Labels** visar eller döljer namnen. Galleriet är en förminskad översikt med enklare geometri. Välj **Assembled** och därefter **Character** för att se en figur med mekanik och tillbehör i full detalj. Välj respektive utskriftsdel när du ska exportera.
 
 | Förinställningar | Galleri och figurer |
 | --- | --- |

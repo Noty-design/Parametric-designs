@@ -3,7 +3,7 @@
     "parameterSets": {
         "00 Galleri": {
             "character": "pacman",
-            "display_mode": "gallery",
+            "display_mode": "gallery_original",
             "lid_open_angle": "19",
             "button_press": "0",
             "arms": "auto",
@@ -17,10 +17,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "original",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "01 Pac-Man": {
             "character": "pacman",
@@ -38,10 +39,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "original",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "02 Pac-Man stängd": {
             "character": "pacman",
@@ -59,10 +61,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "original",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "03 Pac-Man klassisk": {
             "character": "pacman",
@@ -80,10 +83,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "original",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "04 WALL-E": {
             "character": "wall_e",
@@ -101,10 +105,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "original",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "05 Among Us": {
             "character": "crew",
@@ -122,10 +127,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "original",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "06 Astrodroid": {
             "character": "droid",
@@ -143,10 +149,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "original",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "07 Mus": {
             "character": "mouse",
@@ -164,10 +171,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "original",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "08 Mus med spetsiga öron": {
             "character": "mouse",
@@ -185,10 +193,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "original",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "09 Prov utan fjäder": {
             "character": "pacman",
@@ -206,14 +215,15 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "original",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "10 Galleri Sonic": {
             "character": "pacman",
-            "display_mode": "gallery",
+            "display_mode": "gallery_sonic",
             "lid_open_angle": "19",
             "button_press": "0",
             "arms": "auto",
@@ -227,10 +237,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "sonic",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "11 Sonic": {
             "character": "sonic",
@@ -248,10 +259,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "sonic",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "12 Tails": {
             "character": "tails",
@@ -269,10 +281,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "sonic",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "13 Knuckles": {
             "character": "knuckles",
@@ -290,10 +303,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "sonic",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "14 Amy Rose": {
             "character": "amy",
@@ -311,10 +325,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "sonic",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "15 Shadow": {
             "character": "shadow",
@@ -332,10 +347,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "sonic",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "16 Metal Sonic": {
             "character": "metal",
@@ -353,14 +369,15 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "sonic",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "30 Galleri Arcade": {
             "character": "pacman",
-            "display_mode": "gallery",
+            "display_mode": "gallery_arcade",
             "lid_open_angle": "19",
             "button_press": "0",
             "arms": "auto",
@@ -374,10 +391,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "arcade",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "31 Mario": {
             "character": "mario",
@@ -395,10 +413,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "arcade",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "32 Luigi": {
             "character": "luigi",
@@ -416,10 +435,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "arcade",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "33 Kirby": {
             "character": "kirby",
@@ -437,10 +457,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "arcade",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "34 Blinky": {
             "character": "blinky",
@@ -458,10 +479,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "arcade",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "35 Boo": {
             "character": "boo",
@@ -479,14 +501,15 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "arcade",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "40 Galleri Space": {
             "character": "pacman",
-            "display_mode": "gallery",
+            "display_mode": "gallery_space",
             "lid_open_angle": "19",
             "button_press": "0",
             "arms": "auto",
@@ -500,10 +523,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "space",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "41 Darth Vader": {
             "character": "vader",
@@ -521,10 +545,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "space",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "42 Stormtrooper": {
             "character": "trooper",
@@ -542,10 +567,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "space",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "43 Grogu": {
             "character": "grogu",
@@ -563,10 +589,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "space",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "44 BB-8": {
             "character": "bb8",
@@ -584,10 +611,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "space",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "45 EVE": {
             "character": "eve",
@@ -605,10 +633,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "space",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "46 Bender": {
             "character": "bender",
@@ -626,14 +655,15 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "space",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "50 Galleri Animals": {
             "character": "pacman",
-            "display_mode": "gallery",
+            "display_mode": "gallery_animals",
             "lid_open_angle": "19",
             "button_press": "0",
             "arms": "auto",
@@ -647,10 +677,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "animals",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "51 Cat": {
             "character": "cat",
@@ -668,10 +699,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "animals",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "52 Dog": {
             "character": "pup",
@@ -689,10 +721,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "animals",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "53 Panda": {
             "character": "panda",
@@ -710,10 +743,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "animals",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "54 Frog": {
             "character": "frog",
@@ -731,10 +765,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "animals",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "55 Bunny": {
             "character": "bunny",
@@ -752,14 +787,15 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "animals",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "60 Galleri Legends": {
             "character": "pacman",
-            "display_mode": "gallery",
+            "display_mode": "gallery_legends",
             "lid_open_angle": "19",
             "button_press": "0",
             "arms": "auto",
@@ -773,10 +809,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "legends",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "61 Cyclops": {
             "character": "cyclops",
@@ -794,10 +831,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "legends",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "62 Vampire": {
             "character": "vamp",
@@ -815,10 +853,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "legends",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "63 Dragon": {
             "character": "dragon",
@@ -836,10 +875,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "legends",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "64 Zombie": {
             "character": "zombie",
@@ -857,10 +897,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "legends",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "65 Unicorn": {
             "character": "unicorn",
@@ -878,10 +919,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "legends",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "66 Viking": {
             "character": "viking",
@@ -899,10 +941,11 @@
             "shoulder_joint": "fixed",
             "shoulder_gap": "0.24",
             "arm_angle": "0",
-            "gallery_series": "legends",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "17 Sonic - pivot": {
             "character": "sonic",
@@ -920,10 +963,11 @@
             "shoulder_joint": "pivot",
             "shoulder_gap": "0.24",
             "arm_angle": "-25",
-            "gallery_series": "sonic",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "18 Sonic - hubs": {
             "character": "sonic",
@@ -941,10 +985,11 @@
             "shoulder_joint": "pivot",
             "shoulder_gap": "0.24",
             "arm_angle": "-25",
-            "gallery_series": "sonic",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         },
         "19 Sonic - gloves": {
             "character": "sonic",
@@ -962,10 +1007,11 @@
             "shoulder_joint": "pivot",
             "shoulder_gap": "0.24",
             "arm_angle": "-25",
-            "gallery_series": "sonic",
             "arm_style": "auto",
             "footwear": "auto",
-            "tails_style": "auto"
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true"
         }
     }
 }

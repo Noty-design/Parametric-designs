@@ -8,9 +8,12 @@
 
 /* [Character] */
 character = "pacman"; // [sonic:Sonic,tails:Tails,knuckles:Knuckles,amy:Amy Rose,shadow:Shadow,metal:Metal Sonic,pacman:Pac-Man,wall_e:WALL-E,droid:Astrodroid,crew:Among Us,mouse:Mouse,mario:Mario,luigi:Luigi,kirby:Kirby,blinky:Blinky,boo:Boo,vader:Darth Vader,trooper:Stormtrooper,grogu:Grogu,bb8:BB-8,eve:EVE,bender:Bender,cat:Cat,pup:Dog,panda:Panda,frog:Frog,bunny:Bunny,cyclops:Cyclops,vamp:Vampire,dragon:Dragon,zombie:Zombie,unicorn:Unicorn,viking:Viking]
-// Compare the front and latch side. Choose individual parts before export.
-display_mode = "assembled"; // [assembled:Assembled,gallery:Character gallery,shell_pair:Shell pair,upper_shell:Head,lower_shell:Body,arms:Both arms,shoulders:Pivot hubs,legs:Both legs,ears:Head accessories,ring_pair:Mouth rings,button:Side button,keeper:Button keeper,pin:Hinge pin,lid_spring:Lid spring,spring_axles:Spring axles]
-gallery_series = "original"; // [sonic:Sonic,original:Original,arcade:Arcade,space:Space,animals:Animals,legends:Legends]
+// Pick a gallery here. Choose Assembled to return to the selected character.
+display_mode = "assembled"; // [assembled:Assembled,gallery:Gallery - current character,gallery_original:Gallery - Original,gallery_sonic:Gallery - Sonic,gallery_arcade:Gallery - Arcade,gallery_space:Gallery - Space,gallery_animals:Gallery - Animals,gallery_legends:Gallery - Legends,shell_pair:Shell pair,upper_shell:Head,lower_shell:Body,arms:Both arms,shoulders:Pivot hubs,legs:Both legs,ears:Head accessories,ring_pair:Mouth rings,button:Side button,keeper:Button keeper,pin:Hinge pin,lid_spring:Lid spring,spring_axles:Spring axles]
+// Use two columns for a narrow screen.
+portrait_gallery = false;
+// Show names under the gallery figures.
+gallery_labels = true;
 // Illustration of lid travel. The spring does not hold a selected pose.
 lid_open_angle = 19; // [0:1:80]
 // Push before lifting the lid.
@@ -42,6 +45,8 @@ spring_strength = 100; // [60:5:130]
 crown_profile = "light"; // [light:Light,fine:Fine,coarse:Standard,sphere:Sphere]
 
 /* [Hidden] */
+gallery_series = "auto";
+$bb_catalog=false;
 
 ball_diameter = 100;
 fit_profile = "adaptive";
@@ -930,10 +935,10 @@ module head_parts(t){
 
 function ear_on(t)=ear_type(t)!="off";
 module oval(x,y,rx,ry,angle=0) {
-    translate([x,y]) rotate(angle) scale([rx,ry]) circle(1,$fn=48);
+    translate([x,y]) rotate(angle) scale([rx,ry]) circle(1,$fn=$bb_catalog?22:48);
 }
 module capsule2d(x,y,w,h,r) {
-    translate([x,y]) offset(r=r,$fn=28) square([w-2*r,h-2*r],center=true);
+    translate([x,y]) offset(r=r,$fn=$bb_catalog?14:28) square([w-2*r,h-2*r],center=true);
 }
 // Project the artwork onto the external skin. Every stroke grows out
 // of the shell. Successive depths make the details readable in one colour.
@@ -941,7 +946,7 @@ module paint(c,tilt,az,d) {
     color(c) intersection() {
         rotate([0,0,az]) rotate([90-tilt,0,0]) translate([0,0,20])
             linear_extrude(40,convexity=8) children();
-        rotate_extrude(convexity=4) polygon(concat(
+        rotate_extrude(convexity=4,$fn=$bb_catalog?44:$fn) polygon($bb_catalog ? gallery_profile(ball_r+d) : concat(
             [for(i=[0:32]) arc_pt(ball_r+d,i)],
             [for(i=[32:-1:0]) arc_pt(ball_r-0.20,i)]));
     }
@@ -1042,7 +1047,7 @@ module dressed(t,top) {
 module upper_red_shell(top=true){dressed(character,top);}
 module lower_white_shell(){mirror([0,0,1]) dressed(character,false);}
 module upper_black_ring(){raw_upper_ring();}
-module blob(pos,size) {translate(pos) scale(size) sphere(1,$fn=36);}
+module blob(pos,size) {translate(pos) scale(size) sphere(1,$fn=$bb_catalog?20:36);}
 module bar(a,b,r,s) {hull(){blob(a,[r,r,r]);blob(b,[s,s,s]);}}
 module hand(t) {
     p=look(t);
@@ -1149,19 +1154,53 @@ module buddy(t,a) {
     if(include_lid_spring) color(lid_spring_color) rear_station() printable_internal_lid_spring(a);
     installed_rods(a);
 }
-module display_buddy(t,a) {
-    p=look(t);
-    mirror([0,0,1]) dressed(t,false);
-    lid(a){
-        dressed(t,true);
-        if(ear_on(t)) head_parts(t);
-        color(p[1]) upper_black_ring();
-    }
-    color(p[1]) lower_black_ring();
-    color(p[2]) front_station() compact_cantilever_button();
-    if(arm_on(t)) both() fitted_hand(t);
-    if(leg_on(t)) both() accessory(t,"leg");
+// The gallery is a small display model. Keep the datums, colours and facial
+// relief from the printable parts. Leave internal pins and cavities out.
+function gallery_group(mode,t) =
+    mode=="gallery_original" ? "original" :
+    mode=="gallery_sonic" ? "sonic" :
+    mode=="gallery_arcade" ? "arcade" :
+    mode=="gallery_space" ? "space" :
+    mode=="gallery_animals" ? "animals" :
+    mode=="gallery_legends" ? "legends" :
+    mode!="gallery" ? "" :
+    gallery_series!="auto" ? gallery_series :
+    is_in(t,series_items("sonic")) ? "sonic" :
+    is_in(t,series_items("arcade")) ? "arcade" :
+    is_in(t,series_items("space")) ? "space" :
+    is_in(t,series_items("animals")) ? "animals" :
+    is_in(t,series_items("legends")) ? "legends" : "original";
+
+function gallery_profile(r)=concat([[0,split_z]],[for(i=[0:2:32]) arc_pt(r,i)]);
+module gallery_dome(r){
+    rotate_extrude(convexity=3,$fn=44) polygon(gallery_profile(r));
 }
+
+module display_buddy(t,a){
+    $fn=28;
+    $bb_catalog=true;
+    p=look(t);
+    module half(top) {
+        color(p[0]) gallery_dome(ball_r);
+        color(p[1]) cylinder(h=split_z+0.02,r=band_r,$fn=48);
+        details(t,top);
+    }
+    mirror([0,0,1])half(false);
+    lid(a){
+        half(true);
+        if(ear_on(t)) {
+            if(one_piece(t)) ear(t); else both() ear(t);
+        }
+    }
+    color(p[2]) translate([47,0,0]) rotate([0,90,0]){
+        cylinder(h=3.5,r=10.4);
+        cylinder(h=5,r=6.1);
+    }
+    if(arm_on(t)) both()
+        translate([0,0,-26]) rotate([arm_angle,0,0]) translate([0,0,26]) hand(t);
+    if(leg_on(t)) both() boot(t);
+}
+
 module pair(kind){
     assert(kind=="leg"?leg_on(character):kind=="ear"?ear_on(character):arm_on(character),"Enable this accessory first.");
     if(kind=="ear" && one_piece(character)) translate([0,0,-(inset(kind)-3.5)]) accessory(character,kind);
@@ -1592,14 +1631,64 @@ function series_items(g)=
     g=="legends"? ["cyclops", "vamp", "dragon", "zombie", "unicorn", "viking"]:
     ["pacman"];
 
-module gallery(){
-    designs=series_items(gallery_series);
+function gallery_name(id) =
+    id=="sonic" ? "Sonic" :
+    id=="tails" ? "Tails" :
+    id=="knuckles" ? "Knuckles" :
+    id=="amy" ? "Amy Rose" :
+    id=="shadow" ? "Shadow" :
+    id=="metal" ? "Metal Sonic" :
+    id=="pacman" ? "Pac-Man" :
+    id=="wall_e" ? "WALL-E" :
+    id=="droid" ? "Astrodroid" :
+    id=="crew" ? "Among Us" :
+    id=="mouse" ? "Mouse" :
+    id=="mario" ? "Mario" :
+    id=="luigi" ? "Luigi" :
+    id=="kirby" ? "Kirby" :
+    id=="blinky" ? "Blinky" :
+    id=="boo" ? "Boo" :
+    id=="vader" ? "Darth Vader" :
+    id=="trooper" ? "Stormtrooper" :
+    id=="grogu" ? "Grogu" :
+    id=="bb8" ? "BB-8" :
+    id=="eve" ? "EVE" :
+    id=="bender" ? "Bender" :
+    id=="cat" ? "Cat" :
+    id=="pup" ? "Dog" :
+    id=="panda" ? "Panda" :
+    id=="frog" ? "Frog" :
+    id=="bunny" ? "Bunny" :
+    id=="cyclops" ? "Cyclops" :
+    id=="vamp" ? "Vampire" :
+    id=="dragon" ? "Dragon" :
+    id=="zombie" ? "Zombie" :
+    id=="unicorn" ? "Unicorn" :
+    id=="viking" ? "Viking" :
+    id;
+module gallery(group){
+    designs=series_items(group);
     n=len(designs);
-    for(i=[0:n-1]) let(row=floor(i/3),count=min(3,n-3*row))
-        translate([((i%3)-(count-1)/2)*174,0,(ceil(n/3)-1-2*row)*92])
-            rotate([9,0,-12]) display_buddy(designs[i],designs[i]=="pacman"?20:6);
+    cols=portrait_gallery?2:3;
+    rows=ceil(n/cols);
+    // Keep the entire grid close to the size of one figurine when
+    // switching from a single character without resetting the camera.
+    scale(166/max(cols*174,rows*214))
+        for(i=[0:n-1]) let(row=floor(i/cols),count=min(cols,n-cols*row))
+            translate([((i%cols)-(count-1)/2)*174,0,((rows-1)/2-row)*214+14]){
+                rotate([8,0,-10]) display_buddy(designs[i],designs[i]=="pacman"?16:6);
+                if(gallery_labels)translate([0,-3,-100]) rotate([90,0,0]){
+                    label=gallery_name(designs[i]);
+                    color("#223349") linear_extrude(1.3) offset(r=6,$fn=16)
+                        square([126,12],center=true);
+                    color("#FCF9EF") translate([0,0,1.25]) linear_extrude(0.7,convexity=8)
+                        text(label,size=len(label)>10?11.2:13.6,halign="center",valign="center",$fn=12);
+                }
+            }
 }
-if(display_mode=="gallery") gallery();
+active_gallery=gallery_group(display_mode,character);
+if(active_gallery!="") gallery(active_gallery);
+
 else if(display_mode=="assembled") buddy(character,opening(lid_open_angle));
 else if(display_mode=="shell_pair"){
     translate([-54,0,0]) on_bed("lower_shell");
