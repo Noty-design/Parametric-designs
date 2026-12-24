@@ -9,13 +9,17 @@ def section(a, b):
     return head.split("/* [" + a + "] */", 1)[1].split("/* [" + b + "] */", 1)[0].strip()
 controls = section("Stand design", "Ball size")
 controls = controls.replace("none:No stand,", "")
-controls = re.sub(r"// In the stand gallery[^\n]*\ngallery_balls = true;\n", "", controls)
+# Match the setting key so changes to help text cannot expose hidden controls.
+controls = re.sub(r"(?m)^(?:// [^\n]*\n)?gallery_balls = [^;]*;\n", "", controls)
 controls = controls.replace("Select Stand only under View and export to print one.", "Turn Show Ball off to compare empty stands.")
-designs = section("Ball design", "Stand design").split("// Show the markings")[0]
-designs = designs.replace(" in Assembled view", "").replace("ball_type =", "preview_type =")
+designs = section("Ball design", "Stand design")
+designs = designs.replace("Use Shell pair and Brepia Color for multicolour 3MF. STL keeps geometry only. ", "").replace(" in Assembled view", "").replace("ball_type =", "preview_type =")
 defaults = dict(display_mode='show_ball ? "assembled" : "stand"', ball_diameter="stand_diameter",
                 lid_open_angle="preview_angle", ball_type="preview_type", gallery_balls="show_ball",
                 button_style='"integrated_ring"', button_projection="0.1")
+# Only the main file exports tiles and drill guides.
+controls = re.split(r"(?m)^(?:// [^\n]*\n)?collection_name = ", controls, maxsplit=1)[0].strip()
+assert "gallery_balls =" not in controls and "screw_hole =" in controls
 header = """/* Display stands by Notydesign · CC BY-NC-SA 4.0
    Generated from pokemon_ball.scad by sync_stands.py.
    This file opens on its own in OpenSCAD and Brepia.

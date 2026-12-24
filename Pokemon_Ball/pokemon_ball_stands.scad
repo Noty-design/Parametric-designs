@@ -14,10 +14,16 @@ preview_angle = 0; // [0:5:80]
 /* [Ball design] */
 // Gallery shows all 26 designs. Choose Front to read labels.
 preview_type = "classic"; // [gallery:Gallery - all balls,classic:Classic - Poke Ball,great:Great Ball,ultra:Ultra Ball,master:Master Ball,premier:Premier Ball,luxury:Luxury Ball,love:Love Ball,quick:Quick Ball,moon:Moon Ball,friend:Friend Ball,level:Level Ball,lure:Lure Ball,heavy:Heavy Ball,fast:Fast Ball,sport:Sport Ball,repeat:Repeat Ball,timer:Timer Ball,nest:Nest Ball,net:Net Ball,dive:Dive Ball,heal:Heal Ball,dusk:Dusk Ball,cherish:Cherish Ball,park:Park Ball,dream:Dream Ball,safari:Safari Ball]
+// Show the markings on the shells. Disable for a smooth single-colour print.
+show_markings = true;
+// Optional detail on Great, Master, Quick, Timer and Net. Flat preserves the original artwork.
+marking_finish = "flat"; // [flat:Flat,subtle:Subtle - 0.4 mm,sculpted:Sculpted - 0.8 mm]
 
 /* [Stand design] */
 // Gallery compares all stands. Turn Show Ball off to compare empty stands.
 stand_style = "orbit"; // [gallery:Gallery - all stands,orbit:A - Orbit,crown:B - Krona,vortex:C - Virvel,wing:D - Vinge wall shelf]
+// Select a row for a two-column phone view.
+gallery_row = 0; // [0:All rows,1:Row 1,2:Row 2,3:Row 3,4:Row 4,5:Row 5]
 // Colour in OpenSCAD. The STL is a single solid.
 stand_color = "#323640";
 // Add a contrasting stripe to Orbit. Turn off for a single colour.
@@ -33,9 +39,12 @@ lid_open_angle = preview_angle;
 button_press = 0;
 exploded_offset = 0;
 ball_type = preview_type;
-show_markings = true;
 gallery_balls = show_ball;
+collection_name = "";
+collection_count = 3;
+tile_gap = 0.25;
 ball_diameter = stand_diameter;
+crown_profile = "sphere";
 fit_profile = "adaptive";
 fit_trim = 0.00;
 button_lock = false;
@@ -215,10 +224,17 @@ module heart(s) {
     scale(s) polygon([for(i=[0:3:357])
         [16*pow(sin(i),3),13*cos(i)-5*cos(2*i)-2*cos(3*i)-cos(4*i)+2]]);
 }
+function raised(t) = marking_finish!="flat" &&
+    (t=="great" || t=="master" || t=="quick" || t=="timer" || t=="net");
+function relief_h(t,j)= !raised(t) ? 0 :
+    (marking_finish=="subtle" ? 0.4 : 0.8) *
+    ((t=="timer" && j==1) || (t=="master" && j==2) ? 0.5 : 1);
 module artwork(t,top,j) {
     if(t=="great") {
         // Two swept, round-ended stripes running over the shoulders.
-        both() rotate([0,0,54]) rotate([90,0,0]) linear_extrude(63)
+        if(raised(t)) both() badge(31,55)
+            hull(){oval(-20,-2,4.0,5.1);oval(2,1.4,8,7.3);oval(20,1.1,5,5.5);}
+        else both() rotate([0,0,54]) rotate([90,0,0]) linear_extrude(63)
             hull() {oval(-21,17,4.4,4.4);oval(9,29,7,7);oval(21,34,6,6);}
     } else if(t=="ultra") {
         // Continuous H over the pole.
@@ -226,7 +242,7 @@ module artwork(t,top,j) {
         box(-27,-7.5,23,54,15,40);
     } else if(t=="master") {
         if(j==1) both() badge(39,53) oval(0,0,17.4,19.5);
-        else badge(32) polygon([[-13,-7],[-7,9],[0,0],[7,9],[13,-7],
+        else badge(32) scale(raised(t)?[1.13,1.11]:[1,1]) polygon([[-13,-7],[-7,9],[0,0],[7,9],[13,-7],
           [9,-7],[6,2],[0,-6],[-6,2],[-9,-7]]);
     } else if(t=="luxury") {
         radial_band(j==1?34:35.8,j==1?42:40.2);
@@ -235,7 +251,8 @@ module artwork(t,top,j) {
         badge(40) difference(){heart(j==1?1.28:1.07);if(j==2)oval(0,-1,1.8,6);}
     } else if(t=="quick") {
         both() rotate([90,0,0]) linear_extrude(120,center=true)
-            polygon([[-.7,-3],[31,-3],[25,4],[36,5],[29,10],[55,38],[42,49],
+            if(raised(t)) polygon([[-.7,-3],[24,-3],[20,5],[53,35],[39,48],[9,17],[0,30],[-.7,28.99]]);
+            else polygon([[-.7,-3],[31,-3],[25,4],[36,5],[29,10],[55,38],[42,49],
                      [12,16],[9,27],[-.7,16]]);
     } else if(t=="moon") {
         if(j==1) rotate([90,0,0]) linear_extrude(120,center=true)
@@ -329,9 +346,28 @@ module preview_region(top,j) {
         if(j==1 && len(inks(ball_type,top))==2) paint_mask(top,2);
     }
 }
+// Grow only the decorated outer skin. Leave the bezel, seam and inner face free.
+module raised_ink(top,j) {
+    h=relief_h(ball_type,j);
+    color(ink[j+3]) difference() {
+        intersection() {
+            paint_mask(top,j);
+            rotate_extrude(convexity=6) polygon(concat(
+                [for(i=[0:32]) arc_pt(ball_r+h,i)],
+                [for(i=[32:-1:0]) arc_pt(ball_r-0.18,i)]));
+        }
+        front_station() y_cyl(-46,38,12.85);
+        // The taller Timer stripe overlaps the cap. A coincident cut would split the seam.
+        if(j==1 && ball_type!="timer" && len(inks(ball_type,top))==2) paint_mask(top,2);
+    }
+}
 module upper_red_shell(top=true) {
     base=ink[top?0:1];
     if(len(inks(ball_type,top))==0) color(base) plain_shell(top);
+    else if(raised(ball_type)) union() {
+        color(base) plain_shell(top);
+        for(j=inks(ball_type,top)) raised_ink(top,j);
+    }
     else if(!$preview) difference() {
         color(base) plain_shell(top);
         for(j=inks(ball_type,top)) color(ink[j+3]) intersection() {
@@ -347,16 +383,37 @@ module upper_red_shell(top=true) {
     }
 }
 module shell_pair() {
-    if(ball_diameter>129) echo("Check plate width. Use separate upper and lower exports if needed.");
+    // A diagonal pair leaves room for both 140 mm shells.
+    rotate([0,0,ball_diameter>122?45:0]) {
     translate([-ball_r-3,0,0]) on_bed("lower_shell");
     translate([ ball_r+3,0,0]) on_bed("upper_shell");
+    }
 }
 
+// The last unsupported circle becomes a short flat bridge. The inner
+// taper starts on an existing vertex to preserve the rim and all seats.
+function roof_run() = crown_profile=="coarse" ? 1.50 : crown_profile=="light" ? 2.50 : 2.00;
+function roof_plane() = inner_r-0.20;
+function roof_start(i=1) =
+    let(p=arc_pt(inner_r,i))
+    i>=32 || p[0]>5+roof_run()*(roof_plane()-p[1]) ? i-1 : roof_start(i+1);
+function cavity_profile() = crown_profile=="sphere" ?
+    [for(i=[32:-1:0]) arc_pt(inner_r,i)] :
+    concat([[0,roof_plane()],[5,roof_plane()]],
+           [for(i=[roof_start():-1:0]) arc_pt(inner_r,i)]);
+module crown_sample() {
+    // Match the full shell layer grid. Print only the crown.
+    z0=split_z+floor((arc_pt(inner_r,roof_start())[1]-split_z-2)/0.2)*0.2;
+    translate([0,0,-z0]) intersection() {
+        upper_red_shell();
+        color(ink[0]) box(-ball_r-2,-ball_r-2,z0,2*ball_r+4,2*ball_r+4,ball_r+4);
+    }
+}
 module plain_shell(top=true) {
     difference() {
         rotate_extrude(convexity=6)
             polygon(concat([for(i=[0:32]) arc_pt(ball_r,i)],
-                           [for(i=[32:-1:0]) arc_pt(inner_r,i)]));
+                           cavity_profile()));
         front_station() {
             // The outer lip overlaps the bezel in front view. Leave the full
             // pocket inside for assembly and relieve the upper catch locally.
@@ -1132,6 +1189,66 @@ module display_stand(style,depth,t,diameter,small=false) {
     }
 }
 
+// Full-size spacing for display rows. The wall guide marks pilot centres only.
+function pitch()=ball_diameter+12;
+function wing_pitch()=2*(max(0.25*ball_diameter,18)-8);
+module drill_guide() {
+    span=pitch()+wing_pitch();
+    difference(){
+        translate([0,0,1.2]) cube([span+14,14,2.4],center=true);
+        for(i=[-1,1],j=[-1,1])
+            translate([(i*pitch()+j*wing_pitch())/2,0,-1]) cylinder(h=5,d=2.4,$fn=32);
+        translate([0,7,-1]) cylinder(h=5,r=2,$fn=24);
+    }
+}
+module key_outline() {
+    square([16,4],center=true);
+    for(x=[-8,8]) translate([x,0]) circle(r=4,$fn=32);
+}
+module keys() {
+    color(stand_color) for(y=[-6,6])
+        translate([0,y,0]) linear_extrude(3) key_outline();
+}
+module inscription(width) {
+    title=collection_name!=""?collection_name:
+        let(idx=search([ball_type],gallery_types)[0]) is_num(idx)?gallery_names[idx]:"Orbit";
+    color("#F4F5F7") linear_extrude(0.65,convexity=8)
+        text(title,size=min(6,width/max(1,len(title)*1.25)),halign="center",valign="center",$fn=24);
+}
+module plaque(){
+    color(stand_color) linear_extrude(2) offset(r=2) square([76,11],center=true);
+    translate([0,0,1.98]) inscription(73);
+}
+module orbit_tile() {
+    p=pitch();k=ball_diameter/100;
+    color(stand_color) difference() {
+        union(){
+            linear_extrude(3.2) offset(r=4) square([p-8,p+6],center=true);
+            translate([0,0,3.18]) difference(){
+                cylinder(r=38.8*k+2.5,h=2.02,$fn=128);
+                translate([0,0,-1]) cylinder(r=38.8*k+0.4,h=4,$fn=128);
+            }
+        }
+        // Open centre saves material under the empty middle of Orbit.
+        translate([0,0,-1]) cylinder(r=19*k,h=6);
+        for(side=[-1,1],end=[-1,1])
+            translate([side*p/2,end*0.29*p,-1])
+                linear_extrude(6) offset(delta=tile_gap) key_outline();
+    }
+    translate([0,-p/2+0.3,3.18]) inscription(p-10);
+}
+module collection_view() {
+    assert(stand_style=="orbit" || stand_style=="wing","Select Orbit or Vinge for a row.");
+    for(i=[0:collection_count-1]) translate([(i-(collection_count-1)/2)*pitch(),0,0]) {
+        base=stand_style=="orbit"?3.2:0;
+        if(base>0) orbit_tile();
+        translate([0,0,base]){
+            display_stand(stand_style,wall_depth,ball_type,ball_diameter,true);
+            if(gallery_balls) translate([0,0,stand_drop(stand_style)])
+                scale(ball_diameter/100) gallery_ball(ball_type);
+        }
+    }
+}
 module installed_stand() {
     if(stand_style!="none" && stand_style!="gallery")
         translate([0,0,-stand_drop(stand_style)-exploded_offset*1.1])
@@ -1159,7 +1276,7 @@ module gallery_ball(t) {
     module cap(top) {
         color(p[top?0:1]) dome(50);
         for(j=ink_ids(t,top,p)) color(p[3+j]) intersection() {
-            dome(50+0.12*j);
+            dome(50+0.12*j+relief_h(t,j));
             union() artwork(t,top,j);
         }
     }
@@ -1179,7 +1296,7 @@ module gallery_caption(label) {
         color("#202A39") linear_extrude(1.2) offset(r=6,$fn=20)
             square([88,6],center=true);
         color("#FAFAFC") translate([0,0,1.1]) linear_extrude(0.65,convexity=6)
-            text(label,size=8.5,halign="center",valign="center",$fn=12);
+            text(label,size=len(label)>10?7:8.5,halign="center",valign="center",$fn=12);
     }
 }
 module ball_gallery() {
@@ -1187,7 +1304,11 @@ module ball_gallery() {
         // Six classics in the first row and four rows of five.
         row=i<6 ? 0 : 1+floor((i-6)/5);
         col=i<6 ? i-2.5 : (i-6)%5-2;
-        translate([col*116,0,(2-row)*135]) {
+        // A selected row becomes a two-column catalogue for portrait screens.
+        item=row==0 ? i : (i-6)%5;
+        phone_x=(row>0 && item==4) ? 0 : (item%2-0.5)*116;
+        if(!gallery_row || row+1==gallery_row)
+        translate([gallery_row?phone_x:col*116,0,gallery_row?(1-floor(item/2))*135:(2-row)*135]) {
             translate([0,0,10]) rotate([14,0,-8]) gallery_ball(gallery_types[i]);
             translate([0,0,-53]) gallery_caption(gallery_names[i]);
         }
@@ -1195,7 +1316,7 @@ module ball_gallery() {
 }
 module stand_gallery(with_ball=true,combined=false) {
     styles=["orbit","crown","vortex","wing","wing"];
-    labels=["Orbit","Krona","Virvel","Vinge","Vinge mini"];
+    labels=["Orbit","Krona","Virvel","Vinge","Vinge kompakt"];
     t=ball_type=="gallery"?"classic":ball_type;
     for(i=[0:4]) {
         wall=i>2;
@@ -1215,8 +1336,8 @@ module gallery_view(with_ball) {
     balls=ball_type=="gallery";
     stands=stand_style=="gallery";
     echo("Gallery for comparison. Choose a single design before printing.");
-    if(balls) translate([0,0,stands?82:0]) ball_gallery();
-    if(stands) translate([0,0,balls?-338:0]) stand_gallery(with_ball && !balls,balls);
+    if(balls) translate([0,0,stands && !gallery_row?82:0]) ball_gallery();
+    if(stands) translate([0,0,balls?(gallery_row?-337:-338):0]) stand_gallery(with_ball && !balls,balls && !gallery_row);
 }
 
 module maybe_color(c) {
@@ -1242,8 +1363,6 @@ module assembled_pokeball(a=opening(lid_open_angle),d=button_travel*button_press
 module on_bed(part) {
     if(part=="button" || part=="button_core") color(ink[3])
         rotate([-90,0,0]) translate([0,-key_back,0]) button_core();
-    if(part=="face_collar" && !loose_collar)
-        echo("The loose collar is only needed with separate_collar.");
     if((part=="button" && loose_collar) || part=="face_collar") color(ink[3])
         translate([part=="button"?26:0,0,0]) rotate([90,0,0]) translate([0,38.88,0]) face_collar();
     if(part=="upper_ring") color(ink[2])
@@ -1271,6 +1390,14 @@ module on_bed(part) {
 module ring_pair() {
     translate([-42-back_shift,0,0]) rotate([0,0,-90]) on_bed("lower_ring");
     translate([42+back_shift,0,0]) rotate([0,0,-90]) on_bed("upper_ring");
+}
+module mechanism_plate() {
+    rotate([0,0,45]) ring_pair();
+    translate([-88,86,0]) on_bed("button");
+    translate([-88,58,0]) on_bed("pin");
+    if(button_lock) translate([-82,110,0]) on_bed("keeper");
+    if(include_lid_spring) translate([82,-88,0]) on_bed("lid_spring");
+    if(pinned) translate([82,-60,0]) on_bed("spring_axles");
 }
 module flat_print_layout() {
     // Keep accessories clear of the rings even on the smallest plate.
@@ -1422,6 +1549,24 @@ module spring_section() {
         clip(lid_spring_color) rear_station() printable_internal_lid_spring(a);
     }
 }
+if(ball_type=="gallery" && !(display_mode=="assembled" || (display_mode=="stand" && stand_style=="gallery")))
+    assert(false,"Select one Ball design before exporting parts.");
+if(display_mode=="face_collar") assert(loose_collar,"Choose Separate collar or export Button.");
+if(display_mode=="keeper") assert(button_lock,"Enable Button lock before exporting the keeper.");
+if(display_mode=="spring_axles") assert(pinned,"Enable the lid spring and Spring lock first.");
+if(display_mode=="lid_spring") assert(include_lid_spring,"Enable the lid spring first.");
+if(stand_style=="wing" && wall_depth=="compact" && lid_open_angle>0)
+    echo("Compact Vinge holds a closed ball. Lift off the ball to open it.");
+if(crown_profile!="sphere") echo(str("Inside taper starts at bed Z=",arc_pt(inner_r,roof_start())[1]-split_z,
+    " mm. Bridge 10 mm. Use ",crown_profile=="light"?"0.08 mm near the top.":crown_profile=="fine"?"0.10 mm near the top.":"0.20 mm or finer."));
+if(display_mode=="spring_section" && include_lid_spring) {
+    a=opening(lid_open_angle);
+    echo(str("Eye spacing ",hundredths(2*half_chord(a))," mm. Widest at ",
+        hundredths(2*atan((hinge_y-post_y)/post_z))," degrees. Stop at ",stop_angle," degrees."));
+}
+if(crown_profile!="sphere" && include_lid_spring &&
+    (display_mode=="assembled" || display_mode=="mechanism" || display_mode=="spring_section"))
+    echo("The roof adds lid mass. Auto strength uses the original shell. Check opening with the actual lid.");
 if(button_lock) echo("Seat button first. Slide keeper down, pads towards button. Pinch both tips to release.");
 if(pinned) {
     // At full lateral travel the shell must still stop the shaft before it
@@ -1447,6 +1592,13 @@ if((include_lid_spring && (display_mode=="fit_test" || display_mode=="retrofit" 
 if(display_mode=="assembled" && (ball_type=="gallery" || stand_style=="gallery"))
     gallery_view(gallery_balls);
 else if(display_mode=="stand" && stand_style=="gallery") stand_gallery(false);
+else if(display_mode=="mechanism") mechanism_plate();
+else if(display_mode=="crown_test") crown_sample();
+else if(display_mode=="collection") collection_view();
+else if(display_mode=="base_tile") orbit_tile();
+else if(display_mode=="join_key") keys();
+else if(display_mode=="nameplate") plaque();
+else if(display_mode=="wall_guide") color(stand_color) drill_guide();
 else if(display_mode=="fit_test") fit_test();
 else if(display_mode=="retrofit") retrofit();
 else if(display_mode=="spring_test") spring_test();
