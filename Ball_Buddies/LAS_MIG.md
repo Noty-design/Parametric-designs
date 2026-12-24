@@ -18,6 +18,21 @@ Aktivera **Portrait Gallery** för två kolumner på en smal skärm. **Gallery L
 | 50–55 Animals | Katt, hund, panda, groda och kanin |
 | 60–66 Legends | Cyklop, vampyr, drake, zombie, enhörning och viking |
 
+## Print Plate • alla delar i utskriftsläge
+
+Välj figur och tillbehör först. Byt sedan **Display Mode** i gruppen **Character**. En ny sparad förinställning kan ändra visningsläget igen.
+
+| Val | Delar |
+| --- | --- |
+| Print Plate | Hela figuren med valda tillbehör och all tillhörande mekanik |
+| Print Plate - Body | Båda skalen, munringarna, knappen, säkringen, gångjärnstappen och valda fjäderdelar |
+| Print Plate - Accessories | Valda armar, ben, huvuddelar och axeltappar för rörliga armar. Kräver minst ett tillbehör |
+
+Delarna ligger i full skala, med kontaktytan på z = 0. Den samlade layouten kan vara större än skrivarens byggyta. Behåll 100 % skala. Om slicern visar allt som ett objekt väljer du **Split to objects** (Dela upp i objekt) och fördelar dem över flera plattor. Använd samma inställningar för båda exporterna om du väljer de två mindre layouterna.
+
+STL behåller formen men saknar färger. För färgutskrift behöver du ett färgformat eller måla delarna i slicern. En export från modellen innehåller inga slicerinställningar. Kontrollera stöden för tillbehören och använd skalens variabla lagerhöjd vid toppen. Förberedda 3MF-projekt med utskriftsinställningar finns i mappen `3mf`. Låspinnarna av 1,75 mm filament klipps till vid montering.
+
+
 ## Anpassa kroppen
 
 - `arms`, `legs` och `ears` styr både delarna och deras fästhål. Avstängda delar kräver skal som är exporterade med samma inställningar.

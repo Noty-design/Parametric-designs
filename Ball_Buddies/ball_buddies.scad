@@ -8,8 +8,8 @@
 
 /* [Character] */
 character = "pacman"; // [sonic:Sonic,tails:Tails,knuckles:Knuckles,amy:Amy Rose,shadow:Shadow,metal:Metal Sonic,pacman:Pac-Man,wall_e:WALL-E,droid:Astrodroid,crew:Among Us,mouse:Mouse,mario:Mario,luigi:Luigi,kirby:Kirby,blinky:Blinky,boo:Boo,vader:Darth Vader,trooper:Stormtrooper,grogu:Grogu,bb8:BB-8,eve:EVE,bender:Bender,cat:Cat,pup:Dog,panda:Panda,frog:Frog,bunny:Bunny,cyclops:Cyclops,vamp:Vampire,dragon:Dragon,zombie:Zombie,unicorn:Unicorn,viking:Viking]
-// Pick a gallery here. Choose Assembled to return to the selected character.
-display_mode = "assembled"; // [assembled:Assembled,gallery:Gallery - current character,gallery_original:Gallery - Original,gallery_sonic:Gallery - Sonic,gallery_arcade:Gallery - Arcade,gallery_space:Gallery - Space,gallery_animals:Gallery - Animals,gallery_legends:Gallery - Legends,shell_pair:Shell pair,upper_shell:Head,lower_shell:Body,arms:Both arms,shoulders:Pivot hubs,legs:Both legs,ears:Head accessories,ring_pair:Mouth rings,button:Side button,keeper:Button keeper,pin:Hinge pin,lid_spring:Lid spring,spring_axles:Spring axles]
+// Print Plate includes every enabled part at full size. Body and Accessories split the layout.
+display_mode = "assembled"; // [assembled:Assembled,print_plate:Print Plate,print_body:Print Plate - Body,print_accessories:Print Plate - Accessories,gallery:Gallery - current character,gallery_original:Gallery - Original,gallery_sonic:Gallery - Sonic,gallery_arcade:Gallery - Arcade,gallery_space:Gallery - Space,gallery_animals:Gallery - Animals,gallery_legends:Gallery - Legends,shell_pair:Shell pair,upper_shell:Head,lower_shell:Body,arms:Both arms,shoulders:Pivot hubs,legs:Both legs,ears:Head accessories,ring_pair:Mouth rings,button:Side button,keeper:Button keeper,pin:Hinge pin,lid_spring:Lid spring,spring_axles:Spring axles]
 // Use two columns for a narrow screen.
 portrait_gallery = false;
 // Show names under the gallery figures.
@@ -384,7 +384,10 @@ module raw_upper_ring() {
                     box(-4.65,-35.46,11.67,9.30,1.58,0.08);
                 }
                 // Flat top resists opening.
-                profile(9) polygon([[-35.55,bore],[ledge_y,bore],[ledge_y,catch_z],[-34.30,catch_z]]);
+                // Keep the bottom of the shelf inside the bezel wall.
+                // Exact tangency to the bore collapses edges in binary STL.
+                shelf_z=bore+0.02;
+                profile(9) polygon([[-35.55,shelf_z],[ledge_y,shelf_z],[ledge_y,catch_z],[-34.30,catch_z]]);
             }
             if(include_lid_spring) rear_station() rear_socket();
         }
@@ -1686,14 +1689,61 @@ module gallery(group){
                 }
             }
 }
+// Print layout in millimetres. Use the same part modules and orientations
+// as single-part exports. No platform, labels or preview geometry in the mesh.
+module shell_pair(){
+    translate([-54,0,0]) on_bed("lower_shell");
+    translate([54,0,0]) on_bed("upper_shell");
+}
+module body_plate(){
+    translate([0,72,0]) shell_pair();
+    translate([0,-36,0]) ring_pair();
+    translate([-81,-106,0]) on_bed("button");
+    if(button_lock) translate([-36,-106,0]) on_bed("keeper");
+    translate([-6,-106,0]) on_bed("pin");
+    if(include_lid_spring){
+        translate([25,-106,0]) on_bed("lid_spring");
+        if(pinned) translate([74,-106,0]) on_bed("spring_axles");
+    }
+}
+function has_parts(t) = arm_on(t) || leg_on(t) || ear_on(t);
+module accessory_plate(t){
+    arm=arm_on(t);
+    legs_active=leg_on(t);
+    head=ear_on(t);
+    hubs=arm && shoulder_joint=="pivot";
+    crest=ear_type(t)=="quills" && t!="tails";
+    // The quills print on their cheeks. The origin lies beyond the part.
+    // Each slot includes a gap. Arms use a larger slot for rotated claws.
+    legs_h=!legs_active?0:twin(t)?109:is_in(ear_type(t),["cap","viking"])?92:81;
+    hub_h=hubs?23:0;
+    arm_h=!arm?0:hand_type(t)=="glove" && arm_angle==0?44:65;
+    head_h=!head?0:crest?65:one_piece(t)?98:44;
+    start=-(legs_h+hub_h+arm_h+head_h)/2;
+    if(legs_active)translate([0,start+36,0]) pair("leg");
+    if(hubs)translate([0,start+legs_h+hub_h/2,0]) pivot_plate(true);
+    if(arm)translate([0,start+legs_h+hub_h+(arm_h==44?33:41),0]){
+        if(hubs) pivot_plate(false); else pair("arm");
+    }
+    if(head)translate([0,-start-head_h/2+(crest?(t=="knuckles"?27:38):one_piece(t)?7:0),0])
+        pair("ear");
+}
+module print_plate(mode){
+    split=mode=="print_plate" && has_parts(character);
+    if(mode!="print_accessories") translate([split?-91:0,0,0]) body_plate();
+    if(mode!="print_body"){
+        assert(mode!="print_accessories" || has_parts(character),
+               "Enable arms, legs or a head accessory first.");
+        if(has_parts(character)) translate([split?106:0,0,0]) accessory_plate(character);
+    }
+}
+
+
 active_gallery=gallery_group(display_mode,character);
 if(active_gallery!="") gallery(active_gallery);
 
 else if(display_mode=="assembled") buddy(character,opening(lid_open_angle));
-else if(display_mode=="shell_pair"){
-    translate([-54,0,0]) on_bed("lower_shell");
-    translate([54,0,0]) on_bed("upper_shell");
-}
+else if(display_mode=="shell_pair") shell_pair();
 else if(display_mode=="ring_pair") ring_pair();
 else if(display_mode=="shoulders"){
     assert(shoulder_joint=="pivot","Select pivot first.");
@@ -1707,5 +1757,7 @@ else if(display_mode=="lid_spring" || display_mode=="spring_axles") {
     assert(include_lid_spring,"Enable the lid spring first.");
     on_bed(display_mode);
 }
+else if(display_mode=="print_plate" || display_mode=="print_body" || display_mode=="print_accessories")
+    print_plate(display_mode);
 else on_bed(display_mode);
 
