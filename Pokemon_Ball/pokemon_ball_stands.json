@@ -50,6 +50,54 @@
             "orbit_band": "true",
             "wall_depth": "compact",
             "screw_hole": "4.5"
+        },
+        "Gallery 1 - Pokemon Special": {
+            "show_ball": "true",
+            "ball_series": "special",
+            "stand_style": "orbit",
+            "portrait_gallery": "false",
+            "show_markings": "true",
+            "special_design": "gallery"
+        },
+        "Gallery 2 - Trainer Elements": {
+            "show_ball": "true",
+            "ball_series": "elements",
+            "stand_style": "orbit",
+            "portrait_gallery": "false",
+            "show_markings": "true",
+            "elements_design": "gallery"
+        },
+        "Gallery 3 - Sports": {
+            "show_ball": "true",
+            "ball_series": "sports",
+            "stand_style": "orbit",
+            "portrait_gallery": "false",
+            "show_markings": "true",
+            "sports_design": "gallery"
+        },
+        "Gallery 4 - Arcade": {
+            "show_ball": "true",
+            "ball_series": "games",
+            "stand_style": "orbit",
+            "portrait_gallery": "false",
+            "show_markings": "true",
+            "games_design": "gallery"
+        },
+        "Gallery 5 - Sky and Nature": {
+            "show_ball": "true",
+            "ball_series": "orbitals",
+            "stand_style": "orbit",
+            "portrait_gallery": "false",
+            "show_markings": "true",
+            "orbitals_design": "gallery"
+        },
+        "Gallery 6 - Sweet Shop": {
+            "show_ball": "true",
+            "ball_series": "treats",
+            "stand_style": "orbit",
+            "portrait_gallery": "false",
+            "show_markings": "true",
+            "treats_design": "gallery"
         }
     }
 }

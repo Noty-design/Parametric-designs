@@ -24,17 +24,37 @@ button_press = 0; // [0:1:100]
 exploded_offset = 0; // [0:1:35]
 
 /* [Ball design] */
-// Gallery shows all 26 designs in Assembled view. Choose Front to read labels.
-ball_type = "classic"; // [gallery:Gallery - all balls,classic:Classic - Poke Ball,great:Great Ball,ultra:Ultra Ball,master:Master Ball,premier:Premier Ball,luxury:Luxury Ball,love:Love Ball,quick:Quick Ball,moon:Moon Ball,friend:Friend Ball,level:Level Ball,lure:Lure Ball,heavy:Heavy Ball,fast:Fast Ball,sport:Sport Ball,repeat:Repeat Ball,timer:Timer Ball,nest:Nest Ball,net:Net Ball,dive:Dive Ball,heal:Heal Ball,dusk:Dusk Ball,cherish:Cherish Ball,park:Park Ball,dream:Dream Ball,safari:Safari Ball]
+// Pick a series, then use its matching menu. Choose Front to read labels in Assembled view.
+ball_series = "original"; // [original:Original 26,special:Pokemon Special,elements:Trainer Elements,sports:Sports,games:Arcade,orbitals:Sky and Nature,treats:Sweet Shop]
+// Original 26. The other menus apply only to their own series.
+ball_type = "classic"; // [gallery:Gallery - Original 26,classic:Classic - Poke Ball,great:Great Ball,ultra:Ultra Ball,master:Master Ball,premier:Premier Ball,luxury:Luxury Ball,love:Love Ball,quick:Quick Ball,moon:Moon Ball,friend:Friend Ball,level:Level Ball,lure:Lure Ball,heavy:Heavy Ball,fast:Fast Ball,sport:Sport Ball,repeat:Repeat Ball,timer:Timer Ball,nest:Nest Ball,net:Net Ball,dive:Dive Ball,heal:Heal Ball,dusk:Dusk Ball,cherish:Cherish Ball,park:Park Ball,dream:Dream Ball,safari:Safari Ball]
+// Pokemon Special
+special_design = "gallery"; // [gallery:Gallery - Pokemon Special,hisui:Hisui,feather:Feather,wing:Wing,jet:Jet,leaden:Leaden,gigaton:Gigaton,origin:Origin,strange:Strange,beast:Beast,gs:GS]
+// Trainer Elements
+elements_design = "gallery"; // [gallery:Gallery - Trainer Elements,flame:Flame,aqua:Aqua,sprout:Leaf,bolt:Volt,ice:Frost,psy:Mind,specter:Ghost,stone:Boulder,steel:Alloy,toxin:Poison]
+// Sports
+sports_design = "gallery"; // [gallery:Gallery - Sports,football:Football,tennis:Tennis,bandy:Bandy,golf:Golf,basket:Basketball,baseball:Baseball,beach:Beach,bowling:Bowling,volley:Volleyball,eight:Eight]
+// Arcade
+games_design = "gallery"; // [gallery:Gallery - Arcade,minecraft:Minecraft,creeper:Creeper,tnt:TNT,sonic:Sonic,mario:Mario,luigi:Luigi,fungus:Mushroom,star:Power Star,pixel:Pixel Heart,boo:Arcade Ghost]
+// Sky and Nature
+orbitals_design = "gallery"; // [gallery:Gallery - Sky and Nature,saturn:Saturn,solar:Sunrise,luna:Eclipse,rocket:Rocket,comet:Comet,alpine:Alpine,pine:Forest,wave:Wave,cloud:Rain,bloom:Blossom]
+// Sweet Shop
+treats_design = "gallery"; // [gallery:Gallery - Sweet Shop,melon:Watermelon,kiwi:Kiwi,berry:Strawberry,citrus:Orange,ananas:Pineapple,donut:Doughnut,honey:Honey,choco:Chocolate,pepper:Peppermint,cookie:Cookie]
+// Use two columns for the ten designs in each new series.
+portrait_gallery = false;
 // Show the markings on the shells. Use Shell pair and Brepia Color for multicolour 3MF. STL keeps geometry only. Disable for a smooth single-colour print.
 show_markings = true;
-// Optional detail on Great, Master, Quick, Timer and Net. Flat preserves the original artwork.
-marking_finish = "flat"; // [flat:Flat,subtle:Subtle - 0.4 mm,sculpted:Sculpted - 0.8 mm]
+// All six extra series plus Great, Master, Quick, Timer and Net. Height is a maximum. Cuts stay under 0.6 mm.
+marking_finish = "flat"; // [flat:Flat,subtle:Subtle - up to 0.4 mm,sculpted:Sculpted - up to 0.8 mm]
+// Extra series only. Keep the texture on both shells but use a single filament. Turn Show markings on.
+monochrome_relief = false;
+// Preview colour for both shells in monochrome relief mode.
+relief_colour = "#D2DCE2";
 
 /* [Stand design] */
 // Gallery compares all stands. Select Stand only under View and export to print one.
 stand_style = "orbit"; // [gallery:Gallery - all stands,none:No stand,orbit:A - Orbit,crown:B - Krona,vortex:C - Virvel,wing:D - Vinge wall shelf]
-// Select a row for a two-column phone view.
+// Original 26 only. Pick one row for a two-column phone view.
 gallery_row = 0; // [0:All rows,1:Row 1,2:Row 2,3:Row 3,4:Row 4,5:Row 5]
 // In the stand gallery, turn off to see the cradles on their own.
 gallery_balls = true;
@@ -142,6 +162,79 @@ button_color = "#FFFFFF";
 lid_spring_color = "#E8B130";
 
 /* [Hidden] */
+// Additional collections. Rows hold ID, label, palette and lower shell ink numbers.
+series_keys=["special","elements","sports","games","orbitals","treats"];
+series_rows=[
+    ["hisui","Hisui",["#C93629","#F2C68B","#453429","#EDB451","#522F21","#F6C054"],[1]],
+    ["feather","Feather",["#79CDF1","#ECD197","#20212B","#F4F5F7","#F4F5F7","#214E85"],[1]],
+    ["wing","Wing",["#2875BC","#ECD197","#20212B","#F4F5F7","#F4F5F7","#E93B41"],[1]],
+    ["jet","Jet",["#1D3056","#ECD197","#20212B","#FFCF22","#65C9FF","#FFCF22"],[1]],
+    ["leaden","Leaden",["#697586","#E7BC83","#20212B","#FFCF22","#343E51","#C6CCDB"],[1]],
+    ["gigaton","Gigaton",["#323641","#D6A666","#20212B","#FFCF22","#949FB2","#FFCF22"],[1]],
+    ["origin","Origin",["#CB1538","#9F1236","#70112C","#FFBC53","#FF6364","#FFD575"],[2]],
+    ["strange","Strange",["#58CCAD","#98E6CF","#247D77","#F4F5F7","#227370","#F5EDAC"],[1]],
+    ["beast","Beast",["#153697","#153697","#20212B","#F4F5F7","#62E9F9","#FFCF22"],[1,2]],
+    ["gs","GS",["#D99C22","#C6CDD9","#20212B","#F4F5F7","#FFD869","#824010"],[1]],
+    ["flame","Flame",["#F04320","#FFF3D1","#20212B","#FFCF22","#FF9717","#FFF296"],[1]],
+    ["aqua","Aqua",["#006DC9","#CEF8FB","#133A70","#F4F5F7","#39E1FF","#F4F5F7"],[1]],
+    ["sprout","Leaf",["#23A859","#FCF2C7","#20212B","#F4F5F7","#B1EB49","#095233"],[1]],
+    ["bolt","Volt",["#FFE11E","#282439","#20212B","#FFCF22","#282439","#FF7631"],[2]],
+    ["ice","Frost",["#8BE2FF","#EAF9FF","#235694","#F4F5F7","#1351A4","#F4F5F7"],[1]],
+    ["psy","Mind",["#C1338D","#FFE5F3","#421449","#F4F5F7","#FFE7E1","#4C175D"],[1]],
+    ["specter","Ghost",["#463388","#201732","#20212B","#F4F5F7","#9174F2","#FFD472"],[1]],
+    ["stone","Boulder",["#956344","#EDC592","#50382B","#F4F5F7","#583E37","#FFE3AE"],[1]],
+    ["steel","Alloy",["#879AAA","#475870","#172B3B","#F4F5F7","#DDECF7","#1C3946"],[1]],
+    ["toxin","Poison",["#853FB5","#3B225A","#20212B","#F4F5F7","#E5A3FF","#B5ED35"],[1]],
+    ["football","Football",["#F4F5F7","#F4F5F7","#20212B","#F4F5F7","#20212B"],[1]],
+    ["tennis","Tennis",["#C2EC23","#C2EC23","#F4F5F7","#C2EC23","#F4F5F7"],[1]],
+    ["bandy","Bandy",["#FF5412","#FF5412","#B72C09","#FF5412","#BE300A","#FF9829"],[1,2]],
+    ["golf","Golf",["#F4F5F7","#F4F5F7","#DCE3EB","#F4F5F7","#ADC2D5"],[1]],
+    ["basket","Basketball",["#E77321","#E77321","#20212B","#E77321","#20212B"],[1]],
+    ["baseball","Baseball",["#FFF8ED","#FFF8ED","#E5D6C1","#F4F5F7","#CF2139"],[1]],
+    ["beach","Beach",["#F4F5F7","#F4F5F7","#F4F5F7","#FFCF22","#E93743","#158BE7"],[1,2]],
+    ["bowling","Bowling",["#6A24A5","#361269","#20212B","#6A24A5","#130C24","#BFA3FF"],[2]],
+    ["volley","Volleyball",["#FFE034","#135FD2","#F4F5F7","#FFCF22","#135FD2","#F4F5F7"],[2]],
+    ["eight","Eight",["#20212B","#20212B","#20212B","#F4F5F7","#F4F5F7","#20212B"],[]],
+    ["minecraft","Minecraft",["#58B534","#955731","#61351E","#9A622F","#734028","#B7E650"],[1]],
+    ["creeper","Creeper",["#65CD39","#4BA62D","#27792D","#63BA36","#289438","#112419"],[1]],
+    ["tnt","TNT",["#EC3125","#C61F23","#20212B","#F4F5F7","#F4F5F7","#20212B"],[2]],
+    ["sonic","Sonic",["#1050DD","#1339A0","#F4F5F7","#E22C29","#FFCF15","#F4F5F7"],[2]],
+    ["mario","Mario",["#E92526","#1052B7","#20212B","#FFCF22","#F4F5F7","#E92526"],[1]],
+    ["luigi","Luigi",["#15AB43","#153581","#20212B","#FFCF22","#F4F5F7","#15AB43"],[1]],
+    ["fungus","Mushroom",["#E42530","#FFE1A7","#20212B","#F4F5F7","#F4F5F7","#20212B"],[2]],
+    ["star","Power Star",["#FFCE13","#F19A00","#814518","#F4F5F7","#FFF789","#241938"],[1]],
+    ["pixel","Pixel Heart",["#282146","#171731","#5949C9","#F4F5F7","#FF3049","#FFEDE7"],[1]],
+    ["boo","Arcade Ghost",["#E82A41","#B91938","#20212B","#F4F5F7","#F4F5F7","#103F9F"],[1]],
+    ["saturn","Saturn",["#1B1745","#29215A","#100E31","#F4F5F7","#F49384","#FFD574"],[2]],
+    ["solar","Sunrise",["#F77036","#123570","#FFCA35","#FFCF22","#FFE05E","#FFF1B5"],[1]],
+    ["luna","Eclipse",["#433990","#191533","#20212B","#F4F5F7","#F5DF97","#FFF7D9"],[2]],
+    ["rocket","Rocket",["#172B51","#3156B3","#20212B","#F4F5F7","#F7FAF6","#F04D3E"],[1]],
+    ["comet","Comet",["#29246B","#135AAB","#191747","#F4F5F7","#53E5F5","#FFFBAF"],[1]],
+    ["alpine","Alpine",["#1C98C8","#103E56","#20212B","#F4F5F7","#103E56","#F4F5F7"],[2]],
+    ["pine","Forest",["#9DDA9B","#165F50","#13463C","#F4F5F7","#156148","#FFD760"],[2]],
+    ["wave","Wave",["#73DBE9","#1B3FA5","#133467","#F4F5F7","#1B3FA5","#F4F5F7"],[2]],
+    ["cloud","Rain",["#558ABC","#263663","#243963","#F4F5F7","#F4F5F7","#76E5F8"],[2]],
+    ["bloom","Blossom",["#F089BC","#7D2452","#4A1635","#F4F5F7","#FFD9EB","#FFCC22"],[1]],
+    ["melon","Watermelon",["#F34855","#249945","#10562D","#F4F5F7","#22142B","#B4EE55"],[2]],
+    ["kiwi","Kiwi",["#9BD443","#89512E","#5C361B","#F4F5F7","#F7F4B9","#3E2818"],[2]],
+    ["berry","Strawberry",["#E32546","#C71234","#961027","#FFF0AA","#FFDE7C","#65B630"],[1]],
+    ["citrus","Orange",["#FF8C14","#FA620A","#FFD18D","#F4F5F7","#FFFFCE","#FFBE4C"],[2]],
+    ["ananas","Pineapple",["#FFC51E","#ED941B","#A05313","#F4F5F7","#BE6509","#20874B"],[1]],
+    ["donut","Doughnut",["#FF8AC6","#D5803F","#8A4624","#F4F5F7","#FFF8DF","#773517"],[2]],
+    ["honey","Honey",["#FFBC0D","#FF900C","#80411D","#F4F5F7","#8B4619","#FFEBA3"],[1]],
+    ["choco","Chocolate",["#643326","#331B19","#B6875A","#F4F5F7","#9F5C3C","#FFC69A"],[1]],
+    ["pepper","Peppermint",["#F4F5F7","#F4F5F7","#D8122D","#F4F5F7","#EA1535"],[1]],
+    ["cookie","Cookie",["#D89443","#E4AD5F","#92502D","#F4F5F7","#562619","#FFD484"],[1]]
+];
+
+function series_find(t)=let(i=search([t],series_rows,1,0)[0]) is_num(i)?i:-1;
+series_idx=search([ball_series],series_keys)[0];
+new_series=is_num(series_idx);
+series_selection=[special_design,elements_design,sports_design,games_design,orbitals_design,treats_design];
+selected_type=new_series?series_selection[series_idx]:ball_type;
+assert(!new_series || selected_type=="gallery" ||
+    floor(series_find(selected_type)/10)==series_idx,"Choose a design from the active series.");
+
 $fn=80;
 // Fixed-size mechanisms have their own coordinates. Place the front
 // assembly on the same chord of the shell for every diameter.
@@ -245,6 +338,7 @@ function arc_pt(r,i)=let(a=asin(split_z/r)+(90-asin(split_z/r))*i/32)
 
 // Palette order: lid, base, belt, button, then up to two inks.
 function ball_palette(t)=
+    series_find(t)>=0 ? series_rows[series_find(t)][2] :
     t=="great" ? ["#0077DF", "#F4F5F7", "#22252A", "#F4F5F7", "#E82737"] :
     t=="ultra" ? ["#1F222B", "#F4F5F7", "#22252A", "#F4F5F7", "#FFD32A"] :
     t=="master" ? ["#5023A2", "#F4F5F7", "#22252A", "#F4F5F7", "#EC3696", "#F4F5F7"] :
@@ -271,7 +365,7 @@ function ball_palette(t)=
     t=="dream" ? ["#F787C8", "#8C36AF", "#22252A", "#F4F5F7", "#EC1C97", "#D795F8"] :
     t=="safari" ? ["#E8CD8B", "#F4F5F7", "#22252A", "#F4F5F7", "#597843", "#BF7139"] :
     [top_shell_color,bottom_shell_color,band_color,button_color];
-ink=ball_palette(ball_type);
+ink=ball_palette(selected_type);
 // Artwork in a 100 mm master space. The second ink takes priority.
 // Project from a tangent plane onto the shell. Local +Y points up the dome.
 module badge(tilt=0,az=0) {
@@ -292,8 +386,326 @@ function raised(t) = marking_finish!="flat" &&
 function relief_h(t,j)= !raised(t) ? 0 :
     (marking_finish=="subtle" ? 0.4 : 0.8) *
     ((t=="timer" && j==1) || (t=="master" && j==2) ? 0.5 : 1);
+
+// Shared motifs in the same tangent planes as the original markings.
+module medallion(tilt=40) {
+    for(a=[0,180]) badge(tilt,a) children();
+}
+module rosette(n) {
+    for(i=[0:n-1]) rotate(i*360/n) children();
+}
+module flare(r=16,n=5,q=0.49) {
+    polygon([for(i=[0:2*n-1]) let(a=90+i*180/n,b=i%2?r*q:r) [b*cos(a),b*sin(a)]]);
+}
+module hoop(r,w,n=48) {
+    difference(){circle(r,$fn=n); circle(r-w,$fn=n);}
+}
+module trace(path,w=3) {
+    for(i=[1:len(path)-1]) hull()
+        for(k=[i-1,i]) translate(path[k]) circle(w/2,$fn=12);
+}
+module specks(tilt,n,r,phase=0) {
+    for(i=[0:n-1]) badge(tilt,i*360/n+phase) circle(r,$fn=14);
+}
+module themed_art(t,top,j,small_lid=false) {
+    // Historical and special capture balls
+    if(t=="hisui") {
+        if(j==1) {
+            radial_band(6,9);
+            if(top) medallion(36) polygon([[-15,5],[-5,5],[0,13],[5,5],[15,5],[0,-12]]);
+        } else {
+            medallion(37) rotate(45) square(9,center=true);
+            radial_band(43,48);
+        }
+    } else if(t=="feather" || t=="wing" || t=="jet") {
+        n=t=="jet"?4:t=="wing"?3:2;
+        if(!top) radial_band(8,12);
+        else if(j==1) for(a=[0,180]) rotate([0,0,a]) both() badge(35,30)
+            for(i=[0:n-1]) translate([i*2-3,10-i*7])
+                polygon([[-13,-5],[17-i*2,5],[10-i*2,-2],[-12,-10]]);
+        else {
+            medallion(38) scale([0.6,1]) flare(14,n==2?4:n==3?5:6,0.55);
+            if(n>=3) radial_band(6,9);
+            if(n==4) radial_band(12,14);
+        }
+    } else if(t=="leaden" || t=="gigaton") {
+        big=t=="gigaton";
+        if(j==1) {
+            radial_band(6,big?16:12);
+            if(top) for(a=[0:60:300]) badge(41,a)
+                if(big) rotate(30) circle(15,$fn=6);
+                else scale([1,1.3]) rotate(45) square(14,center=true);
+        } else {
+            specks(big?11:10,12,2.4,15);
+            if(big) for(a=[0:60:300]) badge(41,a) rotate(30) hoop(10,4,6);
+            else radial_band(42,45);
+        }
+    } else if(t=="origin") {
+        if(j==1) for(a=[0:45:315]) badge(48,a) scale([0.49,1]) flare(25,4,0.48);
+        else {
+            radial_band(6,8.5);
+            for(a=[0:90:270]) badge(38,a) scale([0.6,1]) difference(){
+                flare(19,4,0.6); flare(11,4,0.6);
+            }
+        }
+    } else if(t=="strange") {
+        if(j==1) {
+            radial_band(9,12);
+            if(top) for(a=[0:60:300]) badge(42,a) hoop(13,4);
+        } else {
+            specks(42,6,6); specks(27,6,3,30);
+        }
+    } else if(t=="beast") {
+        if(j==1) for(a=[0:60:300]) badge(40,a+(top?0:30))
+            // Stagger the meeting edges of neighbouring hexagons in relief.
+            scale([1,1.45]) rotate(textured(t)?30.09:30) hoop(18,3.8,6);
+        else for(a=[0:90:270]) badge(34,a)
+            polygon([[-20,18],[0,-1],[20,18],[8,-6],[0,-19],[-8,-6]]);
+    } else if(t=="gs") {
+        if(j==1) {radial_band(5,9); if(top) radial_band(42,46);}
+        else medallion(37) {
+            translate([-10,0]) difference(){
+                scale([0.83,1]) hoop(11,4);
+                translate([0,1]) square(13);
+            }
+            translate([-10,-2]) square([9,4]);
+            trace([[17,9],[6,9],[3,6],[3,3],[6,0],[14,0],[17,-3],[17,-6],[14,-9],[3,-9]],4);
+        }
+    // Elemental trainer emblems
+    } else if(t=="flame") {
+        for(a=[0:60:300]) badge(top?34:20,a) scale(j==1?[1,1]:[0.48,0.53])
+            translate([0,j==1?0:-11]) polygon([[-14,-3],[-13,10],[-8,4],[0,21],[4,2],
+                [12,12],[15,-4],[10,-13],[0,-17],[-10,-13]]);
+    } else if(t=="aqua") {
+        if(!top) specks(24,12,5,15);
+        else if(j==1) for(a=[0:60:300]) badge(39,a) {
+            circle(12);polygon([[-11,4],[0,20],[11,4]]);
+        } else for(a=[0:60:300]) badge(39,a) oval(-5,-1,2.7,5,-18);
+    } else if(t=="sprout") {
+        if(!top) radial_band(9,14);
+        else for(a=[0:72:288]) badge(39,a) rotate(-35)
+            if(j==1) hull(){oval(0,-3,11,13);oval(0,20,1,1);}
+            else {trace([[0,-19],[0,12]],2.8);both() trace([[0,-5],[7,2]],2.2);}
+    } else if(t=="bolt") {
+        if(!top) radial_band(6,11);
+        else if(j==1) medallion(39) polygon([[1,19],[-14,-3],[-2,-3],[-8,-19],[15,5],[3,5],[11,19]]);
+        else both() badge(32,55) circle(10);
+    } else if(t=="ice") {
+        if(!top) specks(19,10,3.5);
+        else for(a=[0:72:288]) badge(40,a)
+            if(j==1) rosette(6) {translate([-1.5,-1]) square([3,18]);both() trace([[0,8],[5,12]],2.6);}
+            else circle(5,$fn=6);
+    } else if(t=="psy") {
+        if(!top) radial_band(7,11);
+        else for(a=[0:90:270]) badge(38,a)
+            if(j==1) intersection(){oval(0,11,23,23);oval(0,-11,23,23);}
+            else {hoop(8,3);circle(2.7);}
+    } else if(t=="specter") {
+        if(!top) for(a=[0:36:324]) badge(13,a) flare(9,4);
+        else medallion(37) both()
+            if(j==1) oval(13,0,11,7,30);
+            else oval(11,0,3.3,5);
+    } else if(t=="stone") {
+        if(!top) radial_band(5,12);
+        else for(a=[0:72:288]) badge(39,a)
+            if(j==1) polygon([[-18,4],[-8,13],[10,13],[18,4],[0,-15]]);
+            else {trace([[-14,4],[14,4]],2.6);both()trace([[0,-11],[6,4],[3,10]],2);}
+    } else if(t=="steel") {
+        if(!top) specks(18,12,4,15);
+        else for(a=[0:90:270]) badge(39,a)
+            if(j==1) {circle(14);rosette(8) translate([-3,12])square([6,6]);}
+            else circle(8,$fn=6);
+    } else if(t=="toxin") {
+        if(!top) specks(20,9,4);
+        else for(a=[0:90:270]) badge(39,a)
+            if(j==1) {oval(0,3,15,12);translate([-9,-13])square([18,11]);}
+            else both(){oval(6,3,4,5,20); translate([2,-15]) square([2.5,7]);}
+    }
+    // Sports. The same seam paths drive flat colour and sculpted detail.
+    else if(t=="football") {
+        for(a=[0:72:288]) badge(26.565,a+(top?0:36)) rotate(90) circle(17.5,$fn=5);
+        badge(90,top?0:36) rotate(-90) circle(17.5,$fn=5);
+    } else if(t=="tennis" || t=="baseball") {
+        both() rotate([90,0,0]) linear_extrude(112,center=true) translate([69,0]) {
+            hoop(51,t=="tennis"?4.8:1.75,100);
+            if(t=="baseball") for(a=[126:7:180]) rotate(a)
+                translate([50,0]) rotate(26) square([9,2.1],center=true);
+        }
+    } else if(t=="bandy") {
+        if(j==1) {
+            for(a=[0:30:150]) rotate([0,0,a]) cube([110,1.8,96],center=true);
+            radial_band(46.5,50.5);
+        } else for(z=[12,24,34,41]) radial_band(z,z+1.5);
+    } else if(t=="golf") {
+        for(row=[[10,20,0],[26,18,10],[42,15,0],[58,11,16],[74,6,0],[90,1,0]])
+            specks(row[0],row[1],5.26,row[2]);
+    } else if(t=="basket") {
+        cube([110,3.8,110],center=true);
+        cube([3.8,110,110],center=true);
+        both() rotate([90,0,0]) linear_extrude(112,center=true) translate([74,0]) hoop(53,3.6,100);
+    } else if(t=="beach" || t=="pepper" || t=="volley") {
+        stripe=t=="pepper";
+        for(a=[0:(stripe?60:120):(stripe?300:240)])
+            rotate([0,0,a+(j-1)*40]) linear_extrude(height=53,twist=(top?1:-1)*(stripe?58:t=="volley"?72:0),slices=22)
+                // Leave a clear hub. Twisted wedges meeting on the pole can split the mesh.
+                polygon([[4,0],[65,0],[65,31],[54,stripe?31:45],[4,stripe?2.3:3.3]]);
+        if(t=="beach" && j==2) radial_band(48,51);
+    } else if(t=="bowling") {
+        if(j==1) medallion(38) for(p=[[-9,7],[9,7],[0,-9]]) translate(p) circle(6);
+        else rotate([0,0,32]) rotate([0,46,0]) cube([5,110,110],center=true);
+    } else if(t=="eight") {
+        medallion(41) if(j==1) circle(17);
+            else {translate([0,5]) hoop(6.6,3.6);translate([0,-5]) hoop(7.4,3.6);}
+    // Arcade and pixel art
+    } else if(t=="minecraft") {
+        if(j==1 && top) {
+            radial_band(2,12);
+            for(a=[0:15:345]) badge(0,a)
+                translate([-6.8,0]) square([13.6,14+floor((a*0.71)%4)*3]);
+        } else for(a=[0:30:330]) badge(38,a) {
+            translate([-9,3])square([8,7]);translate([3,-6])square([7,7]);
+        }
+    } else if(t=="creeper") {
+        if(j==1) for(a=[0:45:315]) badge(34,a+22.5)
+            for(p=[[-11,11],[4,3],[8,-13],[-4,-13]]) translate(p) square(7);
+        else medallion(40) {
+            both() translate([5,4]) square(10);
+            polygon([[-10,-16],[-10,-4],[-5,-4],[-5,1],[5,1],[5,-4],[10,-4],[10,-16],
+                     [5,-16],[5,-11],[-5,-11],[-5,-16]]);
+        }
+    } else if(t=="tnt") {
+        if(j==1) radial_band(18,39);
+        else if(top) for(a=[0:90:270]) badge(35,a) {
+            both(){translate([7,5])square([12,4]);translate([11,-8])square([4,16]);}
+            trace([[-4,-7],[-4,7],[4,-7],[4,7]],3.4);
+        } else for(a=[0:30:330]) badge(34,a) square([3,50],center=true);
+    } else if(t=="sonic") {
+        if(j==1) medallion(40) hoop(16,5.6);
+        else if(top) for(a=[0,180]) rotate([0,0,a]) both() badge(36,49)
+            for(i=[-1:1]) translate([0,9*i]) polygon([[-12,-3],[17-abs(i)*6,5],[-12,2]]);
+        else for(a=[0:90:270]) badge(26,a) rotate(28) square([8,33],center=true);
+    } else if(t=="mario" || t=="luigi") {
+        if(!top) both() badge(23,39) rotate(-20) square([9,34],center=true);
+        else medallion(39)
+            if(j==1) oval(0,0,19,16);
+            else if(t=="mario") polygon([[-14,-8],[-9,10],[0,2],[9,10],[14,-8],[8,-8],
+                                         [6,1],[0,-5],[-6,1],[-8,-8]]);
+            else polygon([[-6,10],[0,10],[0,-4],[9,-4],[9,-9],[-6,-9]]);
+    } else if(t=="fungus") {
+        if(!top) medallion(31) both() oval(8,0,3.3,8.5);
+        else if(j==1) {specks(34,5,14);radial_band(47,51);}
+        else radial_band(5,8);
+    } else if(t=="star") {
+        if(!top) specks(20,12,3);
+        else medallion(39) if(j==1) flare(21,5,0.57);else both() oval(4.5,2,1.9,5.6);
+    } else if(t=="pixel") {
+        if(!top) for(a=[0:60:300]) badge(26,a) flare(9,4);
+        else medallion(39) if(j==1) both() polygon([[0,8],[4,8],[4,12],[12,12],[12,8],[16,8],[16,0],[12,0],
+            [12,-4],[8,-4],[8,-8],[4,-8],[4,-12],[0,-12]]);
+            else translate([-11,3]) square(4.5);
+    } else if(t=="boo") {
+        if(!top) for(a=[0:20:340]) badge(16,a) rotate(45) square(9,center=true);
+        else medallion(36) if(j==1) both() oval(10,0,7.6,10);
+            else for(x=[-7,13]) translate([x,0]) square([6,8],center=true);
+    }
+    // Sky and nature
+    else if(t=="saturn") {
+        if(j==1) medallion(40) circle(13);
+        else if(top) medallion(40) rotate(23) {
+            difference() {
+                scale([1,0.32]) hoop(24,7);
+                translate([-13,0]) square([26,10]);
+            }
+            translate([-13,9]) flare(4,4);
+        } else specks(25,11,2.4);
+    } else if(t=="solar") {
+        if(!top) for(z=[8,17,25]) radial_band(z,z+2);
+        else medallion(39) if(j==1) flare(20,12,0.68);else circle(10);
+    } else if(t=="luna") {
+        if(j==1) medallion(38) difference(){circle(16);translate([7,5])circle(14);}
+        else for(a=[0:60:300]) badge(top?38:24,a+12) flare(top?7:5,5);
+    } else if(t=="rocket") {
+        if(!top) for(a=[0:72:288]) badge(24,a) flare(7,4);
+        else medallion(41) rotate(-35) if(j==1) {
+            intersection(){oval(-19,0,27,24);oval(19,0,27,24);}
+            both() polygon([[3,-11],[13,-16],[11,-6],[5,1]]);
+        } else {
+            circle(4.5);polygon([[-6,9],[6,9],[0,19]]);
+            polygon([[-4,-13],[4,-13],[0,-21]]);
+        }
+    } else if(t=="comet") {
+        if(!top) radial_band(12,15);
+        else medallion(39) rotate(28)
+            if(j==1) for(i=[-1:1]) translate([0,5*i]) polygon([[-9,-2],[23-abs(i)*6,0],[-9,2]]);
+            else translate([-9,0]) flare(12);
+    } else if(t=="alpine") {
+        if(!top) for(a=[0:90:270]) badge(24,a) trace([[-17,0],[-9,-4],[0,0],[9,-4],[17,0]]);
+        else for(a=[0:36:324]) badge(a%72==0?34:22,a)
+            if(j==1) polygon([[-24,-22],[0,17],[24,-22]]);
+            else polygon([[-8,4],[0,textured(t)?17.008:17],[8,4],[3,7],[0,3],[-4,7]]);
+    } else if(t=="pine") {
+        if(!top) radial_band(8,10);
+        else if(j==1) for(a=[0:36:324]) badge(31,a) scale(a%72==0?1:0.72) {
+            for(y=[-13,-5,3]) translate([0,y]) polygon([[-13,0],[0,16],[13,0]]);
+            translate([-3,-20])square([6,10]);
+        } else badge(58,36) circle(9);
+    } else if(t=="wave") {
+        for(a=[0:60:300]) badge(top?35:22,a)
+            if(j==1) difference(){circle(16);translate([5,2])circle(12);}
+            else trace([[-14,-3],[-8,4],[-1,7],[5,6],[9,3],[8,-1],[5,-2]],3.5);
+    } else if(t=="cloud") {
+        if(j==1) for(a=[0:90:270]) badge(44,a) {
+            circle(10); both() oval(10,-4,8,6); oval(0,-6,14,5);
+        } else for(a=[0:30:330])
+            // Keep small drops clear of the fixed hinge and bezel on small lids.
+            if(!small_lid || (a!=0 && abs(a-180)>30)) badge(20,a) oval(0,0,2,5,-21);
+    } else if(t=="bloom") {
+        for(a=[0:72:288]) badge(top?40:27,a+(top?0:36))
+            if(j==1) rosette(5) oval(0,9,5.6,8);else circle(5.5);
+    // Sweet shop
+    } else if(t=="melon") {
+        if(top && j==1) for(a=[0:30:330]) badge(31,a) oval(0,0,2.5,5,a%60?25:-25);
+        else if(top) radial_band(5,10);
+        else for(a=[0:36:324]) badge(36,a) trace([[0,-25],[3,-12],[-2,1],[3,15],[0,24]],6);
+    } else if(t=="kiwi" || t=="citrus") {
+        if(!top) specks(22,16,t=="kiwi"?2:4);
+        else medallion(40) {
+            if(j==1) {circle(7);rosette(10) translate([-1.2,0]) square([2.4,18]);hoop(19,2);}
+            else rosette(10) rotate(18) if(t=="kiwi") oval(0,12,1.8,3.2);
+                else polygon([[0,5],[-3.4,15],[3.4,15]]);
+        }
+    } else if(t=="berry") {
+        if(j==1) for(r=[0:2]) for(a=[0:36:324]) badge(14+17*r,a+18*(r%2)) oval(0,0,1.9,3.5);
+        else {radial_band(44,51);for(a=[0:45:315]) badge(57,a) polygon([[-11,10],[0,-12],[11,10]]);}
+    } else if(t=="ananas") {
+        if(j==1) for(a=[0:45:315]) badge(31,a) both() rotate(32) square([3,73],center=true);
+        else {radial_band(45,51);for(a=[0:60:300]) badge(61,a) flare(17,4);}
+    } else if(t=="donut") {
+        if(j==1) for(a=[0:24:336]) badge(32,a) rotate(a*5+23) square([3,10],center=true);
+        else if(top) {
+            radial_band(45,51);
+            for(a=[0:36:324]) badge(14,a) oval(0,0,4,2,a*3);
+        } else radial_band(5,10);
+    } else if(t=="honey") {
+        if(j==1) for(r=[0:2]) for(a=[0:45:315]) badge(14+19*r,a+22.5*(r%2))
+            rotate(30) hoop(10,2.7,6);
+        else specks(33,8,4,22.5);
+    } else if(t=="choco") {
+        if(j==1) for(a=[0:36:324]) badge(30,a) for(y=[-9,11]) translate([0,y]) square(17,center=true);
+        else for(a=[0:36:324]) badge(30,a) for(y=[-9,11]) translate([0,y]) trace([[-5,-4],[-5,5],[4,5]],2.5);
+    } else if(t=="cookie") {
+        if(j==1) {
+            for(r=[0:2]) for(a=[0:45:315])
+                if(!small_lid || r>0 || a!=180)
+                badge(15+19*r,a+19*r+5*sin(7*a))
+                rotate(a*3) scale([1,0.9]) circle(4.9+1.3*sin(3*a+r*97),$fn=6);
+        } else specks(34,8,2.5);
+    }
+}
+
 module artwork(t,top,j) {
-    if(t=="great") {
+    if(series_find(t)>=0) themed_art(t,top,j);
+    else if(t=="great") {
         // Two swept, round-ended stripes running over the shoulders.
         if(raised(t)) both() badge(31,55)
             hull(){oval(-20,-2,4.0,5.1);oval(2,1.4,8,7.3);oval(20,1.1,5,5.5);}
@@ -398,20 +810,20 @@ module artwork(t,top,j) {
 // The 0.025 / 0.050 mm recess is radial. All attachment features stay put.
 function inks(t,top)=ink_ids(t,top,ink);
 module paint_mask(top,j) {
-    scale(ball_diameter/100) union() artwork(ball_type,top,j);
+    scale(ball_diameter/100) union() artwork(selected_type,top,j);
 }
 module preview_region(top,j) {
     if(j==0) difference() {
         plain_shell(top);
-        for(i=inks(ball_type,top)) paint_mask(top,i);
+        for(i=inks(selected_type,top)) paint_mask(top,i);
     } else difference() {
         intersection(){plain_shell(top);paint_mask(top,j);}
-        if(j==1 && len(inks(ball_type,top))==2) paint_mask(top,2);
+        if(j==1 && len(inks(selected_type,top))==2) paint_mask(top,2);
     }
 }
 // Grow only the decorated outer skin. Leave the bezel, seam and inner face free.
 module raised_ink(top,j) {
-    h=relief_h(ball_type,j);
+    h=relief_h(selected_type,j);
     color(ink[j+3]) difference() {
         intersection() {
             paint_mask(top,j);
@@ -421,19 +833,96 @@ module raised_ink(top,j) {
         }
         front_station() y_cyl(-46,38,12.85);
         // The taller Timer stripe overlaps the cap. A coincident cut would split the seam.
-        if(j==1 && ball_type!="timer" && len(inks(ball_type,top))==2) paint_mask(top,2);
+        if(j==1 && selected_type!="timer" && len(inks(selected_type,top))==2) paint_mask(top,2);
+    }
+}
+// Relief for the six extra collections. Keep the original inner wall and
+// the bed contact. Cut into the lower half so no bumps touch the cradle.
+function textured(t)=show_markings && marking_finish!="flat" && series_find(t)>=0;
+function recessed(t,top)=!top || t=="golf" || t=="football" || t=="tennis" ||
+    t=="basket" || t=="bandy" || t=="bowling" || t=="volley" || t=="baseball";
+function surface_tint(c)=monochrome_relief ? relief_colour : c;
+function detail_depth(t,top,j,n)=
+    (recessed(t,top) ? (marking_finish=="subtle"?0.30:0.55) :
+                       (marking_finish=="subtle"?0.40:0.80)) *
+    (n==2 && j==1 && t!="bowling" ? 0.55 : 1);
+
+// Keep a smooth strip at the split, around the button and next to the hinge.
+module protected_zones(r,pad=0) {
+    translate([0,-r-3,0]) rotate([-90,0,0]) cylinder(h=r*0.55,r=16.1+pad,$fn=64);
+    box(-16-pad,r*0.55,0,32+2*pad,r*0.5+3,10+pad);
+    box(-r-3,-r-3,-1,2*r+6,2*r+6,split_z+1.65+pad);
+}
+// Spherical reference plus a parabolic bowl. The centre is the deepest point.
+// A short vertical lip gives the boolean a clean edge on the faceted sphere.
+module dimple_tools(r,d) {
+    w=5.26*r/50;
+    for(row=[[10,20,0],[26,18,10],[42,15,0],[58,11,16],[74,6,0],[90,1,0]])
+        for(a=[0:row[1]-1])
+            rotate([0,0,a*360/row[1]+row[2]]) rotate([90-row[0],0,0])
+                rotate_extrude($fn=20,convexity=4)
+                    polygon(concat([for(i=[0:5]) let(u=i/5,x=u*w)
+                        [x,sqrt(r*r-x*x)-d+(d-0.11)*u*u]],[[w,r+1],[0,r+1]]));
+}
+module detail_tool(t,top,j,r,n,extra=0) {
+    d=detail_depth(t,top,j,n)+extra;
+    cut=recessed(t,top);
+    difference() {
+        if(t=="golf") dimple_tools(r,d);
+        else intersection() {
+            // Offset symmetry axes from mesh meridians. Avoid pairs of
+            // vertices that collapse to the same point in a binary STL.
+            phase=t=="choco" || t=="eight" || t=="flame" ? 0.111 :
+                t=="jet" ? 0.023 :
+                t=="honey" || t=="beast" || t=="gigaton" ||
+                t=="leaden" || t=="alpine" ? 0.057 : 0;
+            rotate([0,0,phase]) scale(r/50) union() themed_art(t,top,j,top && r<40);
+            // The outer tool overlaps the shell. Its first millimetre ramps
+            // out from the rim so that the initial layer remains unchanged.
+            rotate_extrude(convexity=6) polygon(concat(
+                [for(i=[0:32]) let(v=arc_pt(r+(cut?1.4:d),i))
+                    cut ? v : [min(v[0],arc_pt(r,0)[0]-0.88+v[1]-split_z),v[1]]],
+                [for(i=[32:-1:0]) arc_pt(r-(cut?d:0.22),i)]));
+        }
+        // Avoid coincident edges where rivets overlap the front band.
+        protected_zones(r,j==2 ? (t=="leaden" ? 0.056 : t=="gigaton" ? 0.05 : 0) : 0);
+    }
+}
+module textured_shell(t,top,r,p) {
+    ids=ink_ids(t,top,p);
+    base=surface_tint(p[top?0:1]);
+    if(len(ids)==0) color(base) children();
+    else if($preview && recessed(t,top)) {
+        // OpenCSG colours the positive volume. Partition the base and show
+        // a thin coloured floor in each recess. F6 uses a single subtraction.
+        color(base) difference() {
+            children();
+            for(j=ids) detail_tool(t,top,j,r,len(ids),0.14);
+        }
+        for(j=ids) color(surface_tint(p[j+3])) difference() {
+            intersection(){children();detail_tool(t,top,j,r,len(ids),0.14);}
+            for(h=ids) detail_tool(t,top,h,r,len(ids),h>j?0.14:0);
+        }
+    }
+    else if(recessed(t,top)) difference() {
+        color(base) children();
+        for(j=ids) color(surface_tint(p[j+3])) detail_tool(t,top,j,r,len(ids));
+    } else union() {
+        color(base) children();
+        for(j=ids) color(surface_tint(p[j+3])) detail_tool(t,top,j,r,len(ids));
     }
 }
 module upper_red_shell(top=true) {
     base=ink[top?0:1];
-    if(len(inks(ball_type,top))==0) color(base) plain_shell(top);
-    else if(raised(ball_type)) union() {
+    if(textured(selected_type)) textured_shell(selected_type,top,ball_r,ink) plain_shell(top);
+    else if(len(inks(selected_type,top))==0) color(base) plain_shell(top);
+    else if(raised(selected_type)) union() {
         color(base) plain_shell(top);
-        for(j=inks(ball_type,top)) raised_ink(top,j);
+        for(j=inks(selected_type,top)) raised_ink(top,j);
     }
     else if(!$preview) difference() {
         color(base) plain_shell(top);
-        for(j=inks(ball_type,top)) color(ink[j+3]) intersection() {
+        for(j=inks(selected_type,top)) color(ink[j+3]) intersection() {
             paint_mask(top,j);
             rr=ball_r-0.025*j;
             rotate_extrude(convexity=6) polygon(concat(
@@ -442,7 +931,7 @@ module upper_red_shell(top=true) {
         }
     } else {
         color(base) preview_region(top,0);
-        for(j=inks(ball_type,top)) color(ink[j+3]) preview_region(top,j);
+        for(j=inks(selected_type,top)) color(ink[j+3]) preview_region(top,j);
     }
 }
 module shell_pair() {
@@ -481,13 +970,27 @@ module plain_shell(top=true) {
             // The outer lip overlaps the bezel in front view. Leave the full
             // pocket inside for assembly and relieve the upper catch locally.
             y_cyl(-45,40,12.55);
-            y_cyl(-35.15,31,arch_r);
-            if(top) intersection() {
-                // Taper the pocket to thicken the wall over the catch.
-                rotate([90,0,0]) rotate_extrude(convexity=4)
-                    polygon([[0,34],[arch_r,34],[arch_r,35.34],
-                             [13.75,35.64],[12.50,35.80],[0,35.80]]);
-                box(-5.1,-36,10,10.2,3,6);
+            if(top && textured(selected_type)) {
+                // One revolved cutter avoids coincident walls at the top
+                // of the pocket when STL flattens the vertex indices.
+                intersection() {
+                    rotate([90,0,0]) rotate_extrude(convexity=4)
+                        polygon([[0,4.15],[arch_r,4.15],[arch_r,35.34],
+                                 [13.75,35.64],[12.50,35.80],[0,35.80]]);
+                    union() {
+                        box(-16,-35.15,-16,32,32,32);
+                        box(-5.1,-36,10,10.2,3,6);
+                    }
+                }
+            } else {
+                y_cyl(-35.15,31,arch_r);
+                if(top) intersection() {
+                    // Taper the pocket to thicken the wall over the catch.
+                    rotate([90,0,0]) rotate_extrude(convexity=4)
+                        polygon([[0,34],[arch_r,34],[arch_r,35.34],
+                                 [13.75,35.64],[12.50,35.80],[0,35.80]]);
+                    box(-5.1,-36,10,10.2,3,6);
+                }
             }
         }
     }
@@ -1274,7 +1777,8 @@ module keys() {
 }
 module inscription(width) {
     title=collection_name!=""?collection_name:
-        let(idx=search([ball_type],gallery_types)[0]) is_num(idx)?gallery_names[idx]:"Orbit";
+        series_find(selected_type)>=0?series_rows[series_find(selected_type)][1]:
+        let(idx=search([selected_type],gallery_types)[0]) is_num(idx)?gallery_names[idx]:"Orbit";
     color("#F4F5F7") linear_extrude(0.65,convexity=8)
         text(title,size=min(6,width/max(1,len(title)*1.25)),halign="center",valign="center",$fn=24);
 }
@@ -1306,16 +1810,16 @@ module collection_view() {
         base=stand_style=="orbit"?3.2:0;
         if(base>0) orbit_tile();
         translate([0,0,base]){
-            display_stand(stand_style,wall_depth,ball_type,ball_diameter,true);
+            display_stand(stand_style,wall_depth,selected_type,ball_diameter,true);
             if(gallery_balls) translate([0,0,stand_drop(stand_style)])
-                scale(ball_diameter/100) gallery_ball(ball_type);
+                scale(ball_diameter/100) gallery_ball(selected_type);
         }
     }
 }
 module installed_stand() {
     if(stand_style!="none" && stand_style!="gallery")
         translate([0,0,-stand_drop(stand_style)-exploded_offset*1.1])
-            display_stand(stand_style,wall_depth,ball_type,ball_diameter);
+            display_stand(stand_style,wall_depth,selected_type=="gallery"?"classic":selected_type,ball_diameter);
 }
 
 // Catalogues use display models without internal fittings. Artwork and
@@ -1323,6 +1827,7 @@ module installed_stand() {
 gallery_names = ["Classic", "Great", "Ultra", "Master", "Premier", "Luxury", "Love", "Quick", "Moon", "Friend", "Level", "Lure", "Heavy", "Fast", "Sport", "Repeat", "Timer", "Nest", "Net", "Dive", "Heal", "Dusk", "Cherish", "Park", "Dream", "Safari"];
 gallery_types = ["classic", "great", "ultra", "master", "premier", "luxury", "love", "quick", "moon", "friend", "level", "lure", "heavy", "fast", "sport", "repeat", "timer", "nest", "net", "dive", "heal", "dusk", "cherish", "park", "dream", "safari"];
 function ink_ids(t,top,p)= !show_markings ? [] :
+    !top && series_find(t)>=0 ? series_rows[series_find(t)][3] :
     top ? (t=="dream" ? [1] : len(p)==6 ? [1,2] : len(p)==5 ? [1] : []) :
     t=="dive" || t=="dream" ? [2] :
     t=="quick" || t=="fast" || t=="dusk" || t=="heal" || t=="cherish" ? [1] : [];
@@ -1337,10 +1842,15 @@ module gallery_ball(t) {
                 i==10 ? [0,r] : [r*cos(a),r*sin(a)]]));
     }
     module cap(top) {
-        color(p[top?0:1]) dome(50);
-        for(j=ink_ids(t,top,p)) color(p[3+j]) intersection() {
-            dome(50+0.12*j+relief_h(t,j));
-            union() artwork(t,top,j);
+        if(textured(t)) textured_shell(t,top,50,p)
+            rotate_extrude(convexity=4)
+                polygon(concat([[0,split_z]], [for(i=[0:32]) arc_pt(50,i)]));
+        else {
+            color(p[top?0:1]) dome(50);
+            for(j=ink_ids(t,top,p)) color(p[3+j]) intersection() {
+                dome(50+0.12*j+relief_h(t,j));
+                union() artwork(t,top,j);
+            }
         }
     }
     cap(true);
@@ -1363,7 +1873,14 @@ module gallery_caption(label) {
     }
 }
 module ball_gallery() {
-    for(i=[0:len(gallery_types)-1]) {
+    if(new_series) {
+        cols=portrait_gallery?2:5;
+        for(i=[0:9]) let(entry=series_rows[10*series_idx+i])
+            translate([(i%cols-(cols-1)/2)*116,0,((10/cols-1)/2-floor(i/cols))*135]) {
+                translate([0,0,10]) rotate([14,0,-8]) gallery_ball(entry[0]);
+                translate([0,0,-53]) gallery_caption(entry[1]);
+            }
+    } else for(i=[0:len(gallery_types)-1]) {
         // Six classics in the first row and four rows of five.
         row=i<6 ? 0 : 1+floor((i-6)/5);
         col=i<6 ? i-2.5 : (i-6)%5-2;
@@ -1380,7 +1897,7 @@ module ball_gallery() {
 module stand_gallery(with_ball=true,combined=false) {
     styles=["orbit","crown","vortex","wing","wing"];
     labels=["Orbit","Krona","Virvel","Vinge","Vinge kompakt"];
-    t=ball_type=="gallery"?"classic":ball_type;
+    t=selected_type=="gallery"?"classic":selected_type;
     for(i=[0:4]) {
         wall=i>2;
         x=combined ? (i-2)*144 : (wall ? (i-3.5)*191 : (i-1)*147);
@@ -1396,11 +1913,13 @@ module stand_gallery(with_ball=true,combined=false) {
     }
 }
 module gallery_view(with_ball) {
-    balls=ball_type=="gallery";
+    balls=selected_type=="gallery";
     stands=stand_style=="gallery";
     echo("Gallery for comparison. Choose a single design before printing.");
-    if(balls) translate([0,0,stands && !gallery_row?82:0]) ball_gallery();
-    if(stands) translate([0,0,balls?(gallery_row?-337:-338):0]) stand_gallery(with_ball && !balls,balls && !gallery_row);
+    short_row=!new_series && gallery_row!=0;
+    wide=new_series && !portrait_gallery;
+    if(balls) translate([0,0,stands && !short_row?82:0]) ball_gallery();
+    if(stands) translate([0,0,balls?(wide?-136:short_row?-337:-338):0]) stand_gallery(with_ball && !balls,balls && !short_row);
 }
 
 module maybe_color(c) {
@@ -1446,7 +1965,7 @@ module on_bed(part) {
         for(i=[-1,1]) translate([0,i*3.4,1.47]) eye_rod();
     if(part=="stand") {
         assert(stand_style!="none","Select a stand design first.");
-        display_stand(stand_style,wall_depth,ball_type,ball_diameter);
+        display_stand(stand_style,wall_depth,selected_type=="gallery"?"classic":selected_type,ball_diameter);
     }
 }
 // Open book layout. Each ring sits on its skirt. Assemble after printing.
@@ -1612,7 +2131,8 @@ module spring_section() {
         clip(lid_spring_color) rear_station() printable_internal_lid_spring(a);
     }
 }
-if(ball_type=="gallery" && !(display_mode=="assembled" || (display_mode=="stand" && stand_style=="gallery")))
+// A gallery can stay selected when exporting an empty stand.
+if(selected_type=="gallery" && display_mode!="assembled" && display_mode!="stand")
     assert(false,"Select one Ball design before exporting parts.");
 if(display_mode=="face_collar") assert(loose_collar,"Choose Separate collar or export Button.");
 if(display_mode=="keeper") assert(button_lock,"Enable Button lock before exporting the keeper.");
@@ -1652,7 +2172,7 @@ if((include_lid_spring && (display_mode=="fit_test" || display_mode=="retrofit" 
     if(blade_t<0.75) echo("Thin blade: check continuous paths in the slicer, use variable line width.");
     if(blade_t>1.2) echo("Thick blade: test flex and latch return on a sample before use.");
 }
-if(display_mode=="assembled" && (ball_type=="gallery" || stand_style=="gallery"))
+if(display_mode=="assembled" && (selected_type=="gallery" || stand_style=="gallery"))
     gallery_view(gallery_balls);
 else if(display_mode=="stand" && stand_style=="gallery") stand_gallery(false);
 else if(display_mode=="mechanism") mechanism_plate();

@@ -1,0 +1,61 @@
+﻿Serie;Motiv;3MF;Minuter;Gram;Byten;Skalfärger;Ring;Knapp
+Pokemon Special;Hisui;01_Pokemon_Special/01_Hisui.3mf;460;108,16;652;#F2C68B #522F21 #C93629 #F6C054;#453429;#EDB451
+Pokemon Special;Feather;01_Pokemon_Special/02_Feather.3mf;469;106,93;679;#ECD197 #F4F5F7 #79CDF1 #214E85;#20212B;#F4F5F7
+Pokemon Special;Wing;01_Pokemon_Special/03_Wing.3mf;479;106,7;714;#ECD197 #F4F5F7 #2875BC #E93B41;#20212B;#F4F5F7
+Pokemon Special;Jet;01_Pokemon_Special/04_Jet.3mf;494;107,84;742;#ECD197 #65C9FF #1D3056 #FFCF22;#20212B;#FFCF22
+Pokemon Special;Leaden;01_Pokemon_Special/05_Leaden.3mf;465;105,79;616;#E7BC83 #343E51 #697586 #C6CCDB;#20212B;#FFCF22
+Pokemon Special;Gigaton;01_Pokemon_Special/06_Gigaton.3mf;520;107,19;752;#D6A666 #949FB2 #323641 #FFCF22;#20212B;#FFCF22
+Pokemon Special;Origin;01_Pokemon_Special/07_Origin.3mf;624;114,07;894;#9F1236 #FFD575 #CB1538 #FF6364;#70112C;#FFBC53
+Pokemon Special;Strange;01_Pokemon_Special/08_Strange.3mf;491;105,4;652;#98E6CF #227370 #58CCAD #F5EDAC;#247D77;#F4F5F7
+Pokemon Special;Beast;01_Pokemon_Special/09_Beast.3mf;567;99,01;496;#153697 #62E9F9 #FFCF22;#20212B;#F4F5F7
+Pokemon Special;GS;01_Pokemon_Special/10_GS.3mf;437;104,66;567;#C6CDD9 #FFD869 #D99C22 #824010;#20212B;#F4F5F7
+Trainer Elements;Flame;02_Trainer_Elements/01_Flame.3mf;536;104,22;729;#FFF3D1 #FF9717 #F04320 #FFF296;#20212B;#FFCF22
+Trainer Elements;Aqua;02_Trainer_Elements/02_Aqua.3mf;483;104,67;647;#CEF8FB #39E1FF #006DC9 #F4F5F7;#133A70;#F4F5F7
+Trainer Elements;Leaf;02_Trainer_Elements/03_Leaf.3mf;500;106,98;743;#FCF2C7 #B1EB49 #23A859 #095233;#20212B;#F4F5F7
+Trainer Elements;Volt;02_Trainer_Elements/04_Volt.3mf;392;95,64;489;#282439 #FF7631 #FFE11E;#20212B;#FFCF22
+Trainer Elements;Frost;02_Trainer_Elements/05_Frost.3mf;500;104,56;646;#EAF9FF #1351A4 #8BE2FF #F4F5F7;#235694;#F4F5F7
+Trainer Elements;Mind;02_Trainer_Elements/06_Mind.3mf;452;103,91;622;#FFE5F3 #FFE7E1 #C1338D #4C175D;#421449;#F4F5F7
+Trainer Elements;Ghost;02_Trainer_Elements/07_Ghost.3mf;436;101,87;575;#201732 #9174F2 #463388 #FFD472;#20212B;#F4F5F7
+Trainer Elements;Boulder;02_Trainer_Elements/08_Boulder.3mf;492;105,89;707;#EDC592 #583E37 #956344 #FFE3AE;#50382B;#F4F5F7
+Trainer Elements;Alloy;02_Trainer_Elements/09_Alloy.3mf;496;107,04;685;#475870 #DDECF7 #879AAA #1C3946;#172B3B;#F4F5F7
+Trainer Elements;Poison;02_Trainer_Elements/10_Poison.3mf;489;107,15;673;#3B225A #E5A3FF #853FB5 #B5ED35;#20212B;#F4F5F7
+Sports;Football;03_Sports/01_Football.3mf;356;87,3;185;#F4F5F7 #20212B;#20212B;#F4F5F7
+Sports;Tennis;03_Sports/02_Tennis.3mf;333;86,35;198;#C2EC23 #F4F5F7;#F4F5F7;#C2EC23
+Sports;Bandy;03_Sports/03_Bandy.3mf;502;96,61;335;#BE300A #FF5412 #FF9829;#B72C09;#FF5412
+Sports;Golf;03_Sports/04_Golf.3mf;507;91,87;273;#F4F5F7 #ADC2D5;#DCE3EB;#F4F5F7
+Sports;Basketball;03_Sports/05_Basketball.3mf;447;91,91;361;#20212B #E77321;#20212B;#E77321
+Sports;Baseball;03_Sports/06_Baseball.3mf;349;87,14;228;#FFF8ED #CF2139;#E5D6C1;#F4F5F7
+Sports;Beach;03_Sports/07_Beach.3mf;524;102,4;674;#158BE7 #F4F5F7 #E93743;#F4F5F7;#FFCF22
+Sports;Bowling;03_Sports/08_Bowling.3mf;471;106,65;701;#361269 #BFA3FF #6A24A5 #130C24;#20212B;#6A24A5
+Sports;Volleyball;03_Sports/09_Volleyball.3mf;527;103,47;723;#F4F5F7 #135FD2 #FFE034;#F4F5F7;#FFCF22
+Sports;Eight;03_Sports/10_Eight.3mf;327;87,62;212;#20212B #F4F5F7;#20212B;#F4F5F7
+Arcade;Minecraft;04_Arcade/01_Minecraft.3mf;496;105,93;654;#955731 #734028 #58B534 #B7E650;#61351E;#9A622F
+Arcade;Creeper;04_Arcade/02_Creeper.3mf;528;105,92;697;#4BA62D #289438 #65CD39 #112419;#27792D;#63BA36
+Arcade;TNT;04_Arcade/03_TNT.3mf;586;109,22;816;#C61F23 #20212B #EC3125 #F4F5F7;#20212B;#F4F5F7
+Arcade;Sonic;04_Arcade/04_Sonic.3mf;518;109,47;774;#1339A0 #F4F5F7 #1050DD #FFCF15;#F4F5F7;#E22C29
+Arcade;Mario;04_Arcade/05_Mario.3mf;440;99,8;629;#1052B7 #F4F5F7 #E92526;#20212B;#FFCF22
+Arcade;Luigi;04_Arcade/06_Luigi.3mf;437;99,8;629;#153581 #F4F5F7 #15AB43;#20212B;#FFCF22
+Arcade;Mushroom;04_Arcade/07_Mushroom.3mf;455;103,16;622;#FFE1A7 #20212B #E42530 #F4F5F7;#20212B;#F4F5F7
+Arcade;Power Star;04_Arcade/08_Power_Star.3mf;474;106,89;680;#F19A00 #FFF789 #FFCE13 #241938;#814518;#F4F5F7
+Arcade;Pixel Heart;04_Arcade/09_Pixel_Heart.3mf;441;103,27;586;#171731 #FF3049 #282146 #FFEDE7;#5949C9;#F4F5F7
+Arcade;Arcade Ghost;04_Arcade/10_Arcade_Ghost.3mf;445;101,49;579;#B91938 #F4F5F7 #E82A41 #103F9F;#20212B;#F4F5F7
+Sky and Nature;Saturn;05_Sky_and_Nature/01_Saturn.3mf;463;105,13;677;#29215A #FFD574 #1B1745 #F49384;#100E31;#F4F5F7
+Sky and Nature;Sunrise;05_Sky_and_Nature/02_Sunrise.3mf;485;108,3;739;#123570 #FFE05E #F77036 #FFF1B5;#FFCA35;#FFCF22
+Sky and Nature;Eclipse;05_Sky_and_Nature/03_Eclipse.3mf;471;106,95;670;#191533 #FFF7D9 #433990 #F5DF97;#20212B;#F4F5F7
+Sky and Nature;Rocket;05_Sky_and_Nature/04_Rocket.3mf;489;109,05;737;#3156B3 #F7FAF6 #172B51 #F04D3E;#20212B;#F4F5F7
+Sky and Nature;Comet;05_Sky_and_Nature/05_Comet.3mf;433;103,87;607;#135AAB #53E5F5 #29246B #FFFBAF;#191747;#F4F5F7
+Sky and Nature;Alpine;05_Sky_and_Nature/06_Alpine.3mf;444;97,1;547;#103E56 #F4F5F7 #1C98C8;#20212B;#F4F5F7
+Sky and Nature;Forest;05_Sky_and_Nature/07_Forest.3mf;505;106,58;716;#165F50 #FFD760 #9DDA9B #156148;#13463C;#F4F5F7
+Sky and Nature;Wave;05_Sky_and_Nature/08_Wave.3mf;440;95,93;493;#1B3FA5 #F4F5F7 #73DBE9;#133467;#F4F5F7
+Sky and Nature;Rain;05_Sky_and_Nature/09_Rain.3mf;439;98,98;549;#263663 #76E5F8 #558ABC #F4F5F7;#243963;#F4F5F7
+Sky and Nature;Blossom;05_Sky_and_Nature/10_Blossom.3mf;512;106,75;686;#7D2452 #FFD9EB #F089BC #FFCC22;#4A1635;#F4F5F7
+Sweet Shop;Watermelon;06_Sweet_Shop/01_Watermelon.3mf;534;105,26;724;#249945 #B4EE55 #F34855 #22142B;#10562D;#F4F5F7
+Sweet Shop;Kiwi;06_Sweet_Shop/02_Kiwi.3mf;509;107,69;754;#89512E #3E2818 #9BD443 #F7F4B9;#5C361B;#F4F5F7
+Sweet Shop;Strawberry;06_Sweet_Shop/03_Strawberry.3mf;523;107,37;650;#C71234 #FFDE7C #E32546 #65B630;#961027;#FFF0AA
+Sweet Shop;Orange;06_Sweet_Shop/04_Orange.3mf;525;108,41;794;#FA620A #FFBE4C #FF8C14 #FFFFCE;#FFD18D;#F4F5F7
+Sweet Shop;Pineapple;06_Sweet_Shop/05_Pineapple.3mf;669;112,02;838;#ED941B #BE6509 #FFC51E #20874B;#A05313;#F4F5F7
+Sweet Shop;Doughnut;06_Sweet_Shop/06_Doughnut.3mf;415;100,24;498;#D5803F #773517 #FF8AC6 #FFF8DF;#8A4624;#F4F5F7
+Sweet Shop;Honey;06_Sweet_Shop/07_Honey.3mf;650;105,48;696;#8B4619 #FF900C #FFBC0D #FFEBA3;#80411D;#F4F5F7
+Sweet Shop;Chocolate;06_Sweet_Shop/08_Chocolate.3mf;575;105,84;707;#331B19 #9F5C3C #643326 #FFC69A;#B6875A;#F4F5F7
+Sweet Shop;Peppermint;06_Sweet_Shop/09_Peppermint.3mf;472;93,14;360;#F4F5F7 #EA1535;#D8122D;#F4F5F7
+Sweet Shop;Cookie;06_Sweet_Shop/10_Cookie.3mf;478;101,92;588;#E4AD5F #562619 #D89443 #FFD484;#92502D;#F4F5F7
