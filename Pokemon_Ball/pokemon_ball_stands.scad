@@ -32,9 +32,9 @@ treats_design = "gallery"; // [gallery:Gallery - Sweet Shop,melon:Watermelon,kiw
 portrait_gallery = false;
 // Show the markings on the shells. Disable for a smooth single-colour print.
 show_markings = true;
-// All six extra series plus Great, Master, Quick, Timer and Net. Height is a maximum. Cuts stay under 0.6 mm.
+// Relief follows the shell markings. Classic, Premier and Park have no shell artwork. Recesses stay under 0.6 mm.
 marking_finish = "flat"; // [flat:Flat,subtle:Subtle - up to 0.4 mm,sculpted:Sculpted - up to 0.8 mm]
-// Extra series only. Keep the texture on both shells but use a single filament. Turn Show markings on.
+// Use one colour for both shells with Subtle or Sculpted. Keep Show markings on.
 monochrome_relief = false;
 // Preview colour for both shells in monochrome relief mode.
 relief_colour = "#D2DCE2";
@@ -318,7 +318,8 @@ module heart(s) {
     scale(s) polygon([for(i=[0:3:357])
         [16*pow(sin(i),3),13*cos(i)-5*cos(2*i)-2*cos(3*i)-cos(4*i)+2]]);
 }
-function raised(t) = marking_finish!="flat" &&
+// Original designs with individually shaped relief tools.
+function raised(t) = show_markings && marking_finish!="flat" &&
     (t=="great" || t=="master" || t=="quick" || t=="timer" || t=="net");
 function relief_h(t,j)= !raised(t) ? 0 :
     (marking_finish=="subtle" ? 0.4 : 0.8) *
@@ -640,7 +641,7 @@ module themed_art(t,top,j,small_lid=false) {
     }
 }
 
-module artwork(t,top,j) {
+module artwork(t,top,j,r=50) {
     if(series_find(t)>=0) themed_art(t,top,j);
     else if(t=="great") {
         // Two swept, round-ended stripes running over the shoulders.
@@ -691,7 +692,8 @@ module artwork(t,top,j) {
         if(top) badge(41) polygon([[-14,-9],[-3,-1],[-12,5],[12,24],[19,16],
                                 [3,7],[12,0],[-10,-16]]);
     } else if(t=="sport") {
-        badge(38) {
+        // Keep the narrow tips clear of the latch on small textured lids.
+        badge(textured(t) && r<37 ? 46 : 38) {
             circle(4.8);
             for(a=[0,180]) rotate(a) intersection() {
                 difference(){circle(15);circle(10);}
@@ -761,7 +763,7 @@ module preview_region(top,j) {
 // Grow only the decorated outer skin. Leave the bezel, seam and inner face free.
 module raised_ink(top,j) {
     h=relief_h(selected_type,j);
-    color(ink[j+3]) difference() {
+    color(surface_tint(ink[j+3])) difference() {
         intersection() {
             paint_mask(top,j);
             rotate_extrude(convexity=6) polygon(concat(
@@ -773,10 +775,11 @@ module raised_ink(top,j) {
         if(j==1 && selected_type!="timer" && len(inks(selected_type,top))==2) paint_mask(top,2);
     }
 }
-// Relief for the six extra collections. Keep the original inner wall and
-// the bed contact. Cut into the lower half so no bumps touch the cradle.
-function textured(t)=show_markings && marking_finish!="flat" && series_find(t)>=0;
-function recessed(t,top)=!top || t=="golf" || t=="football" || t=="tennis" ||
+// All other painted designs use the same masks for flat and textured modes.
+// The Fast Ball side ovals stay above the cradle on both halves.
+function textured(t)=show_markings && marking_finish!="flat" && !raised(t) &&
+    (series_find(t)>=0 || len(ball_palette(t))>4);
+function recessed(t,top)=(!top && t!="fast") || t=="golf" || t=="football" || t=="tennis" ||
     t=="basket" || t=="bandy" || t=="bowling" || t=="volley" || t=="baseball";
 function surface_tint(c)=monochrome_relief ? relief_colour : c;
 function detail_depth(t,top,j,n)=
@@ -813,7 +816,10 @@ module detail_tool(t,top,j,r,n,extra=0) {
                 t=="jet" ? 0.023 :
                 t=="honey" || t=="beast" || t=="gigaton" ||
                 t=="leaden" || t=="alpine" ? 0.057 : 0;
-            rotate([0,0,phase]) scale(r/50) union() themed_art(t,top,j,top && r<40);
+            rotate([0,0,phase]) scale(r/50) union() {
+                if(series_find(t)>=0) themed_art(t,top,j,top && r<40);
+                else artwork(t,top,j,r);
+            }
             // The outer tool overlaps the shell. Its first millimetre ramps
             // out from the rim so that the initial layer remains unchanged.
             rotate_extrude(convexity=6) polygon(concat(
@@ -822,7 +828,7 @@ module detail_tool(t,top,j,r,n,extra=0) {
                 [for(i=[32:-1:0]) arc_pt(r-(cut?d:0.22),i)]));
         }
         // Avoid coincident edges where rivets overlap the front band.
-        protected_zones(r,j==2 ? (t=="leaden" ? 0.056 : t=="gigaton" ? 0.05 : 0) : 0);
+        protected_zones(r,j==2 ? (t=="leaden" ? 0.056 : t=="gigaton" || t=="repeat" ? 0.05 : 0) : 0);
     }
 }
 module textured_shell(t,top,r,p) {
@@ -850,7 +856,7 @@ module textured_shell(t,top,r,p) {
     }
 }
 module upper_red_shell(top=true) {
-    base=ink[top?0:1];
+    base=raised(selected_type)?surface_tint(ink[top?0:1]):ink[top?0:1];
     if(textured(selected_type)) textured_shell(selected_type,top,ball_r,ink) plain_shell(top);
     else if(len(inks(selected_type,top))==0) color(base) plain_shell(top);
     else if(raised(selected_type)) union() {
@@ -907,7 +913,7 @@ module plain_shell(top=true) {
             // The outer lip overlaps the bezel in front view. Leave the full
             // pocket inside for assembly and relieve the upper catch locally.
             y_cyl(-45,40,12.55);
-            if(top && textured(selected_type)) {
+            if(top) {
                 // One revolved cutter avoids coincident walls at the top
                 // of the pocket when STL flattens the vertex indices.
                 intersection() {
@@ -919,16 +925,7 @@ module plain_shell(top=true) {
                         box(-5.1,-36,10,10.2,3,6);
                     }
                 }
-            } else {
-                y_cyl(-35.15,31,arch_r);
-                if(top) intersection() {
-                    // Taper the pocket to thicken the wall over the catch.
-                    rotate([90,0,0]) rotate_extrude(convexity=4)
-                        polygon([[0,34],[arch_r,34],[arch_r,35.34],
-                                 [13.75,35.64],[12.50,35.80],[0,35.80]]);
-                    box(-5.1,-36,10,10.2,3,6);
-                }
-            }
+            } else y_cyl(-35.15,31,arch_r);
         }
     }
     for(a=lug_angles) rotate([0,0,a]) lug_station()
@@ -1783,8 +1780,8 @@ module gallery_ball(t) {
             rotate_extrude(convexity=4)
                 polygon(concat([[0,split_z]], [for(i=[0:32]) arc_pt(50,i)]));
         else {
-            color(p[top?0:1]) dome(50);
-            for(j=ink_ids(t,top,p)) color(p[3+j]) intersection() {
+            color(raised(t)?surface_tint(p[top?0:1]):p[top?0:1]) dome(50);
+            for(j=ink_ids(t,top,p)) color(raised(t)?surface_tint(p[j+3]):p[j+3]) intersection() {
                 dome(50+0.12*j+relief_h(t,j));
                 union() artwork(t,top,j);
             }
@@ -1918,20 +1915,31 @@ module mechanism_plate() {
     if(include_lid_spring) translate([82,-88,0]) on_bed("lid_spring");
     if(pinned) translate([82,-60,0]) on_bed("spring_axles");
 }
-module flat_print_layout() {
-    // Keep accessories clear of the rings even on the smallest plate.
-    if(ball_diameter>85) echo("Large layout: arrange the separate exports on multiple plates.");
-    translate([-45-dr,-70-dr,0]) on_bed("lower_shell");
-    translate([45+dr,-70-dr,0]) on_bed("upper_shell");
-    translate([0,16+dr,0]) ring_pair();
-    translate([-78-dr,82+2*dr,0]) on_bed("button_core");
-    if(loose_collar) translate([-78-dr,114+2*dr,0]) on_bed("face_collar");
-    translate([-78-dr,64+2*dr,0]) on_bed("pin");
-    if(include_lid_spring) translate([76+dr,85+2*dr,0]) on_bed("lid_spring");
-    if(button_lock) translate([-78-dr,136+2*dr,0]) on_bed("keeper");
-    if(pinned) translate([76+dr,108+2*dr,0]) on_bed("spring_axles");
-    // The stand has a separate plate so the wall shelf cannot overlap the mechanisms.
-    if(stand_style!="none") echo("Print the stand separately with Stand only.");
+// All selected parts in their print orientations. Keep each row clear so
+// the slicer can split the layout into objects and redistribute large sets.
+module print_bed(with_stand=true) {
+    add_stand=with_stand && stand_style!="none" && stand_style!="gallery";
+    if(with_stand && stand_style=="gallery")
+        echo("Choose one stand to include it on the print bed.");
+    r=ball_r;
+    pitch=r+5;
+    extra=add_stand ? 0.84*ball_diameter+8 : 0;
+    translate([-extra/2,-20,0]) {
+        translate([-pitch,-pitch,0]) on_bed("lower_shell");
+        translate([ pitch,-pitch,0]) on_bed("upper_shell");
+        translate([0,pitch,0]) ring_pair();
+        if(add_stand) translate([2*pitch+extra/2,-pitch,0]) on_bed("stand");
+
+        // The small parts retain their mechanical dimensions at all diameters.
+        translate([0,2*pitch+20,0]) {
+            translate([-55,0,0]) on_bed("button_core");
+            if(loose_collar) translate([-27,0,0]) on_bed("face_collar");
+            translate([0,-6,0]) on_bed("pin");
+            if(button_lock) translate([0,18,0]) on_bed("keeper");
+            if(include_lid_spring) translate([26,0,0]) on_bed("lid_spring");
+            if(pinned) translate([51,0,0]) rotate([0,0,90]) on_bed("spring_axles");
+        }
+    }
 }
 // Partial ring prints lack the rear hinge. Use the same keys, shelf and stop.
 module latch_test() {
@@ -2101,7 +2109,7 @@ echo(str("Fit ",fit_profile," at D=",ball_diameter," mm | key overlap ",key_bite
          pinned ? str(" | closed eyes, axle length ",hundredths(2*rod_half)) : include_lid_spring ? str(" | spring mouth ",eye_mouth) : ""," mm"));
 assert(ball_diameter>=60 && ball_diameter<=140,"Choose a shell diameter from 60 to 140 mm.");
 if((include_lid_spring && (display_mode=="fit_test" || display_mode=="retrofit" || display_mode=="assembled" || display_mode=="section" ||
-    display_mode=="print_layout")) || display_mode=="lid_spring" || display_mode=="spring_test"
+    display_mode=="print_bed" || display_mode=="print_layout")) || display_mode=="lid_spring" || display_mode=="spring_test"
     || display_mode=="spring_pair_test" || display_mode=="spring_section") {
     echo(str("Spring blade = ",blade_t," mm; ",auto_spring_strength?"auto":"manual",
         ", target ",spring_strength,"% at D=",ball_diameter," mm",
@@ -2130,6 +2138,7 @@ else if(display_mode=="button_section") button_section();
 else if(display_mode=="section") section_view();
 else if(display_mode=="shell_pair") shell_pair();
 else if(display_mode=="ring_pair") ring_pair();
-else if(display_mode=="print_layout") flat_print_layout();
+else if(display_mode=="print_bed") print_bed();
+else if(display_mode=="print_layout") print_bed(false);
 else if(display_mode=="latch_test") latch_test();
 else on_bed(display_mode);
