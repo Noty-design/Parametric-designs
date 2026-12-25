@@ -42,6 +42,9 @@ long_heels = true;
 peg_gap = 0.13; // [0:0.01:0.35]
 /* [Mechanism] */
 include_lid_spring = true;
+// Match the 100 mm lid and adjust for Dome or Dome Light. Off uses a 0.80 mm blade at 100%.
+auto_spring_strength = true;
+// Percentage of the calculated stiffness. Allow for heavy head accessories or different infill.
 spring_strength = 100; // [60:5:130]
 // Dome avoids the flat bridge at 0.20 mm but adds weight. Use 0.08 mm near the top for Light or Dome Light. Export accessories with the same profile.
 crown_profile = "light"; // [light:Light,dome:Dome - 0.20 mm,dome_light:Dome Light - variable layers,fine:Fine,coarse:Standard,sphere:Sphere]
@@ -71,7 +74,6 @@ snap_overlap = 0.48;
 hook_engagement = 0.70;
 button_travel = 1.65;
 spring_direction = "inward";
-auto_spring_strength = true;
 lid_spring_thickness = 0.80;
 lid_spring_width = 12.0;
 spring_mouth = 3.40;
@@ -108,8 +110,15 @@ pin_r=1.35;
 // fixed material, length and curvature. This does not predict fatigue or friction.
 function diameter_factor(d)=lookup(d,[[60,pow(387161/881970,1/3)],
     [77.78,1],[100,pow(1923369/881970,1/3)],[140,pow(5358769/881970,1/3)]]);
+// Estimated closed-lid moment ratios from U1 PETG toolpaths (4 walls,
+// 20% infill). Include the upper ring and use the hinge as the moment axis.
+// Apply the load to stiffness before the cube root, once per spring.
+// Pac-Man at 100 mm, relative to Light. Head accessories are not included.
+function crown_load(d) = crown_profile=="dome" ? 1.31742 :
+    crown_profile=="dome_light" ? 1.04279 : 1;
+load_factor=auto_spring_strength ? crown_load(ball_diameter) : 1;
 blade_raw=lid_spring_thickness*(auto_spring_strength?diameter_factor(ball_diameter):1)
-    *pow(spring_strength/100,1/3);
+    *pow(spring_strength/100*load_factor,1/3);
 blade_t=round(100*min(1.60,max(0.60,blade_raw)))/100;
 bow_len=23.50;
 post_y=30.40;
@@ -1847,6 +1856,11 @@ module print_plate(mode){
 }
 
 
+if(include_lid_spring && (display_mode=="assembled" || display_mode=="print_plate" ||
+    display_mode=="print_body" || display_mode=="lid_spring"))
+    echo(str("Spring blade = ",blade_t," mm; ",auto_spring_strength?"auto":"manual",
+        ", target ",spring_strength,"%, lid factor ",load_factor,
+        (blade_raw<0.60 || blade_raw>1.60)?" (limited to 0.60-1.60 mm)":""));
 active_gallery=gallery_group(display_mode,character);
 if(active_gallery!="") gallery(active_gallery);
 

@@ -134,7 +134,7 @@ button_travel = 1.65; // [1.50:0.05:1.85]
 include_lid_spring = true;
 // Both bow directions work with either fitting. Inspect spring_section before export.
 spring_direction = "inward"; // [inward:Inward (single arc),outward:Outward (curled ends)]
-// Match the estimated lid torque. Turn off to use the reference thickness at all diameters.
+// Scale by diameter and compensate for Dome or Dome Light. Off uses the reference blade at all sizes and profiles.
 auto_spring_strength = true;
 // Target spring stiffness in percent. Check the calculated blade thickness in the console.
 spring_strength = 100; // [60:5:150]
@@ -265,8 +265,18 @@ pin_r=1.35;
 // fixed material, length and curvature. This does not predict fatigue or friction.
 function diameter_factor(d)=lookup(d,[[60,pow(387161/881970,1/3)],
     [77.78,1],[100,pow(1923369/881970,1/3)],[140,pow(5358769/881970,1/3)]]);
+// Estimated closed-lid moment ratios from U1 PETG toolpaths (4 walls,
+// 20% infill). Include the upper ring and use the hinge as the moment axis.
+// Apply the load to stiffness before the cube root, once per spring.
+// Classic lid relative to Sphere. Keep existing settings for legacy profiles.
+function crown_load(d) =
+    crown_profile=="dome" ? lookup(d,[
+        [60,1.12985], [77.78,1.23352], [100,1.36564], [120,1.41590], [140,1.47213]]) :
+    crown_profile=="dome_light" ? lookup(d,[
+        [60,1.05583], [77.78,1.06417], [100,1.07796], [120,1.08692], [140,1.09632]]) : 1;
+load_factor=auto_spring_strength ? crown_load(ball_diameter) : 1;
 blade_raw=lid_spring_thickness*(auto_spring_strength?diameter_factor(ball_diameter):1)
-    *pow(spring_strength/100,1/3);
+    *pow(spring_strength/100*load_factor,1/3);
 blade_t=round(100*min(1.60,max(0.60,blade_raw)))/100;
 bow_len=23.50;
 post_y=30.40;
@@ -2177,9 +2187,9 @@ if(display_mode=="spring_section" && include_lid_spring) {
     echo(str("Eye spacing ",hundredths(2*half_chord(a))," mm. Widest at ",
         hundredths(2*atan((hinge_y-post_y)/post_z))," degrees. Stop at ",stop_angle," degrees."));
 }
-if(crown_profile!="sphere" && include_lid_spring &&
+if(crown_profile!="sphere" && !dome_enabled() && include_lid_spring &&
     (display_mode=="assembled" || display_mode=="mechanism" || display_mode=="spring_section"))
-    echo("The roof adds lid mass. Auto strength uses the original shell. Check opening with the actual lid.");
+    echo("This profile uses the original spring calibration. Check opening with the printed lid.");
 if(button_lock) echo("Seat button first. Slide keeper down, pads towards button. Pinch both tips to release.");
 if(pinned) {
     // At full lateral travel the shell must still stop the shaft before it
@@ -2197,7 +2207,7 @@ if((include_lid_spring && (display_mode=="fit_test" || display_mode=="retrofit" 
     display_mode=="print_bed" || display_mode=="print_layout")) || display_mode=="lid_spring" || display_mode=="spring_test"
     || display_mode=="spring_pair_test" || display_mode=="spring_section") {
     echo(str("Spring blade = ",blade_t," mm; ",auto_spring_strength?"auto":"manual",
-        ", target ",spring_strength,"% at D=",ball_diameter," mm",
+        ", target ",spring_strength,"% at D=",ball_diameter," mm, lid factor ",load_factor,
         (blade_raw<0.60 || blade_raw>1.60)?" (limited to 0.60-1.60 mm)":""));
     if(blade_t<0.75) echo("Thin blade: check continuous paths in the slicer, use variable line width.");
     if(blade_t>1.2) echo("Thick blade: test flex and latch return on a sample before use.");

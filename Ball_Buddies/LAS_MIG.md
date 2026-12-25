@@ -46,6 +46,7 @@ STL behåller formen men saknar färger. För färgutskrift behöver du ett fär
 - Behåll `long_heels` för öppet lock. Mario, Luigi och vikingen har extra långa hälar. Om du byter huvudbonad, exportera också benen på nytt för rätt hälslängd.
 - `peg_gap` styr spelet per sida vid fästhålen. Byter du `crown_profile` måste tillbehören följa samma profil eftersom låshålen utgår från den invändiga formen.
 - `lid_open_angle` visar en vinkel mellan 0° och 80°. Fjädern håller inte locket i den visade vinkeln. Tryck in sidoknappen före öppning. `button_press` visar rörelsen i procent.
+- När `Auto Spring Strength` är på får Dome och Dome Light en anpassad öppningsfjäder. Beräkningen utgår från Pac-Man med övre ring, fyra väggar och 20 % fyllning. Justera `Spring Strength` för extra huvuddelar. Välj samma skalprofil vid export av `Lid spring`. De färdiga 3MF-filerna behåller sin ursprungliga fjäder. Med automatiken avstängd motsvarar 100 % ett fjäderblad på 0,80 mm.
 - `include_lid_spring` påverkar ringarna. När fjädern väljs bort ändras gångjärnsdelarna och det inbyggda öppningsstoppet utgår. Använd matchande ringar.
 
 ## Utskrift på U1 med PETG och 0,4 mm munstycke
