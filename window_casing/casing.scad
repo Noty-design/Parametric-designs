@@ -1,3 +1,7 @@
+/* Designed by Notydesign
+   License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+   Source: https://github.com/Noty-design/Parametric-designs */
+
 /* [Visning och utskrift] */
 // Visa hela montaget, välj en provbit eller lägg ut alla delar för utskrift.
 view_mode = "straight"; // [assembly: Komplett fodermontage, print_layout: Utskriftslayout alla delar, corner: Enskild hörnbit, straight: Enskild rak sektion, splice_key: Enskilt skarvkex]

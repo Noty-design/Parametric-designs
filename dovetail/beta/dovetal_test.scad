@@ -1,3 +1,7 @@
+/* Designed by Notydesign
+   License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+   Source: https://github.com/Noty-design/Parametric-designs */
+
 /* [Mått] */
 // Total höjd på båda delarna (mm).
 hanger_height = 175; // [60:5:250]

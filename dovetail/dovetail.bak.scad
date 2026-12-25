@@ -1,3 +1,7 @@
+/* Designed by Notydesign
+   License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+   Source: https://github.com/Noty-design/Parametric-designs */
+
 /* ========================================================================== */ // Starts the file header.
 /* Dovetail from the box/bin model, extracted and parameterized. */ // Describes the model origin.
 /* The dovetail can be screwed or glued to the back of what is mounted. */ // Describes the intended use.

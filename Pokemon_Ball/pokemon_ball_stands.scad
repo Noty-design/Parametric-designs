@@ -1,4 +1,5 @@
-/* Display stands by Notydesign · CC BY-NC-SA 4.0
+/* Display stands by Notydesign
+   License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
    Generated from pokemon_ball.scad by sync_stands.py.
    This file opens on its own in OpenSCAD and Brepia.
    To print a stand, choose one design and turn Show Ball off. */

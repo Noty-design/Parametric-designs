@@ -20,7 +20,8 @@ defaults = dict(display_mode='show_ball ? "assembled" : "stand"', ball_diameter=
 # Only the main file exports tiles and drill guides.
 controls = re.split(r"(?m)^(?:// [^\n]*\n)?collection_name = ", controls, maxsplit=1)[0].strip()
 assert "gallery_balls =" not in controls and "screw_hole =" in controls
-header = """/* Display stands by Notydesign · CC BY-NC-SA 4.0
+header = """/* Display stands by Notydesign
+   License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
    Generated from pokemon_ball.scad by sync_stands.py.
    This file opens on its own in OpenSCAD and Brepia.
    To print a stand, choose one design and turn Show Ball off. */

@@ -1,3 +1,7 @@
+/* Designed by Notydesign
+   License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+   Source: https://github.com/Noty-design/Parametric-designs */
+
 /* [Utskrift och montering] */
 // Välj ledtest med kulled för att prova passformen. Utskrift lägger ut alla delar.
 layout_mode = "utskrift"; // [monterad:Monterad, utskrift:Utskrift, ledtest:Ledtest]

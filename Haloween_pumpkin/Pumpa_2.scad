@@ -1,3 +1,7 @@
+/* Designed by Notydesign
+   License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+   Source: https://github.com/Noty-design/Parametric-designs */
+
 include <BOSL2/std.scad>
 include <BOSL2/skin.scad>
 include <BOSL2/rounding.scad>

@@ -2,7 +2,7 @@
 
    PRINT-IN-PLACE FLEXI SNAKE  -  MULTICOLOUR / TOOLCHANGER EDITION
    Designed by Notydesign
-   License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0)
+   License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
    Source: https://github.com/Noty-design/Parametric-designs
 
    Description: A highly customizable parametric snake toy designed for print-in-place.
