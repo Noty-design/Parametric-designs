@@ -16,7 +16,7 @@ Slicerns uppskattningar avser en körning per projekt. Arbetsmoment mellan utskr
 | Tails | legs | 4h 18m 24s | 72.65 g | Ja |
 | Tails | ears | 1h 21m 43s | 19.08 g | Ja |
 | Knuckles | shell_pair | 5h 51m 5s | 93.55 g | Nej |
-| Knuckles | arms | 1h 24m 49s | 22.79 g | Ja |
+| Knuckles | arms | 1h 31m 57s | 25.05 g | Ja |
 | Knuckles | legs | 2h 11m 18s | 36.55 g | Ja |
 | Knuckles | ears | 1h 32m 49s | 32.27 g | Ja |
 | Amy_Rose | shell_pair | 6h 42m 3s | 101.41 g | Nej |
@@ -28,7 +28,7 @@ Slicerns uppskattningar avser en körning per projekt. Arbetsmoment mellan utskr
 | Shadow | legs | 2h 11m 19s | 36.55 g | Ja |
 | Shadow | ears | 2h 1m 28s | 32.46 g | Ja |
 | Metal_Sonic | shell_pair | 6h 20m 20s | 96.88 g | Nej |
-| Metal_Sonic | arms | 57m 35s | 15.97 g | Ja |
+| Metal_Sonic | arms | 1h 9m 39s | 15.82 g | Ja |
 | Metal_Sonic | legs | 2h 11m 18s | 36.55 g | Ja |
 | Metal_Sonic | ears | 1h 22m 57s | 25.62 g | Ja |
 | Sonic/Valbar_axelled | arms | 53m 50s | 14.08 g | Ja |

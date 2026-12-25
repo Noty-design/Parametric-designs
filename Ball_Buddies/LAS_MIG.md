@@ -38,6 +38,10 @@ STL behåller formen men saknar färger. För färgutskrift behöver du ett fär
 - `arms`, `legs` och `ears` styr både delarna och deras fästhål. Avstängda delar kräver skal som är exporterade med samma inställningar.
 - `ears` omfattar även taggar, horn och huvudbonader. I läget Auto får figuren sina egna delar. En mössa eller hjälm kan ha två fästen i ett enda stycke. En del öron och taggar har en liten plan kontaktyta i utskriftsläget.
 - `arm_style` väljer handskar, robotklor eller handskar med taggar. `footwear` väljer skor, löparskor, band eller mjuka fötter. Händerna skrivs ut tillsammans med armarna och fötterna tillsammans med benen.
+- Robotklon har ett fast, öppet grepp. Skriv ut den med den plana utsidan mot byggplattan. Den sexkantiga fördjupningen är en dekoration. Knuckles handske har två rundade taggar. Kontrollera stöden under taggarna i slicern.
+- Båda handtyperna passar samma fästen som tidigare. Välj `Both arms` för ett nytt armpar. Vid byte till `Snap pivot` behövs även `Pivot hubs`.
+- Välj `Shoulder section` och titta uppifrån för att granska högra axeln. Gult visar skalet, turkost visar det fasta navet och orange visar armen. Snittet är endast till för inspektion.
+- `Hub Clearance` anger nominellt avstånd från navets välvda yta till skalet. Standard är 0,18 mm. Prova 0,35 mm om delarna ligger an efter utskrift. Skriv endast ut `Pivot hubs` igen. `Shoulder Gap` styr i stället spelet i den rörliga leden. `Peg Gap` styr hålet i skalet.
 - `tails_style` aktiverar de dubbla svansarna som sitter på hälstöden. Ben krävs. Tails använder dem automatiskt.
 - Behåll `long_heels` för öppet lock. Mario, Luigi och vikingen har extra långa hälar. Om du byter huvudbonad, exportera också benen på nytt för rätt hälslängd.
 - `peg_gap` styr spelet per sida vid fästhålen. Byter du `crown_profile` måste tillbehören följa samma profil eftersom låshålen utgår från den invändiga formen.

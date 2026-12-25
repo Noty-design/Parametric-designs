@@ -9,7 +9,7 @@
 /* [Character] */
 character = "pacman"; // [sonic:Sonic,tails:Tails,knuckles:Knuckles,amy:Amy Rose,shadow:Shadow,metal:Metal Sonic,pacman:Pac-Man,wall_e:WALL-E,droid:Astrodroid,crew:Among Us,mouse:Mouse,mario:Mario,luigi:Luigi,kirby:Kirby,blinky:Blinky,boo:Boo,vader:Darth Vader,trooper:Stormtrooper,grogu:Grogu,bb8:BB-8,eve:EVE,bender:Bender,cat:Cat,pup:Dog,panda:Panda,frog:Frog,bunny:Bunny,cyclops:Cyclops,vamp:Vampire,dragon:Dragon,zombie:Zombie,unicorn:Unicorn,viking:Viking]
 // Print Plate includes every enabled part at full size. Body and Accessories split the layout.
-display_mode = "assembled"; // [assembled:Assembled,print_plate:Print Plate,print_body:Print Plate - Body,print_accessories:Print Plate - Accessories,gallery:Gallery - current character,gallery_original:Gallery - Original,gallery_sonic:Gallery - Sonic,gallery_arcade:Gallery - Arcade,gallery_space:Gallery - Space,gallery_animals:Gallery - Animals,gallery_legends:Gallery - Legends,shell_pair:Shell pair,upper_shell:Head,lower_shell:Body,arms:Both arms,shoulders:Pivot hubs,legs:Both legs,ears:Head accessories,ring_pair:Mouth rings,button:Side button,keeper:Button keeper,pin:Hinge pin,lid_spring:Lid spring,spring_axles:Spring axles]
+display_mode = "assembled"; // [assembled:Assembled,print_plate:Print Plate,print_body:Print Plate - Body,print_accessories:Print Plate - Accessories,gallery:Gallery - current character,gallery_original:Gallery - Original,gallery_sonic:Gallery - Sonic,gallery_arcade:Gallery - Arcade,gallery_space:Gallery - Space,gallery_animals:Gallery - Animals,gallery_legends:Gallery - Legends,shell_pair:Shell pair,upper_shell:Head,lower_shell:Body,arms:Both arms,shoulders:Pivot hubs,shoulder_section:Shoulder section,legs:Both legs,ears:Head accessories,ring_pair:Mouth rings,button:Side button,keeper:Button keeper,pin:Hinge pin,lid_spring:Lid spring,spring_axles:Spring axles]
 // Use two columns for a narrow screen.
 portrait_gallery = false;
 // Show names under the gallery figures.
@@ -27,8 +27,10 @@ ears = "auto"; // [auto:Auto,round:Round,pointed:Pointed,quills:Quills,horns:Hor
 arm_style = "auto"; // [auto:Auto,glove:Gloves,claw:Robot claws,spike:Spiked gloves]
 // Fixed prints the pose. Pivot adds detachable hubs and previews the selected angle.
 shoulder_joint = "fixed"; // [fixed:Fixed,pivot:Snap pivot]
-// Radial running clearance in mm. Test one joint first.
+// Radial play between the rotating arm and its hub in mm. Does not move the hub away from the shell.
 shoulder_gap = 0.24; // [0.16:0.01:0.32]
+// Nominal gap in mm between the fixed pivot hub and the shell. Use Shoulder section to inspect. Reprint only Pivot hubs after changing this setting.
+hub_clearance = 0.18; // [0.18:0.01:0.60]
 // Arm pose in degrees
 arm_angle = 0; // [-30:5:25]
 footwear = "auto"; // [auto:Auto,shoe:Shoes,speed:Trainers,tread:Tracks,soft:Soft feet]
@@ -1052,22 +1054,78 @@ module lower_white_shell(){mirror([0,0,1]) dressed(character,false);}
 module upper_black_ring(){raw_upper_ring();}
 module blob(pos,size) {translate(pos) scale(size) sphere(1,$fn=$bb_catalog?20:36);}
 module bar(a,b,r,s) {hull(){blob(a,[r,r,r]);blob(b,[s,s,s]);}}
+// The outside faces of both jaws and the shoulder share a print plane.
+// Jaw profiles are in the YZ plane. The pivot accepts the standard hub.
+claw_face = 67;
+module robot_claw(p) {
+    module pad(y,z,r,depth) {
+        translate([claw_face-depth,y,z]) rotate([0,90,0])
+            cylinder(h=depth,r=r,$fn=$bb_catalog?24:48);
+    }
+    module jaw() {
+        translate([claw_face-9.6,0,0]) rotate([90,0,90])
+            linear_extrude(9.6,convexity=6)
+                offset(r=1.1,$fn=20) offset(delta=-1.1)
+                    polygon([[1,0],[7,0],[12,-5],[12,-12.5],[5,-18],
+                             [2.7,-18],[2.7,-14],[6.8,-10.5],[6.8,-7],[1,-4]]);
+    }
+    // A bevel separates the wrist disc from the jaw and forearm colours.
+    difference() {
+        union() {
+            color(p[3]) {
+                shaft(40,18,6.6);
+                hull() {
+                    pad(0,-26,7.15,12);
+                    pad(-6,-37,5.5,10);
+                }
+            }
+            color(p[4]) translate([0,-6,-37]) rotate([-32,0,0]) {
+                jaw();
+                mirror([0,1,0]) jaw();
+            }
+        }
+        color(p[6]) translate([claw_face-2,-6,-37]) rotate([0,90,0])
+            cylinder(h=2.4,r1=7.45,r2=9.85,$fn=48);
+    }
+    color(p[6]) difference() {
+        pad(-6,-37,7.8,13);
+        translate([claw_face-1.6,-6,-37]) rotate([0,90,0])
+            cylinder(h=2.2,r=3.9,$fn=6);
+    }
+}
+
+module spiked_glove(p) {
+    color(p[3]) {
+        bar([40,0,-26],[56,-1,-26],6.8,5.9);
+        bar([56,-1,-26],[62,-12,-29],5.9,5.9);
+    }
+    color(p[6]) translate([61.2,-9,-28]) rotate([75,0,28])
+        rotate_extrude(convexity=4,$fn=44)
+            polygon([[0,-3.3],[7.3,-3.3],[8.6,-2],[8.6,2],[7.3,3.3],[0,3.3]]);
+    color(p[4]) {
+        blob([66,-18.5,-30],[10.8,10.6,10.8]);
+        // A curled thumb clears the two knuckles even on the rotating arm.
+        bar([59.6,-17,-28],[60.1,-23,-31.5],5,4.7);
+        for(i=[-1:1]) bar([66,-24,-31+i*5.2],[71,-22,-31+i*5.2],4.6,4.25);
+        for(s=[-1,1]) {
+            base=[66+s*4.75,-25,-25.5];
+            tip=[66+s*6.2,-36,-20];
+            bar(base,tip,4.2,1.15);
+        }
+    }
+}
+
 module hand(t) {
     p=look(t);
-    if(hand_type(t)=="claw") {
-        color(p[3]) bar([42,0,-26],[58,0,-35],6.4,6);
-        color(p[4]) hull(){
-            blob([58,0,-34],[7.2,9,7]);blob([58,-4,-44],[7.2,9,5]);
-        }
-        color(p[6]) for(y=[-10,4]) bar([58,y,-40],[58,y,-48],3.7,3.3);
-    } else {
+    if(hand_type(t)=="claw") robot_claw(p);
+    else if(hand_type(t)=="spike") spiked_glove(p);
+    else {
         color(p[3]) {
             bar([40,0,-26],[56,-2,-26],6.8,5.6);
             bar([56,-2,-26],[62,-12,-29],5.6,5.6);
         }
         color(p[6]) translate([61,-10,-28]) rotate([75,0,28]) cylinder(h=5,r=8,center=true,$fn=40);
         color(p[4]){
-            if(hand_type(t)=="spike") for(x=[61,69]) bar([x,-24,-27],[x,-35,-26],4,1.3);
             blob([65,-17,-30],[9.2,10.5,10.3]);
             blob([59,-20,-25],[5.3,6.6,5.9]);
             for(i=[-1:1]) blob([65,-24,-30+i*5],[6.4,4.7,4.2]);
@@ -1204,11 +1262,19 @@ module display_buddy(t,a){
     if(leg_on(t)) both() boot(t);
 }
 
+// Print the mechanical arms face down. Keep the keyed peg or the
+// pivot bore upright and the original pose for fixed shoulders.
+module arm_on_bed(pivot=false) {
+    if(hand_type(character)=="claw")
+        translate([-20,0,claw_face]) rotate([0,90,0]) children();
+    else
+        translate([20,0,pivot?-53.35:3.5-inset("arm")]) rotate([0,-90,0]) children();
+}
 module pair(kind){
     assert(kind=="leg"?leg_on(character):kind=="ear"?ear_on(character):arm_on(character),"Enable this accessory first.");
     if(kind=="ear" && one_piece(character)) translate([0,0,-(inset(kind)-3.5)]) accessory(character,kind);
     else both() if(kind=="leg") translate([2,0,75]) accessory(character,kind);
-    else if(kind=="arm") translate([20,0,-(inset(kind)-3.5)])rotate([0,-90,0]) accessory(character,kind);
+    else if(kind=="arm") arm_on_bed() accessory(character,kind);
     else if(is_in(ear_type(character),["grogu","pup"])) difference(){
         translate([2,0,character=="grogu"?-24.65:-16.7]) accessory(character,kind);
         color(look(character)[0]) box(-95,-100,-50,190,200,50);
@@ -1591,7 +1657,7 @@ module shoulder_hub(t){
                 shaft(59.66,0.8,4.35);
                 shaft(60.44,1.35,4.35,3.05);
             }
-            sphere(r=50.18);
+            sphere(r=ball_r+hub_clearance);
             box(52.55,-0.9,-33,12,1.8,14);
         }
     }
@@ -1618,10 +1684,30 @@ module fitted_hand(t){
         swivel_hand(t,arm_angle);
     }else accessory(t,"arm");
 }
+// Horizontal section through the right shoulder, viewed from above.
+// Colours identify the parts even when the character uses one colour.
+module shoulder_section(t) {
+    assert(arm_on(t),"Enable arms first.");
+    module slice_part(tint) {
+        color(tint) linear_extrude(0.7,convexity=6)
+            intersection() {
+                translate([26,-15]) square([46,30]);
+                projection(cut=true) translate([0,0,26]) children();
+            }
+    }
+    translate([-49,0,0]) {
+        slice_part("#E9B632") mirror([0,0,1]) dressed(t,false);
+        if(shoulder_joint=="pivot") {
+            slice_part("#008D88") shoulder_hub(t);
+            slice_part("#E46B37") swivel_hand(t,arm_angle);
+        } else slice_part("#E46B37") accessory(t,"arm");
+    }
+}
+
 module pivot_plate(hubs){
     assert(arm_on(character),"Enable arms first.");
     both() if(hubs) translate([0,0,3.5-inset("arm")]) rotate([0,-90,0]) shoulder_hub(character);
-    else translate([20,0,-53.35]) rotate([0,-90,0]) swivel_hand(character);
+    else arm_on_bed(true) swivel_hand(character);
 }
 
 
@@ -1717,12 +1803,12 @@ module accessory_plate(t){
     // Each slot includes a gap. Arms use a larger slot for rotated claws.
     legs_h=!legs_active?0:twin(t)?109:is_in(ear_type(t),["cap","viking"])?92:81;
     hub_h=hubs?23:0;
-    arm_h=!arm?0:hand_type(t)=="glove" && arm_angle==0?44:65;
+    arm_h=!arm?0:hand_type(t)=="glove" && arm_angle==0?44:68;
     head_h=!head?0:crest?65:one_piece(t)?98:44;
     start=-(legs_h+hub_h+arm_h+head_h)/2;
     if(legs_active)translate([0,start+36,0]) pair("leg");
     if(hubs)translate([0,start+legs_h+hub_h/2,0]) pivot_plate(true);
-    if(arm)translate([0,start+legs_h+hub_h+(arm_h==44?33:41),0]){
+    if(arm)translate([0,start+legs_h+hub_h+(arm_h==44?33:43),0]){
         if(hubs) pivot_plate(false); else pair("arm");
     }
     if(head)translate([0,-start-head_h/2+(crest?(t=="knuckles"?27:38):one_piece(t)?7:0),0])
@@ -1745,6 +1831,7 @@ if(active_gallery!="") gallery(active_gallery);
 else if(display_mode=="assembled") buddy(character,opening(lid_open_angle));
 else if(display_mode=="shell_pair") shell_pair();
 else if(display_mode=="ring_pair") ring_pair();
+else if(display_mode=="shoulder_section") shoulder_section(character);
 else if(display_mode=="shoulders"){
     assert(shoulder_joint=="pivot","Select pivot first.");
     pivot_plate(true);
