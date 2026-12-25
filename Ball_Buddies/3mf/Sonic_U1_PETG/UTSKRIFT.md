@@ -2,6 +2,8 @@
 
 Välj en figurmapp och lägg till delarna i Gemensamt. Du väljer antingen fasta armar eller båda delarna i Valbar_axelled. Sonic_test är ett enfärgat alternativ till skalparet med fyra färger. Kontrollera verktyg och färger för varje projekt. Gemensamt innehåller samma mekanik som Pac-Man. Byt gärna färg på sidoknappen i slicern.
 
+Fjädern i Gemensamt har en fast tjocklek. För en fjäder anpassad efter figurens huvuddelar öppnar du `ball_buddies.scad` med rätt figur, `Ears` och skalprofil. Aktivera `Auto Spring Strength` och exportera `Lid spring` i stället för att skriva ut den gemensamma fjädern.
+
 Slicerns uppskattningar avser en körning per projekt. Arbetsmoment mellan utskrifterna tillkommer.
 
 | Figur | Del | Tid | PETG | Stöd |

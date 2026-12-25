@@ -42,9 +42,11 @@ long_heels = true;
 peg_gap = 0.13; // [0:0.01:0.35]
 /* [Mechanism] */
 include_lid_spring = true;
-// Match the 100 mm lid and adjust for Dome or Dome Light. Off uses a 0.80 mm blade at 100%.
+// Compensate for the crown profile and selected head parts. Off uses a 0.80 mm blade at 100%.
 auto_spring_strength = true;
-// Percentage of the calculated stiffness. Allow for heavy head accessories or different infill.
+// Combined mass in grams of all removable head parts. Zero estimates it from the design. Ignored with Ears off or Auto Spring Strength off.
+head_accessory_grams = 0; // [0:0.1:120]
+// Percentage of the calculated stiffness. Use 100 for the automatic estimate.
 spring_strength = 100; // [60:5:130]
 // Dome avoids the flat bridge at 0.20 mm but adds weight. Use 0.08 mm near the top for Light or Dome Light. Export accessories with the same profile.
 crown_profile = "light"; // [light:Light,dome:Dome - 0.20 mm,dome_light:Dome Light - variable layers,fine:Fine,coarse:Standard,sphere:Sphere]
@@ -113,10 +115,55 @@ function diameter_factor(d)=lookup(d,[[60,pow(387161/881970,1/3)],
 // Estimated closed-lid moment ratios from U1 PETG toolpaths (4 walls,
 // 20% infill). Include the upper ring and use the hinge as the moment axis.
 // Apply the load to stiffness before the cube root, once per spring.
-// Pac-Man at 100 mm, relative to Light. Head accessories are not included.
+// The bare Pac-Man lid with upper ring, relative to Light.
 function crown_load(d) = crown_profile=="dome" ? 1.31742 :
     crown_profile=="dome_light" ? 1.04279 : 1;
-load_factor=auto_spring_strength ? crown_load(ball_diameter) : 1;
+// Key by the geometry emitted by ear(), not the character alone.
+// Metal Sonic uses the Sonic crest. Forced caps can also include costume().
+function head_key(t) = let(e=ear_type(t))
+    e=="quills" ? (is_in(t,["tails","amy","shadow","knuckles"])?t:"sonic") :
+    e=="cap" && is_in(t,["mario","luigi"]) ? t :
+    e=="cap" && is_in(t,["unicorn","viking"]) ? str(t,"cap") : e;
+
+// [total grams, installed Y centroid in mm] for Light and Dome.
+// U1 PETG, four walls, 20% infill. Count both pegs, exclude supports.
+// A positive Y is closer to the hinge. Tails and feet stay on the body.
+function head_samples(k) =
+    k=="amy" ? [[17.84,5.72],[18.52,5.51]] :
+    k=="bender" ? [[8.81,2.85],[9.61,2.95]] :
+    k=="bunny" ? [[15.57,-1.64],[16.43,-1.62]] :
+    k=="cap" ? [[33.36,-7.92],[34.19,-7.92]] :
+    k=="frog" ? [[8.99,-4.63],[9.86,-4.79]] :
+    k=="grogu" ? [[15.52,-0.72],[16.35,-0.67]] :
+    k=="horns" ? [[7.31,0.04],[8.16,0.08]] :
+    k=="knuckles" ? [[29.09,4.23],[29.75,4.13]] :
+    k=="luigi" ? [[33.92,-7.96],[34.75,-7.97]] :
+    k=="mario" ? [[33.97,-7.97],[34.80,-7.97]] :
+    k=="pointed" ? [[5.71,-0.57],[6.57,-0.53]] :
+    k=="pup" ? [[16.94,-0.02],[17.80,-0.03]] :
+    k=="round" ? [[9.06,-0.83],[9.93,-0.84]] :
+    k=="shadow" ? [[21.97,7.63],[22.64,7.40]] :
+    k=="sonic" ? [[20.39,7.30],[21.06,7.06]] :
+    k=="tails" ? [[9.18,0.58],[10.04,0.59]] :
+    k=="unicorn" ? [[9.34,0.77],[10.19,0.68]] :
+    k=="unicorncap" ? [[34.79,-7.91],[35.62,-7.92]] :
+    k=="viking" ? [[30.85,-2.82],[31.67,-2.84]] :
+    k=="vikingcap" ? [[37.11,-3.95],[38.00,-3.91]] :
+    [[0,0],[0,0]];
+
+// Interpolate between the two measured peg depths for intermediate roofs.
+function head_estimate(t) =
+    let(samples=head_samples(head_key(t)),
+        f=min(1,max(0,(37.6695-inset("ear"))/(37.6695-29.1035))))
+    (1-f)*samples[0]+f*samples[1];
+
+head_data=auto_spring_strength && ear_on(character) ? head_estimate(character) : [0,0];
+head_mass=auto_spring_strength && ear_on(character) && head_accessory_grams>0 ?
+    head_accessory_grams : head_data[0];
+// The reference lid and ring contribute 2345.13 g mm at zero opening.
+// Add the accessory moment to the lid moment before applying the cube root.
+head_load=head_mass*(axis_y-head_data[1])/2345.13;
+load_factor=auto_spring_strength ? crown_load(ball_diameter)+head_load : 1;
 blade_raw=lid_spring_thickness*(auto_spring_strength?diameter_factor(ball_diameter):1)
     *pow(spring_strength/100*load_factor,1/3);
 blade_t=round(100*min(1.60,max(0.60,blade_raw)))/100;
@@ -1860,6 +1907,7 @@ if(include_lid_spring && (display_mode=="assembled" || display_mode=="print_plat
     display_mode=="print_body" || display_mode=="lid_spring"))
     echo(str("Spring blade = ",blade_t," mm; ",auto_spring_strength?"auto":"manual",
         ", target ",spring_strength,"%, lid factor ",load_factor,
+        ", head parts ",round(head_mass*100)/100," g",
         (blade_raw<0.60 || blade_raw>1.60)?" (limited to 0.60-1.60 mm)":""));
 active_gallery=gallery_group(display_mode,character);
 if(active_gallery!="") gallery(active_gallery);
