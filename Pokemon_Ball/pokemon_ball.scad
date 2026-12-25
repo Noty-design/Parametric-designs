@@ -78,8 +78,8 @@ tile_gap = 0.25; // [0.15:0.05:0.45]
 ball_diameter = 77.78; // [60:0.01:140]
 
 /* [Shell printing] */
-// Both shells. Keep the outside round. Use 0.08 mm near the top for Light, 0.10 mm for Fine or 0.20 mm for Standard.
-crown_profile = "sphere"; // [sphere:Original sphere,light:Light - variable layers,fine:Fine - short bridge,coarse:Standard - thicker roof]
+// Dome and Dome Light avoid the flat bridge. Dome adds weight. Use 0.16 mm for Dome below 75 mm diameter. Near the top use 0.08 mm for Light or Dome Light, 0.10 mm for Fine and 0.20 mm for Standard.
+crown_profile = "sphere"; // [sphere:Original sphere,light:Light - variable layers,dome:Dome - 0.20 mm,dome_light:Dome Light - variable layers,fine:Fine - short bridge,coarse:Standard - thicker roof]
 
 /* [Assembly fit] */
 // Adaptive holds the button in the lower ring and adjusts the spring clips and shell seats to the diameter. Original restores the previous fits.
@@ -955,13 +955,33 @@ function roof_plane() = inner_r-0.20;
 function roof_start(i=1) =
     let(p=arc_pt(inner_r,i))
     i>=32 || p[0]>5+roof_run()*(roof_plane()-p[1]) ? i-1 : roof_start(i+1);
-function cavity_profile() = crown_profile=="sphere" ?
+// Preserve the ring seat through Z=13.38. Blend the original arc into
+// a roof with a bounded radial step and no flat central bridge.
+function dome_enabled() = crown_profile=="dome" || crown_profile=="dome_light";
+function dome_run() = crown_profile=="dome_light" ? 2.5 : max(1.43,sqrt((inner_r+14.6)/(inner_r-14.6)));
+function dome_index(i=1) =
+    let(p=arc_pt(inner_r,i))
+    i>=32 || p[0]>=dome_run()*(inner_r-p[1]) ? i : dome_index(i+1);
+function dome_profile() =
+    let(i=dome_index(), b=arc_pt(inner_r,i-1), c=arc_pt(inner_r,i),
+        apex=[0,inner_r], k=dome_run(),
+        corner=b+(c-b)*((k*(inner_r-b[1])-b[0])/(c[0]-b[0]+k*(c[1]-b[1]))),
+        z=max(13.7,corner[1]-2.8),
+        arc=[for(j=[0:i]) let(p=arc_pt(inner_r,j)) [p[1],p[0]]],
+        a=[lookup(z,arc),z],
+        finish=corner+(apex-corner)*((corner[1]-z)/(inner_r-corner[1])))
+    concat([apex],
+        [for(n=[0:10]) let(t=n/10)
+            (1-t)*(1-t)*finish+2*t*(1-t)*corner+t*t*a],
+        [for(j=[i-1:-1:0]) let(p=arc_pt(inner_r,j)) if(p[1]<z-0.01) p]);
+function cavity_profile() = dome_enabled() ? dome_profile() :
+    crown_profile=="sphere" ?
     [for(i=[32:-1:0]) arc_pt(inner_r,i)] :
     concat([[0,roof_plane()],[5,roof_plane()]],
            [for(i=[roof_start():-1:0]) arc_pt(inner_r,i)]);
 module crown_sample() {
     // Match the full shell layer grid. Print only the crown.
-    z0=split_z+floor((arc_pt(inner_r,roof_start())[1]-split_z-2)/0.2)*0.2;
+    z0=split_z+floor((arc_pt(inner_r,dome_enabled()?dome_index()-3:roof_start())[1]-split_z-2)/0.2)*0.2;
     translate([0,0,-z0]) intersection() {
         upper_red_shell();
         color(ink[0]) box(-ball_r-2,-ball_r-2,z0,2*ball_r+4,2*ball_r+4,ball_r+4);
@@ -2148,7 +2168,9 @@ if(display_mode=="spring_axles") assert(pinned,"Enable the lid spring and Spring
 if(display_mode=="lid_spring") assert(include_lid_spring,"Enable the lid spring first.");
 if(stand_style=="wing" && wall_depth=="compact" && lid_open_angle>0)
     echo("Compact Vinge holds a closed ball. Lift off the ball to open it.");
-if(crown_profile!="sphere") echo(str("Inside taper starts at bed Z=",arc_pt(inner_r,roof_start())[1]-split_z,
+if(crown_profile=="dome_light") echo(str("Dome Light: use 0.08 mm layers before bed Z=",arc_pt(inner_r,dome_index()-3)[1]-split_z," mm."));
+else if(crown_profile=="dome") echo(str("Dome: use ",ball_diameter<75?0.16:0.20," mm layers, radial step up to ",(ball_diameter<75?0.16:0.20)*dome_run()," mm."));
+else if(crown_profile!="sphere") echo(str("Inside taper starts at bed Z=",arc_pt(inner_r,roof_start())[1]-split_z,
     " mm. Bridge 10 mm. Use ",crown_profile=="light"?"0.08 mm near the top.":crown_profile=="fine"?"0.10 mm near the top.":"0.20 mm or finer."));
 if(display_mode=="spring_section" && include_lid_spring) {
     a=opening(lid_open_angle);

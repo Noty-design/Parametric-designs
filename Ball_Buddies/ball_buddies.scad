@@ -43,8 +43,8 @@ peg_gap = 0.13; // [0:0.01:0.35]
 /* [Mechanism] */
 include_lid_spring = true;
 spring_strength = 100; // [60:5:130]
-// Light needs 0.08 mm layers near the roof.
-crown_profile = "light"; // [light:Light,fine:Fine,coarse:Standard,sphere:Sphere]
+// Dome avoids the flat bridge at 0.20 mm but adds weight. Use 0.08 mm near the top for Light or Dome Light. Export accessories with the same profile.
+crown_profile = "light"; // [light:Light,dome:Dome - 0.20 mm,dome_light:Dome Light - variable layers,fine:Fine,coarse:Standard,sphere:Sphere]
 
 /* [Hidden] */
 gallery_series = "auto";
@@ -186,7 +186,27 @@ function roof_plane() = inner_r-0.20;
 function roof_start(i=1) =
     let(p=arc_pt(inner_r,i))
     i>=32 || p[0]>5+roof_run()*(roof_plane()-p[1]) ? i-1 : roof_start(i+1);
-function cavity_profile() = crown_profile=="sphere" ?
+// Preserve the ring seat through Z=13.38. Blend the original arc into
+// a roof with a bounded radial step and no flat central bridge.
+function dome_enabled() = crown_profile=="dome" || crown_profile=="dome_light";
+function dome_run() = crown_profile=="dome_light" ? 2.5 : max(1.43,sqrt((inner_r+14.6)/(inner_r-14.6)));
+function dome_index(i=1) =
+    let(p=arc_pt(inner_r,i))
+    i>=32 || p[0]>=dome_run()*(inner_r-p[1]) ? i : dome_index(i+1);
+function dome_profile() =
+    let(i=dome_index(), b=arc_pt(inner_r,i-1), c=arc_pt(inner_r,i),
+        apex=[0,inner_r], k=dome_run(),
+        corner=b+(c-b)*((k*(inner_r-b[1])-b[0])/(c[0]-b[0]+k*(c[1]-b[1]))),
+        z=max(13.7,corner[1]-2.8),
+        arc=[for(j=[0:i]) let(p=arc_pt(inner_r,j)) [p[1],p[0]]],
+        a=[lookup(z,arc),z],
+        finish=corner+(apex-corner)*((corner[1]-z)/(inner_r-corner[1])))
+    concat([apex],
+        [for(n=[0:10]) let(t=n/10)
+            (1-t)*(1-t)*finish+2*t*(1-t)*corner+t*t*a],
+        [for(j=[i-1:-1:0]) let(p=arc_pt(inner_r,j)) if(p[1]<z-0.01) p]);
+function cavity_profile() = dome_enabled() ? dome_profile() :
+    crown_profile=="sphere" ?
     [for(i=[32:-1:0]) arc_pt(inner_r,i)] :
     concat([[0,roof_plane()],[5,roof_plane()]],
            [for(i=[roof_start():-1:0]) arc_pt(inner_r,i)]);
@@ -1019,7 +1039,7 @@ module mount(kind) {
     else translate([22,0,0]) children();
 }
 // Follow the inner surface at the end of a 12 mm retaining pin.
-function inset(kind)=kind=="arm" ? (crown_profile=="coarse"?33.05:36.35) :
+function inset(kind)=kind=="arm" ? (crown_profile=="dome"?26.8:crown_profile=="coarse"?33.05:36.35) :
     let(x=kind=="leg"?18:22, at_r=sqrt(x*x+36))
     lookup(at_r,cavity_profile())-2.55;
 module pin_path(kind) {
@@ -1029,7 +1049,9 @@ module post(kind,socket=false) {
     c=socket?peg_gap:0;
     z=inset(kind);
     mount(kind) difference(){
-        translate([0,0,z-3.5])linear_extrude(socket?23:kind=="arm"?51.75-z:19)
+        translate([0,0,z-3.5])linear_extrude(
+            socket ? (crown_profile=="dome"?56-z:23) :
+            kind=="arm" ? 51.75-z : crown_profile=="dome"?54-z:19)
             offset(delta=c) polygon([[-3,-4],[3,-4],[3,2],[1,4],[-1,4],[-3,2]]);
         if(!socket) pin_path(kind) y_cyl(-6,12,1.04);
     }
