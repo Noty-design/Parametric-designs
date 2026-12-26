@@ -82,9 +82,12 @@ ball_diameter = 77.78; // [60:0.01:140]
 crown_profile = "sphere"; // [sphere:Original sphere,light:Light - variable layers,dome:Dome - 0.20 mm,dome_light:Dome Light - variable layers,fine:Fine - short bridge,coarse:Standard - thicker roof]
 
 /* [Assembly fit] */
-// Adaptive holds the button in the lower ring and adjusts the spring clips and shell seats to the diameter. Original restores the previous fits.
+// Total difference between shell ID and ring OD in mm. Reprint both rings only.
+// Press Fit has no nominal clearance. Try Normal first, then Tight if needed.
+ring_fit = "normal"; // [normal:Normal - 0.20 mm,tight:Tight - 0.10 mm,press_fit:Press Fit - 0.00 mm]
+// Adaptive adjusts the button and spring clips. Ring fit is independent.
 fit_profile = "adaptive"; // [adaptive:Adaptive - firmer snaps,original:Original]
-// Fine adjustment in mm for adaptive snaps. Positive increases retention. Start at zero and print the test pieces first.
+// Fine adjustment in mm for adaptive button and spring snaps. Positive increases retention. Start at zero and print the test pieces first.
 fit_trim = 0.00; // [-0.08:0.02:0.08]
 
 /* [Mechanical locks] */
@@ -313,8 +316,12 @@ key_bite=adaptive_fit ? hundredths(bounded(snap_overlap+0.16+0.08*size_bias+fit_
 eye_mouth=adaptive_fit ? hundredths(bounded(spring_mouth-0.20-0.10*size_bias-fit_trim,3.04,3.30)) : spring_mouth;
 eye_radius=adaptive_fit ? 2.48 : 2.53;
 eye_side=adaptive_fit ? 0.26 : 0.38;
-seat_gap=adaptive_fit ? hundredths(0.23-0.06*grip) : 0.40;
-skirt_gap=adaptive_fit ? hundredths(0.21+0.04*size_bias) : 0.32;
+// The four shell catches need axial clearance even with a line-to-line skirt.
+seat_gap=0.10;
+assert(ring_fit=="normal" || ring_fit=="tight" || ring_fit=="press_fit", "Choose a ring fit.");
+ring_diameter_gap=ring_fit=="normal" ? 0.20 : ring_fit=="tight" ? 0.10 : 0;
+skirt_gap=ring_diameter_gap/2;
+echo(str("Ring fit ",ring_fit," | diameter gap ",ring_diameter_gap," mm | per side ",skirt_gap," mm | axial gap ",seat_gap," mm"));
 pivot_gap=adaptive_fit ? 0.17 : 0.22;
 snap_floor=adaptive_fit ? -1.99 : -1.95;
 step_z=-2.13;
@@ -1027,6 +1034,17 @@ module plain_shell(top=true) {
 }
 module lower_white_shell() { mirror([0,0,1]) upper_red_shell(false); }
 
+// Follow the same meridian and facets as the shell, offset horizontally.
+// Relieve just the first 0.30 mm on the bed to keep the insertion edge clear.
+module mating_skirt() {
+    edge=0.30;
+    arc=[for(i=[0:32]) let(p=arc_pt(inner_r,i)) [p[1],p[0]-skirt_gap]];
+    rotate_extrude(convexity=4)
+        polygon(concat([[0,0],[arc[0][1],0]],
+            [for(p=arc) if(p[0]<rim_h-edge) [p[1],p[0]]],
+            [[lookup(rim_h-edge,arc),rim_h-edge],
+             [lookup(rim_h,arc)-edge,rim_h],[0,rim_h]]));
+}
 // Each half has a recessed equator, inner skirt and semicircular bezel.
 // Leave an open channel behind the bezel. The ring must sweep past the button.
 // Build from the inner skirt towards the equator. The outer step is bevelled.
@@ -1040,12 +1058,9 @@ module ring_blank(top=true) {
                 }
                 cylinder(h=split_z,r1=39.05+dr,r2=36.02+dr);
             }
-            intersection() {
-                difference() {
-                    sphere(r=inner_r-skirt_gap);
-                    sphere(r=inner_r-2.25);
-                }
-                cylinder(h=rim_h,r=37+dr);
+            difference() {
+                mating_skirt();
+                sphere(r=inner_r-2.25);
             }
             // Web between the hinge and the skirt.
             intersection() {
@@ -2200,7 +2215,7 @@ if(pinned) {
 }
 assert(fit_profile=="adaptive" || fit_profile=="original","Choose a valid assembly fit.");
 echo(str("Fit ",fit_profile," at D=",ball_diameter," mm | key overlap ",key_bite,
-         " | guide gap ",guide_gap," | shell seat ",seat_gap,
+         " | guide gap ",guide_gap," | button trim ",fit_trim,
          pinned ? str(" | closed eyes, axle length ",hundredths(2*rod_half)) : include_lid_spring ? str(" | spring mouth ",eye_mouth) : ""," mm"));
 assert(ball_diameter>=60 && ball_diameter<=140,"Choose a shell diameter from 60 to 140 mm.");
 if((include_lid_spring && (display_mode=="fit_test" || display_mode=="retrofit" || display_mode=="assembled" || display_mode=="section" ||

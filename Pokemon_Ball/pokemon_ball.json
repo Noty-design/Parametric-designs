@@ -15,6 +15,7 @@
             "button_style": "integrated_ring",
             "button_travel": "1.6499999999999999",
             "collar_fit": "0.040000000000000001",
+            "ring_fit": "normal",
             "display_mode": "button",
             "exploded_offset": "0",
             "free_half_angle": "50",
@@ -48,6 +49,7 @@
             "button_style": "separate_collar",
             "button_travel": "1.6499999999999999",
             "collar_fit": "0.040000000000000001",
+            "ring_fit": "normal",
             "display_mode": "assembled",
             "domed_button": "true",
             "exploded_offset": "0",
@@ -84,6 +86,7 @@
             "button_style": "separate_collar",
             "button_travel": "1.6499999999999999",
             "collar_fit": "0.040000000000000001",
+            "ring_fit": "normal",
             "display_mode": "assembled",
             "domed_button": "true",
             "exploded_offset": "0",
@@ -118,6 +121,7 @@
             "button_style": "integrated_ring",
             "button_travel": "1.6499999999999999",
             "collar_fit": "0.040000000000000001",
+            "ring_fit": "normal",
             "display_mode": "assembled",
             "exploded_offset": "0",
             "free_half_angle": "50",
@@ -155,6 +159,7 @@
             "button_style": "separate_collar",
             "button_travel": "1.6499999999999999",
             "collar_fit": "0.040000000000000001",
+            "ring_fit": "normal",
             "display_mode": "assembled",
             "domed_button": "true",
             "exploded_offset": "0",
@@ -204,6 +209,7 @@
             "marking_finish": "flat",
             "show_markings": "true",
             "crown_profile": "fine",
+            "ring_fit": "normal",
             "display_mode": "assembled"
         },
         "02 - 100 mm - Crown sample - 0.10": {
@@ -227,6 +233,7 @@
             "marking_finish": "flat",
             "show_markings": "true",
             "crown_profile": "fine",
+            "ring_fit": "normal",
             "display_mode": "crown_test"
         },
         "03 - 100 mm - Fit and locks": {
@@ -250,6 +257,7 @@
             "marking_finish": "flat",
             "show_markings": "true",
             "crown_profile": "fine",
+            "ring_fit": "normal",
             "display_mode": "fit_test"
         },
         "04 - 100 mm - Shells - fine roof": {
@@ -273,6 +281,7 @@
             "marking_finish": "flat",
             "show_markings": "true",
             "crown_profile": "fine",
+            "ring_fit": "normal",
             "display_mode": "shell_pair"
         },
         "05 - 100 mm - Mechanism": {
@@ -296,6 +305,7 @@
             "marking_finish": "flat",
             "show_markings": "true",
             "crown_profile": "fine",
+            "ring_fit": "normal",
             "display_mode": "mechanism"
         },
         "06 - 100 mm - Spring comparison": {
@@ -319,6 +329,7 @@
             "marking_finish": "flat",
             "show_markings": "true",
             "crown_profile": "fine",
+            "ring_fit": "normal",
             "display_mode": "spring_pair_test"
         },
         "07 - 100 mm - Great relief": {
@@ -342,6 +353,7 @@
             "marking_finish": "subtle",
             "show_markings": "true",
             "crown_profile": "fine",
+            "ring_fit": "normal",
             "display_mode": "assembled"
         },
         "08 - 100 mm - Orbit row": {
@@ -365,6 +377,7 @@
             "marking_finish": "flat",
             "show_markings": "true",
             "crown_profile": "fine",
+            "ring_fit": "normal",
             "display_mode": "collection"
         },
         "09 - 100 mm - Vinge row": {
@@ -388,6 +401,7 @@
             "marking_finish": "flat",
             "show_markings": "true",
             "crown_profile": "fine",
+            "ring_fit": "normal",
             "display_mode": "collection"
         },
         "10 - 100 mm - Original shell": {
@@ -411,6 +425,7 @@
             "marking_finish": "flat",
             "show_markings": "true",
             "crown_profile": "sphere",
+            "ring_fit": "normal",
             "display_mode": "shell_pair"
         },
         "11 - 100 mm - Standard 0.20 roof": {
@@ -434,6 +449,7 @@
             "marking_finish": "flat",
             "show_markings": "true",
             "crown_profile": "coarse",
+            "ring_fit": "normal",
             "display_mode": "shell_pair"
         },
         "12 - 100 mm - Light - crown test": {
@@ -457,6 +473,7 @@
             "marking_finish": "flat",
             "show_markings": "true",
             "crown_profile": "light",
+            "ring_fit": "normal",
             "display_mode": "crown_test"
         },
         "13 - 100 mm - Light - shell pair": {
@@ -480,6 +497,7 @@
             "marking_finish": "flat",
             "show_markings": "true",
             "crown_profile": "light",
+            "ring_fit": "normal",
             "display_mode": "shell_pair"
         },
         "14 - 100 mm - Light - upper shell": {
@@ -503,6 +521,7 @@
             "marking_finish": "flat",
             "show_markings": "true",
             "crown_profile": "light",
+            "ring_fit": "normal",
             "display_mode": "upper_shell"
         },
         "15 - 100 mm - Light - lower shell": {
@@ -526,9 +545,11 @@
             "marking_finish": "flat",
             "show_markings": "true",
             "crown_profile": "light",
+            "ring_fit": "normal",
             "display_mode": "lower_shell"
         },
         "Gallery 1 - Pokemon Special": {
+            "ring_fit": "normal",
             "display_mode": "assembled",
             "ball_series": "special",
             "stand_style": "orbit",
@@ -537,6 +558,7 @@
             "special_design": "gallery"
         },
         "Gallery 2 - Trainer Elements": {
+            "ring_fit": "normal",
             "display_mode": "assembled",
             "ball_series": "elements",
             "stand_style": "orbit",
@@ -545,6 +567,7 @@
             "elements_design": "gallery"
         },
         "Gallery 3 - Sports": {
+            "ring_fit": "normal",
             "display_mode": "assembled",
             "ball_series": "sports",
             "stand_style": "orbit",
@@ -553,6 +576,7 @@
             "sports_design": "gallery"
         },
         "Gallery 4 - Arcade": {
+            "ring_fit": "normal",
             "display_mode": "assembled",
             "ball_series": "games",
             "stand_style": "orbit",
@@ -561,6 +585,7 @@
             "games_design": "gallery"
         },
         "Gallery 5 - Sky and Nature": {
+            "ring_fit": "normal",
             "display_mode": "assembled",
             "ball_series": "orbitals",
             "stand_style": "orbit",
@@ -569,6 +594,7 @@
             "orbitals_design": "gallery"
         },
         "Gallery 6 - Sweet Shop": {
+            "ring_fit": "normal",
             "display_mode": "assembled",
             "ball_series": "treats",
             "stand_style": "orbit",
