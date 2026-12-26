@@ -1,10 +1,8 @@
 # Bollgalleriet • Snapmaker U1 • PETG
 
-Öppna **Galleri.html** från den här mappen. Bilderna och länkarna fungerar lokalt så länge de sex undermapparna ligger kvar. Sök på exempelvis *fotboll*, *bandy* eller *vattenmelon*. Sortera efter tid, vikt eller antal filamentbyten. Filen Utskrifter.csv visar även färgkoder för ring och knapp.
+Öppna **Galleri.html** lokalt och behåll mappen [Print Plate](../Print_Plate/README.md) bredvid gallerimappen. Välj mellan 60 motiv i slät yta eller struktur. Varje länk öppnar ett komplett projekt med två skal, ringar och mekanik. Normal ger 0,20 mm diameterspel. Tider, vikter och verktygsbyten i galleriet gäller tidigare mätningar av enbart skalen.
 
 ## Välj yta
-
-Växla mellan Slät och Struktur i Galleri.html. Varje val har egna projekt, tider och materialuppgifter. De släta filerna ligger kvar i respektive seriemapp. Struktur använder undermappen Relief med en egen Utskrifter.csv.
 
 Under Ball design i båda SCAD-filerna väljer du ett motiv i en av de sex nya serierna. Låt Show markings vara på. Välj Marking finish och ställ in ytan.
 
@@ -17,10 +15,9 @@ Detaljerna på undersidan är försänkta för att bollen ska ligga jämnt i st�
 
 ## Skriv ut
 
-1. Börja gärna med topprovet i ../U1_PETG_100/01_Prov/Topp_Light.3mf om insidan tidigare blivit trådig.
-2. Välj ett av de 60 motiven och välj slät yta eller struktur. Varje 3MF innehåller båda skalen till en boll med diameter 100 mm. Använd den befintliga 100 mm-mekaniken i ../U1_PETG_100/04_Mekanik. Välj färger till ring och knapp när du skriver ut dem separat.
-3. Öppna filen som projekt i Snapmaker Orca. Kontrollera filament och färgordning mot dina rullar. Profilerna är avsedda för PETG och 0,4 mm munstycken. Behåll öppningarna mot plattan, stöd avstängt och den variabla lagerhöjden. Kontrollera att lagerhöjden sjunker till 0,08 mm före taket. Slica om före utskrift.
-4. Insidan använder Light med en lutande övergång till en kort brygga på ca 10 mm. Kontrollera bryggan i lagerförhandsvisningen. Ytfinish, vidhäftning och passning behöver provas på skrivaren.
+1. Välj motiv och yta. Hämta projektet med 0,20 mm Ring Fit i namnet.
+2. Öppna filen som projekt i Snapmaker Orca. Kontrollera filament och färgordning mot dina rullar. Profilerna är avsedda för PETG och 0,4 mm munstycken. Behåll öppningarna mot plattan, stöd avstängt och den variabla lagerhöjden. Kontrollera att lagerhöjden sjunker till 0,08 mm före taket. Slica om före utskrift.
+3. Insidan använder Light med en lutande övergång till en kort brygga på ca 10 mm. Kontrollera bryggan i lagerförhandsvisningen. Ytfinish, vidhäftning och passning behöver provas på skrivaren.
 
 ## Ändra modellen
 
@@ -33,4 +30,3 @@ För egen export väljer du ett enskilt motiv, önskad diameter, Crown profile =
 Alla 60 skalpar med Light har kontrollerats som två slutna kroppar vid 60, 77,78, 100 och 140 mm. De färgsatta projekten på 100 mm har slicats i Snapmaker Orca utan stöd. Tid, vikt och antal byten kommer från den körningen och kan ändras med andra inställningar. Ingen fysisk provutskrift ingår.
 
 De sex serierna delar geometri med originalet. Ändra källan i pokemon_ball.scad och använd sync_stands.py för att återskapa den fristående ställfilen. Ställfilens förvalda knapp skiljer sig från huvudfilens. För en direkt jämförelse väljer du Integrated ring och 0,10 mm Button projection i huvudfilen.
-

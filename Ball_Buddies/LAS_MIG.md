@@ -53,19 +53,13 @@ STL behåller formen men saknar färger. För färgutskrift behöver du ett fär
 
 ## Utskrift på U1 med PETG och 0,4 mm munstycke
 
-Färdiga projekt finns för Pac-Man och Sonic-gruppen. Övriga figurer exporteras del för del i OpenSCAD. Färgantalet i övriga figurer kan kräva att du slår ihop färger i slicern. Ansiktena består av upphöjda ytor och fungerar även vid enfärgsutskrift.
+Öppna [Print Plate](3mf/Print_Plate/README.md) och välj en komplett 3MF för din figur. Normal ger 0,20 mm diameterspel. Platta 1 innehåller skal och mekanik. Platta 2 innehåller eventuella tillbehör. Färgpaletten är anpassad till fyra verktyg.
 
 1. Börja med de gemensamma mekanikdelarna. Prova låset med `ring_pair`, `button`, `keeper` och `pin` utan monterad fjäder. För in knappens styrningar i undre ringen och montera säkringen på insidan. Tryck på knappen och prova gångjärnet för hand.
 2. Prova därefter `lid_spring` och `spring_axles` i ringarnas bakre fästen. Stöd båda halvorna. Tvinga aldrig låset.
-3. Öppna vald figurs `shell_pair` i Snapmaker Orca. Behåll öppningarna nedåt och den variabla lagerhöjden ned till 0,08 mm vid toppen. Detta är Light-profilen. Skalen är slicade utan stöd. Kontrollera färger och verktyg innan utskrift.
+3. Kontrollera skalen på platta 1 i Snapmaker Orca. Behåll öppningarna nedåt och den variabla lagerhöjden ned till 0,08 mm vid toppen. Detta är Light-profilen. Skalen har stöd avstängt. Kontrollera färger och verktyg innan utskrift.
 4. Skriv ut tillbehören med stöd där det behövs. Rensa fästhålen. För in armar och ben i undre skalet och öron eller huvudbonad i locket innan ringarna monteras. För varje fäste används en 12 mm lång rak bit av 1,75 mm filament genom det lutande hålet från insidan. Kontrollera att pinnarna sitter kvar.
 5. Rikta skalens sidoöppningar mot knappen, tryck på skalen och kontrollera att låset rör sig fritt. Håll i figuren under det första öppningsprovet.
-
-### Sonic-gruppen
-
-I `3mf/Sonic_U1_PETG` väljer du mekaniken ur `Gemensamt` och resten ur en figurmapp. Färger kan behöva laddas om mellan projekten. Använd vanliga armar eller byt ut dem mot delarna för den valbara axelleden. Välj endast ett skalpar. För Sonics enfärgade prov är slicerns uppskattning 80,11 g och 4 h 16 min. Fyrfärgsversionen ligger på 97,97 g och 6 h 22 min. Dessa siffror avser enbart skalparet.
-
-För fyra verktyg har jag slagit ihop några färger i tre skalprojekt. Amy får en ljusare nos, Shadow använder en gemensam mörk nyans och Metal Sonic får silvergrå ögonblänk. Originalpaletterna finns i OpenSCAD.
 
 ### Valbar axelled
 
@@ -79,4 +73,3 @@ Montera först axeltapparna i skalet och säkra dem med filamentpinnarna. Prova 
 - Den tidigare kontrollen av sidolåset gäller samma mekanik. Nya tillbehör kontrollerades mot kroppen. Rörliga armar provades digitalt i fem lägen från −30° till +25° för Sonic, Tails, Knuckles och Metal Sonic. Det är ingen simulering av den elastiska deformationen vid montering.
 - Med homogen densitet, tom figur och förlängda hälar beräknades tyngdpunkten vid 80° öppning ligga innanför stödytan hos de nya standardfigurerna. Detta garanterar inte balans under fjäderrörelse eller med annat infill eller innehåll.
 - Ingen fysisk provutskrift har gjorts. Kontrollera ytfinish, mått, balans och hållbarhet innan du skriver ut en hel serie. Figuren har lösa smådelar och är avsedd som prototyp.
-
