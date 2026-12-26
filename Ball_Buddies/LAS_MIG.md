@@ -53,11 +53,11 @@ STL behåller formen men saknar färger. För färgutskrift behöver du ett fär
 
 ## Utskrift på U1 med PETG och 0,4 mm munstycke
 
-Öppna [Print Plate](3mf/Print_Plate/README.md) och välj en komplett 3MF för din figur. Normal ger 0,20 mm diameterspel. Platta 1 innehåller skal och mekanik. Platta 2 innehåller eventuella tillbehör. Färgpaletten är anpassad till fyra verktyg.
+Öppna [Print Plate](3mf/Print_Plate/README.md) och välj en komplett 3MF för din figur. Normal ger 0,20 mm diameterspel. I de färdiga projekten ryms skal, mekanik och tillbehör tillsammans på en U1-platta. Behåll placeringen. Färgpaletten är anpassad till fyra verktyg.
 
 1. Börja med de gemensamma mekanikdelarna. Prova låset med `ring_pair`, `button`, `keeper` och `pin` utan monterad fjäder. För in knappens styrningar i undre ringen och montera säkringen på insidan. Tryck på knappen och prova gångjärnet för hand.
 2. Prova därefter `lid_spring` och `spring_axles` i ringarnas bakre fästen. Stöd båda halvorna. Tvinga aldrig låset.
-3. Kontrollera skalen på platta 1 i Snapmaker Orca. Behåll öppningarna nedåt och den variabla lagerhöjden ned till 0,08 mm vid toppen. Detta är Light-profilen. Skalen har stöd avstängt. Kontrollera färger och verktyg innan utskrift.
+3. Kontrollera skalen på plattan i Snapmaker Orca. Behåll öppningarna nedåt och den variabla lagerhöjden ned till 0,08 mm vid toppen. Detta är Light-profilen. Kontrollera att stöden begränsas till tillbehören. Kontrollera färger och verktyg innan utskrift.
 4. Skriv ut tillbehören med stöd där det behövs. Rensa fästhålen. För in armar och ben i undre skalet och öron eller huvudbonad i locket innan ringarna monteras. För varje fäste används en 12 mm lång rak bit av 1,75 mm filament genom det lutande hålet från insidan. Kontrollera att pinnarna sitter kvar.
 5. Rikta skalens sidoöppningar mot knappen, tryck på skalen och kontrollera att låset rör sig fritt. Håll i figuren under det första öppningsprovet.
 
