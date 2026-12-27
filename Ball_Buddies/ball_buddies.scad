@@ -9,7 +9,7 @@
 /* [Character] */
 character = "pacman"; // [sonic:Sonic,tails:Tails,knuckles:Knuckles,amy:Amy Rose,shadow:Shadow,metal:Metal Sonic,pacman:Pac-Man,wall_e:WALL-E,droid:Astrodroid,crew:Among Us,mouse:Mouse,mario:Mario,luigi:Luigi,kirby:Kirby,blinky:Blinky,boo:Boo,vader:Darth Vader,trooper:Stormtrooper,grogu:Grogu,bb8:BB-8,eve:EVE,bender:Bender,cat:Cat,pup:Dog,panda:Panda,frog:Frog,bunny:Bunny,cyclops:Cyclops,vamp:Vampire,dragon:Dragon,zombie:Zombie,unicorn:Unicorn,viking:Viking]
 // Print Plate includes every enabled part at full size. Body and Accessories split the layout.
-display_mode = "assembled"; // [assembled:Assembled,print_plate:Print Plate,print_body:Print Plate - Body,print_accessories:Print Plate - Accessories,gallery:Gallery - current character,gallery_original:Gallery - Original,gallery_sonic:Gallery - Sonic,gallery_arcade:Gallery - Arcade,gallery_space:Gallery - Space,gallery_animals:Gallery - Animals,gallery_legends:Gallery - Legends,shell_pair:Shell pair,upper_shell:Head,lower_shell:Body,arms:Both arms,shoulders:Pivot hubs,arm_keys:Arm wedges,shoulder_section:Shoulder section,legs:Both legs,ears:Head accessories,ring_pair:Mouth rings,button:Side button,keeper:Button keeper,pin:Hinge pin,lid_spring:Lid spring,spring_axles:Spring axles,sign_kit:Sign kit,sign_frame:Sign frame,sign_insert:Sign message,sign_row:Single row,sign_refills:Six messages,sign_tray:Storage tray,sign_arms:Sign arms,sign_storage:Open mouth with storage]
+display_mode = "assembled"; // [assembled:Assembled,print_plate:Print Plate,print_body:Print Plate - Body,print_accessories:Print Plate - Accessories,gallery:Gallery - current character,gallery_original:Gallery - Original,gallery_sonic:Gallery - Sonic,gallery_arcade:Gallery - Arcade,gallery_space:Gallery - Space,gallery_animals:Gallery - Animals,gallery_legends:Gallery - Legends,shell_pair:Shell pair,upper_shell:Head,lower_shell:Body,arms:Both arms,shoulders:Pivot hubs,arm_keys:Arm wedges,shoulder_section:Shoulder section,legs:Both legs,ears:Head accessories,ring_pair:Mouth rings,button:Side button,keeper:Button keeper,pin:Hinge pin,lid_spring:Lid spring,spring_axles:Spring axles,sign_kit:Sign kit,sign_only:Sign and arms,sign_frame:Sign frame,sign_insert:Sign message,sign_row:Single row,sign_refills:Six messages,sign_tray:Storage tray,sign_loaded:Tray with cards,sign_arms:Sign arms,sign_storage:Open mouth with storage]
 // Use two columns for a narrow screen.
 portrait_gallery = false;
 // Show names under the gallery figures.
@@ -2047,9 +2047,6 @@ module print_plate(mode){
 
 
 // Message Signs - included inline so the model can run from a single file.
-ms_mini=true;
-storage_count=5;
-desk_width=116;
 ms_active=sign_enabled || display_mode=="sign_storage";
 ms_arm_color=look(character)[3];
 ms_glove_color=look(character)[4];
@@ -2061,19 +2058,15 @@ module fitted_hand_zero(){
 }
 module ms_print_keys(){color(ms_accent) arm_keys();}
 // The printable sign lies face up. In its frame +Y is up and +Z faces the reader.
-ms_w=ms_mini?50:desk_width;
-ms_h=ms_mini?24:54;
-ms_t=ms_mini?1.6:2.0;
-ms_back=ms_mini?2.6:3.2;
-ms_side=ms_mini?4.6:7;
-ms_low=ms_mini?5.4:8.4;
+ms_w=50;
+ms_h=24;
+ms_t=1.6;
+ms_back=2.6;
+ms_side=4.6;
+ms_low=5.4;
 ms_outer=ms_w+2*ms_side;
 ms_edge=ms_w/2+slide_gap;
 ms_face=ms_back+ms_t+0.6;
-ms_well=ms_w+2.6;
-ms_depth=ms_h+2.6;
-ms_box_h=2.4+storage_count*(ms_t+letter_relief+0.24)+3.6;
-ms_rest=ms_mini?0:ms_box_h+6;
 ms_tilt=sign_theme=="sunset"?["#7B2642","#FFF0CF","#512040","#FF8E53"]:
         sign_theme=="forest"?["#155149","#FFFAE3","#16493E","#F6BD43"]:
         sign_theme=="mono"?["#343845","#F2F1EE","#343845","#F2F1EE"]:
@@ -2112,8 +2105,8 @@ module ms_tile(lines,idx=-1){
     n=len(lines);
     h=idx<0?ms_h:ms_h/n;
     pitch=ms_h/n;
-    usable=ms_w-(ms_mini?6:11);
-    r=ms_mini?1.25:1.8;
+    usable=ms_w-6;
+    r=1.25;
     color(ms_paper) difference(){
         intersection(){
             translate([0,h/2,0]) ms_slab(ms_w,h,r,0,ms_t);
@@ -2145,7 +2138,7 @@ module ms_badge(){
     q=sign_badge=="heart"?1:0;
     if(sign_badge!="none")color(ms_accent)
         translate([0,-ms_low/2,ms_face-0.08]) linear_extrude(0.68)
-        scale(ms_mini?0.64:1) union(){
+        scale(0.64) union(){
             if(q==1) union(){
                 for(s=[-1,1]) translate([s*1.1,0.75]) circle(r=1.38,$fn=32);
                 polygon([[-2.25,0],[0,-2.35],[2.25,0],[0,1.1]]);
@@ -2164,7 +2157,7 @@ module ms_frame(){
         difference(){
             translate([0,(ms_h-ms_low)/2,0]) ms_slab(ms_outer,h,ms_side-0.55,0,ms_face);
             translate([-e,0,ms_back]) cube([2*e,ms_h+2,ms_face]);
-            translate([ms_mini?12:19,ms_h+0.5,-1]) cylinder(r=ms_mini?4.2:7,h=ms_face+2,$fn=48);
+            translate([12,ms_h+0.5,-1]) cylinder(r=4.2,h=ms_face+2,$fn=48);
             if(card_catch){
                 for(x=[-4.1,3.1]) translate([x,ms_h-20,-1]) cube([1,22,ms_back+2]);
                 translate([-4.1,ms_h-2.0,-1]) cube([8.2,5,ms_back+2]);
@@ -2176,11 +2169,9 @@ module ms_frame(){
             linear_extrude(ms_h-1.5) polygon([[e+0.5,a],[e,a],[e-ms_face+a,ms_face],[e+0.5,ms_face]]);
         if(card_catch) translate([0,ms_h-4,ms_back-0.02]) rotate([0,90,0])
             hull(){cylinder(h=4,center=true,r=0.74,$fn=28);translate([ms_back-1.65,0,0]) cylinder(h=4,center=true,r=0.74,$fn=28);}
-        if(!ms_mini) for(s=[-1,1])
-            translate([s*ms_w*0.28,-ms_low-3.1,0]) ms_slab(18,7.2,1.1,0,ms_back);
         if(ms_single) ms_stick();
         else if(ms_indexed) for(s=[-1,1]) scale([s,1,1]) ms_wing();
-        else if(ms_mini) for(s=[-1,1])
+        else for(s=[-1,1])
             translate([s*34,10.8,0]) ms_slab(13,11.6,1.25,0,ms_back);
     }
     ms_badge();
@@ -2204,9 +2195,9 @@ ms_cuff_color=ms_accent;
 // mounting points as the keyed shoulder. Slide the two ears into the mitts.
 // The axes diverge. Paired notches on the two wings match three actual
 // distances between the hands. The grips will support the frame by gravity.
-ms_single=ms_mini && sign_grip!="both";
+ms_single=sign_grip!="both";
 ms_side_sign=sign_grip=="left"?-1:1;
-ms_round_joint=ms_mini && shoulder_joint=="cylinder";
+ms_round_joint=shoulder_joint=="cylinder";
 ms_indexed=ms_round_joint && !ms_single;
 ms_a=sign_height=="high"?-12:sign_height=="low"?12:0;
 ms_arm_a=ms_indexed?ms_a:ms_single?arm_angle:0;
@@ -2402,8 +2393,8 @@ module ms_tray(){
             cube([8,13,ms_tray_h],center=true);
     }
 }
-module ms_stored(n=3){
-    translate([0,0,ms_tray_z]) rotate([0,0,crown_profile=="dome"?90:0]){
+module ms_stored(n=3,z=ms_tray_z){
+    translate([0,0,z]) rotate([0,0,crown_profile=="dome"?90:0]){
         ms_tray();
         if(n>0)for(i=[0:n-1]) translate([0,-ms_h/2,1.6+i*(ms_t+letter_relief+0.12)])
             ms_cards(ms_wrap(ms_phrases[(i+1)%7]));
@@ -2420,7 +2411,7 @@ module ms_kit(){
 }
 
 
-if(ms_active || display_mode=="sign_kit" || display_mode=="sign_arms")
+if(ms_active || display_mode=="sign_only" || display_mode=="sign_kit" || display_mode=="sign_arms")
     assert(arm_on(character),"Enable arms first.");
 if(ms_active && shoulder_joint=="pivot" && !ms_single)
     echo("Remove both pivot hubs. The two-handed fixed frame fits their keyed sockets.");
@@ -2434,6 +2425,8 @@ active_gallery=gallery_group(display_mode,character);
 if(active_gallery!="") gallery(active_gallery);
 
 else if(display_mode=="sign_kit") ms_kit();
+else if(display_mode=="sign_only") ms_mounted();
+else if(display_mode=="sign_loaded") ms_stored(5,0);
 else if(display_mode=="sign_frame") ms_frame();
 else if(display_mode=="sign_insert") ms_cards(ms_text,true);
 else if(display_mode=="sign_row") ms_single_row();
