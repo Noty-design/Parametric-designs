@@ -2,7 +2,9 @@
 
 Välj en 3MF per variant och öppna som **projekt** i Snapmaker Orca. Behåll skalan 100 % för Ø100 mm, Snapmaker U1, 0,4 mm munstycken och PETG. **Normal** ger 0,20 mm mindre diameter på ringens passyta än i skalets säte, alltså 0,10 mm per sida.
 
-Alla 33 figurer ingår, plus fyra varianter. Alla delar ligger på **en platta**. Behåll placeringen när du öppnar projektet. Kontrollera stöden vid tillbehören och behåll skalens variabla lagerhöjd. Vissa nyanser delar verktyg. Använd 12 mm låspinnar av 1,75 mm filament vid monteringen. [Monteringsguide](../../LAS_MIG.md)
+Alla 33 figurer ingår, plus fem varianter. Alla delar ligger på **en platta**. Behåll placeringen när du öppnar projektet. Kontrollera stöden vid tillbehören och behåll skalens variabla lagerhöjd. Vissa nyanser delar verktyg. Använd 12 mm låspinnar av 1,75 mm filament vid monteringen. [Monteringsguide](../../LAS_MIG.md)
+
+I projekten med armar finns två små låskilar på plattan. Välj kil eller 1,75 mm filament till varje arm. **20 Pac-Man – cylinder** använder ett eget underskal med runda hål. För den vanliga Pac-Man kan du återanvända tidigare underskal.
 
 Kontrollera filamenten mot de fyra verktygen innan du slicar. Ringen använder projektets mörkaste färg. Du kan ändra den på båda delarna **Rings - Normal 0.20 mm**. Kontrollera lagerförhandsvisningen och provmontera utan att tvinga låset. Passningen påverkas av material och skrivarkalibrering.
 
@@ -37,6 +39,7 @@ Delarna har exporterats med Brepia Viewer (Orca Parts, Snapmaker U1) och placera
 
 ## Original
 
+- [20 Pac-Man – cylinder](Original/20%20Pac-Man%20-%20cylinder%20-%200%2C20%20mm%20Ring%20Fit.3mf)
 - [01 Pac-Man](Original/01%20Pac-Man%20-%200%2C20%20mm%20Ring%20Fit.3mf)
 - [03 Pac-Man klassisk](Original/03%20Pac-Man%20klassisk%20-%200%2C20%20mm%20Ring%20Fit.3mf)
 - [04 WALL-E](Original/04%20WALL-E%20-%200%2C20%20mm%20Ring%20Fit.3mf)

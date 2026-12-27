@@ -22,7 +22,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "01 Pac-Man": {
             "character": "pacman",
@@ -45,7 +49,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "02 Pac-Man stängd": {
             "character": "pacman",
@@ -68,7 +76,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "03 Pac-Man klassisk": {
             "character": "pacman",
@@ -91,7 +103,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "04 WALL-E": {
             "character": "wall_e",
@@ -114,7 +130,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "05 Among Us": {
             "character": "crew",
@@ -137,7 +157,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "06 Astrodroid": {
             "character": "droid",
@@ -160,7 +184,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "07 Mus": {
             "character": "mouse",
@@ -183,7 +211,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "08 Mus med spetsiga öron": {
             "character": "mouse",
@@ -206,7 +238,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "09 Prov utan fjäder": {
             "character": "pacman",
@@ -229,7 +265,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "10 Galleri Sonic": {
             "character": "pacman",
@@ -252,7 +292,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "11 Sonic": {
             "character": "sonic",
@@ -275,7 +319,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "12 Tails": {
             "character": "tails",
@@ -298,7 +346,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "13 Knuckles": {
             "character": "knuckles",
@@ -321,7 +373,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "14 Amy Rose": {
             "character": "amy",
@@ -344,7 +400,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "15 Shadow": {
             "character": "shadow",
@@ -367,7 +427,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "16 Metal Sonic": {
             "character": "metal",
@@ -390,7 +454,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "30 Galleri Arcade": {
             "character": "pacman",
@@ -413,7 +481,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "31 Mario": {
             "character": "mario",
@@ -436,7 +508,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "32 Luigi": {
             "character": "luigi",
@@ -459,7 +535,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "33 Kirby": {
             "character": "kirby",
@@ -482,7 +562,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "34 Blinky": {
             "character": "blinky",
@@ -505,7 +589,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "35 Boo": {
             "character": "boo",
@@ -528,7 +616,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "40 Galleri Space": {
             "character": "pacman",
@@ -551,7 +643,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "41 Darth Vader": {
             "character": "vader",
@@ -574,7 +670,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "42 Stormtrooper": {
             "character": "trooper",
@@ -597,7 +697,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "43 Grogu": {
             "character": "grogu",
@@ -620,7 +724,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "44 BB-8": {
             "character": "bb8",
@@ -643,7 +751,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "45 EVE": {
             "character": "eve",
@@ -666,7 +778,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "46 Bender": {
             "character": "bender",
@@ -689,7 +805,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "50 Galleri Animals": {
             "character": "pacman",
@@ -712,7 +832,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "51 Cat": {
             "character": "cat",
@@ -735,7 +859,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "52 Dog": {
             "character": "pup",
@@ -758,7 +886,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "53 Panda": {
             "character": "panda",
@@ -781,7 +913,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "54 Frog": {
             "character": "frog",
@@ -804,7 +940,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "55 Bunny": {
             "character": "bunny",
@@ -827,7 +967,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "60 Galleri Legends": {
             "character": "pacman",
@@ -850,7 +994,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "61 Cyclops": {
             "character": "cyclops",
@@ -873,7 +1021,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "62 Vampire": {
             "character": "vamp",
@@ -896,7 +1048,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "63 Dragon": {
             "character": "dragon",
@@ -919,7 +1075,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "64 Zombie": {
             "character": "zombie",
@@ -942,7 +1102,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "65 Unicorn": {
             "character": "unicorn",
@@ -965,7 +1129,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "66 Viking": {
             "character": "viking",
@@ -988,7 +1156,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "17 Sonic - pivot": {
             "character": "sonic",
@@ -1011,7 +1183,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "18 Sonic - hubs": {
             "character": "sonic",
@@ -1034,7 +1210,11 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
         },
         "19 Sonic - gloves": {
             "character": "sonic",
@@ -1057,7 +1237,119 @@
             "footwear": "auto",
             "tails_style": "auto",
             "portrait_gallery": "false",
-            "gallery_labels": "true"
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "filament"
+        },
+        "20 Pac-Man - cylinder": {
+            "character": "pacman",
+            "ring_fit": "normal",
+            "display_mode": "assembled",
+            "lid_open_angle": "19",
+            "button_press": "0",
+            "arms": "auto",
+            "legs": "auto",
+            "ears": "auto",
+            "long_heels": "true",
+            "peg_gap": "0.13",
+            "include_lid_spring": "true",
+            "spring_strength": "100",
+            "crown_profile": "light",
+            "shoulder_joint": "cylinder",
+            "shoulder_gap": "0.24",
+            "arm_angle": "0",
+            "arm_style": "auto",
+            "footwear": "auto",
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "printed"
+        },
+        "21 Pac-Man - cylinder arms": {
+            "character": "pacman",
+            "ring_fit": "normal",
+            "display_mode": "arms",
+            "lid_open_angle": "19",
+            "button_press": "0",
+            "arms": "auto",
+            "legs": "auto",
+            "ears": "auto",
+            "long_heels": "true",
+            "peg_gap": "0.13",
+            "include_lid_spring": "true",
+            "spring_strength": "100",
+            "crown_profile": "light",
+            "shoulder_joint": "cylinder",
+            "shoulder_gap": "0.24",
+            "arm_angle": "0",
+            "arm_style": "auto",
+            "footwear": "auto",
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "printed"
+        },
+        "22 Arm wedges": {
+            "character": "pacman",
+            "ring_fit": "normal",
+            "display_mode": "arm_keys",
+            "lid_open_angle": "19",
+            "button_press": "0",
+            "arms": "auto",
+            "legs": "auto",
+            "ears": "auto",
+            "long_heels": "true",
+            "peg_gap": "0.13",
+            "include_lid_spring": "true",
+            "spring_strength": "100",
+            "crown_profile": "light",
+            "shoulder_joint": "fixed",
+            "shoulder_gap": "0.24",
+            "arm_angle": "0",
+            "arm_style": "auto",
+            "footwear": "auto",
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "printed"
+        },
+        "23 Pac-Man - fixed arms": {
+            "character": "pacman",
+            "ring_fit": "normal",
+            "display_mode": "arms",
+            "lid_open_angle": "19",
+            "button_press": "0",
+            "arms": "auto",
+            "legs": "auto",
+            "ears": "auto",
+            "long_heels": "true",
+            "peg_gap": "0.13",
+            "include_lid_spring": "true",
+            "spring_strength": "100",
+            "crown_profile": "light",
+            "shoulder_joint": "fixed",
+            "shoulder_gap": "0.24",
+            "arm_angle": "0",
+            "arm_style": "auto",
+            "footwear": "auto",
+            "tails_style": "auto",
+            "portrait_gallery": "false",
+            "gallery_labels": "true",
+            "arm_gap": "0.06",
+            "cylinder_gap": "0.12",
+            "arm_pin_relief": "0.15",
+            "arm_lock": "printed"
         }
     }
 }

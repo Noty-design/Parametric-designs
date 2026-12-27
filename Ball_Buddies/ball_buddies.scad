@@ -9,7 +9,7 @@
 /* [Character] */
 character = "pacman"; // [sonic:Sonic,tails:Tails,knuckles:Knuckles,amy:Amy Rose,shadow:Shadow,metal:Metal Sonic,pacman:Pac-Man,wall_e:WALL-E,droid:Astrodroid,crew:Among Us,mouse:Mouse,mario:Mario,luigi:Luigi,kirby:Kirby,blinky:Blinky,boo:Boo,vader:Darth Vader,trooper:Stormtrooper,grogu:Grogu,bb8:BB-8,eve:EVE,bender:Bender,cat:Cat,pup:Dog,panda:Panda,frog:Frog,bunny:Bunny,cyclops:Cyclops,vamp:Vampire,dragon:Dragon,zombie:Zombie,unicorn:Unicorn,viking:Viking]
 // Print Plate includes every enabled part at full size. Body and Accessories split the layout.
-display_mode = "assembled"; // [assembled:Assembled,print_plate:Print Plate,print_body:Print Plate - Body,print_accessories:Print Plate - Accessories,gallery:Gallery - current character,gallery_original:Gallery - Original,gallery_sonic:Gallery - Sonic,gallery_arcade:Gallery - Arcade,gallery_space:Gallery - Space,gallery_animals:Gallery - Animals,gallery_legends:Gallery - Legends,shell_pair:Shell pair,upper_shell:Head,lower_shell:Body,arms:Both arms,shoulders:Pivot hubs,shoulder_section:Shoulder section,legs:Both legs,ears:Head accessories,ring_pair:Mouth rings,button:Side button,keeper:Button keeper,pin:Hinge pin,lid_spring:Lid spring,spring_axles:Spring axles]
+display_mode = "assembled"; // [assembled:Assembled,print_plate:Print Plate,print_body:Print Plate - Body,print_accessories:Print Plate - Accessories,gallery:Gallery - current character,gallery_original:Gallery - Original,gallery_sonic:Gallery - Sonic,gallery_arcade:Gallery - Arcade,gallery_space:Gallery - Space,gallery_animals:Gallery - Animals,gallery_legends:Gallery - Legends,shell_pair:Shell pair,upper_shell:Head,lower_shell:Body,arms:Both arms,shoulders:Pivot hubs,arm_keys:Arm wedges,shoulder_section:Shoulder section,legs:Both legs,ears:Head accessories,ring_pair:Mouth rings,button:Side button,keeper:Button keeper,pin:Hinge pin,lid_spring:Lid spring,spring_axles:Spring axles]
 // Use two columns for a narrow screen.
 portrait_gallery = false;
 // Show names under the gallery figures.
@@ -25,8 +25,16 @@ legs = "auto"; // [auto:Auto,on:On,off:Off]
 ears = "auto"; // [auto:Auto,round:Round,pointed:Pointed,quills:Quills,horns:Horns,cap:Cap,off:Off]
 // Use one character's silhouette with another character's colours.
 arm_style = "auto"; // [auto:Auto,glove:Gloves,claw:Robot claws,spike:Spiked gloves]
-// Fixed prints the pose. Pivot adds detachable hubs and previews the selected angle.
-shoulder_joint = "fixed"; // [fixed:Fixed,pivot:Snap pivot]
+// Fixed and Snap pivot share the keyed socket. Cylinder requires a matching lower shell.
+shoulder_joint = "fixed"; // [fixed:Fixed,pivot:Snap pivot,cylinder:Cylinder]
+// Keyed arm or hub clearance per side. Adjust the arm only. The stock socket stays unchanged.
+arm_gap = 0.06; // [0.02:0.01:0.25]
+// Radial clearance of the 8 mm rotating peg. Changes the round socket in the lower shell.
+cylinder_gap = 0.12; // [0.02:0.01:0.30]
+// Move the arm retaining hole inward for more play, or toward the wall for less play.
+arm_pin_relief = 0.15; // [0.05:0.05:0.40]
+// Use 12 mm of 1.75 mm filament or print two flat tapered keys.
+arm_lock = "filament"; // [filament:Filament,printed:Printed wedges]
 // Radial play between the rotating arm and its hub in mm. Does not move the hub away from the shell.
 shoulder_gap = 0.24; // [0.16:0.01:0.32]
 // Nominal gap in mm between the fixed pivot hub and the shell. Use Shoulder section to inspect. Reprint only Pivot hubs after changing this setting.
@@ -38,7 +46,7 @@ footwear = "auto"; // [auto:Auto,shoe:Shoes,speed:Trainers,tread:Tracks,soft:Sof
 tails_style = "auto"; // [auto:Auto,twin:Twin tails,off:Off]
 // Extended soles for display with the lid open.
 long_heels = true;
-// Clearance on each side of the loose keyed pegs in mm.
+// Side clearance for the legs and head accessories only.
 peg_gap = 0.13; // [0:0.01:0.35]
 /* [Mechanism] */
 // Total difference between shell ID and ring OD in mm. Reprint both rings only.
@@ -1110,32 +1118,91 @@ module mount(kind) {
     else translate([22,0,0]) children();
 }
 // Follow the inner surface at the end of a 12 mm retaining pin.
-function inset(kind)=kind=="arm" ? (crown_profile=="dome"?26.8:crown_profile=="coarse"?33.05:36.35) :
+// Position the far end of the inclined 12 mm cross pin against the inner wall.
+// These limits include the slope of each roof and the radius of the filament.
+function inset(kind)=kind=="arm" ? (crown_profile=="dome"?27.30:crown_profile=="coarse"?33.40:37.12)-arm_pin_relief :
     let(x=kind=="leg"?18:22, at_r=sqrt(x*x+36))
     lookup(at_r,cavity_profile())-2.55;
 module pin_path(kind) {
-    translate([0,0,inset(kind)]) rotate([12,0,0]) children();
+    translate([0,0,inset(kind)]) rotate([kind=="arm" && crown_profile=="dome"?14:12,0,0]) children();
 }
 module post(kind,socket=false) {
-    c=socket?peg_gap:0;
+    c=kind=="arm" ? (socket?0.13:0.13-arm_gap) : (socket?peg_gap:0);
     z=inset(kind);
     mount(kind) difference(){
         translate([0,0,z-3.5])linear_extrude(
             socket ? (crown_profile=="dome"?56-z:23) :
             kind=="arm" ? 51.75-z : crown_profile=="dome"?54-z:19)
             offset(delta=c) polygon([[-3,-4],[3,-4],[3,2],[1,4],[-1,4],[-3,2]]);
-        if(!socket) pin_path(kind) y_cyl(-6,12,1.04);
+        if(!socket) pin_path(kind) y_cyl(-6,12,kind=="arm"?1.00:1.04);
     }
+}
+// A radial axis keeps the shoulder concentric with the ball as it turns.
+// The annular bearing gives the cross pin a flat seat even under a steep dome.
+arm_tilt=asin(26/ball_r);
+round_seat=crown_profile=="dome"?39.35:crown_profile=="coarse"?43.0:46.80;
+round_pin=round_seat-2.17-arm_pin_relief;
+module radial_mount(a=0) {
+    rotate([0,arm_tilt,0]) rotate([a,0,0]) rotate([0,90,0]) children();
+}
+module arm_bearing() {
+    radial_mount() translate([0,0,round_seat]) cylinder(r=6.4,h=49.3-round_seat);
+}
+module radial_pin_path() {
+    translate([0,0,round_pin]) rotate([12,0,0]) children();
+}
+module round_arm(t) {
+    color(look(t)[3]) radial_mount() difference() {
+        translate([0,0,round_pin-3.5]) cylinder(r=4,h=56.5-round_pin);
+        radial_pin_path() y_cyl(-6,12,1);
+    }
+    difference(){
+        hand(t);
+        sphere(r=ball_r+0.18);
+    }
+}
+module turn_arm(a) {
+    rotate([0,arm_tilt,0]) rotate([a,0,0]) rotate([0,-arm_tilt,0]) children();
+}
+
+// A flat underside for printing and a tapered nose for insertion.
+module arm_key(){
+    module station(y,r,top=0.855) {
+        translate([0,y,0]) rotate([90,0,0]) linear_extrude(0.02)
+            polygon([[-0.60,-0.65],[0.60,-0.65],[r,-0.10],[r,0.10],
+                     [0.47,top],[-0.47,top],[-r,0.10],[-r,-0.10]]);
+    }
+    hull(){station(-4.61,0.99);station(4.9,0.89);}
+    hull(){station(4.9,0.89);station(6.05,0.67,0.80);}
+    box(-2.10,-6.0,-0.65,3.10,1.45,1.35);
+}
+module arm_keys(){
+    for(x=[-4,4]) translate([x,0,0.65]) arm_key();
+}
+module arm_retainer() {
+    module key(){
+        if(arm_lock=="printed") color("#19A695") arm_key();
+        else color("#19A695") y_cyl(-6,12,0.875);
+    }
+    if(shoulder_joint=="cylinder") radial_mount(arm_angle) radial_pin_path() key();
+    else mount("arm") pin_path("arm") key();
 }
 module sockets(t,top) {
     if(top && ear_on(t)) both() post("ear",true);
-    if(!top && arm_on(t)) both() post("arm",true);
+    if(!top && arm_on(t)) both() {
+        if(shoulder_joint=="cylinder") radial_mount() translate([0,0,round_seat-1])
+            cylinder(r=4+cylinder_gap,h=54-round_seat);
+        else post("arm",true);
+    }
     if(!top && leg_on(t)) both() post("leg",true);
 }
 module dressed(t,top) {
     union(){
         color(look(t)[0]) difference(){
-            raw_shell(top);
+            union(){
+                raw_shell(top);
+                if(!top && arm_on(t) && shoulder_joint=="cylinder") mirror([0,0,1]) both() arm_bearing();
+            }
             if(top) sockets(t,true);
             else mirror([0,0,1]) sockets(t,false);
         }
@@ -1297,7 +1364,7 @@ module on_body(t,d) {
     mirror([0,0,1]) dressed(t,false);
     color(look(t)[1]) lower_black_ring();
     color(look(t)[2]) front_station() compact_cantilever_button(d);
-    if(arm_on(t)) both() fitted_hand(t);
+    if(arm_on(t)) both() {fitted_hand(t);arm_retainer();}
     if(leg_on(t)) both() accessory(t,"leg");
     installed_keeper();
 }
@@ -1351,7 +1418,8 @@ module display_buddy(t,a){
         cylinder(h=5,r=6.1);
     }
     if(arm_on(t)) both()
-        translate([0,0,-26]) rotate([arm_angle,0,0]) translate([0,0,26]) hand(t);
+        if(shoulder_joint=="cylinder") turn_arm(arm_angle) hand(t);
+        else translate([0,0,-26]) rotate([arm_angle,0,0]) translate([0,0,26]) hand(t);
     if(leg_on(t)) both() boot(t);
 }
 
@@ -1367,6 +1435,10 @@ module pair(kind){
     assert(kind=="leg"?leg_on(character):kind=="ear"?ear_on(character):arm_on(character),"Enable this accessory first.");
     if(kind=="ear" && one_piece(character)) translate([0,0,-(inset(kind)-3.5)]) accessory(character,kind);
     else both() if(kind=="leg") translate([2,0,75]) accessory(character,kind);
+    else if(kind=="arm" && shoulder_joint=="cylinder") {
+        if(hand_type(character)=="claw") arm_on_bed() round_arm(character);
+        else translate([48,0,3.5-round_pin]) rotate([0,-90-arm_tilt,0]) round_arm(character);
+    }
     else if(kind=="arm") arm_on_bed() accessory(character,kind);
     else if(is_in(ear_type(character),["grogu","pup"])) difference(){
         translate([2,0,character=="grogu"?-24.65:-16.7]) accessory(character,kind);
@@ -1775,17 +1847,20 @@ module fitted_hand(t){
     if(shoulder_joint=="pivot"){
         shoulder_hub(t);
         swivel_hand(t,arm_angle);
-    }else accessory(t,"arm");
+    }else if(shoulder_joint=="cylinder") turn_arm(arm_angle) round_arm(t);
+    else accessory(t,"arm");
 }
-// Horizontal section through the right shoulder, viewed from above.
+// Follow the cross pin when the cylindrical joint turns.
 // Colours identify the parts even when the character uses one colour.
 module shoulder_section(t) {
     assert(arm_on(t),"Enable arms first.");
     module slice_part(tint) {
         color(tint) linear_extrude(0.7,convexity=6)
             intersection() {
-                translate([26,-15]) square([46,30]);
-                projection(cut=true) translate([0,0,26]) children();
+                translate([20,-15]) square([60,30]);
+                projection(cut=true) if(shoulder_joint=="cylinder")
+                    rotate([-arm_angle,0,0]) rotate([0,-arm_tilt,0]) children();
+                else translate([0,0,26]) children();
             }
     }
     translate([-49,0,0]) {
@@ -1793,7 +1868,8 @@ module shoulder_section(t) {
         if(shoulder_joint=="pivot") {
             slice_part("#008D88") shoulder_hub(t);
             slice_part("#E46B37") swivel_hand(t,arm_angle);
-        } else slice_part("#E46B37") accessory(t,"arm");
+        } else slice_part("#E46B37") fitted_hand(t);
+        slice_part("#AA2266") arm_retainer();
     }
 }
 
@@ -1899,6 +1975,7 @@ module accessory_plate(t){
     arm_h=!arm?0:hand_type(t)=="glove" && arm_angle==0?44:68;
     head_h=!head?0:crest?65:one_piece(t)?98:44;
     start=-(legs_h+hub_h+arm_h+head_h)/2;
+    if(arm && arm_lock=="printed") color("#19A695") translate([0,start-11,0]) arm_keys();
     if(legs_active)translate([0,start+36,0]) pair("leg");
     if(hubs)translate([0,start+legs_h+hub_h/2,0]) pivot_plate(true);
     if(arm)translate([0,start+legs_h+hub_h+(arm_h==44?33:43),0]){
@@ -1931,6 +2008,7 @@ else if(display_mode=="assembled") buddy(character,opening(lid_open_angle));
 else if(display_mode=="shell_pair") shell_pair();
 else if(display_mode=="ring_pair") ring_pair();
 else if(display_mode=="shoulder_section") shoulder_section(character);
+else if(display_mode=="arm_keys") color("#19A695") arm_keys();
 else if(display_mode=="shoulders"){
     assert(shoulder_joint=="pivot","Select pivot first.");
     pivot_plate(true);
