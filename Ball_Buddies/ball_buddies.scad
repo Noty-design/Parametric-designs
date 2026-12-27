@@ -63,8 +63,17 @@ spring_strength = 100; // [60:5:130]
 crown_profile = "light"; // [light:Light,dome:Dome - 0.20 mm,dome_light:Dome Light - variable layers,fine:Fine,coarse:Standard,sphere:Sphere]
 
 /* [Message sign] */
-// Replaces the original arms with a pair of sign holders. Requires keyed shoulders.
+// Select two holders or replace just one standard hand.
 sign_enabled = false;
+// The side is the viewer's side when looking at the front of the figure.
+sign_grip = "both"; // [both:Both hands,left:Left of picture,right:Right of picture]
+// Both hands on Cylinder only. Lift the frame to change the notch pair.
+sign_height = "middle"; // [low:Low,middle:Middle,high:High]
+// Clearance on each face of the removable one-hand stem.
+stem_gap = 0.22; // [0.12:0.01:0.40]
+// Extra peg radius for one-handed Cylinder grip only. The shell is unchanged.
+sign_peg_trim = 0.10; // [0:0.01:0.18]
+
 // Show the removable tray inside the lower shell.
 show_sign_storage = false;
 /* [Message] */
@@ -1206,12 +1215,12 @@ module arm_key(){
 module arm_keys(){
     for(x=[-4,4]) translate([x,0,0.65]) arm_key();
 }
-module arm_retainer() {
+module arm_retainer(a=arm_angle) {
     module key(){
         if(arm_lock=="printed") color("#19A695") arm_key();
         else color("#19A695") y_cyl(-6,12,0.875);
     }
-    if(shoulder_joint=="cylinder") radial_mount(arm_angle) radial_pin_path() key();
+    if(shoulder_joint=="cylinder") radial_mount(a) radial_pin_path() key();
     else mount("arm") pin_path("arm") key();
 }
 module sockets(t,top) {
@@ -1393,7 +1402,7 @@ module on_body(t,d) {
     color(look(t)[2]) front_station() compact_cantilever_button(d);
     if(ms_active && arm_on(t)){
         ms_mounted();
-        both() arm_retainer();
+        both() arm_retainer(ms_arm_a);
     }else if(arm_on(t)) both() {fitted_hand(t);arm_retainer();}
     if(show_sign_storage || display_mode=="sign_storage") ms_stored(5);
     if(leg_on(t)) both() accessory(t,"leg");
@@ -1890,17 +1899,18 @@ module shoulder_section(t) {
             intersection() {
                 translate([20,-15]) square([60,30]);
                 projection(cut=true) if(shoulder_joint=="cylinder")
-                    rotate([-arm_angle,0,0]) rotate([0,-arm_tilt,0]) children();
+                    rotate([-(ms_active?ms_arm_a:arm_angle),0,0]) rotate([0,-arm_tilt,0]) children();
                 else translate([0,0,26]) children();
             }
     }
     translate([-49,0,0]) {
         slice_part("#E9B632") mirror([0,0,1]) dressed(t,false);
-        if(shoulder_joint=="pivot") {
+        if(ms_active) slice_part("#E46B37") ms_fitted();
+        else if(shoulder_joint=="pivot") {
             slice_part("#008D88") shoulder_hub(t);
             slice_part("#E46B37") swivel_hand(t,arm_angle);
         } else slice_part("#E46B37") fitted_hand(t);
-        slice_part("#AA2266") arm_retainer();
+        slice_part("#AA2266") arm_retainer(ms_active?ms_arm_a:arm_angle);
     }
 }
 
@@ -2022,7 +2032,15 @@ module print_plate(mode){
         assert(mode!="print_accessories" || has_parts(character),
                "Enable arms, legs or a head accessory first.");
         if(has_parts(character)) translate([split?106:0,0,0]) accessory_plate(character);
-        if(ms_active) translate([split?320:175,0,0]) ms_kit();
+        if(ms_active) translate([split?350:215,0,0]){
+            ms_kit();
+            // The kit replaces only the selected hand. A full figure also needs its partner.
+            if(ms_single) translate([0,128,0]){
+                scale([-ms_side_sign,1,1]) ms_one_bed()
+                    if(shoulder_joint=="pivot") swivel_hand(character,0);else fitted_hand_zero();
+                if(shoulder_joint=="pivot") translate([0,40,0]) pivot_plate(true);
+            }
+        }
     }
 }
 
@@ -2037,6 +2055,10 @@ ms_arm_color=look(character)[3];
 ms_glove_color=look(character)[4];
 ms_tray_z=max(-lookup(30.25,cavity_profile())+0.12,leg_on(character)?3.55-inset("leg"):-100);
 module ms_mount(){post("arm");}
+module fitted_hand_zero(){
+    if(shoulder_joint=="cylinder") round_arm(character);
+    else accessory(character,"arm");
+}
 module ms_print_keys(){color(ms_accent) arm_keys();}
 // The printable sign lies face up. In its frame +Y is up and +Z faces the reader.
 ms_w=ms_mini?50:desk_width;
@@ -2156,7 +2178,9 @@ module ms_frame(){
             hull(){cylinder(h=4,center=true,r=0.74,$fn=28);translate([ms_back-1.65,0,0]) cylinder(h=4,center=true,r=0.74,$fn=28);}
         if(!ms_mini) for(s=[-1,1])
             translate([s*ms_w*0.28,-ms_low-3.1,0]) ms_slab(18,7.2,1.1,0,ms_back);
-        if(ms_mini) for(s=[-1,1])
+        if(ms_single) ms_stick();
+        else if(ms_indexed) for(s=[-1,1]) scale([s,1,1]) ms_wing();
+        else if(ms_mini) for(s=[-1,1])
             translate([s*34,10.8,0]) ms_slab(13,11.6,1.25,0,ms_back);
     }
     ms_badge();
@@ -2178,10 +2202,159 @@ module ms_single_row(){
 ms_cuff_color=ms_accent;
 // The sign assembly has its own pair of bent arms. They use the same
 // mounting points as the keyed shoulder. Slide the two ears into the mitts.
+// The axes diverge. Paired notches on the two wings match three actual
+// distances between the hands. The grips will support the frame by gravity.
+ms_single=ms_mini && sign_grip!="both";
+ms_side_sign=sign_grip=="left"?-1:1;
+ms_round_joint=ms_mini && shoulder_joint=="cylinder";
+ms_indexed=ms_round_joint && !ms_single;
+ms_a=sign_height=="high"?-12:sign_height=="low"?12:0;
+ms_arm_a=ms_indexed?ms_a:ms_single?arm_angle:0;
+ms_palm=[44.5,-61,-26];
+ms_axis=[cos(arm_tilt),0,-sin(arm_tilt)];
+function ms_turn(p,a)=p*cos(a)+cross(ms_axis,p)*sin(a)+ms_axis*(ms_axis*p)*(1-cos(a));
+ms_center=ms_turn(ms_palm,ms_a);
+ms_lean=atan2(sin(ms_a)*cos(arm_tilt),cos(ms_a));
+ms_shift=22;
+ms_socket=hand_type(character)=="claw"?[62,-13.7,-28]:[67.2,-19.4,-18];
+ms_sleeve=hand_type(character)=="claw"?17:10;
+ms_stem=16;
+// Flat on the back of the frame. The wide shoulder seats on the hand.
+module ms_stick(){
+    translate([-ms_side_sign*ms_shift,-ms_low-7,0]){
+        linear_extrude(4) polygon([[-2.5,1.5],[-2.5,-ms_stem+1],[-1.85,-ms_stem],
+            [1.85,-ms_stem],[2.5,-ms_stem+1],[2.5,1.5]]);
+        linear_extrude(4.0) polygon([[-4.7,0],[4.7,0],[4.7,2],[6.5,7.8],[-6.5,7.8],[-4.7,2]]);
+    }
+}
+module ms_wing(){
+    difference(){
+        translate([40.8,10,0]) ms_slab(27.5,12,1.45,0,ms_back);
+        for(a=[-12,0,12]) translate([ms_turn(ms_palm,a).x,4,-0.5])
+            linear_extrude(ms_back+1)
+                polygon([[-2.15,-1],[-1.66,0.65],[-1.66,3.55],[1.66,3.55],[1.66,0.65],[2.15,-1]]);
+    }
+}
+module ms_round_post(trim=0){
+    radial_mount() difference(){
+        union(){
+            translate([0,0,round_pin-3.5]) cylinder(r=4,h=56.5-round_pin);
+            if(trim>0) translate([0,0,round_seat+0.25]){
+                cylinder(r1=4,r2=4+trim,h=0.6);
+                translate([0,0,0.58]) cylinder(r=4+trim,h=2.3);
+            }
+        }
+        radial_pin_path() y_cyl(-6,12,1);
+    }
+}
+module ms_reach(){
+    // Slot flares towards both sides to clear the skewed grip at high and low.
+    color(ms_arm_color) ms_round_post();
+    difference(){
+        union(){
+            color(ms_arm_color) difference(){
+                union(){
+                    ms_bar([44,0],[54,-7],6.1,5.1,10);
+                    ms_bar([54,-7],[55,-26],5.1,4.7,10);
+                    ms_bar([55,-26],[49,-45],4.7,4.6,10);
+                    ms_bar([49,-45],[44.5,-56],4.6,4.4,10);
+                }
+                sphere(r=50.32,$fn=96);
+            }
+            color(ms_cuff_color) translate([47,-50,0]) rotate([0,0,-22])
+                ms_slab(12.8,6.6,2.4,ms_floor,11.4);
+            color(ms_glove_color) translate([ms_palm.x,ms_palm.y,ms_floor]){
+                ms_slab(13,15.2,3.2,0,13.2);
+                for(i=[-1:1]) translate([3.95*i,-6,0]) ms_slab(4.55,5.4,2.2,0,i==0?14.1:13);
+                translate([-2.3,4.1,0]) ms_slab(7.6,6.6,3,0,14.4);
+            }
+        }
+        color(ms_glove_color) translate(ms_palm) linear_extrude(16) {
+            g=ms_back/2+slide_gap;
+            polygon([[-10,-g-1.22],[0,-g],[10,-g-1.22],[10,g+1.22],[0,g],[-10,g+1.22]]);
+        }
+    }
+    color(ms_glove_color) translate(ms_palm) translate([0,0,-0.3]) linear_extrude(3.35)
+        ms_round(2.4,5.4,0.46);
+}
+module ms_sign_world(){
+    if(ms_indexed) translate([0,ms_center.y,ms_center.z]) rotate([ms_lean,0,0])
+        translate([0,ms_back/2,0.17-4]) rotate([90,0,0]) children();
+    else if(ms_single)
+        scale([ms_side_sign,1,1]) ms_hand_pose()
+            translate(ms_socket) translate([ms_shift,2,ms_low+7])
+            rotate([90,0,0]) scale([ms_side_sign,1,1]) children();
+    else ms_world() children();
+}
+module ms_hand_pose(){
+    if(ms_round_joint) turn_arm(arm_angle) children();
+    else translate([0,0,-26]) rotate([arm_angle,0,0]) translate([0,0,26]) children();
+}
+// A collar reinforces the jaw and levels the top of either glove.
+// The socket is rectangular to prevent the sign turning inside the hand.
+module ms_socket_hand(){
+    difference(){
+        union(){
+            children();
+            color(ms_glove_color) translate(ms_socket) ms_slab(9.4,8.4,2,-ms_sleeve,ms_sleeve);
+        }
+        color(ms_glove_color) translate(ms_socket){
+            translate([-2.5-stem_gap,-2-stem_gap,-ms_stem-0.65])
+                cube([5+2*stem_gap,4+2*stem_gap,ms_stem+1.65]);
+            hull() for(i=[0,1]) translate([0,0,-0.63+0.7*i])
+                linear_extrude(0.1) square([5+2*stem_gap+1.2*i,4+2*stem_gap+1.2*i],center=true);
+        }
+    }
+}
+module ms_one_raw(){
+    if(ms_round_joint) {
+        color(ms_arm_color) ms_round_post(sign_peg_trim);
+        ms_socket_hand() difference(){hand(character);color(ms_arm_color) sphere(r=50.18);}
+    } else if(shoulder_joint=="pivot") ms_socket_hand() swivel_hand(character,0);
+    else {
+        color(ms_arm_color) ms_mount();
+        difference(){ms_hand_pose() ms_socket_hand() hand(character);color(ms_arm_color) sphere(r=50.18);}
+    }
+}
+module ms_fitted(){
+    if(ms_single){
+        if(shoulder_joint=="pivot") shoulder_hub(character);
+        if(shoulder_joint=="fixed") ms_one_raw();
+        else ms_hand_pose() ms_one_raw();
+    } else if(ms_indexed) turn_arm(ms_a) ms_reach();
+    else ms_gripper();
+}
+module ms_arms_live(){
+    if(ms_single) {
+        scale([ms_side_sign,1,1]) ms_fitted();
+        scale([-ms_side_sign,1,1]) fitted_hand(character);
+    }else for(s=[1,-1]) scale([s,1,1]) ms_fitted();
+}
+module ms_one_bed(){
+    if(ms_round_joint && hand_type(character)!="claw")
+        translate([48,0,3.5-round_pin]) rotate([0,-90-arm_tilt,0]) children();
+    else arm_on_bed(shoulder_joint=="pivot") children();
+}
+module ms_arms_bed(pair_too=false){
+    if(ms_single){
+        scale([ms_side_sign,1,1]) ms_one_bed() ms_one_raw();
+        if(pair_too) scale([-ms_side_sign,1,1]) ms_one_bed()
+            if(shoulder_joint=="pivot") swivel_hand(character,0);else fitted_hand_zero();
+    } else translate([0,0,-ms_floor]) for(s=[-1,1]) scale([s,1,1])
+        if(ms_indexed) ms_reach(); else ms_gripper();
+}
+module ms_mounted(){
+    ms_arms_live();
+    ms_sign_world(){
+        ms_frame();
+        translate([0,0,ms_back+0.08]) ms_cards();
+    }
+}
+
 ms_hand_y=-56.3;
 ms_seat=-26.9;
 ms_bottom=ms_seat-5;
-ms_floor=-29.13+arm_gap;
+ms_floor=ms_indexed?-31.1:-29.13+arm_gap;
 module ms_world(){
     translate([0,ms_hand_y+ms_back/2,ms_bottom]) rotate([90,0,0]) children();
 }
@@ -2220,14 +2393,6 @@ module ms_gripper(){
     color(ms_cuff_color) translate([44.3,-46.25,0]) rotate([0,0,-38])
         ms_slab(12.5,6.8,2.3,ms_floor,9.5);
 }
-module ms_pair(){for(s=[-1,1]) scale([s,1,1]) ms_gripper();}
-module ms_mounted(){
-    ms_pair();
-    ms_world(){
-        ms_frame();
-        translate([0,0,ms_back+0.08]) ms_cards();
-    }
-}
 ms_tray_h=1.6+5*(ms_t+letter_relief+0.12);
 module ms_tray(){
     color(ms_body) difference(){
@@ -2245,16 +2410,20 @@ module ms_stored(n=3){
     }
 }
 module ms_kit(){
-    translate([0,12,-ms_floor]) ms_pair();
-    translate([0,39,0]) ms_frame();
+    if(ms_single)
+        translate([ms_side_sign*(hand_type(character)=="claw"?-34:42),10,0]) ms_arms_bed();
+    else translate([0,12,0]) ms_arms_bed();
+    translate([0,ms_single?52:39,0]) ms_frame();
     translate([0,-24,0]) ms_cards(ms_text,true);
     translate([0,-65,0]) ms_tray();
-    translate([-12,19,0]) ms_print_keys();
+    translate([ms_single?0:-12,19,0]) ms_print_keys();
 }
 
 
 if(ms_active || display_mode=="sign_kit" || display_mode=="sign_arms")
-    assert(arm_on(character) && shoulder_joint=="fixed","Select Fixed and enable arms. The sign needs keyed sockets.");
+    assert(arm_on(character),"Enable arms first.");
+if(ms_active && shoulder_joint=="pivot" && !ms_single)
+    echo("Remove both pivot hubs. The two-handed fixed frame fits their keyed sockets.");
 if(include_lid_spring && (display_mode=="assembled" || display_mode=="print_plate" ||
     display_mode=="print_body" || display_mode=="lid_spring"))
     echo(str("Spring blade = ",blade_t," mm; ",auto_spring_strength?"auto":"manual",
@@ -2270,7 +2439,8 @@ else if(display_mode=="sign_insert") ms_cards(ms_text,true);
 else if(display_mode=="sign_row") ms_single_row();
 else if(display_mode=="sign_refills") ms_refills();
 else if(display_mode=="sign_tray") ms_tray();
-else if(display_mode=="sign_arms" || (display_mode=="arms" && ms_active)) translate([0,0,-ms_floor]) ms_pair();
+else if(display_mode=="sign_arms") ms_arms_bed();
+else if(display_mode=="arms" && ms_active) ms_arms_bed(true);
 else if(display_mode=="sign_storage") buddy(character,opening(80));
 else if(display_mode=="assembled") buddy(character,opening(lid_open_angle));
 else if(display_mode=="shell_pair") shell_pair();
