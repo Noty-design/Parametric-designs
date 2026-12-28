@@ -8,8 +8,10 @@
 
 /* [Character] */
 character = "pacman"; // [sonic:Sonic,tails:Tails,knuckles:Knuckles,amy:Amy Rose,shadow:Shadow,metal:Metal Sonic,pacman:Pac-Man,wall_e:WALL-E,droid:Astrodroid,crew:Among Us,mouse:Mouse,mario:Mario,luigi:Luigi,kirby:Kirby,blinky:Blinky,boo:Boo,vader:Darth Vader,trooper:Stormtrooper,grogu:Grogu,bb8:BB-8,eve:EVE,bender:Bender,cat:Cat,pup:Dog,panda:Panda,frog:Frog,bunny:Bunny,cyclops:Cyclops,vamp:Vampire,dragon:Dragon,zombie:Zombie,unicorn:Unicorn,viking:Viking]
-// Print Plate includes every enabled part at full size. Body and Accessories split the layout.
-display_mode = "assembled"; // [assembled:Assembled,print_plate:Print Plate,print_body:Print Plate - Body,print_accessories:Print Plate - Accessories,gallery:Gallery - current character,gallery_original:Gallery - Original,gallery_sonic:Gallery - Sonic,gallery_arcade:Gallery - Arcade,gallery_space:Gallery - Space,gallery_animals:Gallery - Animals,gallery_legends:Gallery - Legends,shell_pair:Shell pair,upper_shell:Head,lower_shell:Body,arms:Both arms,shoulders:Pivot hubs,arm_keys:Arm wedges,shoulder_section:Shoulder section,legs:Both legs,ears:Head accessories,ring_pair:Mouth rings,button:Side button,keeper:Button keeper,pin:Hinge pin,lid_spring:Lid spring,spring_axles:Spring axles,sign_kit:Sign kit,sign_only:Sign and arms,sign_frame:Sign frame,sign_insert:Sign message,sign_row:Single row,sign_refills:Six messages,sign_tray:Storage tray,sign_loaded:Tray with cards,sign_arms:Sign arms,sign_storage:Open mouth with storage]
+// Print Plate fits the full figure on a 270 mm U1. Keep the layout when slicing.
+display_mode = "assembled"; // [assembled:Assembly,print_plate:Print Plate,gallery:Gallery - current series,gallery_original:Gallery - Original,gallery_sonic:Gallery - Sonic,gallery_arcade:Gallery - Arcade,gallery_space:Gallery - Space,gallery_animals:Gallery - Animals,gallery_legends:Gallery - Legends]
+// Assembly only. 0 shows the complete figure. 50 cuts through the centre. 100 reaches the hinge.
+section_position = 0; // [0:1:100]
 // Use two columns for a narrow screen.
 portrait_gallery = false;
 // Show names under the gallery figures.
@@ -37,7 +39,7 @@ arm_pin_relief = 0.15; // [0.05:0.05:0.40]
 arm_lock = "filament"; // [filament:Filament,printed:Printed wedges]
 // Radial play between the rotating arm and its hub in mm. Does not move the hub away from the shell.
 shoulder_gap = 0.21; // [0.16:0.01:0.32]
-// Nominal gap in mm between the fixed pivot hub and the shell. Use Shoulder section to inspect. Reprint only Pivot hubs after changing this setting.
+// Nominal gap in mm between the fixed pivot hub and the shell. Use Section Position in Assembly to inspect.
 hub_clearance = 0.18; // [0.18:0.01:0.60]
 // Arm pose in degrees
 arm_angle = 0; // [-30:5:25]
@@ -90,8 +92,6 @@ custom_message = "YOU'VE GOT|THIS!";
 // One to three rows. Auto balances long phrases. All rows in one set have the same height.
 message_lines = 0; // [0:Auto,1:One,2:Two,3:Three]
 message_font = "Liberation Sans:style=Bold";
-// Separate export of a single replacement row, counted from the top.
-row_number = 1; // [1:1:3]
 // Letter height above the card. Choose a multiple of your layer height.
 letter_relief = 0.6; // [0.4:0.2:1.0]
 letter_scale = 1.0; // [0.70:0.05:1.0]
@@ -105,6 +105,7 @@ sign_theme = "ocean"; // [ocean:Ocean,sunset:Sunset,forest:Forest,mono:Monochrom
 
 /* [Hidden] */
 gallery_series = "auto";
+row_number = 1;
 $bb_catalog=false;
 
 ball_diameter = 100;
@@ -1507,7 +1508,10 @@ module arm_on_bed(pivot=false) {
 module pair(kind){
     assert(kind=="leg"?leg_on(character):kind=="ear"?ear_on(character):arm_on(character),"Enable this accessory first.");
     if(kind=="ear" && one_piece(character)) translate([0,0,-(inset(kind)-3.5)]) accessory(character,kind);
-    else both() if(kind=="leg") translate([2,0,75]) accessory(character,kind);
+    else both() single_part(kind);
+}
+module single_part(kind){
+    if(kind=="leg") translate([2,0,75]) accessory(character,kind);
     else if(kind=="arm" && shoulder_joint=="cylinder") {
         if(hand_type(character)=="claw") arm_on_bed() round_arm(character);
         else translate([48,0,3.5-round_pin]) rotate([0,-90-arm_tilt,0]) round_arm(character);
@@ -2018,6 +2022,143 @@ module gallery(group){
                 }
             }
 }
+// U1, 270 x 270 mm. Each [x,y,angle] moves a full-size, print-oriented
+// part. Poses come from packing projected hulls, not scaling the design.
+// Each family has plain, one-hand and two-hand layouts. Slot order:
+// rings, shells, legs, arms, head (one or two), optional frame and button.
+// Reuse each ring's opening for the small parts on that side.
+function u1_layout(family,fox,sign) = let(poses=[
+    // Small or no head parts
+    [
+        [[-79,-79,0],[79,-79,0],[-79,79,0],[79,79,0],[-21,-86,180],[-21,86,0],[-94,0,0],[94,0,0],[0,0,0]],
+        [[-79.09,-77.85,0],[78.71,-77.91,0],[-79.1,79.1,0],[79.1,79.1,0],[-11.93,-113.34,225.7],[-12.88,62.52,18.01],[-109.46,0.63,0],[109.48,0.55,0],[22.28,8.85,7.58],[0.78,-40.57,-0.33],[-15.65,39.27,27.16]],
+        [[-80.64,-80.65,0],[80.63,-80.64,0],[-79,79,0],[79.65,80.65,0],[-17.4,-88.53,173.98],[-21.25,83.05,0],[-57.15,-41.45,-90],[48.84,-28.58,77.74],[1.01,21.65,-15.31],[17.26,-39.58,13.9],[-33.94,-8.99,-2.43]]
+    ],
+    // Small or no head parts with twin tails
+    [
+        [[-79,-79,0],[79,-79,0],[-79,79,0],[79,79,0],[-26.73,-54.32,170.84],[-23.14,49.05,16.29],[-95,0,0],[95,0,0],[-22.25,-1.01,7.68]],
+        [[-78.97,-79.1,0],[79.08,-79.1,0],[-78.83,78.7,0],[76.77,79.1,0],[-16.95,-44.57,155.59],[-26.87,52.32,11.95],[-105.98,-0.2,0],[102.48,0.09,0],[33.83,-2.25,-12.93],[-41.45,6.98,23.81],[-26.36,-30.05,-45.53]],
+        [[-80.65,-80.62,0],[58.15,-80.6,0],[-80.51,76.66,0],[80.62,80.65,0],[101.01,33.52,85.84],[-51.16,20.06,-18.05],[0.83,54.34,-118.34],[38.08,-43.95,152.43],[-91.92,-1.13,18.41],[-2.54,-75.09,96.79],[119.3,-118.4,-0]]
+    ],
+    // Wide ears
+    [
+        [[-79,-79,0],[79,-79,0],[-79,79,0],[79,79,0],[-21,-86,180],[-21,86,0],[-94,0,0],[94,0,0],[50,-16,0],[-50,16,0]],
+        [[-80.65,-80.65,0],[79,-79,0],[-80.65,80.64,0],[80.4,79.8,0],[-21.25,-83.05,180],[-13.69,87.57,10.54],[-98,0,0],[98,0,0],[68.81,-22.1,-0.1],[-46.14,2.18,2.37],[-7.47,35.81,-19.77],[-33.15,-26.72,4.31]],
+        [[-80.65,-80.65,0],[80.65,-80.62,0],[-80.64,80.65,0],[80.41,80.38,0],[-21.25,-83.05,180],[-21.28,85.28,-0.09],[-58.9,-41.84,-90.9],[57.15,-41.45,90],[66.75,-32.84,-2.4],[-40.31,-0.31,-3.79],[0.04,16.94,-0.31],[-32.6,-27.39,4.35]]
+    ],
+    // Wide ears with twin tails
+    [
+        [[-77.44,-77.72,0],[79,-79,0],[-78.11,77.47,0],[79,79,0],[-22.17,-50.03,162.21],[-31.1,57.95,3.5],[-95,0,0],[95,0,0],[45.2,-13.54,-1.88],[-44.98,12.18,0.66]],
+        [[-80.65,-80.42,0],[80.64,-73.87,0],[-79.49,79.52,0],[80.63,80.65,0],[-32.69,-73.44,190.37],[-9.24,40.81,32.99],[-98,0,0],[98.08,3.39,0],[60.49,-34.45,-9.54],[-8.4,-7.33,7.41],[-21.9,18.21,-44.02],[-42.19,-19.01,14.9]],
+        [[-80.59,-80.61,0],[80.42,-80.6,0],[-80.11,80.65,0],[80.61,80.54,0],[-33.73,-68.41,185.45],[-33.45,67.38,-4.8],[-105.59,-41.15,-132.42],[9.14,-23.14,88],[-16.1,47.34,55.27],[-36.04,-48.01,67.2],[77.44,-21,6.11],[24.12,-40.1,69.36]]
+    ],
+    // Sideways quills
+    [
+        [[-79,-79,0],[79,-79,0],[-79,79,0],[79,79,0],[-21,-86,180],[-21,86,0],[-94,0,0],[94,0,0],[12.55,26,0],[-12.55,26,0]],
+        [[-78.61,-78.84,0],[74.04,-76.14,0],[-78.88,78.99,0],[72.69,78.57,0],[-18.67,-103.83,209.25],[-20.87,81.36,6.1],[-109.48,0.33,0],[109.5,1.42,0],[-23.14,53.4,29.76],[-53.33,-5.84,14.47],[54.34,-1.58,0.07],[-11.27,30.57,28.51]],
+        [[-80.65,-80.65,0],[80.65,-80.61,0],[-80.62,80.62,0],[80.64,80.63,0],[-16.96,-85.61,174.66],[-21.22,87.45,0],[-68.9,-51.28,-99.21],[66.35,-51.57,96.25],[-7.15,58.1,27.84],[-14.22,20.17,-13.78],[13.26,21.4,-14.5],[-26.24,-41.72,27.61]]
+    ],
+    // Sideways quills with twin tails
+    [
+        [[-77.49,-78.6,0],[79,-79,0],[-79.78,79.84,0],[79.51,79.49,0],[-26.03,-53.38,168.48],[-24.1,48.33,14.62],[-95,0.85,0],[95,0,0],[1.75,40.4,12.3],[-3.94,37.48,-9.93]],
+        [[-80,-80,0],[79.86,-79.99,0],[-79.51,79.08,0],[79.41,75.13,0],[-14.04,-44.5,151.06],[-31.78,66.21,-3.55],[-110.32,-1.26,0],[110.4,-2.36,0],[-0.43,-21.63,-64.91],[-48.1,41.36,0.98],[56.02,-6.05,0.19],[-26.56,-38.36,45.84]],
+        [[-76.95,-80.64,0],[78.08,-80.44,0],[-77.31,80.65,0],[79.88,80.51,0],[-30.11,-60.84,177.22],[-30.6,63.79,-0.57],[-137.38,-39.94,-158.3],[66.57,16.81,13.01],[-51.33,71.46,54.11],[50.96,42.34,-82.15],[48.75,4.18,-40.63],[-34.09,-27.87,-48.57]]
+    ],
+    // Cap or helmet
+    [
+        [[-79,-79,0],[79,-79,0],[-79,79,0],[79,79,0],[-21,-79.5,180],[-21,79.5,0],[-94,0,0],[94,0,0],[0,7.5,0]],
+        [[-80.65,-80.46,0],[80.65,-80.65,0],[-80.65,78.72,0],[80.62,80.63,0],[-13.43,-109.74,228.28],[-15.8,78.69,49.74],[-100.29,0,0],[102.1,0,0],[3.54,-13.32,-17.39],[-4.07,44.69,-22.25],[-62.02,-9.89,11.02]],
+        [[-59.96,-80.65,0],[80.55,-80.62,0],[-80.6,80.53,0],[75.29,80.65,0],[-11.37,-77.55,171.61],[-17.77,88.3,-17.58],[-67.33,17.04,-12.28],[67.31,19.03,12.3],[14.09,6.62,18.44],[-54.29,-2.02,44.41],[82.66,-8.76,31.05]]
+    ],
+    // Cap or helmet with twin tails
+    [
+        [[-80.65,-80.65,0],[80.6,-77.09,0],[-80.6,30.04,0],[80.65,80.65,0],[-33.26,-70.93,187.95],[-36.86,89.52,111.64],[-8.75,72.34,0],[108.95,-0.34,0],[19.56,9.66,10.87]],
+        [[-80.84,-80.7,0],[80.9,-80.78,0],[-80.91,80.71,0],[80.87,80.33,0],[-33.92,-69.78,186.69],[-33.92,70.4,-7.19],[-111.33,-4.59,0],[105.06,-0.5,0],[26.66,6.93,-17.93],[-57.27,3.68,3.05],[-37.09,-27.61,32.82]],
+        [[-81.62,-81.65,0],[80.88,-81.65,0],[-81.65,81.65,0],[81.63,81.62,0],[-36,-65.66,183.21],[-34.42,72.27,-8.83],[-24.06,-25.99,-90.33],[64.37,14.14,15.73],[20.72,-0.12,91.34],[-75.52,-23.17,-8.24],[85.17,-13.61,11.24]]
+    ]
+]) poses[family*2+(fox?1:0)][sign];
+
+module u1_hand(t,holder) {
+    // Undo the pose around the peg in the bed plane. A claw prints face down.
+    claw=hand_type(t)=="claw";
+    angle=shoulder_joint=="fixed" ? arm_angle : 0;
+    datum=claw?-46:46;
+    u=claw?-56:ms_round_joint?41:49;
+    translate([-u,claw?8:15,0])
+        translate([datum,0,0]) rotate([0,0,claw?angle:-angle])
+        translate([-datum,0,0])
+        if(holder) ms_one_bed() ms_one_raw();
+        else if(shoulder_joint=="pivot") arm_on_bed(true) swivel_hand(t,0);
+        else single_part("arm");
+}
+module u1_grip(){
+    translate([0,0,-ms_floor])
+        if(ms_indexed) ms_reach(); else ms_gripper();
+}
+module u1_plate(t){
+    e=ear_type(t);
+    family=is_in(e,["cap","viking"])?3:e=="quills" && t!="tails"?2:
+           is_in(e,["grogu","pup"])?1:0;
+    sign=!ms_active?0:ms_single?1:2;
+    handed=sign==1?ms_side_sign:1;
+    poses=u1_layout(family,leg_on(t) && twin(t),sign);
+    frame=family==1 || family==2 ? 10 : 9;
+    hubs=arm_on(t) && shoulder_joint=="pivot" && sign!=2;
+    wedges=arm_on(t) && (arm_lock=="printed" || ms_active);
+
+    // Mirror positions for a left grip. The letters and latch stay right-reading.
+    module place(k) {
+        p=poses[k];
+        translate([handed*p.x,p.y,0]) rotate([0,0,handed*p.z]) children();
+    }
+    module hub_at(x,y){
+        // Turning the post upright moves its centre to X=26.
+        translate([x-26,y,3.5-inset("arm")]) rotate([0,-90,0]) shoulder_hub(t);
+    }
+    place(2) on_bed("lower_shell");
+    place(3) on_bed("upper_shell");
+    place(0){
+        on_bed("lower_ring");
+        if(ms_active || show_sign_storage) ms_tray();
+        else translate([-9,0,0]) on_bed("button");
+        if(button_lock) translate([0,22.5,0]) on_bed("keeper");
+        if(pinned) translate([0,-23,0]) on_bed("spring_axles");
+        translate([-34,0,0]) on_bed("pin");
+    }
+    place(1){
+        on_bed("upper_ring");
+        if(ms_active) translate([0,-(ms_h+(ms_rows?4*(ms_n-1):0))/2,0]) ms_cards(ms_text,true);
+        else if(show_sign_storage) on_bed("button");
+        if(include_lid_spring) translate([-8,25.8,0]) on_bed("lid_spring");
+        if(wedges) translate([17,24.5,0]) color("#19A695") arm_keys();
+        if(hubs) for(s=[-1,1]) hub_at(s*10,-26.8);
+    }
+    for(j=[0,1]){
+        s=(2*j-1)*handed;
+        if(leg_on(t)) place(4+j) scale([s,1,1]) single_part("leg");
+        if(arm_on(t)) place(6+j) scale([s,1,1])
+            if(sign==2) u1_grip(); else u1_hand(t,sign==1 && j==1);
+        if(ear_on(t) && (family==1 || family==2))
+            place(8+j) scale([s,1,1]) translate([e=="pup"?10:0,0,0]) single_part("ear");
+    }
+    if(ear_on(t) && (family==0 || family==3)) place(8) pair("ear");
+    if(ms_active){
+        place(frame) ms_frame();
+        place(frame+1) on_bed("button");
+    }
+}
+
+module assembly_view(t,a){
+    // Sweep from the front towards the hinge. Do not cut the print layout.
+    front=ms_active?80:ball_r;
+    cut_y=(section_position-50)*(section_position<=50?front:axis_y)/50;
+    if(section_position==0) buddy(t,a);
+    else difference(){
+        buddy(t,a);
+        box(-180,-200,-160,360,200+cut_y,360);
+    }
+}
+
 // Print layout in millimetres. Use the same part modules and orientations
 // as single-part exports. No platform, labels or preview geometry in the mesh.
 module shell_pair(){
@@ -2058,16 +2199,14 @@ module accessory_plate(t){
     if(head)translate([0,-start-head_h/2+(crest?(t=="knuckles"?27:38):one_piece(t)?7:0),0])
         pair("ear");
 }
+// Individual part targets remain callable from the command line.
 module print_plate(mode){
-    split=mode=="print_plate" && has_parts(character);
-    if(mode!="print_accessories") translate([split?-91:0,0,0]) body_plate();
-    if(mode!="print_body"){
-        assert(mode!="print_accessories" || has_parts(character),
-               "Enable arms, legs or a head accessory first.");
-        if(has_parts(character)) translate([split?106:0,0,0]) accessory_plate(character);
-        if(ms_active) translate([split?350:215,0,0]){
+    if(mode=="print_body") body_plate();
+    else {
+        assert(has_parts(character),"Enable an accessory first.");
+        accessory_plate(character);
+        if(ms_active) translate([215,0,0]){
             ms_kit();
-            // The kit replaces only the selected hand. A full figure also needs its partner.
             if(ms_single) translate([0,128,0]){
                 scale([-ms_side_sign,1,1]) ms_one_bed()
                     if(shoulder_joint=="pivot") swivel_hand(character,0);else fitted_hand_zero();
@@ -2076,8 +2215,6 @@ module print_plate(mode){
         }
     }
 }
-
-
 
 // Message Signs - included inline so the model can run from a single file.
 ms_active=sign_enabled || display_mode=="sign_storage";
@@ -2468,7 +2605,8 @@ else if(display_mode=="sign_tray") ms_tray();
 else if(display_mode=="sign_arms") ms_arms_bed();
 else if(display_mode=="arms" && ms_active) ms_arms_bed(true);
 else if(display_mode=="sign_storage") buddy(character,opening(80));
-else if(display_mode=="assembled") buddy(character,opening(lid_open_angle));
+else if(display_mode=="assembled") assembly_view(character,opening(lid_open_angle));
+else if(display_mode=="print_plate") u1_plate(character);
 else if(display_mode=="shell_pair") shell_pair();
 else if(display_mode=="ring_pair") ring_pair();
 else if(display_mode=="shoulder_section") shoulder_section(character);
@@ -2485,7 +2623,7 @@ else if(display_mode=="lid_spring" || display_mode=="spring_axles") {
     assert(include_lid_spring,"Enable the lid spring first.");
     on_bed(display_mode);
 }
-else if(display_mode=="print_plate" || display_mode=="print_body" || display_mode=="print_accessories")
+else if(display_mode=="print_body" || display_mode=="print_accessories")
     print_plate(display_mode);
 else on_bed(display_mode);
 
