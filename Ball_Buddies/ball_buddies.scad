@@ -36,7 +36,7 @@ arm_pin_relief = 0.15; // [0.05:0.05:0.40]
 // Use 12 mm of 1.75 mm filament or print two flat tapered keys.
 arm_lock = "filament"; // [filament:Filament,printed:Printed wedges]
 // Radial play between the rotating arm and its hub in mm. Does not move the hub away from the shell.
-shoulder_gap = 0.24; // [0.16:0.01:0.32]
+shoulder_gap = 0.21; // [0.16:0.01:0.32]
 // Nominal gap in mm between the fixed pivot hub and the shell. Use Shoulder section to inspect. Reprint only Pivot hubs after changing this setting.
 hub_clearance = 0.18; // [0.18:0.01:0.60]
 // Arm pose in degrees
@@ -49,9 +49,14 @@ long_heels = true;
 // Side clearance for the legs and head accessories only.
 peg_gap = 0.13; // [0:0.01:0.35]
 /* [Mechanism] */
-// Total difference between shell ID and ring OD in mm. Reprint both rings only.
-// Press Fit has no nominal clearance. Try Normal first, then Tight if needed.
-ring_fit = "normal"; // [normal:Normal - 0.20 mm,tight:Tight - 0.10 mm,press_fit:Press Fit - 0.00 mm]
+// Reprint both rings only. Press Fit adds four small contact pads to a zero-clearance skirt.
+ring_fit = "normal"; // [normal:Normal - 0.20 mm,tight:Tight - 0.10 mm,line_fit:Zero - 0.00 mm,press_fit:Press Fit - four grip pads]
+// Radial overlap on the upper ring. Reprint the side button only. Original 0.70 mm.
+hook_engagement = 0.85; // [0.70:0.05:0.85]
+// Vertical play above the latch shelf. Increase if the hook will not seat. Original 0.30 mm.
+hook_gap = 0.18; // [0.15:0.01:0.30]
+// Reprint the hinge pin only. Use 2.70 mm if the lid binds.
+hinge_pin_diameter = 2.82; // [2.70:0.02:2.84]
 include_lid_spring = true;
 // Compensate for the crown profile and selected head parts. Off uses a 0.80 mm blade at 100%.
 auto_spring_strength = true;
@@ -120,8 +125,7 @@ collar_fit = 0.04;
 button_filament_thickness = 1.00;
 key_clearance = 0.20;
 snap_overlap = 0.48;
-hook_engagement = 0.70;
-button_travel = 1.65;
+button_travel = 1.88;
 spring_direction = "inward";
 lid_spring_thickness = 0.80;
 lid_spring_width = 12.0;
@@ -250,11 +254,12 @@ eye_mouth=adaptive_fit ? hundredths(bounded(spring_mouth-0.20-0.10*size_bias-fit
 eye_radius=adaptive_fit ? 2.48 : 2.53;
 eye_side=adaptive_fit ? 0.26 : 0.38;
 // The four shell catches need axial clearance even with a line-to-line skirt.
-seat_gap=0.10;
-assert(ring_fit=="normal" || ring_fit=="tight" || ring_fit=="press_fit", "Choose a ring fit.");
+seat_gap=ring_fit=="press_fit" ? 0.06 : 0.10;
+grip_pad=ring_fit=="press_fit" ? 0.05 : 0;
+assert(ring_fit=="normal" || ring_fit=="tight" || ring_fit=="line_fit" || ring_fit=="press_fit", "Choose a ring fit.");
 ring_diameter_gap=ring_fit=="normal" ? 0.20 : ring_fit=="tight" ? 0.10 : 0;
 skirt_gap=ring_diameter_gap/2;
-echo(str("Ring fit ",ring_fit," | diameter gap ",ring_diameter_gap," mm | per side ",skirt_gap," mm | axial gap ",seat_gap," mm"));
+echo(str("Ring fit ",ring_fit," | diameter gap ",ring_diameter_gap," mm | per side ",skirt_gap," mm | grip pads ",grip_pad," mm | axial gap ",seat_gap," mm"));
 pivot_gap=adaptive_fit ? 0.17 : 0.22;
 snap_floor=adaptive_fit ? -1.99 : -1.95;
 step_z=-2.13;
@@ -352,9 +357,23 @@ module raw_shell(top=true) {
 
 // Follow the same meridian and facets as the shell, offset horizontally.
 // Relieve just the first 0.30 mm on the bed to keep the insertion edge clear.
+// Only the four flexible tongues take the extra pressure. Taper each
+// pad at both ends and leave the latch windows and entry bevel clear.
+module skirt_pads(arc) {
+    intersection() {
+        union() for(a=lug_angles) rotate([0,0,a]) lug_station()
+            box(-1.85,-38,7.40,3.7,5,3.50);
+        rotate_extrude(convexity=4)
+            polygon(concat([[43,7.45]],
+               [for(z=[7.45,7.95,8.45,8.95,9.45,9.95,10.45,10.85])
+                  [lookup(z,arc)+(z==7.45 || z==10.85 ? -0.10 : grip_pad),z]],
+               [[43,10.85]]));
+    }
+}
 module mating_skirt() {
     edge=0.30;
     arc=[for(i=[0:32]) let(p=arc_pt(inner_r,i)) [p[1],p[0]-skirt_gap]];
+    if(grip_pad>0) skirt_pads(arc);
     rotate_extrude(convexity=4)
         polygon(concat([[0,0],[arc[0][1],0]],
             [for(p=arc) if(p[0]<rim_h-edge) [p[1],p[0]]],
@@ -634,7 +653,7 @@ module keeper_guides() {
 module installed_keeper() {
     if(button_lock) color("#19A695") front_station() keeper();
 }
-module lower_black_ring(tab_offset=0) {
+module raw_lower_ring(tab_offset=0) {
     difference() {
         union() {
             mirror([0,0,1]) ring_blank(false);
@@ -651,7 +670,7 @@ module lower_black_ring(tab_offset=0) {
         both() retaining_tab(tab_offset);
         if(button_lock) keeper_guides();
         // The short bridge behind the blade limits pad travel.
-        stop_a=press_angle(button_travel);
+        stop_a=asin(button_travel/(catch_z+0.18-pivot_z)); // Keep the stop independent of the replaceable button.
         back=pivot_y+(key_back-pivot_y)*cos(stop_a)+(-0.2-pivot_z)*tan(stop_a)+0.04;
         box(-8.34,back,-2.14,16.68,-28.52-back,1.94);
         both() hull() {
@@ -669,7 +688,10 @@ module lower_black_ring(tab_offset=0) {
 
 module hinge_pin_printable() {
     // Single head so the shaft can actually pass through the three barrels.
-    axle(-11.55,23.9,pin_r);
+    // Keep bearing bores at their original size for existing mouth rings.
+    r=hinge_pin_diameter/2;
+    axle(-11.55,23.58,r);
+    translate([12.01,hinge_y,0]) rotate([0,90,0]) cylinder(h=0.34,r1=r,r2=r-0.18,$fn=40);
     axle(-12.55,1.1,2.15);
 }
 
@@ -775,7 +797,7 @@ module button_carrier() {
 
 // Approximate bending of the short cantilever. The pad and hook rotate as
 // one piece. Travel is measured at the locking lip, not at the pad centre.
-function press_angle(d)=asin(d/(catch_z+0.30-pivot_z));
+function press_angle(d)=asin(d/(catch_z+hook_gap-pivot_z));
 module rotate_pad(d) {
     translate([0,pivot_y,pivot_z]) rotate([-press_angle(d),0,0])
         translate([0,-pivot_y,-pivot_z]) children();
@@ -806,7 +828,7 @@ module separate_pad(d) {
         profile(7.2) polygon([
             [-34.0,-3.06],[-31.92,-1.47],[key_back-button_filament_thickness,-1.47],
             [key_back,-1.47],[key_back,14.85],[-30.95,14.85],
-            [nose_y,12.99],[nose_y,catch_z+0.30],[stem_face,catch_z+0.30],
+            [nose_y,12.99],[nose_y,catch_z+hook_gap],[stem_face,catch_z+hook_gap],
             [stem_face,3.45],[-34.0,2.3]]);
     }
 }
@@ -882,7 +904,7 @@ module moving_pad(d) {
         } else integrated_face();
         profile(7.2) polygon([
             [stem_face,-1.47],[key_back,-1.47],[key_back,14.85],[-30.95,14.85],
-            [nose_y,12.99],[nose_y,catch_z+0.30],[stem_face,catch_z+0.30]]);
+            [nose_y,12.99],[nose_y,catch_z+hook_gap],[stem_face,catch_z+hook_gap]]);
     }
 }
 module compact_cantilever_button(d=0) {
@@ -993,9 +1015,9 @@ module on_bed(part) {
     if((part=="button" && loose_collar) || part=="face_collar") color(look(character)[2])
         translate([part=="button"?26:0,0,0]) rotate([90,0,0]) translate([0,38.88,0]) face_collar();
     if(part=="upper_ring") color(look(character)[1])
-        translate([0,0,rim_h]) rotate([180,0,0]) upper_black_ring();
+        translate([0,0,rim_h-0.01]) rotate([180,0,0]) upper_black_ring();
     if(part=="lower_ring") color(look(character)[1])
-        translate([0,0,rim_h]) lower_black_ring();
+        translate([0,0,rim_h-0.01]) lower_black_ring();
     if(part=="upper_shell")
         translate([0,0,-split_z]) upper_red_shell();
     if(part=="lower_shell")
@@ -1247,7 +1269,18 @@ module dressed(t,top) {
 }
 module upper_red_shell(top=true){dressed(character,top);}
 module lower_white_shell(){mirror([0,0,1]) dressed(character,false);}
-module upper_black_ring(){raw_upper_ring();}
+// Plane off the last 0.01 mm of the common print face. Coincident
+// socket and skirt edges otherwise collapse when exported to binary STL.
+module flat_seat(){
+    intersection(){
+        children();
+        box(-60,-60,-5,120,120,rim_h+5-0.01);
+    }
+}
+module upper_black_ring(){flat_seat() raw_upper_ring();}
+module lower_black_ring(tab_offset=0){
+    mirror([0,0,1]) flat_seat() mirror([0,0,1]) raw_lower_ring(tab_offset);
+}
 module blob(pos,size) {translate(pos) scale(size) sphere(1,$fn=$bb_catalog?20:36);}
 module bar(a,b,r,s) {hull(){blob(a,[r,r,r]);blob(b,[s,s,s]);}}
 // The outside faces of both jaws and the shoulder share a print plane.
