@@ -103,7 +103,7 @@ card_catch = true;
 sign_badge = "spark"; // [spark:Spark,heart:Heart,none:None]
 
 /* [Color] */
-// Edit individual colours to override the preset. Enable to apply every swatch, including unchanged defaults.
+// Off follows the selected character except for colours you edit. Reset a colour to follow the character again. On uses the manual palette.
 override_character_colors = false;
 shell_color = "#FFCC05";
 ring_color = "#151521";
@@ -123,7 +123,7 @@ eye_color = "#151521";
 // Mouse eye highlights.
 highlight_color = "#FFF8E6";
 sign_theme = "ocean"; // [ocean:Ocean,sunset:Sunset,forest:Forest,mono:Monochrome]
-// Edit individual colours to override the preset. Enable to apply every swatch, including unchanged defaults.
+// Off follows the sign theme except for colours you edit. On uses the manual sign palette.
 override_sign_colors = false;
 sign_frame_color = "#18365A";
 sign_paper_color = "#FFF3D6";
@@ -1075,48 +1075,54 @@ module ring_pair() {
 
 // All local coordinates are millimetres. The body looks towards -Y.
 // Character palette: shell, mouth, side pad, limb, hand, shoe, trim.
-black="#151521"; white="#FFF8E6"; yellow="#FFCC05"; scarlet="#EB3527";
-function character_colors(p) =
-    let(chosen=[shell_color, ring_color, button_color, arm_color, glove_color, shoe_color, trim_color],
-        defaults=["#FFCC05", "#151521", "#EE9120", "#FFCC05", "#FF8A1C", "#EB3527", "#8D241C"])
-    [for (j=[0:len(p)-1])
-        j>=len(chosen) ? p[j] :
-        (override_character_colors || chosen[j]!=defaults[j]) ? chosen[j] : p[j]];
-function look(t) = character_colors(character_palette(t));
-function character_palette(t)=
-    t=="sonic"? ["#1466DC", "#191D31", "#E82C33", "#F2B371", "#F6F4E9", "#E82C33", "#F6F4E9"]:
-    t=="tails"? ["#FFA627", "#191D31", "#DE3032", "#FFA627", "#F6F4E9", "#DE3032", "#F6F4E9"]:
-    t=="knuckles"? ["#DB2237", "#191D31", "#CF2934", "#DB2237", "#F6F4E9", "#CF2934", "#F6F4E9"]:
-    t=="amy"? ["#F86DAB", "#191D31", "#D8294D", "#F1B880", "#F6F4E9", "#D8294D", "#F6F4E9"]:
-    t=="shadow"? ["#222433", "#191D31", "#BB1630", "#222433", "#F6F4E9", "#BB1630", "#F6F4E9"]:
-    t=="metal"? ["#2050B8", "#191D31", "#BF1B33", "#8496B1", "#B6C5D6", "#BF1B33", "#B6C5D6"]:
-    t=="mario"? ["#F7B678", "#191D31", "#844429", "#E32424", "#F6F4E9", "#844429", "#F6F4E9"]:
-    t=="luigi"? ["#F5BD81", "#191D31", "#724836", "#20A744", "#F6F4E9", "#724836", "#F6F4E9"]:
-    t=="kirby"? ["#FF9ABC", "#191D31", "#E3264C", "#FF9ABC", "#FF9ABC", "#E3264C", "#FF9ABC"]:
-    t=="blinky"? ["#EE283E", "#191D31", "#3034A9", "#EE283E", "#F6F4E9", "#3034A9", "#F6F4E9"]:
-    t=="boo"? ["#F6F4E9", "#191D31", "#DB2552", "#F6F4E9", "#F6F4E9", "#DB2552", "#F6F4E9"]:
-    t=="vader"? ["#262731", "#191D31", "#232631", "#353742", "#808693", "#232631", "#808693"]:
-    t=="trooper"? ["#F4F4EF", "#191D31", "#F6F4E9", "#E8ECF4", "#2F3747", "#F6F4E9", "#2F3747"]:
-    t=="grogu"? ["#8BBE82", "#191D31", "#896840", "#B39575", "#8BBE82", "#896840", "#8BBE82"]:
-    t=="bb8"? ["#E9EDF1", "#191D31", "#F0821C", "#F59123", "#A1A7B2", "#F0821C", "#A1A7B2"]:
-    t=="eve"? ["#F6F4E9", "#191D31", "#68D9E7", "#CCD1DD", "#F6F4E9", "#68D9E7", "#F6F4E9"]:
-    t=="bender"? ["#9DAABB", "#191D31", "#657284", "#697582", "#BDC9D3", "#657284", "#BDC9D3"]:
-    t=="cat"? ["#E89547", "#191D31", "#F6E6CE", "#E89547", "#FFEAD2", "#F6E6CE", "#FFEAD2"]:
-    t=="pup"? ["#BD7649", "#191D31", "#FFD09A", "#9D5639", "#633B2F", "#FFD09A", "#633B2F"]:
-    t=="panda"? ["#F5EFE1", "#191D31", "#303040", "#252538", "#292938", "#303040", "#292938"]:
-    t=="frog"? ["#74BE51", "#191D31", "#77BC54", "#74BE51", "#D7E488", "#77BC54", "#D7E488"]:
-    t=="bunny"? ["#FDF3EE", "#191D31", "#F3C3CF", "#EADDE0", "#F5A0AD", "#F3C3CF", "#F5A0AD"]:
-    t=="cyclops"? ["#94C244", "#191D31", "#69518E", "#94C244", "#F9EEE6", "#69518E", "#F9EEE6"]:
-    t=="vamp"? ["#CEBBDF", "#191D31", "#353244", "#414052", "#F5E5D2", "#353244", "#F5E5D2"]:
-    t=="dragon"? ["#47AE95", "#191D31", "#25596B", "#37957E", "#FAD881", "#25596B", "#FAD881"]:
-    t=="zombie"? ["#86B390", "#191D31", "#715448", "#60577E", "#86B390", "#715448", "#86B390"]:
-    t=="unicorn"? ["#FFF0F1", "#191D31", "#CA96D8", "#EFABDC", "#FFE9AD", "#CA96D8", "#FFE9AD"]:
-    t=="viking"? ["#F0AF72", "#191D31", "#774E2F", "#7C4930", "#F8E8B4", "#774E2F", "#F8E8B4"]:
-    t=="pacman"? [yellow,black,"#EE9120",yellow,"#FF8A1C",scarlet,"#8D241C"]:
-    t=="wall_e"? ["#E79C26","#353942","#919CA2","#686F78","#A1ABB0","#363944","#202932"]:
-    t=="droid"? ["#E5EAF1","#25365A","#2D72CD","#F1F4F7","#4278BD","#E4EAF4","#21509E"]:
-    t=="crew"? ["#E0273D","#510D25","#AA1C33","#A51931","#F3314B","#DF2940","#81132C"]:
-    ["#8FA6C7","#293344","#F59D9B","#768EAB","#EAB2A2","#6D84A4","#4A607D"];
+// The first row contains the automatic swatches. Each table drives both
+// the OpenSCAD geometry and the matching colour fields in Brepia.
+function palette_row(rows,key) =
+    let(i=search([key],rows,1,0)[0]) rows[is_num(i)?i:0][1];
+function apply_palette(p,chosen,defaults,manual) =
+    [for(j=[0:len(p)-1]) manual || chosen[j]!=defaults[j] ? chosen[j] : p[j]];
+
+// @brepia-palette character override_character_colors shell_color ring_color button_color arm_color glove_color shoe_color trim_color
+character_swatches = [
+    ["pacman", ["#FFCC05", "#151521", "#EE9120", "#FFCC05", "#FF8A1C", "#EB3527", "#8D241C"]],
+    ["sonic", ["#1466DC", "#191D31", "#E82C33", "#F2B371", "#F6F4E9", "#E82C33", "#F6F4E9"]],
+    ["tails", ["#FFA627", "#191D31", "#DE3032", "#FFA627", "#F6F4E9", "#DE3032", "#F6F4E9"]],
+    ["knuckles", ["#DB2237", "#191D31", "#CF2934", "#DB2237", "#F6F4E9", "#CF2934", "#F6F4E9"]],
+    ["amy", ["#F86DAB", "#191D31", "#D8294D", "#F1B880", "#F6F4E9", "#D8294D", "#F6F4E9"]],
+    ["shadow", ["#222433", "#191D31", "#BB1630", "#222433", "#F6F4E9", "#BB1630", "#F6F4E9"]],
+    ["metal", ["#2050B8", "#191D31", "#BF1B33", "#8496B1", "#B6C5D6", "#BF1B33", "#B6C5D6"]],
+    ["mario", ["#F7B678", "#191D31", "#844429", "#E32424", "#F6F4E9", "#844429", "#F6F4E9"]],
+    ["luigi", ["#F5BD81", "#191D31", "#724836", "#20A744", "#F6F4E9", "#724836", "#F6F4E9"]],
+    ["kirby", ["#FF9ABC", "#191D31", "#E3264C", "#FF9ABC", "#FF9ABC", "#E3264C", "#FF9ABC"]],
+    ["blinky", ["#EE283E", "#191D31", "#3034A9", "#EE283E", "#F6F4E9", "#3034A9", "#F6F4E9"]],
+    ["boo", ["#F6F4E9", "#191D31", "#DB2552", "#F6F4E9", "#F6F4E9", "#DB2552", "#F6F4E9"]],
+    ["vader", ["#262731", "#191D31", "#232631", "#353742", "#808693", "#232631", "#808693"]],
+    ["trooper", ["#F4F4EF", "#191D31", "#F6F4E9", "#E8ECF4", "#2F3747", "#F6F4E9", "#2F3747"]],
+    ["grogu", ["#8BBE82", "#191D31", "#896840", "#B39575", "#8BBE82", "#896840", "#8BBE82"]],
+    ["bb8", ["#E9EDF1", "#191D31", "#F0821C", "#F59123", "#A1A7B2", "#F0821C", "#A1A7B2"]],
+    ["eve", ["#F6F4E9", "#191D31", "#68D9E7", "#CCD1DD", "#F6F4E9", "#68D9E7", "#F6F4E9"]],
+    ["bender", ["#9DAABB", "#191D31", "#657284", "#697582", "#BDC9D3", "#657284", "#BDC9D3"]],
+    ["cat", ["#E89547", "#191D31", "#F6E6CE", "#E89547", "#FFEAD2", "#F6E6CE", "#FFEAD2"]],
+    ["pup", ["#BD7649", "#191D31", "#FFD09A", "#9D5639", "#633B2F", "#FFD09A", "#633B2F"]],
+    ["panda", ["#F5EFE1", "#191D31", "#303040", "#252538", "#292938", "#303040", "#292938"]],
+    ["frog", ["#74BE51", "#191D31", "#77BC54", "#74BE51", "#D7E488", "#77BC54", "#D7E488"]],
+    ["bunny", ["#FDF3EE", "#191D31", "#F3C3CF", "#EADDE0", "#F5A0AD", "#F3C3CF", "#F5A0AD"]],
+    ["cyclops", ["#94C244", "#191D31", "#69518E", "#94C244", "#F9EEE6", "#69518E", "#F9EEE6"]],
+    ["vamp", ["#CEBBDF", "#191D31", "#353244", "#414052", "#F5E5D2", "#353244", "#F5E5D2"]],
+    ["dragon", ["#47AE95", "#191D31", "#25596B", "#37957E", "#FAD881", "#25596B", "#FAD881"]],
+    ["zombie", ["#86B390", "#191D31", "#715448", "#60577E", "#86B390", "#715448", "#86B390"]],
+    ["unicorn", ["#FFF0F1", "#191D31", "#CA96D8", "#EFABDC", "#FFE9AD", "#CA96D8", "#FFE9AD"]],
+    ["viking", ["#F0AF72", "#191D31", "#774E2F", "#7C4930", "#F8E8B4", "#774E2F", "#F8E8B4"]],
+    ["wall_e", ["#E79C26", "#353942", "#919CA2", "#686F78", "#A1ABB0", "#363944", "#202932"]],
+    ["droid", ["#E5EAF1", "#25365A", "#2D72CD", "#F1F4F7", "#4278BD", "#E4EAF4", "#21509E"]],
+    ["crew", ["#E0273D", "#510D25", "#AA1C33", "#A51931", "#F3314B", "#DF2940", "#81132C"]],
+    ["mouse", ["#8FA6C7", "#293344", "#F59D9B", "#768EAB", "#EAB2A2", "#6D84A4", "#4A607D"]]
+];
+
+function character_palette(t) = palette_row(character_swatches,t);
+function look(t) = apply_palette(character_palette(t),
+    [shell_color, ring_color, button_color, arm_color, glove_color, shoe_color, trim_color],
+    character_swatches[0][1], override_character_colors);
 function arm_on(t)=arms=="on" || (arms=="auto" && !is_in(t,["crew","blinky","bb8"]));
 function leg_on(t)=legs!="off";
 function is_in(t,group)=is_num(search([t],group)[0]);
@@ -2279,17 +2285,16 @@ ms_low=5.4;
 ms_outer=ms_w+2*ms_side;
 ms_edge=ms_w/2+slide_gap;
 ms_face=ms_back+ms_t+0.6;
-function sign_colors(p) =
-    let(chosen=[sign_frame_color, sign_paper_color, sign_text_color, sign_accent_color],
-        defaults=["#18365A", "#FFF3D6", "#18365A", "#FF9854"])
-    [for (j=[0:len(p)-1])
-        j>=len(chosen) ? p[j] :
-        (override_sign_colors || chosen[j]!=defaults[j]) ? chosen[j] : p[j]];
-ms_theme=sign_theme=="sunset"?["#7B2642","#FFF0CF","#512040","#FF8E53"]:
-        sign_theme=="forest"?["#155149","#FFFAE3","#16493E","#F6BD43"]:
-        sign_theme=="mono"?["#343845","#F2F1EE","#343845","#F2F1EE"]:
-        ["#18365A","#FFF3D6","#18365A","#FF9854"];
-ms_tilt=sign_colors(ms_theme);
+// @brepia-palette sign_theme override_sign_colors sign_frame_color sign_paper_color sign_text_color sign_accent_color
+sign_swatches = [
+    ["ocean", ["#18365A", "#FFF3D6", "#18365A", "#FF9854"]],
+    ["sunset", ["#7B2642", "#FFF0CF", "#512040", "#FF8E53"]],
+    ["forest", ["#155149", "#FFFAE3", "#16493E", "#F6BD43"]],
+    ["mono", ["#343845", "#F2F1EE", "#343845", "#F2F1EE"]]
+];
+ms_tilt=apply_palette(palette_row(sign_swatches,sign_theme),
+    [sign_frame_color, sign_paper_color, sign_text_color, sign_accent_color],
+    sign_swatches[0][1], override_sign_colors);
 ms_body=ms_tilt[0]; ms_paper=ms_tilt[1]; ms_ink=ms_tilt[2]; ms_accent=ms_tilt[3];
 ms_phrases=["YOU CAN|DO IT!","YOU'RE MY|HERO","I BELIEVE|IN YOU","WOW, YOU|LOOK GOOD!","WHAT A|GOOD DAY!","STILL FAB ON A|BAD HAIR DAY!","DU KLARAR|DET!"];
 function ms_phrase(c)=c=="custom"?custom_message:c=="hero"?ms_phrases[1]:
