@@ -101,7 +101,43 @@ slide_gap = 0.25; // [0.15:0.05:0.40]
 // Flexible tab at the back. Press it away from the card to release.
 card_catch = true;
 sign_badge = "spark"; // [spark:Spark,heart:Heart,none:None]
+
+/* [Color] */
+// Edit individual colours to override the preset. Enable to apply every swatch, including unchanged defaults.
+override_character_colors = false;
+shell_color = "#FFCC05";
+ring_color = "#151521";
+button_color = "#EE9120";
+arm_color = "#FFCC05";
+glove_color = "#FF8A1C";
+shoe_color = "#EB3527";
+trim_color = "#8D241C";
+ivory_color = "#F6F4E9";
+ink_color = "#191D31";
+skin_color = "#F2B371";
+red_detail_color = "#DE273C";
+gold_detail_color = "#FFC631";
+lid_spring_color = "#E8B130";
+// Dark eye and visor details on Pac-Man, Mouse and Crew.
+eye_color = "#151521";
+// Mouse eye highlights.
+highlight_color = "#FFF8E6";
 sign_theme = "ocean"; // [ocean:Ocean,sunset:Sunset,forest:Forest,mono:Monochrome]
+// Edit individual colours to override the preset. Enable to apply every swatch, including unchanged defaults.
+override_sign_colors = false;
+sign_frame_color = "#18365A";
+sign_paper_color = "#FFF3D6";
+sign_text_color = "#18365A";
+sign_accent_color = "#FF9854";
+pin_color = "#8C96A6";
+keeper_color = "#19A695";
+spring_axle_color = "#669ABC";
+
+/* [Resolution] */
+// Segments per circle. Increase for smoother curves or lower for faster previews.
+resolution = 80; // [48:8:160]
+// Rounded accessory details outside the galleries.
+accessory_resolution = 36; // [24:4:72]
 
 /* [Hidden] */
 gallery_series = "auto";
@@ -132,9 +168,8 @@ lid_spring_thickness = 0.80;
 lid_spring_width = 12.0;
 spring_mouth = 3.40;
 free_half_angle = 50;
-lid_spring_color = "#E8B130";
 
-$fn=80;
+$fn = resolution;
 // Fixed-size mechanisms have their own coordinates. Place the front
 // assembly on the same chord of the shell for every diameter.
 ref_r=38.89;
@@ -499,7 +534,7 @@ module eye_rod() {
 }
 module socket_rod() { translate([0,post_y,post_z]) eye_rod(); }
 module installed_rods(a) {
-    if(pinned) color("#669ABC") {
+    if(pinned) color(spring_axle_color) {
         rear_station() mirror([0,0,1]) socket_rod();
         lid(a) rear_station() socket_rod();
     }
@@ -652,7 +687,7 @@ module keeper_guides() {
     }
 }
 module installed_keeper() {
-    if(button_lock) color("#19A695") front_station() keeper();
+    if(button_lock) color(keeper_color) front_station() keeper();
 }
 module raw_lower_ring(tab_offset=0) {
     difference() {
@@ -1023,13 +1058,13 @@ module on_bed(part) {
         translate([0,0,-split_z]) upper_red_shell();
     if(part=="lower_shell")
         translate([0,0,-split_z]) rotate([180,0,0]) lower_white_shell();
-    if(part=="pin") color("#8C96A6")
+    if(part=="pin") color(pin_color)
         translate([0,-hinge_y,12.55]) rotate([0,-90,0]) hinge_pin_printable();
     if(part=="lid_spring") color(lid_spring_color)
         spring_on_bed();
-    if(part=="keeper") color("#19A695")
+    if(part=="keeper") color(keeper_color)
         translate([0,5,-26.71]) rotate([-90,0,0]) keeper();
-    if(part=="spring_axles") color("#669ABC")
+    if(part=="spring_axles") color(spring_axle_color)
         for(i=[-1,1]) translate([0,i*3.4,1.47]) eye_rod();
 }
 module ring_pair() {
@@ -1041,7 +1076,14 @@ module ring_pair() {
 // All local coordinates are millimetres. The body looks towards -Y.
 // Character palette: shell, mouth, side pad, limb, hand, shoe, trim.
 black="#151521"; white="#FFF8E6"; yellow="#FFCC05"; scarlet="#EB3527";
-function look(t)=
+function character_colors(p) =
+    let(chosen=[shell_color, ring_color, button_color, arm_color, glove_color, shoe_color, trim_color],
+        defaults=["#FFCC05", "#151521", "#EE9120", "#FFCC05", "#FF8A1C", "#EB3527", "#8D241C"])
+    [for (j=[0:len(p)-1])
+        j>=len(chosen) ? p[j] :
+        (override_character_colors || chosen[j]!=defaults[j]) ? chosen[j] : p[j]];
+function look(t) = character_colors(character_palette(t));
+function character_palette(t)=
     t=="sonic"? ["#1466DC", "#191D31", "#E82C33", "#F2B371", "#F6F4E9", "#E82C33", "#F6F4E9"]:
     t=="tails"? ["#FFA627", "#191D31", "#DE3032", "#FFA627", "#F6F4E9", "#DE3032", "#F6F4E9"]:
     t=="knuckles"? ["#DB2237", "#191D31", "#CF2934", "#DB2237", "#F6F4E9", "#CF2934", "#F6F4E9"]:
@@ -1118,14 +1160,14 @@ module details(t,top) {
     series_art(t,top);
     if(t=="pacman" && top) {
         for(a=[-20,20]) {
-            paint(black,28,a,0.68) difference(){
+            paint(eye_color,28,a,0.68) difference(){
                 oval(0,0,5.25,10);
                 polygon([[0,1],[7,4.7],[7,-2.3]]);
             }
         }
     }
     if(t=="crew" && top) {
-        paint(black,29,0,0.46) capsule2d(0,0,54,30,13);
+        paint(eye_color,29,0,0.46) capsule2d(0,0,54,30,13);
         paint("#306883",29,0,0.81) capsule2d(0,0,48,24,10.8);
         paint("#81DFF2",29,0,1.14) capsule2d(0,2.4,45,17.4,8.4);
         paint("#F6FFFF",29,0,1.40) capsule2d(-8,6,17,4.7,2.1);
@@ -1161,8 +1203,8 @@ module details(t,top) {
     }
     if(t=="mouse" && top){
         for(a=[-24,24]){
-            paint(black,32,a,0.69) oval(0,0,4.4,6.6);
-            paint(white,32,a,0.99) oval(-1,2.3,1.7,1.9);
+            paint(eye_color,32,a,0.69) oval(0,0,4.4,6.6);
+            paint(highlight_color,32,a,0.99) oval(-1,2.3,1.7,1.9);
             paint("#F6A2AD",18,1.45*a,0.48) oval(0,0,6,3.3);
         }
         paint("#3D3446",17,0,0.85) oval(0,0,6.4,4.3);
@@ -1240,8 +1282,8 @@ module arm_keys(){
 }
 module arm_retainer(a=arm_angle) {
     module key(){
-        if(arm_lock=="printed") color("#19A695") arm_key();
-        else color("#19A695") y_cyl(-6,12,0.875);
+        if(arm_lock=="printed") color(keeper_color) arm_key();
+        else color(keeper_color) y_cyl(-6,12,0.875);
     }
     if(shoulder_joint=="cylinder") radial_mount(a) radial_pin_path() key();
     else mount("arm") pin_path("arm") key();
@@ -1282,7 +1324,7 @@ module upper_black_ring(){flat_seat() raw_upper_ring();}
 module lower_black_ring(tab_offset=0){
     mirror([0,0,1]) flat_seat() mirror([0,0,1]) raw_lower_ring(tab_offset);
 }
-module blob(pos,size) {translate(pos) scale(size) sphere(1,$fn=$bb_catalog?20:36);}
+module blob(pos,size) {translate(pos) scale(size) sphere(1,$fn=$bb_catalog?20:accessory_resolution);}
 module bar(a,b,r,s) {hull(){blob(a,[r,r,r]);blob(b,[s,s,s]);}}
 // The outside faces of both jaws and the shoulder share a print plane.
 // Jaw profiles are in the YZ plane. The pivot accepts the standard hub.
@@ -1445,7 +1487,7 @@ module on_body(t,d) {
 module buddy(t,a) {
     on_head(t,a);
     on_body(t,button_travel*button_press/100);
-    color("#9397A2") rear_station() hinge_pin_printable();
+    color(pin_color=="#8C96A6" ? "#9397A2" : pin_color) rear_station() hinge_pin_printable();
     if(include_lid_spring) color(lid_spring_color) rear_station() printable_internal_lid_spring(a);
     installed_rods(a);
 }
@@ -1530,7 +1572,7 @@ module single_part(kind){
 }
 // The faces are shallow solids following the skin. Flat colour changes
 // are separated in depth to keep the expression in a single-material print.
-ivory="#F6F4E9"; ink_blue="#191D31"; skin="#F2B371"; ruby="#DE273C"; gold="#FFC631";
+ivory=ivory_color; ink_blue=ink_color; skin=skin_color; ruby=red_detail_color; gold=gold_detail_color;
 module series_art(t,top){
     if(is_in(t,series_items("arcade"))) arcade(t,top);
     if(is_in(t,series_items("legends"))) legends(t,top);
@@ -2130,7 +2172,7 @@ module u1_plate(t){
         if(ms_active) translate([0,-(ms_h+(ms_rows?4*(ms_n-1):0))/2,0]) ms_cards(ms_text,true);
         else if(show_sign_storage) on_bed("button");
         if(include_lid_spring) translate([-8,25.8,0]) on_bed("lid_spring");
-        if(wedges) translate([17,24.5,0]) color("#19A695") arm_keys();
+        if(wedges) translate([17,24.5,0]) color(keeper_color) arm_keys();
         if(hubs) for(s=[-1,1]) hub_at(s*10,-26.8);
     }
     for(j=[0,1]){
@@ -2190,7 +2232,7 @@ module accessory_plate(t){
     arm_h=!arm?0:hand_type(t)=="glove" && arm_angle==0?44:68;
     head_h=!head?0:crest?65:one_piece(t)?98:44;
     start=-(legs_h+hub_h+arm_h+head_h)/2;
-    if(arm && arm_lock=="printed") color("#19A695") translate([0,start-11,0]) arm_keys();
+    if(arm && arm_lock=="printed") color(keeper_color) translate([0,start-11,0]) arm_keys();
     if(legs_active)translate([0,start+36,0]) pair("leg");
     if(hubs)translate([0,start+legs_h+hub_h/2,0]) pivot_plate(true);
     if(arm)translate([0,start+legs_h+hub_h+(arm_h==44?33:43),0]){
@@ -2237,10 +2279,17 @@ ms_low=5.4;
 ms_outer=ms_w+2*ms_side;
 ms_edge=ms_w/2+slide_gap;
 ms_face=ms_back+ms_t+0.6;
-ms_tilt=sign_theme=="sunset"?["#7B2642","#FFF0CF","#512040","#FF8E53"]:
+function sign_colors(p) =
+    let(chosen=[sign_frame_color, sign_paper_color, sign_text_color, sign_accent_color],
+        defaults=["#18365A", "#FFF3D6", "#18365A", "#FF9854"])
+    [for (j=[0:len(p)-1])
+        j>=len(chosen) ? p[j] :
+        (override_sign_colors || chosen[j]!=defaults[j]) ? chosen[j] : p[j]];
+ms_theme=sign_theme=="sunset"?["#7B2642","#FFF0CF","#512040","#FF8E53"]:
         sign_theme=="forest"?["#155149","#FFFAE3","#16493E","#F6BD43"]:
         sign_theme=="mono"?["#343845","#F2F1EE","#343845","#F2F1EE"]:
         ["#18365A","#FFF3D6","#18365A","#FF9854"];
+ms_tilt=sign_colors(ms_theme);
 ms_body=ms_tilt[0]; ms_paper=ms_tilt[1]; ms_ink=ms_tilt[2]; ms_accent=ms_tilt[3];
 ms_phrases=["YOU CAN|DO IT!","YOU'RE MY|HERO","I BELIEVE|IN YOU","WOW, YOU|LOOK GOOD!","WHAT A|GOOD DAY!","STILL FAB ON A|BAD HAIR DAY!","DU KLARAR|DET!"];
 function ms_phrase(c)=c=="custom"?custom_message:c=="hero"?ms_phrases[1]:
@@ -2610,7 +2659,7 @@ else if(display_mode=="print_plate") u1_plate(character);
 else if(display_mode=="shell_pair") shell_pair();
 else if(display_mode=="ring_pair") ring_pair();
 else if(display_mode=="shoulder_section") shoulder_section(character);
-else if(display_mode=="arm_keys") color("#19A695") arm_keys();
+else if(display_mode=="arm_keys") color(keeper_color) arm_keys();
 else if(display_mode=="shoulders"){
     assert(shoulder_joint=="pivot","Select pivot first.");
     pivot_plate(true);

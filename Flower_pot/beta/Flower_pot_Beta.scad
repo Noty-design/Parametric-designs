@@ -210,7 +210,7 @@ radius_report_text_size = 6; // [3:0.5:16]
 // Horizontal clearance between the pot and report panel.
 radius_report_panel_offset = 30; // [5:1:150]
 
-/* [Colors] */
+/* [Color] */
 // Preview colour 1 in the repeating section palette. Use #RRGGBB.
 piece_color_1 = "#4E79A7"; // 7
 // Preview colour 2 in the repeating section palette. Use #RRGGBB.

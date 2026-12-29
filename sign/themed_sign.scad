@@ -119,8 +119,8 @@ minecraft_text_offset_y = 0; // [-25:0.5:25]
 // Keep moved text within the reserved text zone. Disable for free placement.
 minecraft_limit_text_position = true;
 
-/* [Colors and appearance] */
-// Use the theme colours. Turn off to edit the four custom colours below.
+/* [Color] */
+// Turn off to use the four custom colours below.
 use_theme_palette = true;
 // Custom backing-plate color.
 custom_base_color = "#C62828";
@@ -130,10 +130,22 @@ custom_detail_color = "#141414";
 custom_text_color = "#FFFFFF";
 // Custom eye and experience-bar color.
 custom_accent_color = "#FFFFFF";
+// Unicorn rainbow hair.
+hair_color_1 = "#E991B7";
+// Unicorn rainbow hair.
+hair_color_2 = "#F3C76C";
+// Unicorn rainbow hair.
+hair_color_3 = "#70C9CA";
+// Unicorn rainbow hair.
+hair_color_4 = "#9C73C7";
+
+/* [Resolution] */
+// Segments per circle. Increase for smoother curves or lower for faster previews.
+resolution = 48; // [24:4:128]
 
 /* [Hidden] */
 // Facet count affects circles and rounded edges only.
-$fn = 48;
+$fn = resolution;
 
 // Keep the theme palette values in one place for easy restyling.
 spidey_base   = "#C62828";
@@ -585,8 +597,8 @@ module u_curve(start,segments) {
 module u_stroke(points,w=1.8) {
     for(i=[0:len(points)-2])
         hull() {
-            translate(points[i]) circle(d=w,$fn=20);
-            translate(points[i+1]) circle(d=w,$fn=20);
+            translate(points[i]) circle(d=w,$fn=round(20*resolution/48));
+            translate(points[i+1]) circle(d=w,$fn=round(20*resolution/48));
         }
 }
 
@@ -704,15 +716,15 @@ function u_keyhole_xy() = u_keyhole_default()+
 // hole close to or beyond the edge, a rounded local extension keeps it attached.
 module u_keyhole_support() {
     hull() {
-        translate(u_keyhole_default()) circle(d=7.7,$fn=64);
-        translate(u_keyhole_xy()) circle(d=7.7,$fn=64);
+        translate(u_keyhole_default()) circle(d=7.7,$fn=round(64*resolution/48));
+        translate(u_keyhole_xy()) circle(d=7.7,$fn=round(64*resolution/48));
     }
 }
 
 module u_keychain_loop() {
     hull() {
-        translate(u_keyhole_anchor()) circle(d=7.5,$fn=64);
-        translate(u_keyhole_xy()) circle(d=12,$fn=64);
+        translate(u_keyhole_anchor()) circle(d=7.5,$fn=round(64*resolution/48));
+        translate(u_keyhole_xy()) circle(d=12,$fn=round(64*resolution/48));
     }
 }
 module u_base() {
@@ -772,7 +784,7 @@ module u_highlights() {
 module u_holes() {
     if(is_keychain)
         translate(concat(u_keyhole_xy(),[-1]))
-            cylinder(h=base_thickness+max(relief_height,text_height)+2,d=4.5,$fn=64);
+            cylinder(h=base_thickness+max(relief_height,text_height)+2,d=4.5,$fn=round(64*resolution/48));
     else if(mount_holes)
         for(x=u_full?[-23*u_fs,23*u_fs]:[-u_width/2+9,u_width/2-9])
             translate([x,u_full?-2*u_fs:0,-1])
@@ -847,13 +859,13 @@ module u_horse_dark() {
             u_horse_mane();
             u_horse_tail();
             if(unicorn_eye_style=="open") {
-                translate([-42.8,40.65]) rotate(-22) scale([1.95,2.55]) circle(r=1,$fn=48);
+                translate([-42.8,40.65]) rotate(-22) scale([1.95,2.55]) circle(r=1,$fn=resolution);
                 if(unicorn_eye_lashes) u_stroke([[-41.35,42.0],[-40.55,42.55],[-40.1,43.1]],0.72);
             } else {
                 u_stroke([for(t=[0:0.05:1]) u_bezier([-45.0,41.4],[-43.5,39.5],[-41.5,39.65],[-39.8,41.5],t)],1.05);
                 if(unicorn_eye_lashes) u_stroke([[-40.6,40.9],[-39.4,42.1]],0.75);
             }
-            translate([-50.1,31.3]) rotate(-25) scale([1.2,0.7]) circle(r=1,$fn=28);
+            translate([-50.1,31.3]) rotate(-25) scale([1.2,0.7]) circle(r=1,$fn=round(28*resolution/48));
             u_stroke([for(t=[0:0.05:1]) u_bezier([-51.0, 28.1],[-49.5, 27.25],[-47.5, 27.4],[-46.25, 28.8],t)],0.95);
             polygon([[-57,-21],[-49,-20],[-48,-31],[-58,-31]]);
             polygon([[-41,-49],[-30,-49],[-30,-57],[-41,-57]]);
@@ -864,7 +876,7 @@ module u_horse_dark() {
     }
 }
 module u_horse_highlights() {
-    if(unicorn_eye_style=="open") translate([-43.35,41.55]) circle(r=0.78,$fn=32);
+    if(unicorn_eye_style=="open") translate([-43.35,41.55]) circle(r=0.78,$fn=round(32*resolution/48));
     for(t=[0.26,0.48,0.70]) {
         p=[-75+26*t,71.64-20*t];
         translate(p) rotate(-55) square([4.5,0.85],center=true);
@@ -930,7 +942,7 @@ m_cap_h = modular_hair_height;
 m_skin = min(0.4,m_cap_h/2);
 m_fit = modular_fit_clearance;
 m_inset = max(0.65,m_fit+0.45);
-m_rainbow = ["#E991B7","#F3C76C","#70C9CA","#9C73C7"];
+m_rainbow = [hair_color_1, hair_color_2, hair_color_3, hair_color_4];
 
 module m_name_seat() {
     if(has_text) intersection() {

@@ -87,44 +87,16 @@ snout_height = 8; // 0.1
 head_flare_pos = 0.65; // [0:0.01:1]
 
 /* [Colour bands] */
-// Choose how many height bands to use on the body.
-color_scheme = 2; // [0:One colour,1:Two colours,2:Three colours]
 // Lower band height from the build plate in mm. Keep within the straight side wall.
 belly_height = 2.6; // 0.1
 // Height of the upper band in mm for a three-colour body.
 stripe_height = 3.0; // 0.1
-
-/* [Preview colours] */
-// Choose Egen to use the four custom colours below.
-color_preset = "Ormgrön"; // [Egen, Ormgrön, Majsgul, Korallröd, Isblå, Koppar, Gråsvar]
-// Main body colour when the palette is Egen.
-body_color_custom = "YellowGreen";
-// Lower band colour when the palette is Egen.
-belly_color_custom = "LightYellow";
-// Upper band colour when the palette is Egen.
-stripe_color_custom = "DarkOliveGreen";
-// Eye colour when the palette is Egen.
-eye_color_custom = "DarkSlateGray";
-// Preview colour when the tongue is enabled.
-tongue_color = "Crimson";
 
 /* [Tail] */
 // Length of the flexible tail beyond the body in mm.
 tail_length = 30; // 0.1
 // Taper exponent. A value of 1 gives a linear transition along the tail.
 tail_taper_curve = 1.4; // 0.01
-
-/* [Resolution] */
-// Samples along the body. Reduce while editing for a faster preview.
-envelope_steps = 110; // [12:1:300]
-// Segments around each rounded fold. Lower this value for a faster preview.
-body_cylinder_fn = 24;
-// Spheres used for eyes and eye sockets.
-eye_sphere_fn = 32;
-// Smoothness of the cross-section dome. 48-64 is usually plenty.
-profile_curve_fn = 64;
-// Scale bumps are intentionally low-poly so dense scale coats do not become too heavy.
-scale_sphere_fn = 12;
 
 /* [Jaw and lower taper] */
 // Gap in mm between the jaws. Increase if they fuse during printing.
@@ -201,6 +173,34 @@ enable_scales = false;
 scale_size = 4.8; // 0.1
 // Spacing as a fraction of scale size. Lower values place the scales closer together.
 scale_overlap = 0.55; // [0.1:0.01:1]
+
+/* [Color] */
+// Choose how many height bands to use on the body.
+color_scheme = 2; // [0:One colour,1:Two colours,2:Three colours]
+// Choose Egen to use the individual custom colours below.
+color_preset = "Ormgrön"; // [Egen, Ormgrön, Majsgul, Korallröd, Isblå, Koppar, Gråsvar]
+// Main body colour when the palette is Egen.
+body_color_custom = "YellowGreen";
+// Lower band colour when the palette is Egen.
+belly_color_custom = "LightYellow";
+// Upper band colour when the palette is Egen.
+stripe_color_custom = "DarkOliveGreen";
+// Eye colour when the palette is Egen.
+eye_color_custom = "DarkSlateGray";
+// Preview colour when the tongue is enabled.
+tongue_color = "Crimson";
+
+/* [Resolution] */
+// Samples along the body. Reduce while editing for a faster preview.
+envelope_steps = 110; // [12:1:300]
+// Segments around each rounded fold. Lower this value for a faster preview.
+body_cylinder_fn = 24; // [12:4:96]
+// Spheres used for eyes and eye sockets.
+eye_sphere_fn = 32; // [12:4:96]
+// Smoothness of the cross-section dome. 48-64 is usually plenty.
+profile_curve_fn = 64; // [16:4:128]
+// Scale bumps are intentionally low-poly so dense scale coats do not become too heavy.
+scale_sphere_fn = 12; // [8:4:48]
 
 /* [Hidden] */
 // The presets are just colour names for the on-screen preview. What actually

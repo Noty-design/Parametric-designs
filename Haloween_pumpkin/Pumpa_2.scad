@@ -170,16 +170,16 @@ arm_type = "Normal"; // [Normal, Claws, Skeleton, Holding lantern]
 arm_part = "Complete arm"; // [Complete arm, Black base, White details]
 // Enables raised bone markings on skeleton arms and feet.
 skeleton_details = true;
-// Color/material marking for the skeleton's supporting arm geometry.
-skeleton_base_color = "Black"; // [Black, DimGray, DarkSlateGray]
-// Color/material marking for the raised bone inlays.
-skeleton_detail_color = "White"; // [White, Ivory, GhostWhite, LightGray]
 // How high the bone inlays protrude above the arm's and foot's surface.
 skeleton_detail_height = 0.8; // [0.4:0.1:1.2]
 // Minkowski radius that rounds the skeleton arm's edges.
 arm_edge_radius = 1; // [0.5:0.1:1.4]
 
-/* [View and colors] */
+/* [Color] */
+// Color/material marking for the skeleton's supporting arm geometry.
+skeleton_base_color = "Black";
+// Color/material marking for the raised bone inlays.
+skeleton_detail_color = "White";
 // Preview color for the pumpkin shell and removable lids.
 body_color = "DarkOrange"; // 24
 // Preview color for the detachable stem.

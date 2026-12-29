@@ -34,7 +34,19 @@ slide_gap = 0.25; // [0.15:0.05:0.40]
 // Flexible tab at the back. Press it away from the card to release.
 card_catch = true;
 sign_badge = "spark"; // [spark:Spark,heart:Heart,none:None]
+
+/* [Color] */
 sign_theme = "ocean"; // [ocean:Ocean,sunset:Sunset,forest:Forest,mono:Monochrome]
+// Edit individual colours to override the preset. Enable to apply every swatch, including unchanged defaults.
+override_sign_colors = false;
+sign_frame_color = "#18365A";
+sign_paper_color = "#FFF3D6";
+sign_text_color = "#18365A";
+sign_accent_color = "#FF9854";
+
+/* [Resolution] */
+// Segments per circle. Increase for smoother curves or lower for faster previews.
+resolution = 80; // [48:8:160]
 
 /* [Hidden] */
 // The printable sign lies face up. In its frame +Y is up and +Z faces the reader.
@@ -51,10 +63,17 @@ ms_well=ms_w+2.6;
 ms_depth=ms_h+2.6;
 ms_box_h=2.4+storage_count*(ms_t+letter_relief+0.24)+3.6;
 ms_rest=ms_box_h+6;
-ms_tilt=sign_theme=="sunset"?["#7B2642","#FFF0CF","#512040","#FF8E53"]:
+function sign_colors(p) =
+    let(chosen=[sign_frame_color, sign_paper_color, sign_text_color, sign_accent_color],
+        defaults=["#18365A", "#FFF3D6", "#18365A", "#FF9854"])
+    [for (j=[0:len(p)-1])
+        j>=len(chosen) ? p[j] :
+        (override_sign_colors || chosen[j]!=defaults[j]) ? chosen[j] : p[j]];
+ms_theme=sign_theme=="sunset"?["#7B2642","#FFF0CF","#512040","#FF8E53"]:
         sign_theme=="forest"?["#155149","#FFFAE3","#16493E","#F6BD43"]:
         sign_theme=="mono"?["#343845","#F2F1EE","#343845","#F2F1EE"]:
         ["#18365A","#FFF3D6","#18365A","#FF9854"];
+ms_tilt=sign_colors(ms_theme);
 ms_body=ms_tilt[0]; ms_paper=ms_tilt[1]; ms_ink=ms_tilt[2]; ms_accent=ms_tilt[3];
 ms_phrases=["YOU CAN|DO IT!","YOU'RE MY|HERO","I BELIEVE|IN YOU","WOW, YOU|LOOK GOOD!","WHAT A|GOOD DAY!","STILL FAB ON A|BAD HAIR DAY!","DU KLARAR|DET!"];
 function ms_phrase(c)=c=="custom"?custom_message:c=="hero"?ms_phrases[1]:
@@ -80,7 +99,7 @@ ms_text=ms_wrap(ms_phrase(message_choice));
 ms_n=len(ms_text);
 ms_rows=message_format=="rows";
 module ms_round(w,h,r) {
-    offset(r=r,$fn=32) square([w-2*r,h-2*r],center=true);
+    offset(r=r,$fn=round(32*resolution/80)) square([w-2*r,h-2*r],center=true);
 }
 module ms_slab(w,h,r,z,t){
     translate([0,0,z]) linear_extrude(t) ms_round(w,h,r);
@@ -109,7 +128,7 @@ module ms_tile(lines,idx=-1){
         if(cap<3.2) echo(str("Small lettering on row ",i+1,". Shorten text, use another line or a finer nozzle."));
         color(ms_ink) translate([0,idx<0?ms_h-(i+0.5)*pitch:h/2,ms_t-0.03])
             linear_extrude(letter_relief+0.03,convexity=12)
-                resize([wid,cap]) text(word,size=10,font=message_font,halign="center",valign="center",$fn=32);
+                resize([wid,cap]) text(word,size=10,font=message_font,halign="center",valign="center",$fn=round(32*resolution/80));
     }
 }
 module ms_cards(lines=ms_text,flat=false,lift=0){
@@ -124,9 +143,9 @@ module ms_badge(){
         translate([0,-ms_low/2,ms_face-0.08]) linear_extrude(0.68)
         union(){
             if(q==1) union(){
-                for(s=[-1,1]) translate([s*1.1,0.75]) circle(r=1.38,$fn=32);
+                for(s=[-1,1]) translate([s*1.1,0.75]) circle(r=1.38,$fn=round(32*resolution/80));
                 polygon([[-2.25,0],[0,-2.35],[2.25,0],[0,1.1]]);
-            } else offset(r=0.32,$fn=20)
+            } else offset(r=0.32,$fn=round(20*resolution/80))
                 polygon([[0,2.4],[0.68,0.72],[2.5,0],[0.68,-0.72],[0,-2.4],[-0.68,-0.72],[-2.5,0],[-0.68,0.72]]);
             for(s=[-1,1]) translate([s*8,0]) ms_round(6,1.08,0.52);
         }
@@ -141,7 +160,7 @@ module ms_frame(){
         difference(){
             translate([0,(ms_h-ms_low)/2,0]) ms_slab(ms_outer,h,ms_side-0.55,0,ms_face);
             translate([-e,0,ms_back]) cube([2*e,ms_h+2,ms_face]);
-            translate([19,ms_h+0.5,-1]) cylinder(r=7,h=ms_face+2,$fn=48);
+            translate([19,ms_h+0.5,-1]) cylinder(r=7,h=ms_face+2,$fn=round(48*resolution/80));
             if(card_catch){
                 for(x=[-4.1,3.1]) translate([x,ms_h-20,-1]) cube([1,22,ms_back+2]);
                 translate([-4.1,ms_h-2.0,-1]) cube([8.2,5,ms_back+2]);
@@ -152,7 +171,7 @@ module ms_frame(){
         for(s=[-1,1]) scale([s,1,1]) translate([0,ms_h-1.6,0]) rotate([90,0,0])
             linear_extrude(ms_h-1.5) polygon([[e+0.5,a],[e,a],[e-ms_face+a,ms_face],[e+0.5,ms_face]]);
         if(card_catch) translate([0,ms_h-4,ms_back-0.02]) rotate([0,90,0])
-            hull(){cylinder(h=4,center=true,r=0.74,$fn=28);translate([ms_back-1.65,0,0]) cylinder(h=4,center=true,r=0.74,$fn=28);}
+            hull(){cylinder(h=4,center=true,r=0.74,$fn=round(28*resolution/80));translate([ms_back-1.65,0,0]) cylinder(h=4,center=true,r=0.74,$fn=round(28*resolution/80));}
         for(s=[-1,1])
             translate([s*ms_w*0.28,-ms_low-3.1,0]) ms_slab(18,7.2,1.1,0,ms_back);
     }
@@ -173,7 +192,7 @@ module ms_single_row(){
     }
 }
 
-$fn=80;
+$fn = resolution;
 
 // The box, lift-off lid and frame are three support-free pieces.
 module ms_base(){
@@ -183,7 +202,7 @@ module ms_base(){
         ms_slab(ms_well+4,ms_depth+4,4,ms_box_h-3.2,5);
         // Finger recesses are open at the top.
         for(s=[-1,1]) translate([s*ms_well/2,0,ms_box_h-1]) rotate([0,90,0])
-            cylinder(r=10,h=14,center=true,$fn=48);
+            cylinder(r=10,h=14,center=true,$fn=round(48*resolution/80));
     }
 }
 module ms_cover(){

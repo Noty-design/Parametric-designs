@@ -48,8 +48,6 @@ show_markings = true;
 marking_finish = "flat"; // [flat:Flat,subtle:Subtle - up to 0.4 mm,sculpted:Sculpted - up to 0.8 mm]
 // Use one colour for both shells with Subtle or Sculpted. Keep Show markings on.
 monochrome_relief = false;
-// Preview colour for both shells in monochrome relief mode.
-relief_colour = "#D2DCE2";
 
 /* [Stand design] */
 // Gallery compares all stands. Select Stand only under View and export to print one.
@@ -58,8 +56,6 @@ stand_style = "orbit"; // [gallery:Gallery - all stands,none:No stand,orbit:A - 
 gallery_row = 0; // [0:All rows,1:Row 1,2:Row 2,3:Row 3,4:Row 4,5:Row 5]
 // In the stand gallery, turn off to see the cradles on their own.
 gallery_balls = true;
-// Colour in OpenSCAD. The STL is a single solid.
-stand_color = "#323640";
 // Add a contrasting stripe to Orbit. Turn off for a single colour.
 orbit_band = true;
 // Full depth clears the opening lid. Lift the ball off the compact shelf before opening.
@@ -152,7 +148,13 @@ spring_mouth = 3.40; // [3.3:0.05:3.55]
 // Inward only. Increase to reduce preload. The free tip spacing must exceed the widest opening.
 free_half_angle = 50; // [46:1:52]
 
-/* [Colors] */
+/* [Color] */
+// Edit individual colours to override the preset. Enable to apply every swatch, including unchanged defaults.
+override_ball_colors = false;
+// Preview colour for both shells in monochrome relief mode.
+relief_colour = "#D2DCE2";
+// Colour in OpenSCAD. The STL is a single solid.
+stand_color = "#323640";
 // Preview colour of the lid.
 top_shell_color = "#E3350D";
 // Preview colour of the lower shell.
@@ -163,6 +165,21 @@ band_color = "#22252A";
 button_color = "#FFFFFF";
 // Preview colour of the removable spring.
 lid_spring_color = "#E8B130";
+// Applies to designs using this marking layer.
+marking_1_color = "#FFD32A";
+// Applies to designs using this marking layer.
+marking_2_color = "#F4F5F7";
+pin_color = "#8C96A6";
+keeper_color = "#19A695";
+spring_axle_color = "#669ABC";
+// Collection label lettering.
+stand_label_color = "#F4F5F7";
+
+/* [Resolution] */
+// Segments per circle. Increase for smoother curves or lower for faster previews.
+resolution = 80; // [48:8:160]
+// Stand curves. Small gallery previews use fewer facets.
+stand_resolution = 128; // [48:8:224]
 
 /* [Hidden] */
 // Additional collections. Rows hold ID, label, palette and lower shell ink numbers.
@@ -238,7 +255,7 @@ selected_type=new_series?series_selection[series_idx]:ball_type;
 assert(!new_series || selected_type=="gallery" ||
     floor(series_find(selected_type)/10)==series_idx,"Choose a design from the active series.");
 
-$fn=80;
+$fn = resolution;
 // Fixed-size mechanisms have their own coordinates. Place the front
 // assembly on the same chord of the shell for every diameter.
 ref_r=38.89;
@@ -354,7 +371,14 @@ function arc_pt(r,i)=let(a=asin(split_z/r)+(90-asin(split_z/r))*i/32)
     i==32 ? [0,r] : [r*cos(a), i==0 ? split_z : r*sin(a)];
 
 // Palette order: lid, base, belt, button, then up to two inks.
-function ball_palette(t)=
+function ball_colors(p) =
+    let(chosen=[top_shell_color, bottom_shell_color, band_color, button_color, marking_1_color, marking_2_color],
+        defaults=["#E3350D", "#F4F5F7", "#22252A", "#FFFFFF", "#FFD32A", "#F4F5F7"])
+    [for (j=[0:len(p)-1])
+        j>=len(chosen) ? p[j] :
+        (override_ball_colors || chosen[j]!=defaults[j]) ? chosen[j] : p[j]];
+function ball_palette(t) = ball_colors(design_palette(t));
+function design_palette(t)=
     series_find(t)>=0 ? series_rows[series_find(t)][2] :
     t=="great" ? ["#0077DF", "#F4F5F7", "#22252A", "#F4F5F7", "#E82737"] :
     t=="ultra" ? ["#1F222B", "#F4F5F7", "#22252A", "#F4F5F7", "#FFD32A"] :
@@ -1163,7 +1187,7 @@ module eye_rod() {
 }
 module socket_rod() { translate([0,post_y,post_z]) eye_rod(); }
 module installed_rods(a) {
-    if(pinned) color("#669ABC") {
+    if(pinned) color(spring_axle_color) {
         rear_station() mirror([0,0,1]) socket_rod();
         lid(a) rear_station() socket_rod();
     }
@@ -1313,7 +1337,7 @@ module keeper_guides() {
     }
 }
 module installed_keeper() {
-    if(button_lock) color("#19A695") front_station() keeper();
+    if(button_lock) color(keeper_color) front_station() keeper();
 }
 module lower_black_ring(tab_offset=0) {
     difference() {
@@ -1681,7 +1705,7 @@ module display_stand(style,depth,t,diameter,small=false) {
     k=diameter/100;
     lift=stand_lift(style);
     wall_offset=depth=="full"?99:61;
-    $fn=small?48:128;
+    $fn=small?48:stand_resolution;
     // The cone is tangent to the lower hemisphere at r=30, z=lift+10.
     // Lower the bearing by 0.2 mm for the preview. The ball settles by that
     // amount, with minor variation from the facets of the two prints.
@@ -1726,7 +1750,7 @@ module display_stand(style,depth,t,diameter,small=false) {
                  b=17-10*t+1.2*sin(180*t)-2.4*round_tip,q=12*t-6)
                  [for(j=[0:47])let(u=j*7.5)
                      spin(d+w*cos(u),b*sin(u),h,q)]]);
-            translate([0,0,61])sphere(r=50+0.2/k,$fn=small?48:128);
+            translate([0,0,61])sphere(r=50+0.2/k,$fn=small?48:stand_resolution);
         }
     }
     // The flutes are part of the continuous outer wall. The centre is hollow.
@@ -1771,7 +1795,7 @@ module display_stand(style,depth,t,diameter,small=false) {
                     }
                 }
             }
-            translate([0,0,56])sphere(r=50+0.33/k,$fn=small?48:128);
+            translate([0,0,56])sphere(r=50+0.33/k,$fn=small?48:stand_resolution);
             for(side=[-1,1]) translate([side*screw_x,h-thick-0.1,screw_z])
                 rotate([-90,0,0]){
                     cylinder(h=thick+1,d=screw_hole/k,$fn=48);
@@ -1821,7 +1845,7 @@ module inscription(width) {
     title=collection_name!=""?collection_name:
         series_find(selected_type)>=0?series_rows[series_find(selected_type)][1]:
         let(idx=search([selected_type],gallery_types)[0]) is_num(idx)?gallery_names[idx]:"Orbit";
-    color("#F4F5F7") linear_extrude(0.65,convexity=8)
+    color(stand_label_color) linear_extrude(0.65,convexity=8)
         text(title,size=min(6,width/max(1,len(title)*1.25)),halign="center",valign="center",$fn=24);
 }
 module plaque(){
@@ -1834,8 +1858,8 @@ module orbit_tile() {
         union(){
             linear_extrude(3.2) offset(r=4) square([p-8,p+6],center=true);
             translate([0,0,3.18]) difference(){
-                cylinder(r=38.8*k+2.5,h=2.02,$fn=128);
-                translate([0,0,-1]) cylinder(r=38.8*k+0.4,h=4,$fn=128);
+                cylinder(r=38.8*k+2.5,h=2.02,$fn=stand_resolution);
+                translate([0,0,-1]) cylinder(r=38.8*k+0.4,h=4,$fn=stand_resolution);
             }
         }
         // Open centre saves material under the empty middle of Orbit.
@@ -1876,7 +1900,7 @@ function ink_ids(t,top,p)= !show_markings ? [] :
 
 module gallery_ball(t) {
     p=ball_palette(t);
-    $fn=40;
+    $fn=resolution/2;
     module dome(r) {
         rotate_extrude(convexity=4)
             polygon(concat([[0,3.3]], [for(i=[0:10])
@@ -1977,7 +2001,7 @@ module assembled_pokeball(a=opening(lid_open_angle),d=button_travel*button_press
         color(ink[2]) upper_black_ring();
         translate([0,0,e*0.8]) upper_red_shell();
     }
-    color("#8C96A6") translate([-e,0,0]) rear_station() hinge_pin_printable();
+    color(pin_color) translate([-e,0,0]) rear_station() hinge_pin_printable();
     if(include_lid_spring) color(lid_spring_color) rear_station() printable_internal_lid_spring(a);
     color(ink[3]) translate([0,-e*0.85,e*0.45]) front_station() compact_cantilever_button(d);
     translate([0,0,e]) installed_keeper();
@@ -1997,13 +2021,13 @@ module on_bed(part) {
         translate([0,0,-split_z]) upper_red_shell();
     if(part=="lower_shell")
         translate([0,0,-split_z]) rotate([180,0,0]) lower_white_shell();
-    if(part=="pin") color("#8C96A6")
+    if(part=="pin") color(pin_color)
         translate([0,-hinge_y,12.55]) rotate([0,-90,0]) hinge_pin_printable();
     if(part=="lid_spring") color(lid_spring_color)
         spring_on_bed();
-    if(part=="keeper") color("#19A695")
+    if(part=="keeper") color(keeper_color)
         translate([0,5,-26.71]) rotate([-90,0,0]) keeper();
-    if(part=="spring_axles") color("#669ABC")
+    if(part=="spring_axles") color(spring_axle_color)
         for(i=[-1,1]) translate([0,i*3.4,1.47]) eye_rod();
     if(part=="stand") {
         assert(stand_style!="none","Select a stand design first.");

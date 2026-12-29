@@ -40,19 +40,18 @@ screw_spacing_width = 50; // [20:1:110]
 // Avstånd från topp/botten till skruvhålen (mm).
 screw_vertical_margin = 20; // [10:1:60]
 
-/* [Färger] */
+/* [Color] */
 // Färg på tappen i förhandsvisningen.
 male_color = "SteelBlue"; // 24
 // Färg på delen med spåret.
 female_color = "DarkOrange"; // 24
-// Färg för att markera urtag i förhandsvisningen.
-cut_preview_color = "LightGray"; // 24
 
-/* [Kvalitet] */
-// Antal segment per cirkel. Sänk värdet för snabbare förhandsvisning (mm).
+/* [Resolution] */
+// Antal segment per cirkel. Sänk värdet för snabbare förhandsvisning.
 $fn = 45; // [12:1:256]
 
 /* [Hidden] */
+cut_preview_color = "LightGray";
 male_rail_height = max(10, hanger_height - bottom_stop_height - male_top_margin);
 female_body_depth = plate_thickness + dovetail_depth + 2;
 model_total_width = plate_width * 2 + part_spacing;

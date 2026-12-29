@@ -66,9 +66,11 @@ donut_ring_thickness = 10.1; // 0.01
 // Debug round rings only. Turn off for the normal clipped spring.
 show_donut_intersektion = false;
 
-/* [Preview] */
+/* [Color] */
 // Preview colour of the complete selected spring.
 spring_color = "YellowGreen";
+
+/* [Resolution] */
 // Segment count for curved surfaces. Increase for a smoother final export.
 preview_fn = 16; // [8:1:192]
 

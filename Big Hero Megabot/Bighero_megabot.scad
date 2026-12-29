@@ -80,16 +80,20 @@ fdm_tolerance = 0.2; // [0:0.05:0.5]
 // Depth removed from loose connector bottoms to create stable print surfaces (mm).
 connector_print_flat_cut = 1.5; // [0:0.1:4.5]
 
-/* [Colors] */
+/* [Color] */
 // Main body preview colour. Use a name or #RRGGBB.
 body_color = "#1E66AE";
 // Light face details in the preview.
 feature_white = "#FFFFFF";
 // Dark face details in the preview.
 feature_black = "#111111";
+// Change to override the automatic expression background.
+face_color = "#F2C94C";
+joint_color = "Silver";
+mouth_color = "#D64545";
 
 /* [Resolution] */
-// Segments per circle. Lower for faster previews or raise for smoother curves (mm).
+// Segments per circle. Lower for faster previews or raise for smoother curves.
 $fn = 100; // [12:1:256]
 
 /* [Hidden] */
@@ -162,7 +166,7 @@ module assembled_model() {
     // Show magnets or loose mechanical connectors between body sections only in
     // an exploded, non-fixed assembly.
     if (explode_distance > 0 && joint_style != "fixed") {
-        color("Silver") {
+        color(joint_color) {
             if (joint_style == "magnet") {
                 // Two centred cylinders visualize the inter-body magnets.
                 translate([0, 0, body_z_offset/2 + explode_distance/2]) cylinder(h=magnet_depth*2, r=magnet_diameter/2, center=true, $fn=32);
@@ -182,7 +186,7 @@ module assembled_model() {
     
     // Visualize the face magnet midway between separated face and head surfaces.
     if (face_mount == "magnet" && explode_distance > 0) {
-        color("Silver")
+        color(joint_color)
         translate([0, -body_r - explode_distance/2, body_z[2] + explode_distance])
         rotate([90,0,0]) cylinder(h=magnet_depth*2, r=magnet_diameter/2, center=true, $fn=32);
     }
@@ -216,7 +220,7 @@ module assembled_model() {
             }
             if (joint_style == "ball" || joint_style == "snap" || joint_style == "link") {
                 // Place a visible loose connector halfway across the exploded gap.
-                color("Silver") 
+                color(joint_color)
                 translate([0, 0, actual_explode / 2 - limb_outward_offset / 2]) 
                 rotate([0, 90, 0])
                 connector_flat_centered(joint_style, limb_outward_offset);
@@ -254,7 +258,7 @@ module print_layout() {
     
     // Arrange separately printable mechanical connectors below the main parts.
     if (joint_style == "ball" || joint_style == "snap" || joint_style == "link") {
-        color("Silver") {
+        color(joint_color) {
             for (i=[0:5]) {
                 // Six longer connectors include the configured limb offset.
                 translate([-spacing + i*20, -spacing * 1.8, 0])
@@ -470,7 +474,7 @@ module connector_printable(type, offset_length) {
 // by a circular boundary.  Separate coloured layers form frame and expression.
 module curved_face_plate() {
     // Background colour depends on expression; surprised uses the neutral fallback.
-    bg_color = (face_style == "happy") ? "#F2C94C" : 
+    bg_color = face_color!="#F2C94C" ? face_color : (face_style == "happy") ? "#F2C94C" :
                (face_style == "angry") ? "#D64545" : 
                (face_style == "robot") ? "#3C4652" : "#E2E8F0";
 
@@ -512,11 +516,11 @@ module curved_face_plate() {
     }
     
     // Robot-only red and silver motifs occupy two additional spherical layers.
-    color("#D64545") intersection() {
+    color(mouth_color) intersection() {
         difference() { sphere(r=body_r + face_thickness + 0.25); sphere(r=body_r + 1); }
         rotate([90,0,0]) linear_extrude(body_r*3) features_color1_2d();
     }
-    color("Silver") intersection() {
+    color(joint_color) intersection() {
         difference() { sphere(r=body_r + face_thickness + 0.25); sphere(r=body_r + 1); }
         rotate([90,0,0]) linear_extrude(body_r*3) features_color2_2d();
     }

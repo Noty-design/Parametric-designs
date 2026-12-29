@@ -74,8 +74,6 @@ head_profile = "half_sphere"; // [flat:Flat, half_sphere:Half sphere, contoured_
 head_profile_height = 8; // [1:1:30]
 // Maximum inward offset used by contoured_curve and chamfered profiles.
 head_profile_inset = 6; // [1:1:30]
-// Increase for smoother curves at the cost of a slower preview.
-head_profile_steps = 16; // [5:1:64]
 // Height added to eyes, mouths, and other face details above the head surface.
 face_extrusion = 1.0; // [0.2:0.2:5.0]
 
@@ -135,7 +133,7 @@ base_peg_radius = 1.5; // [1.0:0.1:4.0]
 // Engagement depth/height of the two assembly pegs.
 base_peg_length = 4.0; // [1.0:0.5:10.0]
 
-/* [Colors] */
+/* [Color] */
 // Colors affect OpenSCAD preview only. Regular STL export is geometry-only. Main and secondary base color.
 base_color = "SteelBlue";
 // Flexible spring and arm-strut color.
@@ -146,6 +144,12 @@ head_color = "ForestGreen";
 eye_color = "Black";
 // Rigid center-body color.
 body_color = "SteelBlue";
+
+/* [Resolution] */
+// Increase for smoother curves at the cost of a slower preview.
+head_profile_steps = 16; // [5:1:64]
+// Reference facets for circular details. Smaller features use proportionally fewer segments.
+resolution = 32; // [24:4:96]
 
 /* [Hidden] */
 // =============================================================================
@@ -218,8 +222,8 @@ arm_path_L = arm_path(-1, arm_offset_x);
 module native_polyline(path, width) {
     for (i = [0 : len(path) - 2]) {
         hull() {
-            translate([path[i][0], path[i][1]]) circle(r=width/2, $fn=16);
-            translate([path[i+1][0], path[i+1][1]]) circle(r=width/2, $fn=16);
+            translate([path[i][0], path[i][1]]) circle(r=width/2, $fn=round(16*resolution/32));
+            translate([path[i+1][0], path[i+1][1]]) circle(r=width/2, $fn=round(16*resolution/32));
         }
     }
 }
@@ -239,7 +243,7 @@ module extruded_polyline(path, width, height=print_thickness) {
 module peg_holes_3d() {
     for (y=[-base_width/4, base_width/4]) {
         translate([-base_depth/2, y, -0.1])
-            cylinder(h=base_peg_length + 0.2, r=base_hole_radius, $fn=64);
+            cylinder(h=base_peg_length + 0.2, r=base_hole_radius, $fn=round(64*resolution/32));
     }
 }
 
@@ -283,7 +287,7 @@ module secondary_base_3d() {
 
             for (y=[-base_width/4, base_width/4]) {
                 translate([base_depth/2, y, base_height - 0.1])
-                    cylinder(h=base_peg_length + 0.1, r=base_peg_radius, $fn=64);
+                    cylinder(h=base_peg_length + 0.1, r=base_peg_radius, $fn=round(64*resolution/32));
             }
         }
     }
@@ -414,29 +418,29 @@ module detailed_skull_3d() {
     
     // Main cranium: a full-radius cylinder blended into a vertically scaled dome.
     hull() {
-        cylinder(h=base_h, r=rad, $fn=64);
-        translate([0, 0, base_h]) scale([1, 0.9, dome_h/rad]) sphere(r=rad, $fn=64);
+        cylinder(h=base_h, r=rad, $fn=round(64*resolution/32));
+        translate([0, 0, base_h]) scale([1, 0.9, dome_h/rad]) sphere(r=rad, $fn=round(64*resolution/32));
     }
     // Positive-Y cheek/side lobe.
     hull() {
-        translate([rad*0.3, rad*0.5, 0]) cylinder(h=base_h, r=rad*0.4, $fn=32);
-        translate([rad*0.3, rad*0.5, base_h]) sphere(r=rad*0.4, $fn=32);
+        translate([rad*0.3, rad*0.5, 0]) cylinder(h=base_h, r=rad*0.4, $fn=resolution);
+        translate([rad*0.3, rad*0.5, base_h]) sphere(r=rad*0.4, $fn=resolution);
     }
     // Mirrored negative-Y cheek/side lobe.
     hull() {
-        translate([rad*0.3, -rad*0.5, 0]) cylinder(h=base_h, r=rad*0.4, $fn=32);
-        translate([rad*0.3, -rad*0.5, base_h]) sphere(r=rad*0.4, $fn=32);
+        translate([rad*0.3, -rad*0.5, 0]) cylinder(h=base_h, r=rad*0.4, $fn=resolution);
+        translate([rad*0.3, -rad*0.5, base_h]) sphere(r=rad*0.4, $fn=resolution);
     }
     // Forward muzzle/jaw blended from two lower cylinders into a raised dome.
     hull() {
-        translate([rad*0.8, rad*0.2, 0]) cylinder(h=base_h, r=rad*0.3, $fn=32);
-        translate([rad*0.8, -rad*0.2, 0]) cylinder(h=base_h, r=rad*0.3, $fn=32);
-        translate([rad*0.8, 0, base_h]) scale([1, 0.5, dome_h/(rad*0.5)]) sphere(r=rad*0.5, $fn=32);
+        translate([rad*0.8, rad*0.2, 0]) cylinder(h=base_h, r=rad*0.3, $fn=resolution);
+        translate([rad*0.8, -rad*0.2, 0]) cylinder(h=base_h, r=rad*0.3, $fn=resolution);
+        translate([rad*0.8, 0, base_h]) scale([1, 0.5, dome_h/(rad*0.5)]) sphere(r=rad*0.5, $fn=resolution);
     }
     // Raised contrasting eye sockets, nose opening, and repeated teeth/ribs.
     color(eye_color) {
-        translate([rad*0.2, rad*0.35, base_h + dome_h - 2]) cylinder(h=2 + face_extrusion, r=rad*0.25, $fn=32);
-        translate([rad*0.2, -rad*0.35, base_h + dome_h - 2]) cylinder(h=2 + face_extrusion, r=rad*0.25, $fn=32);
+        translate([rad*0.2, rad*0.35, base_h + dome_h - 2]) cylinder(h=2 + face_extrusion, r=rad*0.25, $fn=resolution);
+        translate([rad*0.2, -rad*0.35, base_h + dome_h - 2]) cylinder(h=2 + face_extrusion, r=rad*0.25, $fn=resolution);
         translate([rad*0.5, 0, base_h + dome_h - 4]) linear_extrude(height=4 + face_extrusion) polygon([[-rad*0.1, -rad*0.1], [rad*0.2, 0], [-rad*0.1, rad*0.1]]);
         // Five narrow cubes create evenly spaced vertical teeth across the jaw.
         for(y=[-rad*0.2:rad*0.1:rad*0.2]) {
@@ -463,11 +467,11 @@ module detailed_robot_3d() {
         translate([-rad*0.4, -rad*0.7, base_h]) cube([rad*1.3, rad*1.4, dome_h]);
     }
     // Cylindrical side pods placed symmetrically along Y.
-    translate([0, rad*0.8, 0]) cylinder(h=base_h + dome_h/2, r=rad*0.3, $fn=32);
-    translate([0, -rad*0.8, 0]) cylinder(h=base_h + dome_h/2, r=rad*0.3, $fn=32);
+    translate([0, rad*0.8, 0]) cylinder(h=base_h + dome_h/2, r=rad*0.3, $fn=resolution);
+    translate([0, -rad*0.8, 0]) cylinder(h=base_h + dome_h/2, r=rad*0.3, $fn=resolution);
     // Spherical caps round the tops of both side pods.
-    translate([0, rad*0.8, base_h + dome_h/2]) sphere(r=rad*0.3, $fn=32);
-    translate([0, -rad*0.8, base_h + dome_h/2]) sphere(r=rad*0.3, $fn=32);
+    translate([0, rad*0.8, base_h + dome_h/2]) sphere(r=rad*0.3, $fn=resolution);
+    translate([0, -rad*0.8, base_h + dome_h/2]) sphere(r=rad*0.3, $fn=resolution);
     
     // Contrasting visor and a row of smaller lower face-panel details.
     color(eye_color) {
@@ -494,8 +498,8 @@ module shoe_3d() {
     difference() {
         rotate([shoe_rot_x, shoe_rot_y, shoe_rot_z])
         hull() {
-            sphere(r=shoe_size, $fn=32);
-            translate([0, 0, shoe_height]) sphere(r=shoe_size*0.8, $fn=32);
+            sphere(r=shoe_size, $fn=resolution);
+            translate([0, 0, shoe_height]) sphere(r=shoe_size*0.8, $fn=resolution);
         }
         translate([0, 0, -50]) cube([100, 100, 100], center=true);
     }
@@ -506,8 +510,8 @@ module shoe_3d() {
 // the opposite side while retaining one shared module.
 module hand_2d(y_dir) {
     hull() {
-        circle(r=6, $fn=32);
-        translate([4, y_dir * 4]) circle(r=3, $fn=16); 
+        circle(r=6, $fn=resolution);
+        translate([4, y_dir * 4]) circle(r=3, $fn=round(16*resolution/32));
     }
 }
 
@@ -522,8 +526,8 @@ module custom_head_3d() {
         intersection() {
             linear_extrude(height=print_thickness + head_profile_height + 10) head_base_2d();
             union() {
-                cylinder(h=print_thickness, r=head_radius*3, $fn=64);
-                translate([0, 0, print_thickness]) scale([1, 1, head_profile_height / (head_radius * 1.25)]) sphere(r=head_radius * 1.25, $fn=128);
+                cylinder(h=print_thickness, r=head_radius*3, $fn=round(64*resolution/32));
+                translate([0, 0, print_thickness]) scale([1, 1, head_profile_height / (head_radius * 1.25)]) sphere(r=head_radius * 1.25, $fn=round(128*resolution/32));
             }
         }
     } else {
@@ -574,7 +578,7 @@ module custom_head_3d() {
 module head_base_2d() {
     if (head_shape == "circle") {
         // Smooth circular head.
-        circle(r=head_radius, $fn=64);
+        circle(r=head_radius, $fn=round(64*resolution/32));
     } else if (head_shape == "square") {
         // Centered square sized to fit approximately inside the circular scale.
         square([head_radius*1.7, head_radius*1.7], center=true);
@@ -587,16 +591,16 @@ module head_base_2d() {
     } else if (head_shape == "cat") {
         // Circular face plus two triangular ears on the positive-X side.
         union() {
-            circle(r=head_radius, $fn=64);
+            circle(r=head_radius, $fn=round(64*resolution/32));
             polygon([[head_radius*0.3, head_radius*0.6], [head_radius*0.9, head_radius*0.9], [head_radius*0.7, head_radius*0.2]]);
             polygon([[head_radius*0.3, -head_radius*0.6], [head_radius*0.9, -head_radius*0.9], [head_radius*0.7, -head_radius*0.2]]);
         }
     } else if (head_shape == "bear") {
         // Circular face plus two round ears mirrored across Y.
         union() {
-            circle(r=head_radius, $fn=64);
-            translate([head_radius*0.6, head_radius*0.7]) circle(r=head_radius*0.4, $fn=32);
-            translate([head_radius*0.6, -head_radius*0.7]) circle(r=head_radius*0.4, $fn=32);
+            circle(r=head_radius, $fn=round(64*resolution/32));
+            translate([head_radius*0.6, head_radius*0.7]) circle(r=head_radius*0.4, $fn=resolution);
+            translate([head_radius*0.6, -head_radius*0.7]) circle(r=head_radius*0.4, $fn=resolution);
         }
     } else if (head_shape == "enderman") {
         // Block-like game-inspired head.
@@ -604,7 +608,7 @@ module head_base_2d() {
     } else if (head_shape == "dragon") {
         // Circular skull with paired horns and paired side spikes.
         union() {
-            circle(r=head_radius, $fn=64);
+            circle(r=head_radius, $fn=round(64*resolution/32));
             polygon([[head_radius*0.3, head_radius*0.7], [head_radius*0.9, head_radius*1.5], [head_radius*0.6, head_radius*0.6]]);
             polygon([[head_radius*0.3, -head_radius*0.7], [head_radius*0.9, -head_radius*1.5], [head_radius*0.6, -head_radius*0.6]]);
             polygon([[head_radius*0.8, -head_radius*0.2], [head_radius*1.4, -head_radius*0.4], [head_radius*0.7, -head_radius*0.6]]);
@@ -613,39 +617,39 @@ module head_base_2d() {
     } else if (head_shape == "trex") {
         // Two scaled circular lobes hulled into an elongated dinosaur skull.
         hull() {
-            translate([0, head_radius*0.2]) scale([1, 0.8]) circle(r=head_radius*0.8, $fn=64);
-            translate([0, -head_radius*0.4]) scale([1, 0.9]) circle(r=head_radius*0.6, $fn=64);
+            translate([0, head_radius*0.2]) scale([1, 0.8]) circle(r=head_radius*0.8, $fn=round(64*resolution/32));
+            translate([0, -head_radius*0.4]) scale([1, 0.9]) circle(r=head_radius*0.6, $fn=round(64*resolution/32));
         }
     } else if (head_shape == "triceratops") {
         // Scalloped frill, central face, and two directional horn polygons.
         union() {
             // Five overlapping circles create the broad rear frill.
-            for(a=[-60:30:60]) rotate(a) translate([0, head_radius*0.7]) circle(r=head_radius*0.4, $fn=32);
-            circle(r=head_radius*0.8, $fn=64);
+            for(a=[-60:30:60]) rotate(a) translate([0, head_radius*0.7]) circle(r=head_radius*0.4, $fn=resolution);
+            circle(r=head_radius*0.8, $fn=round(64*resolution/32));
             translate([head_radius*0.3, head_radius*0.2]) rotate(-30) polygon([[-head_radius*0.2, 0], [0, head_radius*0.8], [head_radius*0.2, 0]]);
             translate([head_radius*0.3, -head_radius*0.2]) rotate(30) polygon([[-head_radius*0.2, 0], [0, -head_radius*0.8], [head_radius*0.2, 0]]);
         }
     } else if (head_shape == "brachiosaurus") {
         // Two overlapping circles form a soft high-crowned head.
         union() {
-            circle(r=head_radius*0.7, $fn=64);
-            translate([0, head_radius*0.5]) circle(r=head_radius*0.6, $fn=64); 
+            circle(r=head_radius*0.7, $fn=round(64*resolution/32));
+            translate([0, head_radius*0.5]) circle(r=head_radius*0.6, $fn=round(64*resolution/32));
         }
     } else if (head_shape == "stegosaurus") {
         // Flattened central skull with three triangular dorsal plates.
         union() {
-            scale([1, 0.8]) circle(r=head_radius*0.7, $fn=64);
+            scale([1, 0.8]) circle(r=head_radius*0.7, $fn=round(64*resolution/32));
             for(a=[-45, 0, 45]) rotate(a) translate([0, head_radius*0.6]) polygon([[-head_radius*0.3, 0], [0, head_radius*0.6], [head_radius*0.3, 0]]);
         }
     } else if (head_shape == "dilophosaurus") {
         // Elongated skull plus two narrow elliptical crests.
         union() {
             hull() {
-                translate([0, head_radius*0.2]) circle(r=head_radius*0.8, $fn=64);
-                translate([0, -head_radius*0.4]) circle(r=head_radius*0.5, $fn=64);
+                translate([0, head_radius*0.2]) circle(r=head_radius*0.8, $fn=round(64*resolution/32));
+                translate([0, -head_radius*0.4]) circle(r=head_radius*0.5, $fn=round(64*resolution/32));
             }
-            translate([head_radius*0.3, head_radius*0.3]) rotate(20) scale([0.3, 1]) circle(r=head_radius*0.8, $fn=64);
-            translate([head_radius*0.3, -head_radius*0.3]) rotate(-20) scale([0.3, 1]) circle(r=head_radius*0.8, $fn=64);
+            translate([head_radius*0.3, head_radius*0.3]) rotate(20) scale([0.3, 1]) circle(r=head_radius*0.8, $fn=round(64*resolution/32));
+            translate([head_radius*0.3, -head_radius*0.3]) rotate(-20) scale([0.3, 1]) circle(r=head_radius*0.8, $fn=round(64*resolution/32));
         }
     }
 }
@@ -671,27 +675,27 @@ module face_2d() {
         translate([-head_radius*0.45, head_radius*0.1]) square([head_radius*0.6, head_radius*0.15], center=true);
     } else if (head_shape == "dragon") {
         // Slanted, vertically compressed circles form a pair of reptilian eyes.
-        translate([head_radius*0.4, head_radius*0.2]) rotate(20) scale([1, 0.3]) circle(r=head_radius*0.25, $fn=32);
-        translate([-head_radius*0.4, head_radius*0.2]) rotate(-20) scale([1, 0.3]) circle(r=head_radius*0.25, $fn=32);
+        translate([head_radius*0.4, head_radius*0.2]) rotate(20) scale([1, 0.3]) circle(r=head_radius*0.25, $fn=resolution);
+        translate([-head_radius*0.4, head_radius*0.2]) rotate(-20) scale([1, 0.3]) circle(r=head_radius*0.25, $fn=resolution);
 
         // Small flattened ellipses mark the nostrils near the end of the snout.
-        translate([head_radius*0.2, -head_radius*0.5]) scale([1, 0.5]) circle(r=head_radius*0.1, $fn=16);
-        translate([-head_radius*0.2, -head_radius*0.5]) scale([1, 0.5]) circle(r=head_radius*0.1, $fn=16);
+        translate([head_radius*0.2, -head_radius*0.5]) scale([1, 0.5]) circle(r=head_radius*0.1, $fn=round(16*resolution/32));
+        translate([-head_radius*0.2, -head_radius*0.5]) scale([1, 0.5]) circle(r=head_radius*0.1, $fn=round(16*resolution/32));
 
         // A triangular forehead mark adds a central horn-like accent.
         translate([0, head_radius*0.5]) polygon([[-head_radius*0.2, 0], [0, head_radius*0.3], [head_radius*0.2, 0]]);
     } else if (head_shape == "trex") {
         // Narrow angled eyes give the T. rex an aggressive expression.
-        translate([head_radius*0.35, head_radius*0.3]) rotate(-15) scale([1, 0.5]) circle(r=head_radius*0.15, $fn=32);
-        translate([-head_radius*0.35, head_radius*0.3]) rotate(15) scale([1, 0.5]) circle(r=head_radius*0.15, $fn=32);
+        translate([head_radius*0.35, head_radius*0.3]) rotate(-15) scale([1, 0.5]) circle(r=head_radius*0.15, $fn=resolution);
+        translate([-head_radius*0.35, head_radius*0.3]) rotate(15) scale([1, 0.5]) circle(r=head_radius*0.15, $fn=resolution);
 
         // Matching rectangular brow ridges reinforce the eye angles.
         translate([head_radius*0.35, head_radius*0.45]) rotate(-15) square([head_radius*0.4, head_radius*0.1], center=true);
         translate([-head_radius*0.35, head_radius*0.45]) rotate(15) square([head_radius*0.4, head_radius*0.1], center=true);
 
         // Two small circular nostrils sit near the center of the snout.
-        translate([head_radius*0.2, -head_radius*0.1]) circle(r=head_radius*0.06, $fn=16);
-        translate([-head_radius*0.2, -head_radius*0.1]) circle(r=head_radius*0.06, $fn=16);
+        translate([head_radius*0.2, -head_radius*0.1]) circle(r=head_radius*0.06, $fn=round(16*resolution/32));
+        translate([-head_radius*0.2, -head_radius*0.1]) circle(r=head_radius*0.06, $fn=round(16*resolution/32));
 
         // Five evenly spaced downward-pointing triangles create exposed teeth.
         // The loop index controls only horizontal spacing; every tooth has the
@@ -699,39 +703,39 @@ module face_2d() {
         translate([0, -head_radius*0.3]) for(i=[-2:2]) translate([i*head_radius*0.18, 0]) polygon([[-head_radius*0.07, 0], [0, -head_radius*0.25], [head_radius*0.07, 0]]);
     } else if (head_shape == "triceratops") {
         // Central snout detail, followed by a mirrored pair of eyes.
-        translate([0, -head_radius*0.2]) circle(r=head_radius*0.15, $fn=32);
-        translate([head_radius*0.4, 0]) circle(r=head_radius*0.12, $fn=32);
-        translate([-head_radius*0.4, 0]) circle(r=head_radius*0.12, $fn=32);
+        translate([0, -head_radius*0.2]) circle(r=head_radius*0.15, $fn=resolution);
+        translate([head_radius*0.4, 0]) circle(r=head_radius*0.12, $fn=resolution);
+        translate([-head_radius*0.4, 0]) circle(r=head_radius*0.12, $fn=resolution);
 
         // The lower triangle gives the mouth a simple pointed silhouette.
         translate([0, -head_radius*0.6]) polygon([[-head_radius*0.2, 0], [0, -head_radius*0.3], [head_radius*0.2, 0]]);
     } else if (head_shape == "brachiosaurus") {
         // Small high-set nostrils suit the rounded top of the long-necked head.
-        translate([head_radius*0.15, head_radius*0.7]) circle(r=head_radius*0.08, $fn=16);
-        translate([-head_radius*0.15, head_radius*0.7]) circle(r=head_radius*0.08, $fn=16);
+        translate([head_radius*0.15, head_radius*0.7]) circle(r=head_radius*0.08, $fn=round(16*resolution/32));
+        translate([-head_radius*0.15, head_radius*0.7]) circle(r=head_radius*0.08, $fn=round(16*resolution/32));
 
         // Large, widely separated circular eyes create a gentle expression.
-        translate([head_radius*0.4, head_radius*0.1]) circle(r=head_radius*0.12, $fn=32);
-        translate([-head_radius*0.4, head_radius*0.1]) circle(r=head_radius*0.12, $fn=32);
+        translate([head_radius*0.4, head_radius*0.1]) circle(r=head_radius*0.12, $fn=resolution);
+        translate([-head_radius*0.4, head_radius*0.1]) circle(r=head_radius*0.12, $fn=resolution);
 
         // Subtracting the offset rectangle from the circle leaves a curved
         // smile arc rather than a filled circular mouth.
-        translate([0, -head_radius*0.4]) difference() { circle(r=head_radius*0.3, $fn=32); translate([0, head_radius*0.1]) square([head_radius*0.8, head_radius*0.4], center=true); }
+        translate([0, -head_radius*0.4]) difference() { circle(r=head_radius*0.3, $fn=resolution); translate([0, head_radius*0.1]) square([head_radius*0.8, head_radius*0.4], center=true); }
     } else if (head_shape == "stegosaurus") {
         // Compact circular eyes match the broad, flattened skull profile.
-        translate([head_radius*0.3, head_radius*0.1]) circle(r=head_radius*0.1, $fn=32);
-        translate([-head_radius*0.3, head_radius*0.1]) circle(r=head_radius*0.1, $fn=32);
+        translate([head_radius*0.3, head_radius*0.1]) circle(r=head_radius*0.1, $fn=resolution);
+        translate([-head_radius*0.3, head_radius*0.1]) circle(r=head_radius*0.1, $fn=resolution);
 
         // A small downward triangle acts as a minimal mouth detail.
         translate([0, -head_radius*0.4]) polygon([[-head_radius*0.15, 0], [0, -head_radius*0.2], [head_radius*0.15, 0]]);
     } else if (head_shape == "dilophosaurus") {
         // Mirrored slanted ellipses provide alert, predatory eyes.
-        translate([head_radius*0.35, head_radius*0.1]) rotate(-10) scale([1, 0.6]) circle(r=head_radius*0.15, $fn=32);
-        translate([-head_radius*0.35, head_radius*0.1]) rotate(10) scale([1, 0.6]) circle(r=head_radius*0.15, $fn=32);
+        translate([head_radius*0.35, head_radius*0.1]) rotate(-10) scale([1, 0.6]) circle(r=head_radius*0.15, $fn=resolution);
+        translate([-head_radius*0.35, head_radius*0.1]) rotate(10) scale([1, 0.6]) circle(r=head_radius*0.15, $fn=resolution);
 
         // Small nostrils are placed low on the elongated muzzle.
-        translate([head_radius*0.15, -head_radius*0.6]) circle(r=head_radius*0.06, $fn=16);
-        translate([-head_radius*0.15, -head_radius*0.6]) circle(r=head_radius*0.06, $fn=16);
+        translate([head_radius*0.15, -head_radius*0.6]) circle(r=head_radius*0.06, $fn=round(16*resolution/32));
+        translate([-head_radius*0.15, -head_radius*0.6]) circle(r=head_radius*0.06, $fn=round(16*resolution/32));
 
         // Three triangular teeth are distributed symmetrically across the jaw.
         translate([0, -head_radius*0.3]) for(i=[-1:1]) translate([i*head_radius*0.2, 0]) polygon([[-head_radius*0.08, 0], [0, -head_radius*0.15], [head_radius*0.08, 0]]);
@@ -741,26 +745,26 @@ module face_2d() {
         // local Y, while the mouth is offset toward negative local X.
         if (face_expression == "surprised") {
             // Two round eyes and a flattened oval open mouth.
-            translate([head_radius*0.3, head_radius*0.35]) circle(r=head_radius*0.12, $fn=64);
-            translate([head_radius*0.3, -head_radius*0.35]) circle(r=head_radius*0.12, $fn=64);
-            translate([-head_radius*0.2, 0]) scale([1, 0.7]) circle(r=head_radius*0.2, $fn=64);
+            translate([head_radius*0.3, head_radius*0.35]) circle(r=head_radius*0.12, $fn=round(64*resolution/32));
+            translate([head_radius*0.3, -head_radius*0.35]) circle(r=head_radius*0.12, $fn=round(64*resolution/32));
+            translate([-head_radius*0.2, 0]) scale([1, 0.7]) circle(r=head_radius*0.2, $fn=round(64*resolution/32));
         } else if (face_expression == "happy") {
             // Round eyes accompany a smile made from a partially clipped disk.
-            translate([head_radius*0.3, head_radius*0.35]) circle(r=head_radius*0.12, $fn=64);
-            translate([head_radius*0.3, -head_radius*0.35]) circle(r=head_radius*0.12, $fn=64);
+            translate([head_radius*0.3, head_radius*0.35]) circle(r=head_radius*0.12, $fn=round(64*resolution/32));
+            translate([head_radius*0.3, -head_radius*0.35]) circle(r=head_radius*0.12, $fn=round(64*resolution/32));
 
             // Removing the translated rectangle leaves the smiling arc.
             translate([-head_radius*0.1, 0]) difference() {
-                circle(r=head_radius*0.25, $fn=64);
+                circle(r=head_radius*0.25, $fn=round(64*resolution/32));
                 translate([head_radius*0.15, 0]) square([head_radius*0.5, head_radius*0.6], center=true);
             }
         } else if (face_expression == "sad") {
             // The eyes remain round while the mouth's clipping direction is
             // reversed relative to the happy expression, producing a frown.
-            translate([head_radius*0.3, head_radius*0.35]) circle(r=head_radius*0.12, $fn=64);
-            translate([head_radius*0.3, -head_radius*0.35]) circle(r=head_radius*0.12, $fn=64);
+            translate([head_radius*0.3, head_radius*0.35]) circle(r=head_radius*0.12, $fn=round(64*resolution/32));
+            translate([head_radius*0.3, -head_radius*0.35]) circle(r=head_radius*0.12, $fn=round(64*resolution/32));
             translate([-head_radius*0.3, 0]) difference() {
-                circle(r=head_radius*0.25, $fn=64);
+                circle(r=head_radius*0.25, $fn=round(64*resolution/32));
                 translate([-head_radius*0.15, 0]) square([head_radius*0.5, head_radius*0.6], center=true);
             }
         } else if (face_expression == "angry") {
@@ -770,22 +774,22 @@ module face_2d() {
 
             // A clipped circular frown completes the angry expression.
             translate([-head_radius*0.25, 0]) difference() {
-                circle(r=head_radius*0.25, $fn=64);
+                circle(r=head_radius*0.25, $fn=round(64*resolution/32));
                 translate([-head_radius*0.15, 0]) square([head_radius*0.5, head_radius*0.6], center=true);
             }
         } else if (face_expression == "neutral") {
             // Round eyes and a straight rectangular mouth keep the face neutral.
-            translate([head_radius*0.3, head_radius*0.35]) circle(r=head_radius*0.12, $fn=64);
-            translate([head_radius*0.3, -head_radius*0.35]) circle(r=head_radius*0.12, $fn=64);
+            translate([head_radius*0.3, head_radius*0.35]) circle(r=head_radius*0.12, $fn=round(64*resolution/32));
+            translate([head_radius*0.3, -head_radius*0.35]) circle(r=head_radius*0.12, $fn=round(64*resolution/32));
             translate([-head_radius*0.2, 0]) square([head_radius*0.08, head_radius*0.4], center=true);
         } else if (face_expression == "winking") {
             // One round eye and one narrow rectangular eye form the wink.
-            translate([head_radius*0.3, head_radius*0.35]) circle(r=head_radius*0.12, $fn=64);
+            translate([head_radius*0.3, head_radius*0.35]) circle(r=head_radius*0.12, $fn=round(64*resolution/32));
             translate([head_radius*0.3, -head_radius*0.35]) square([head_radius*0.08, head_radius*0.25], center=true);
 
             // Reuse the happy clipped-disk mouth for a playful expression.
             translate([-head_radius*0.1, 0]) difference() {
-                circle(r=head_radius*0.25, $fn=64);
+                circle(r=head_radius*0.25, $fn=round(64*resolution/32));
                 translate([head_radius*0.15, 0]) square([head_radius*0.5, head_radius*0.6], center=true);
             }
         }

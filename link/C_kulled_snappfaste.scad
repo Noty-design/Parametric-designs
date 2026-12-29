@@ -74,13 +74,20 @@ mouth_half_width = 2.30; // 0.01
 // Stem radius in mm. Keep below half the socket mouth width.
 stem_radius = 1.45; // 0.01
 
-/* [Connector placement and render quality] */
+/* [Connector placement] */
 // Distance in mm from the body edge. Use more than the outer socket radius.
 neighbor_attach = 5.5; // 0.1
-// Fragment count for rounded surfaces. Higher values increase render cost.
-resolution = 64; // [12:1:192]
 // Centre spacing in mm between separated test parts.
 print_pitch = 39; // 0.01
+
+/* [Color] */
+body_color = "#4682B4";
+connector_color = "#9AB8CD";
+decoration_color = "#F4A640";
+
+/* [Resolution] */
+// Fragment count for rounded surfaces. Higher values increase render cost.
+resolution = 64; // [12:1:192]
 
 /* [Hidden] */
 $fn=resolution;
@@ -376,12 +383,12 @@ module C_five_side(ports=["none","male","none","female","none"],
   assert(deco=="None" || deco_position!="Front" || ports[1]=="none",
     "Front decoration requires front port = none.");
   union() {
-    body_by_shape(shape);
+    color(body_color) body_by_shape(shape);
     if(shape!="Cube")
-      for(i=[0:3]) if(ports[i]!="none") profile_land(i);
-    for(i=[0:3]) if(ports[i]!="none") placed_port(i,ports[i]);
-    if(ports[4]!="none") placed_top(ports[4]);
-    body_decoration(deco,letter,deco_position,shape);
+      for(i=[0:3]) if(ports[i]!="none") color(body_color) profile_land(i);
+    for(i=[0:3]) if(ports[i]!="none") color(connector_color) placed_port(i,ports[i]);
+    if(ports[4]!="none") color(connector_color) placed_top(ports[4]);
+    color(decoration_color) body_decoration(deco,letter,deco_position,shape);
   }
 }
 

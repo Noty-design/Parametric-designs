@@ -40,7 +40,7 @@ face_style = "visir"; // [visir:Visir, vanlig:Vanlig, cyklop:Cyklop, gas_mask:Ga
 // Visa emblemet på bröstet.
 show_chest_emblem = true;
 
-/* [Färger vid montering] */
+/* [Color] */
 // Färg på kropp och rustning i förhandsvisningen.
 armor_color = "SteelBlue";
 // Färg på leder i förhandsvisningen.
@@ -48,11 +48,12 @@ joint_color = "DimGray";
 // Färg på ansiktet i förhandsvisningen.
 face_color = "DeepSkyBlue";
 
-/* [Kvalitet] */
-// Antal segment per cirkel. Sänk värdet för snabbare förhandsvisning.
-$fn = 100; // [12:1:256]
+/* [Resolution] */
+// Segments on round joints. Small pins and corner fillets use fewer facets.
+resolution = 48; // [32:8:128]
 
 /* [Hidden] */
+$fn = 100;
 // Dynamiska storleksberäkningar
 function s(x) = x * skala;
 tw = s(kropps_bredd);
@@ -190,14 +191,14 @@ module socket_cut(fit=joint_fit) {
         throat = ball_r-ball_deficit(fit);
         collar = seat+ball_wall;
         // Spherical seat and straight entry.
-        translate([0,0,-ball_depth]) sphere(r=seat, $fn=48);
-        translate([0,0,-ball_depth]) cylinder(h=ball_depth+eps, r=throat, $fn=48);
-        translate([0,0,-ball_lead]) cylinder(h=ball_lead+eps, r1=throat, r2=ball_r+0.20, $fn=48);
+        translate([0,0,-ball_depth]) sphere(r=seat, $fn=resolution);
+        translate([0,0,-ball_depth]) cylinder(h=ball_depth+eps, r=throat, $fn=resolution);
+        translate([0,0,-ball_lead]) cylinder(h=ball_lead+eps, r1=throat, r2=ball_r+0.20, $fn=resolution);
         // The moat isolates the spring fingers from the surrounding armour.
         // Stop above the seat bottom to retain a continuous anchored root.
         translate([0,0,-ball_flex_depth]) difference() {
-            cylinder(h=ball_flex_depth+eps,r=collar+ball_relief,$fn=48);
-            translate([0,0,-eps]) cylinder(h=ball_flex_depth+3*eps,r=collar,$fn=48);
+            cylinder(h=ball_flex_depth+eps,r=collar+ball_relief,$fn=resolution);
+            translate([0,0,-eps]) cylinder(h=ball_flex_depth+3*eps,r=collar,$fn=resolution);
         }
         for(a=[0,90,180,270]) rotate([0,0,a])
             translate([0,-ball_slot/2,-ball_flex_depth+ball_slot/2])
@@ -206,7 +207,7 @@ module socket_cut(fit=joint_fit) {
         translate([0,0,-9*js]) cylinder(h=10*js, r=4.5*js+c, $fn=6);
     } else if (joint_style == "lankled") {
         translate([0,0,-5*js]) cube([10*js+c, 20*js, 14*js], center=true);
-        translate([0,0,-6*js]) rotate([90,0,0]) cylinder(h=20*js, r=2*js+c, center=true, $fn=16);
+        translate([0,0,-6*js]) rotate([90,0,0]) cylinder(h=20*js, r=2*js+c, center=true, $fn=round(16*resolution/48));
         translate([0,0,-1*js]) cube([10*js+c, 4*js, 4*js], center=true);
     } else if (joint_style == "snappled") {
         translate([0,0,-9*js]) linear_extrude(10*js) ratchet_gear(4.2*js+c, 5.7*js+c, 8);
@@ -219,14 +220,14 @@ module plug_add() {
         // A narrower neck allows articulation; the ball stays solid.
         // Positive overlap anchors the stem inside the rounded body.
         anchor = max(0.8, s(0.8));
-        translate([0,0,-anchor]) cylinder(h=ball_center+anchor, r=ball_stem, $fn=48);
-        translate([0,0,ball_center]) sphere(r=ball_r, $fn=48);
+        translate([0,0,-anchor]) cylinder(h=ball_center+anchor, r=ball_stem, $fn=resolution);
+        translate([0,0,ball_center]) sphere(r=ball_r, $fn=resolution);
     } else if (joint_style == "utan_leder") {
         cylinder(h=8*js, r=4.5*js, $fn=6);
     } else if (joint_style == "lankled") {
         translate([0,0,6*js]) cube([9*js, 10*js, 12*js], center=true);
-        translate([0,0,6*js]) rotate([90,0,0]) cylinder(h=14*js, r=2*js, center=true, $fn=16);
-        translate([0,0,11.5*js]) rotate([90,0,0]) cylinder(h=14*js, r1=2*js, r2=0.5*js, center=true, $fn=16);
+        translate([0,0,6*js]) rotate([90,0,0]) cylinder(h=14*js, r=2*js, center=true, $fn=round(16*resolution/48));
+        translate([0,0,11.5*js]) rotate([90,0,0]) cylinder(h=14*js, r1=2*js, r2=0.5*js, center=true, $fn=round(16*resolution/48));
     } else if (joint_style == "snappled") {
         linear_extrude(8*js) ratchet_gear(4*js, 5.5*js, 8);
     }
@@ -268,7 +269,7 @@ module body_block(w, d, h, r) {
     safe_r = min(r, w/2-0.01, d/2-0.01, h/2-0.01);
     minkowski() {
         cube([w-2*safe_r,d-2*safe_r,h-2*safe_r],center=true);
-        sphere(r=safe_r,$fn=24);
+        sphere(r=safe_r,$fn=round(24*resolution/48));
     }
 }
 

@@ -71,8 +71,6 @@ branch_angle = 45; // [20:1:75]
 branch_variation = 0.25; // [0:0.05:0.45]
 // Secondary branch detail. Reduce for small prints.
 detail_factor = 1.00; // [0.00:0.25:1.50]
-// Segment count for curves. Higher values smooth the outline.
-resolution = 28; // [12:4:64]
 
 /* [Center decoration] */
 // Enable the centre frame selected below, including circular and star frames.
@@ -97,14 +95,10 @@ hanger_size_factor = 1.00; // [0.75:0.05:1.40]
 surface_finish = "flat"; // [flat:Flat upper surface, convex:Convex raised upper surface]
 // Extra height in mm at the peak of the convex surface.
 convex_height = 1.0; // [0.2:0.2:2.6]
-// More layers in the convex profile smooth the surface and slow rendering.
-convex_steps = 18; // [8:2:32]
 
 /* [Coloured accent] */
 // Add a second material along the branches. Choose its construction below.
 accent_enabled = false;
-// Accent colour in the preview. Use a colour name or #RRGGBB.
-accent_color = "#6EC9EF";
 // Through-body is the recommended mode for precise multi-material slicing.
 accent_construction = "through"; // [through:Through-body material, overlay:Surface-only icing]
 
@@ -140,11 +134,19 @@ accent_center_factor = 0.75; // [0.40:0.05:1.00]
 // Extra slot width in mm for interlocking panels. Increase if assembly is tight.
 slot_clearance = 0.30; // [0.10:0.05:0.80]
 
-/* [Assembly preview] */
+/* [Color] */
+// Accent colour in the preview. Use a colour name or #RRGGBB.
+accent_color = "#6EC9EF";
 // Preview colour of panel A.
 assembled_first_color = "#93D2F3";
 // Preview colour of panel B.
 assembled_second_color = "#93D2F3";
+
+/* [Resolution] */
+// Segment count for curves. Higher values smooth the outline.
+resolution = 28; // [12:4:64]
+// More layers in the convex profile smooth the surface and slow rendering.
+convex_steps = 18; // [8:2:32]
 
 /* [Hidden] */
 $fn = resolution;

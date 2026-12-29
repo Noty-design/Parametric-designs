@@ -23,8 +23,6 @@ show_dovetail = true;
 show_bracket = true;
 // Rotates the preview 180 degrees around the Y axis so the stop is mirrored.
 mirror_backstop = false;
-// Preview color for both generated parts.
-color = "#4682B4";
 // Offset the socket along Y in mm to separate the parts in the preview.
 distance_between_brackets = -5.0; // 0.1
 
@@ -112,6 +110,16 @@ female_screw_countersink_depth = 1.6; // 0.01
 // Nominal metric thread for a hexagonal nut pocket in the socket.
 female_screw_nut_size = "M4"; // [M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14]
 
+/* [Color] */
+// Main colour for the rail and bracket.
+color = "#4682B4";
+// Change to override the main colour on the bracket.
+bracket_color = "#4682B4";
+
+/* [Resolution] */
+// Reference facets for circular details. Smaller features use proportionally fewer segments.
+resolution = 64; // [32:8:128]
+
 /* [Hidden] */
 /* Main preview */ // Starts the top-level rendering logic.
 if (mirror_backstop) { // Uses a rotated render group when the mirrored view is enabled.
@@ -185,7 +193,7 @@ module dovetail_female() { // Defines the female bracket with receiving slot, st
     dovetail_female_bridge_height = min(dovetail_female_backstop_bridge_height, max(0, dovetail_female_extra_height)); // Limits the bridge height to the available extra height.
     dovetail_female_slot_height = dovetail_plate_height + dovetail_female_extra_height - dovetail_female_bridge_height + 0.1; // Calculates the slot cutter height with a small overlap.
 
-    color(color) // Applies the preview color to the female bracket.
+    color(bracket_color=="#4682B4" ? color : bracket_color)
     translate([0, distance_between_brackets, 0]) // Moves the female bracket in Y for a clearer preview.
     difference() { // Creates the female bracket by subtracting slot and holes from the block.
         union() { // Combines the solid block and optional ribs.
@@ -274,7 +282,7 @@ module screw_hole_with_countersink( // Defines a through hole with an optional c
 ) { // Starts the hole module body.
     translate([x_pos, y_pos, z_pos]) // Places the cylinder where the hole should be cut.
     rotate([90, 0, 0]) // Rotates the cylinder so the hole runs along the Y axis.
-    cylinder(h = hole_length, d = hole_diameter, center = true, $fn = 48); // Creates the negative cylinder for the round through hole.
+    cylinder(h = hole_length, d = hole_diameter, center = true, $fn = round(48*resolution/64)); // Creates the negative cylinder for the round through hole.
 
     if (countersink_style != "none" && countersink_depth > 0) { // Creates countersinks only when a style and positive depth are set.
         if (countersink_side == "front" || countersink_side == "both") { // Checks whether the front side should be countersunk.
@@ -346,14 +354,14 @@ module screw_countersink_at( // Defines one countersink at a specified surface.
                 d1 = safe_countersink_diameter, // Sets the outer diameter at the surface.
                 d2 = hole_diameter, // Sets the inner diameter at the through hole.
                 center = false, // Starts the cylinder at the surface instead of centering it.
-                $fn = 64 // Uses more facets for a smoother countersink.
+                $fn = resolution // Uses more facets for a smoother countersink.
             ); // Ends the conical cylinder.
         } else if (countersink_style == "cylinder") { // Selects a cylindrical counterbore.
             cylinder( // Creates the cylindrical negative volume.
                 h = countersink_depth + 0.02, // Adds a small extra depth for reliable boolean subtraction.
                 d = safe_countersink_diameter, // Sets the counterbore diameter.
                 center = false, // Starts the cylinder at the surface instead of centering it.
-                $fn = 64 // Uses more facets for a smoother counterbore.
+                $fn = resolution // Uses more facets for a smoother counterbore.
             ); // Ends the cylindrical counterbore.
         } else if (countersink_style == "nut") { // Selects a hexagonal metric nut pocket.
             rotate([0, 0, 30]) // Aligns the hex with flat sides across the visible pocket profile.

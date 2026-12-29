@@ -28,26 +28,25 @@ end_gap_angle = 5; // [5:1:90]
 loop_clearance_factor = 2.6; // [0:0.02:5]
 
 /* [Utskrift och detaljnivå] */
-// Antal punkter per varv längs spiralen.
-segments_per_loop = 96; // [32:8:192]
-// Upplösning på trådens runda tvärsnitt.
-cross_section_segments = 16; // [12:4:48]
 // Plana av undersidan för större kontaktyta mot byggplattan.
 flat_print_base = true;
 // Justerar snittplanet som en andel av tråddiametern när plan botten är aktiv.
 base_flatten_amount = 0.1; // [0:0.02:0.45]
 
-/* [Utseende] */
+/* [Color] */
 // Ringens färg i förhandsvisningen.
 ring_color = "DarkSlateGray"; // 24
 // Färg på spiralens ändar i förhandsvisningen.
 end_cap_color = "SlateGray"; // 24
 
-/* [Kvalitet] */
-// Antal segment per cirkel. Sänk värdet för snabbare förhandsvisning.
-$fn = 64; // [12:1:256]
+/* [Resolution] */
+// Antal punkter per varv längs spiralen.
+segments_per_loop = 96; // [32:8:192]
+// Upplösning på trådens runda tvärsnitt.
+cross_section_segments = 16; // [12:4:48]
 
 /* [Hidden] */
+$fn = 64;
 minimum_center_radius = max(0.01, wire_diameter / 2);
 loop_pitch = wire_diameter * (1 + loop_clearance_factor);
 required_radial_width = wire_diameter + max(0, loop_count - 1) * loop_pitch;

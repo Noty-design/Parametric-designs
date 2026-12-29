@@ -86,11 +86,15 @@ base_bottom_y = 8.8; // 0.1
 // Angled tip for smoother insertion (mm).
 hook_tip_chamfer = 2.5; // 0.01
 
-/* [Preview colours] */
+/* [Color] */
 // Bracket preview colour.
 bracket_color = "#4682B4";
 // Colour of the measurement labels.
 text_color = "#FFFFFF";
+
+/* [Resolution] */
+// Curves in dimension text only. Zero uses automatic detail. The bracket has straight edges.
+label_resolution = 0; // [0:4:96]
 
 /* [Hidden] */
 // --- Calculations ---
@@ -111,9 +115,9 @@ rotate([model_rotation_x, model_rotation_y, model_rotation_z]) {
         rotate([90, 0, 0])
         linear_extrude(1)
         union() {
-            text(str("Tandens Bredd: ", tooth_width, " mm"), size = 2.5, halign = "center", valign = "bottom");
+            text($fn=label_resolution, text=str("Tandens Bredd: ", tooth_width, " mm"), size = 2.5, halign = "center", valign = "bottom");
             translate([0, -4, 0])
-                text(str("Beraknad Tandhojd: ", calculated_tooth_total_height, " mm"), size = 2.5, halign = "center", valign = "bottom");
+                text($fn=label_resolution, text=str("Beraknad Tandhojd: ", calculated_tooth_total_height, " mm"), size = 2.5, halign = "center", valign = "bottom");
         }
     }
 

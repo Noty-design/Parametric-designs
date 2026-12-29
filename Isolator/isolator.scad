@@ -63,8 +63,6 @@ _dimension_line_radius = 0.18; // [0.08:0.02:1]
 _dimension_tick_length = 2.5; // [1:0.5:10]
 // Number of decimal places shown in measurements.
 _dimension_decimals = 1; // [0:1:2]
-// Preview colour shared by all dimension lines, ticks, and labels.
-dimension_color = "DeepSkyBlue"; // 24
 
 /* [Holes for Custom Links] */
 // Cut holes in the end caps for separate connectors or cord.
@@ -135,8 +133,6 @@ plate_support_rim_thickness = 0.55; // [0.1:0.05:4]
 plate_bowl_curve = 1.65; // [0.7:0.05:3]
 // Adjust the amount of material filling the bowl.
 plate_bowl_fill = 0.12; // [0:0.02:1]
-// More samples give a smoother plate cross section.
-plate_profile_steps = 10; // [5:1:24]
 
 /* [Metal Hardware] */
 // Radius of the continuous metal rod passing through each insulator unit.
@@ -162,15 +158,21 @@ half_link_overlap_angle = 8; // [0:1:24]
 // Radius of the reinforcing lug joining each half link to an end fitting.
 link_lug_radius = 2; // [2:0.2:12]
 
-/* [Printing and Colour] */
-// Increase the segment count to smooth round parts.
-curve_resolution = 72; // [24:12:144]
+/* [Color] */
+// Preview colour shared by all dimension lines, ticks, and labels.
+dimension_color = "DeepSkyBlue"; // 24
 // Preview colour of the ceramic plates.
 ceramic_color = "Ivory"; // 24
 // Preview colour of caps and hardware.
 metal_color = "DimGray"; // 24
 // Preview colour of the connector rings.
 link_color = "SlateGray"; // 24
+
+/* [Resolution] */
+// More samples give a smoother plate cross section.
+plate_profile_steps = 10; // [5:1:24]
+// Increase the segment count to smooth round parts.
+curve_resolution = 72; // [24:12:144]
 
 /* [Hidden] */
 // Apply the selected circular resolution globally to subsequent primitives.

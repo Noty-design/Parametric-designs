@@ -185,7 +185,7 @@ show_press_clips = true;
 // Show the recess cutter geometry as solid debug shapes together with the pot.
 show_press_clip_recess_debug = false;
 
-/* [Colors] */
+/* [Color] */
 // Preview colour 1 in the repeating section palette. Use #RRGGBB.
 piece_color_1 = "#4E79A7"; // 7
 // Preview colour 2 in the repeating section palette. Use #RRGGBB.

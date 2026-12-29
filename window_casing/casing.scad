@@ -66,13 +66,13 @@ screw_diameter = 4; // [3.0:0.5:6.0]
 // Fickans djup i mm från varje skarv. Ett 38 mm långt skarvkex behöver minst 19 mm per ände.
 pocket_depth = 20; // 0.01
 
-/* [Färger] */
+/* [Color] */
 // Fodrets färg i förhandsvisningen.
 casing_color = "#F4F5F7";
 // Skarvkexets färg i förhandsvisningen.
 key_color = "#C88A4A";
 
-/* [Kvalitet] */
+/* [Resolution] */
 // Antal segment per cirkel. Sänk värdet för snabbare förhandsvisning.
 $fn = 64; // [12:1:256]
 

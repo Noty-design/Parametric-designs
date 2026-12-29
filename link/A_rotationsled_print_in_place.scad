@@ -62,6 +62,10 @@ male_offset = 10.8; // 0.01
 // Corner rounding radius used by the rounded body option.
 corner_radius = 1.6; // 0.01
 
+/* [Color] */
+link_color = "#4682B4";
+alternate_link_color = "#F4A640";
+
 /* [Resolution] */
 // Segments per circle. Lower for faster previews or raise for smoother curves.
 $fn = 72; // [12:1:256]
@@ -159,4 +163,4 @@ module link(index) {
 }
 
 // Top-level dispatcher: print each link as an independent moving part.
-for (i=[0:segments-1]) link(i);
+for (i=[0:segments-1]) color(i%2==0 ? link_color : alternate_link_color) link(i);

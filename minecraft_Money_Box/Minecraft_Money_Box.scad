@@ -73,7 +73,7 @@ right_pattern = "crafting"; // [plain:Plain, creeper:Creeper, grass:Grass, stone
 pattern_mode = "raised"; // [raised:Raised, recessed:Recessed]
 // Overall square span occupied by each wall's eight-by-eight pattern grid.
 pattern_size = 76; // [60:2:76]
-// Gap between pixels in mm. Keep it smaller than the pixel pitch.
+// Pixel gap in mm at the original 8 by 8 resolution.
 pattern_gap = 3; // [0.5:0.1:3]
 // Embed depth inside the wall for raised pixels, ensuring a reliable union.
 pattern_depth = 0.7; // [0.3:0.1:2]
@@ -100,7 +100,7 @@ leg_depth = 15; // [8:1:25]
 // Height of each foot in mm when legs are enabled.
 leg_height = 36; // [20:2:55]
 
-/* [Display and Colour] */
+/* [Color] */
 // Preview colours assigned to the body, lid, limbs, and pixel details.
 body_color = "ForestGreen";
 // Lid preview colour.
@@ -111,8 +111,8 @@ limb_color = "SeaGreen";
 pattern_color = "LimeGreen";
 
 /* [Resolution] */
-// Segments per circle. Lower for faster previews or raise for smoother curves.
-$fn = 50; // [12:1:256]
+// Pixels per side. Higher values subdivide each motif cell and scale the gap proportionally.
+pattern_resolution = 8; // [8:8:24]
 
 /* [Hidden] */
 // Tiny overlap/overcut distance used to avoid coincident boolean surfaces.
@@ -128,7 +128,11 @@ plug_outer_depth = inner_depth - 2 * lid_clearance;
 
 // Returns the occupied [column,row] coordinates for a named eight-by-eight motif.
 // Each coordinate list is data only; wall_pattern() turns it into geometry.
-function pattern_cells(style) =
+tiles = pattern_resolution / 8;
+pixel_gap = pattern_gap / tiles;
+function pattern_cells(style) = tiles==1 ? motif(style) :
+    [for (cell=motif(style), x=[0:tiles-1], y=[0:tiles-1]) cell*tiles+[x,y]];
+function motif(style) =
     style == "creeper" ? [
         [1,1],[2,1],[5,1],[6,1],[1,2],[2,2],[5,2],[6,2],
         [3,3],[4,3],[3,4],[4,4],
@@ -159,17 +163,17 @@ function pattern_cells(style) =
 // grid math for extensions that choose to use child modules.
 module pixel_coordinates(column, row, wall_name) {
     // Grid pitch includes both the solid pixel size and its surrounding gap.
-    pixel_pitch = pattern_size / 8;
-    pixel_size = pixel_pitch - pattern_gap;
+    pixel_pitch = pattern_size / pattern_resolution;
+    pixel_size = pixel_pitch - pixel_gap;
 
     // Front/back span along X; left/right span along Y.
     wall_span = (wall_name == "front" || wall_name == "back") ? body_width : body_depth;
 
     // Column zero starts at the wall-relative left edge of the centred pattern.
-    horizontal_position = wall_span/2 - pattern_size/2 + column*pixel_pitch + pattern_gap/2;
+    horizontal_position = wall_span/2 - pattern_size/2 + column*pixel_pitch + pixel_gap/2;
 
     // Rows are numbered from the top of the pattern downward.
-    vertical_position = body_height/2 + pattern_size/2 - (row+1)*pixel_pitch + pattern_gap/2;
+    vertical_position = body_height/2 + pattern_size/2 - (row+1)*pixel_pitch + pixel_gap/2;
 
     // Expose calculated values to the first child module as special arguments.
     children(0, pixel_size, horizontal_position, vertical_position);
@@ -182,11 +186,11 @@ module pixel_coordinates(column, row, wall_name) {
 module raised_pixel(column, row, wall_name) {
     // Repeat the grid-position calculations locally because this module emits
     // differently oriented primitives for each wall.
-    pixel_pitch = pattern_size / 8;
-    pixel_size = pixel_pitch - pattern_gap;
+    pixel_pitch = pattern_size / pattern_resolution;
+    pixel_size = pixel_pitch - pixel_gap;
     horizontal_position = ((wall_name == "front" || wall_name == "back") ? body_width : body_depth)/2
-                          - pattern_size/2 + column*pixel_pitch + pattern_gap/2;
-    vertical_position = body_height/2 + pattern_size/2 - (row+1)*pixel_pitch + pattern_gap/2;
+                          - pattern_size/2 + column*pixel_pitch + pixel_gap/2;
+    vertical_position = body_height/2 + pattern_size/2 - (row+1)*pixel_pitch + pixel_gap/2;
     bevel = min(pattern_protrusion, pixel_size/2-0.25);
     outer_size = pixel_size - 2*bevel;
 
@@ -242,11 +246,11 @@ module raised_pixel(column, row, wall_name) {
 // floor=false emits the cutter used by hollow_bank_body(); floor=true emits the
 // visible backing geometry added later in pattern_color.
 module recessed_pixel(column, row, wall_name, floor=false) {
-    pixel_pitch = pattern_size / 8;
-    pixel_size = pixel_pitch - pattern_gap;
+    pixel_pitch = pattern_size / pattern_resolution;
+    pixel_size = pixel_pitch - pixel_gap;
     horizontal_position = ((wall_name == "front" || wall_name == "back") ? body_width : body_depth)/2
-                          - pattern_size/2 + column*pixel_pitch + pattern_gap/2;
-    vertical_position = body_height/2 + pattern_size/2 - (row+1)*pixel_pitch + pattern_gap/2;
+                          - pattern_size/2 + column*pixel_pitch + pixel_gap/2;
+    vertical_position = body_height/2 + pattern_size/2 - (row+1)*pixel_pitch + pixel_gap/2;
 
     // The floor is intentionally thin and slightly overlapped to prevent gaps.
     floor_thickness = 0.2;

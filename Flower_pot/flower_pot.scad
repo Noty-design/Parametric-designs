@@ -105,12 +105,19 @@ show_installed = true;
 include_bosses_in_radius_report = true;
 radius_report_text_size = 6; // [3:0.5:16]
 radius_report_panel_offset = 30; // [5:1:150]
+
+/* [Color] */
 piece_color_1 = "#477B77"; // 7
 piece_color_2 = "#D79269"; // 7
 piece_color_3 = "#739B8C"; // 7
 piece_color_4 = "#E8BF88"; // 7
 peg_color = "#E0BB73"; // 7
 press_clip_color = "#FFF2C8"; // 7
+radius_guide_ring_color = "#FFC163";
+radius_report_color = "#555555";
+press_recess_debug_color = "#E15D32";
+
+/* [Resolution] */
 // Circumferential resolution, rounded up to a multiple of the sector count.
 $fn = 120; // [48:1:256]
 
@@ -354,13 +361,13 @@ allowance = include_bosses_in_radius_report ?
 function usable(z) = floor((body(z)*cos(180/facets)-allowance)*10)/10;
 module guides() {
     if(show_radius_guide_rings) for(z=[B,H])
-        color("#FFC163") translate([0,0,z])
+        color(radius_guide_ring_color) translate([0,0,z])
             rotate_extrude($fn=facets) translate([usable(z),0]) square([0.45,0.5]);
     if(show_radius_report_in_model)
-        color("#555555") translate([extent+radius_report_panel_offset,0,H/2])
+        color(radius_report_color) translate([extent+radius_report_panel_offset,0,H/2])
             rotate([90,0,90]) linear_extrude(0.5)
                 text(str("Clear R  ",usable(B)," / ",usable(H)," mm"),size=radius_report_text_size);
-    if(show_press_clip_recess_debug) color("#E15D32") recesses();
+    if(show_press_clip_recess_debug) color(press_recess_debug_color) recesses();
 }
 
 assert(B<dz && T+3<min(body(0),body(H)), "Reduce floor or wall thickness, or use fewer levels.");

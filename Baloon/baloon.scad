@@ -42,7 +42,7 @@ neck_radius = 10; // [8:1:15]
 // Neck height in mm before the total height is applied.
 neck_height = 14; // [10:1:24]
 
-/* [Preview colours] */
+/* [Color] */
 // Lower shell preview colour. Use a colour name or #RRGGBB.
 body_color = "#DD0000";
 // Upper shell preview colour. Use a colour name or #RRGGBB.

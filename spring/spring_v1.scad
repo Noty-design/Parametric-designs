@@ -55,9 +55,11 @@ flat_bottom_depth = 0.45; // 0.01
 // Inset in mm from each side of the cylinder to the zigzag path.
 side_margin = 1.0; // [-5:0.01:5]
 
-/* [Preview] */
+/* [Color] */
 // Preview colour assigned to the selected spring mode.
 spring_color = "YellowGreen";
+
+/* [Resolution] */
 // Segment count for curved surfaces. Increase for a smoother final export.
 preview_fn = 16; // [8:1:192]
 

@@ -276,13 +276,17 @@ hook_base_height_fillet = 0.5; // 0.01
 // Fillet depth that blends teeth into the backplate (mm).
 hook_base_fillet_depth = 3; // 0.01
 
-/* [Colors] */
+/* [Color] */
 // Main bin and lid color in preview.
 box_color = "#02C1D1";
 // Elfa bracket color in preview.
 bracket_color = "#4682B4";
 // Fixed mounting rail color in preview.
 mount_color = "#D6C9BF";
+
+/* [Resolution] */
+// Reference facets for circular details. Smaller features use proportionally fewer segments.
+resolution = 32; // [24:4:96]
 
 /* [Hidden] */
 // Effective wall thickness. Cutting patterns can optionally preserve final wall thickness.
@@ -473,15 +477,15 @@ module l_mounting_rail_body(length, rail_horizontal_width, rail_horizontal_thick
                 if (rail_horizontal_width > 0) {
                     // Screw holes through the horizontal top flange.
                     screw_x = (rail_horizontal_width - rail_vertical_thickness) / 2;
-                    translate([screw_x, screw_y, -0.1]) cylinder(d=mount_screw_hole_diameter, h=rail_horizontal_thickness + 0.2, $fn=32);
-                    translate([screw_x, screw_y, -0.01]) cylinder(d1=mount_screw_head_diameter, d2=mount_screw_hole_diameter, h=mount_screw_head_diameter/3 + 0.01, $fn=32);
-                    translate([screw_x, screw_y, -0.02]) cylinder(d=mount_screw_head_diameter, h=0.03, $fn=32);
+                    translate([screw_x, screw_y, -0.1]) cylinder(d=mount_screw_hole_diameter, h=rail_horizontal_thickness + 0.2, $fn=resolution);
+                    translate([screw_x, screw_y, -0.01]) cylinder(d1=mount_screw_head_diameter, d2=mount_screw_hole_diameter, h=mount_screw_head_diameter/3 + 0.01, $fn=resolution);
+                    translate([screw_x, screw_y, -0.02]) cylinder(d=mount_screw_head_diameter, h=0.03, $fn=resolution);
                 } else {
                     // Alternate screw orientation for vertical-wall-only rails.
                     screw_z = -slot_height / 2;
-                    translate([-rail_vertical_thickness - 0.1, screw_y, screw_z]) rotate([0, 90, 0]) cylinder(d=mount_screw_hole_diameter, h=rail_vertical_thickness + 0.2, $fn=32);
-                    translate([-rail_vertical_thickness - 0.01, screw_y, screw_z]) rotate([0, 90, 0]) cylinder(d1=mount_screw_head_diameter, d2=mount_screw_hole_diameter, h=mount_screw_head_diameter/3 + 0.01, $fn=32);
-                    translate([-rail_vertical_thickness + 0.01, screw_y, screw_z]) rotate([0, -90, 0]) cylinder(d=mount_screw_head_diameter, h=10, $fn=32);
+                    translate([-rail_vertical_thickness - 0.1, screw_y, screw_z]) rotate([0, 90, 0]) cylinder(d=mount_screw_hole_diameter, h=rail_vertical_thickness + 0.2, $fn=resolution);
+                    translate([-rail_vertical_thickness - 0.01, screw_y, screw_z]) rotate([0, 90, 0]) cylinder(d1=mount_screw_head_diameter, d2=mount_screw_hole_diameter, h=mount_screw_head_diameter/3 + 0.01, $fn=resolution);
+                    translate([-rail_vertical_thickness + 0.01, screw_y, screw_z]) rotate([0, -90, 0]) cylinder(d=mount_screw_head_diameter, h=10, $fn=resolution);
                 }
             }
         }
@@ -748,8 +752,8 @@ module lid_knuckle_hinge(lid_width, z_top) {
         translate([segment_x_start, hinge_y, hinge_z])
         rotate([0, 90, 0])
         difference() {
-            cylinder(d=barrel_diameter, h=segment_length, $fn=32);
-            translate([0, 0, -0.1]) cylinder(d=pin_diameter, h=segment_length + 0.2, $fn=24);
+            cylinder(d=barrel_diameter, h=segment_length, $fn=resolution);
+            translate([0, 0, -0.1]) cylinder(d=pin_diameter, h=segment_length + 0.2, $fn=round(24*resolution/32));
         }
 
         if (is_front_leaf) {
@@ -809,17 +813,17 @@ module snap_pin_cluster(cluster_x_start, cluster_length, hinge_y, hinge_z, z_top
     // Main hinge pin, oriented along X.
     translate([cluster_x_start, hinge_y, hinge_z])
     rotate([0, 90, 0])
-    cylinder(d=pin_diameter, h=cluster_length, $fn=32);
+    cylinder(d=pin_diameter, h=cluster_length, $fn=resolution);
 
     // Left retention knob.
     translate([cluster_x_start - knob_diameter * 0.25, hinge_y, hinge_z])
     rotate([0, 90, 0])
-    cylinder(d=knob_diameter, h=knob_diameter * 0.5, $fn=32);
+    cylinder(d=knob_diameter, h=knob_diameter * 0.5, $fn=resolution);
 
     // Right retention knob.
     translate([cluster_x_start + cluster_length - knob_diameter * 0.25, hinge_y, hinge_z])
     rotate([0, 90, 0])
-    cylinder(d=knob_diameter, h=knob_diameter * 0.5, $fn=32);
+    cylinder(d=knob_diameter, h=knob_diameter * 0.5, $fn=resolution);
 
     // Thin hinge leaf that bonds the pin half onto the front lid panel.
     translate([cluster_x_start, hinge_y - hinge_leaf_depth, z_top + lid_form_z(lid_split_y - hinge_leaf_depth) - 0.2])
@@ -843,8 +847,8 @@ module snap_socket_cluster(cluster_x_start, cluster_length, hinge_y, hinge_z, z_
 module snap_socket_segment(socket_length, outer_diameter, inner_diameter, mouth_width) {
     rotate([0, 90, 0])
     difference() {
-        cylinder(d=outer_diameter, h=socket_length, $fn=40);
-        translate([0, 0, -0.1]) cylinder(d=inner_diameter, h=socket_length + 0.2, $fn=32);
+        cylinder(d=outer_diameter, h=socket_length, $fn=round(40*resolution/32));
+        translate([0, 0, -0.1]) cylinder(d=inner_diameter, h=socket_length + 0.2, $fn=resolution);
         translate([-mouth_width / 2, -outer_diameter, -0.2]) cube([mouth_width, outer_diameter, socket_length + 0.4]);
     }
 }
@@ -920,8 +924,8 @@ module sloped_lid_segment(plate_width, plate_length, plate_corner_radius, y_offs
 // This gives a capsule-like handle without drawing a custom 2D profile.
 module rounded_grip(grip_width, grip_depth, grip_height) {
     hull() {
-        translate([-grip_width/2 + grip_depth/2, grip_depth/2, 0]) cylinder(d=grip_depth, h=grip_height, $fn=24);
-        translate([grip_width/2 - grip_depth/2, grip_depth/2, 0]) cylinder(d=grip_depth, h=grip_height, $fn=24);
+        translate([-grip_width/2 + grip_depth/2, grip_depth/2, 0]) cylinder(d=grip_depth, h=grip_height, $fn=round(24*resolution/32));
+        translate([grip_width/2 - grip_depth/2, grip_depth/2, 0]) cylinder(d=grip_depth, h=grip_height, $fn=round(24*resolution/32));
     }
 }
 
@@ -1079,7 +1083,7 @@ module generate_pattern_unit(shape) {
     pattern_unit_size = pattern_scale;
     if (shape == "Dots") {
         // Dot pattern: a simple round puck.
-        circle(d=pattern_unit_size, $fn=16);
+        circle(d=pattern_unit_size, $fn=round(16*resolution/32));
     } 
     else if (shape == "Hexagon (Honeycomb)") {
         // Honeycomb: six-sided circle rotated so the flats align nicely in a grid.
@@ -1127,7 +1131,7 @@ module generate_pattern_unit(shape) {
     } 
     else {
         // Fallback if an unknown shape string is passed in.
-        circle(d=pattern_unit_size, $fn=16);
+        circle(d=pattern_unit_size, $fn=round(16*resolution/32));
     }
 }
 
@@ -1293,7 +1297,7 @@ module dovetail_mounting_plate(show_screw_holes = false) {
                 for (z_pos = row_positions) {
                     translate([x_pos, backplate_thickness/2, z_pos])
                     rotate([90, 0, 0])
-                    cylinder(h = backplate_thickness + 2, d = mount_screw_hole_diameter, center = true, $fn = 48);
+                    cylinder(h = backplate_thickness + 2, d = mount_screw_hole_diameter, center = true, $fn = round(48*resolution/32));
                 }
             }
         }
@@ -1501,13 +1505,13 @@ module shifted_rounded_box_2d(profile_width, profile_length, radius_value, y_shi
     corner_radius_actual = max(0.01, radius_value); 
     hull() { 
         // Front-left corner. This corner receives y_shift.
-        translate([-profile_width/2 + corner_radius_actual + inset, corner_radius_actual + y_shift + inset]) circle(r=corner_radius_actual, $fn=32); 
+        translate([-profile_width/2 + corner_radius_actual + inset, corner_radius_actual + y_shift + inset]) circle(r=corner_radius_actual, $fn=resolution);
         // Front-right corner. This corner receives y_shift.
-        translate([profile_width/2 - corner_radius_actual - inset, corner_radius_actual + y_shift + inset]) circle(r=corner_radius_actual, $fn=32); 
+        translate([profile_width/2 - corner_radius_actual - inset, corner_radius_actual + y_shift + inset]) circle(r=corner_radius_actual, $fn=resolution);
         // Back-right corner remains at the unshifted back edge.
-        translate([profile_width/2 - corner_radius_actual - inset, profile_length - corner_radius_actual - inset]) circle(r=corner_radius_actual, $fn=32); 
+        translate([profile_width/2 - corner_radius_actual - inset, profile_length - corner_radius_actual - inset]) circle(r=corner_radius_actual, $fn=resolution);
         // Back-left corner remains at the unshifted back edge.
-        translate([-profile_width/2 + corner_radius_actual + inset, profile_length - corner_radius_actual - inset]) circle(r=corner_radius_actual, $fn=32); 
+        translate([-profile_width/2 + corner_radius_actual + inset, profile_length - corner_radius_actual - inset]) circle(r=corner_radius_actual, $fn=resolution);
     }
 }
 
@@ -1535,7 +1539,7 @@ module hole_2d(hole_radius, shape) {
     if (shape == "Teardrop") {
         // Teardrop is more FDM-friendly in vertical walls than a fully round hole.
         hull() {
-            circle(r = hole_radius, $fn=32);
+            circle(r = hole_radius, $fn=resolution);
             polygon([
                 [-hole_radius * 0.707, hole_radius * 0.707],
                 [hole_radius * 0.707, hole_radius * 0.707],
@@ -1556,10 +1560,10 @@ module hole_2d(hole_radius, shape) {
         rotate([0, 0, slot_rotation_angle])
         hull() {
             translate([-hole_radius * 1.5, 0])
-            circle(r = hole_radius, $fn=32);
+            circle(r = hole_radius, $fn=resolution);
 
             translate([hole_radius * 1.5, 0])
-            circle(r = hole_radius, $fn=32);
+            circle(r = hole_radius, $fn=resolution);
         }
     }
     else if (shape == "Triangle") {
@@ -1568,7 +1572,7 @@ module hole_2d(hole_radius, shape) {
     }
     else {
         // Default/fallback: round hole.
-        circle(r = hole_radius, $fn=32);
+        circle(r = hole_radius, $fn=resolution);
     }
 }
 

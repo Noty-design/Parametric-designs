@@ -85,7 +85,12 @@ cube_height = 7; // 0.1
 // Used only by the Array Assembly preview. Rotates around the shaft.
 assembly_angle = 0; // [-90:5:90]
 
-/* [Quality] */
+/* [Color] */
+male_color = "#4682B4";
+female_color = "#F4A640";
+body_color = "#9AB8CD";
+
+/* [Resolution] */
 // Segment count for circular faces. Reduce for faster editing.
 resolution = 64; // [32:16:128]
 
@@ -170,7 +175,7 @@ module male_fork_station(cy, with_cube=include_cube_body) {
 // n=1 is also used to create one independent port on a selected face.
 module D_male_array(with_cube=include_cube_body, n=link_count, span=total_width) {
   len_y = n==1 ? link_width : span;
-  union() {
+  color(male_color) union() {
     if(shaft_mode=="Continuous")
       y_cylinder(shaft_radius,len_y,len_y/2);
     for(i=[0:n-1])
@@ -219,7 +224,7 @@ module female_mount(cy, with_cube=include_cube_body) {
 }
 
 module D_female_array(with_cube=include_cube_body, n=link_count, span=total_width) {
-  union() {
+  color(female_color) union() {
     for(i=[0:n-1]) {
       cy=link_width/2 + (n==1 ? 0 : i*(span-link_width)/(n-1));
       female_bearing(cy);
@@ -294,7 +299,7 @@ module placed_top_port(kind) {
 module D_five_side() {
   union() {
     if(include_cube_body)
-      cube([cube_length,link_width,cube_height],center=true);
+      color(body_color) cube([cube_length,link_width,cube_height],center=true);
     for(i=[0:3])
       if(selected_side(i)!="none") placed_side_port(i,selected_side(i));
     if(selected_side(4)!="none") placed_top_port(selected_side(4));
