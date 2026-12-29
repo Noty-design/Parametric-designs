@@ -1459,15 +1459,18 @@ module ear(t) {
 }
 module accessory(t,kind) {
     p=look(t);
+    // Keep the peg and both cut faces in the same filament as the soft foot.
+    soft_foot=kind=="leg" && shoe_type(t)=="soft";
+    mount_color=soft_foot?p[5]:kind=="ear"?p[0]:p[3];
     union(){
-        color(kind=="ear"?p[0]:p[3]) if(kind=="ear" && one_piece(t)) both() post(kind); else post(kind);
+        color(mount_color) if(kind=="ear" && one_piece(t)) both() post(kind); else post(kind);
         difference(){
             if(kind=="ear") ear(t);
             if(kind=="arm") translate([0,0,-26]) rotate([arm_angle,0,0]) translate([0,0,26]) hand(t);
             if(kind=="leg") boot(t);
-            color(kind=="ear"?p[0]:p[3]) sphere(r=50.18);
+            color(mount_color) sphere(r=50.18);
             if(kind=="ear" && one_piece(t)) color(p[0]) intersection(){sphere(r=52.1);box(-62,-65,0,124,52,80);}
-            color(t=="crew"?p[5]:p[6]) box(-95,-65,-105,190,130,30);
+            color((soft_foot || t=="crew")?p[5]:p[6]) box(-95,-65,-105,190,130,30);
         }
     }
 }
