@@ -34,26 +34,39 @@ Inner_tail = true;
 // Maximum additional tail links. Link count still includes the whole tail.
 Extra_limit = 8; // [0:1:8]
 // Find the largest fitting count from 12 to 200. Result shown under the plate.
-Auto_max_links = true;
+Auto_max_links = false;
 // Manual count with Auto max links OFF. Includes the tail, excludes the head.
-Link_count = 89; // [12:1:200]
+Link_count = 12; // [12:1:200]
 // Preview only. The plate, margin and label are omitted from STL.
 Show_plate = true;
 // Lighter F5 body preview for long snakes. F6 and STL always use full joints.
 Fast_preview = true;
 
+/* [Snake skin] */
+// Continuous colours run through the links. Choose Scales for the separate scale and spine controls.
+Skin = "Saddles"; // [Saddles:Saddles,Zigzag:Viper zigzag,Stripes:Longitudinal stripes,Scales:Scales and spines]
+// Cream eye spots on the sides of the saddle pattern.
+Side_spots = true;
+// Length of one pattern cycle in links.
+Repeat_links = 3.5; // [2:0.25:8]
+// Width of the dorsal markings as a percentage.
+Pattern_width = 100; // [70:5:120]
+// Soft dorsal relief in mm. Zero gives smooth skin with the same colours.
+Relief_height = 0.35; // [0:0.05:0.6]
+
 /* [Colors] */
 // F5 shows the palette. For a single solid, leave Color_part on All.
 Use_colors = true;
 // Pick colors in the same order as the four extruders.
-Body_color = "#196455"; // color
-Scale_color = "#59BB8E"; // color
-Marking_color = "#FFBD48"; // color
-Detail_color = "#102936"; // color
-// Choose the layout of the dorsal markings.
+Body_color = "#296759"; // color
+// Belly on continuous skin. Scale colour on separate scales.
+Scale_color = "#F3DFAD"; // color
+Marking_color = "#D99038"; // color
+Detail_color = "#16282B"; // color
+// Scale pattern for Scales and spines only.
 Pattern = "Diamonds"; // [Diamonds,Bands,Plain]
 // Export each part without moving it. Import all four as one multipart object.
-Color_part = "All"; // [All:All colors,Body:1 Body,Scales:2 Scales,Markings:3 Markings,Details:4 Details]
+Color_part = "All"; // [All:All colors,Body:1 Body,Scales:2 Belly or scales,Markings:3 Markings,Details:4 Details]
 
 /* [Scales] */
 // Raised scales follow the crown, back and straight tail.
@@ -177,14 +190,27 @@ function front(d,fy=1) = let(k=fn/8)
 // Pull the flanks in to reserve lateral space for the lowest spines.
 // The bearing, its opening and the stud are cut in original coordinates.
 // Small joints keep the shell width needed around the socket.
-function flank_factor(e) = !Scales || Coverage!="Full" || Scale_type=="Jade" ? 1 :
+function flank_factor(e) = Skin!="Scales" || !Scales || Coverage!="Full" || Scale_type=="Jade" ? 1 :
     1-.16*clip((e-11)/12);
-module shell(a,b,p) {
+// The soft raised marking fades into the original end rings. Only Z
+// changes, leaving the bed contact, ball, socket and spiral width intact.
+function dorsal_ring(i,x,w,d,e,p,u) = let(
+    row=skin_row(i,x,d,e,p),c=row[0],r=row[1],
+    h=min(Relief_height,.024*e)*pow(sin(180*u),1.25))
+    [for(q=edge_ring(x,w,0))let(
+        s=smooth((q[2]/w-.53)/.22),
+        edge=abs(q[1]-c)-r,
+        lift=h*s*(.35*gauss(edge/(.064*w))+.65*smooth(-edge/(.11*w))))
+        q+[0,0,lift]];
+module shell(a,b,p,i=1) {
     start=.505*a; end=p+.36*b;
     fillet=.085;
     k=fn/8;
     scale([1,flank_factor(b),1]) loft(concat(
         front(a,flank_factor(b)),
+        Skin!="Scales" && Relief_height>0 ?
+        [for(j=[1:11]) let(t=j/12) dorsal_ring(i,mix(start+fillet*a,end-fillet*b,t),
+            mix(a,b,t)*(1+.009*sin(180*t)),a,b,p,t)] :
         [for(j=[1:4]) let(t=j/5) edge_ring(mix(start+fillet*a,end-fillet*b,t),mix(a,b,t)*(1+.009*sin(180*t)),0)],
         [for(j=[0:k]) let(t=90*j/k,u=fillet*sin(t)) edge_ring(end-fillet*b+u*b,b,fillet*(1-cos(t)))]
     ));
@@ -228,9 +254,17 @@ module pocket(d) {
         polygon(concat([[0,-1],[.178*d+C,-1],[.178*d+C,0]],
             [for(i=[0:fn/4]) let(t=-35+80*i/(fn/4)) [r*cos(t),z+r*sin(t)]],
             [[0,z+sqrt(2)*r]]));
-    loft([for(x=[0,.45*d]) let(w=.109*d+C+.365*x,h=.186*d+C,f=.047*d)
-        [for(v=[[w,-h+f],[w,h-f],[w-f,h],[-w+f,h],[-w,h-f],[-w,-h+f],[-w+f,-h],[w-f,-h]])
-            [x,v[0],z+v[1]]]]);
+    // Keep the entire swept opening. Add a pitched roof above its
+    // old flat ceiling so the slot closes inwards from both sides.
+    // The limit protects the thin outer lip on the smaller sockets.
+    cap=.847*d-.92;
+    intersection(){
+        loft([for(x=[0,.45*d]) let(w=.109*d+C+.365*x,h=.186*d+C,f=.047*d)
+            [for(v=[[w,-h+f],[w,h-f],[w-f,h],[0,h+w-f],[-w+f,h],
+                    [-w,h-f],[-w,-h+f],[-w+f,-h],[w-f,-h]])
+                [x,v[0],z+v[1]]]]);
+        translate([-d,-d,-d]) cube([2*d,2*d,d+cap]);
+    }
 }
 
 // Head stations measured in body diameters from the nose.
@@ -288,7 +322,7 @@ module solid_link(i) {
         stud(a);
         if(i==N) tail(a);
         else difference() {
-            shell(a,dia(i),pitch(i));
+            shell(a,dia(i),pitch(i),i);
             translate([pitch(i),0,0]) pocket(dia(i));
         }
     }
@@ -462,7 +496,105 @@ module base_link(i,fast=false) {
         translate([.15*a,-.102*a,.272*a]) cube([.41*a,.204*a,.24*a]);
     } else solid_link(i);
 }
+// The longitudinal coordinate is shared by adjacent links. The colour
+// boundaries are solids through the sections, independent of the relief.
+// The belly and eye stripe continue around the jaw, taper and tip.
+function skin_row(i,x,d,e,p) = let(
+    head=i==0, tail=i==N,
+    u=(x-.395*d)/max(.01,p+.395*(e-d)),
+    t=head?x/D-.395:tail?i-1+(x/d-.395)/.96:i-1+u,
+    r=head?D:tail?d*max(.15,tip_size((x/d-.59)/(Tip_length-.085))):mix(d,e,clip(u)),
+    phase=360*(t+.15)/Repeat_links,
+    wave=.5+.5*cos(phase),
+    zig=asin(sin(phase))/90,
+    wide=Skin=="Saddles"?.115+.417*pow(wave,1.5):Skin=="Zigzag"?.146:.098,
+    shift=Skin=="Zigzag"?.326*zig:Skin=="Saddles"?.024*sin(phase*2):0,
+    fade=head?smooth((x/D+.62)/.67):1,
+    size=wide*Pattern_width/100,
+    w=head?mix(.041,size,fade):size,
+    border=max(.63,r*.053),
+    belly=head?.125+.087*smooth((x/D+1.23)/.99)+.167*gauss((x/D+.765)/.32):
+             .213+.022*cos(phase+64),
+    line=head?.012+.046*smooth((x/D+1.405)/.48)+.09*gauss((x/D+.73)/.30):.058)
+    [r*shift*fade,r*w,border,r*belly,r*(belly+line)];
+
+// Horizontal bands and vertical markings span the full solid. Their
+// common cutting faces give matching edges on all four colour exports.
+module skin_mask(i,k) {
+    d=i==0?D:dia(i-1); e=dia(i); p=i>0?pitch(i):0;
+    lo=i==0?(k<2?-2.02*D:(k==2?-.58:-.52)*D):-.37*d;
+    hi=i==0?.58*D:i==N?(Tip_length+.78)*d:p+.54*e;
+    steps=i==0?42:i==N?46:20;
+    loft([for(j=[0:steps])let(
+        x=mix(lo,hi,j/steps),v=skin_row(i,x,d,e,p),
+        half=v[1]+(k==2?v[2]:0),y=v[0],
+        a=k<2?-2*d:y-half,b=k<2?2*d:y+half,
+        z=k<2?v[3+k]:1.62*d,low=k<2?-d:-.57*d)
+        [[x,a,low],[x,b,low],[x,b,z],[x,a,z]]]);
+}
+// A pair of flank markings midway between neighbouring saddles. Each
+// centre is evaluated in the same coordinates on both sides of a seam.
+function spot_phase(i) = let(step=Repeat_links,t=i-1+.5)
+    (round((t+.15)/step-.5)+.5)*step-.15-(i-1);
+function spotted(i) = Side_spots && Skin=="Saddles" && i>0 && i<N &&
+    spot_phase(i)>-.49 && spot_phase(i)<1.49;
+module ocellus(i,inner) {
+    d=dia(i-1); e=dia(i); u=spot_phase(i);
+    x=.395*d+u*(pitch(i)+.395*(e-d));
+    s=mix(d,e,clip(u));
+    r=inner?.60:1;
+    for(side=[-1,1])loft([for(j=[0:24]) let(
+        a=-88+176*j/24,t=sin(a),
+        xx=x+.324*s*r*t,
+        z=s*(.512+.052*r*t+.023*cos(165*t)),
+        h=s*r*.137*pow(cos(a),1.37),
+        y0=side>0?.322*s:-.68*s,y1=side>0?.68*s:-.322*s)
+        [[xx,y0,z-h],[xx,y1,z-h],[xx,y1,z+h],[xx,y0,z+h]]]);
+}
+// Build the outline and eye rim in a single cut. Adjacent dark areas
+// must share a volume instead of leaving coincident internal shells.
+module skin_cut(i,k,fast) {
+    intersection(){
+        difference(){
+            base_link(i,fast);
+            if(i==0 && k!=3)eye_mask([.188,.120]);
+            if(k==0 || k==2)skin_mask(i,1);
+            if(k==0)skin_mask(i,2);
+            if(spotted(i) && (k==0 || k==2))ocellus(i,false);
+        }
+        if(k==1)union(){
+            skin_mask(i,0);
+            if(spotted(i))ocellus(i,true);
+        }
+        if(k==2)skin_mask(i,3);
+        if(k==3)difference(){
+            union(){
+                difference(){
+                    union(){
+                        skin_mask(i,1);
+                        difference(){skin_mask(i,2);skin_mask(i,3);}
+                    }
+                    skin_mask(i,0);
+                }
+                if(i==0)eye_mask([.188,.120]);
+                if(spotted(i))ocellus(i,false);
+            }
+            if(i==0)eye_mask([.141,.088]);
+            if(spotted(i))ocellus(i,true);
+        }
+    }
+    if(i==0 && k==3)intersection(){skull();eye_mask([.037,.084]);}
+    if(i==0 && k==2)eye_color(k);
+}
+module skin_link(i,fast) {
+    if(channel<0 && (!$preview || !Use_colors)) base_link(i,fast);
+    else for(k=[0:3]) if(selected(k))color(ink(k))skin_cut(i,k,fast);
+}
 module link(i,fast=false) {
+    if(Skin=="Scales") scaled_link(i,fast);
+    else skin_link(i,fast);
+}
+module scaled_link(i,fast=false) {
     ts=tiles(i);
     split=channel>=0;
     // F6 All fuses the relief into the original closed link. F5 shows

@@ -1,0 +1,27 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "Ny uppsättning 1": {
+            "Body_color": "#E8DDCB",
+            "Brim_guide": "true",
+            "Claw_color": "#E8DDCB",
+            "Clearance": "0.38",
+            "Eye_depth": "1",
+            "Fit_gap": "0.16",
+            "Head_turn": "0",
+            "Horn_color": "#E8DDCB",
+            "Horn_length": "1",
+            "Layout": "Plate",
+            "Neck_turn": "0",
+            "Pivot_gap": "0.20000000000000001",
+            "Quality": "Normal",
+            "Show_bed": "true",
+            "Show_wings": "true",
+            "Spines": "1",
+            "Tail_links": "8",
+            "Tail_sweep": "0",
+            "Wing_color": "#E8DDCB",
+            "Wing_span": "1.1000000000000001"
+        }
+    }
+}
