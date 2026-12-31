@@ -3,7 +3,7 @@
    Designed by Notydesign · Based on the Notydesign Pokemon Ball mechanism
    License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
    Source: https://github.com/Noty-design/Parametric-designs
-   Standalone prototype. Test the side latch before printing character parts.
+   Standalone prototype. Squeeze both side buttons together to release the lid in dual mode.
    ========================================================================== */
 
 /* [Character] */
@@ -18,7 +18,7 @@ portrait_gallery = false;
 gallery_labels = true;
 // Illustration of lid travel. The spring does not hold a selected pose.
 lid_open_angle = 19; // [0:1:80]
-// Push before lifting the lid.
+// Preview button travel on all fitted latches. Press both before lifting in dual mode.
 button_press = 0; // [0:5:100]
 /* [Accessories] */
 // Auto follows the character. Off also removes the matching sockets.
@@ -51,9 +51,11 @@ long_heels = true;
 // Side clearance for the legs and head accessories only.
 peg_gap = 0.13; // [0:0.01:0.35]
 /* [Mechanism] */
+// Two working latches hold the mouth on both sides. Reprint both shells and rings together. Turn off for the original single-button parts.
+dual_buttons = true;
 // Reprint both rings only. Press Fit adds four small contact pads to a zero-clearance skirt.
 ring_fit = "normal"; // [normal:Normal - 0.20 mm,tight:Tight - 0.10 mm,line_fit:Zero - 0.00 mm,press_fit:Press Fit - four grip pads]
-// Radial overlap on the upper ring. Reprint the side button only. Original 0.70 mm.
+// Radial overlap on the upper ring. Reprint the buttons only. Use the same engagement on both sides.
 hook_engagement = 0.85; // [0.70:0.05:0.85]
 // Vertical play above the latch shelf. Increase if the hook will not seat. Original 0.30 mm.
 hook_gap = 0.18; // [0.15:0.01:0.30]
@@ -188,7 +190,12 @@ hinge_y=36.30;
 // Allow the broader equator of large shells to clear the hinge ends.
 back_shift=max(dr,chord_y(band_r,13.4)+0.30-hinge_y);
 axis_y=hinge_y+back_shift;
-module front_station() {rotate([0,0,90]) translate([0,-front_shift,0]) children();}
+// The two stations use identical printed parts, each facing outwards.
+// Keep the rear hinge and its spring on the original centreline.
+module latch_stations() {
+    for(a=dual_buttons ? [90,-90] : [90])
+        rotate([0,0,a]) translate([0,-front_shift,0]) children();
+}
 module rear_station() {translate([0,back_shift,0]) children();}
 module lug_station() {translate([0,-dr,0]) children();}
 pin_r=1.35;
@@ -322,7 +329,7 @@ module profile(w) {
 module lid(a) {
     translate([0,axis_y,0]) rotate([-a,0,0]) translate([0,-axis_y,0]) children();
 }
-// Matching shells with four shallow ramped catches. Front latch lives on the ring.
+// Matching shells with four shallow ramped catches. The side latches live on the rings.
 // Revolve just the wall, so the two previews never share a full sphere.
 function arc_pt(r,i)=let(a=asin(split_z/r)+(90-asin(split_z/r))*i/32)
     i==32 ? [0,r] : [r*cos(a), i==0 ? split_z : r*sin(a)];
@@ -363,7 +370,7 @@ module raw_shell(top=true) {
         rotate_extrude(convexity=6)
             polygon(concat([for(i=[0:32]) arc_pt(ball_r,i)],
                            cavity_profile()));
-        front_station() {
+        latch_stations() {
             // The outer lip overlaps the bezel in front view. Leave the full
             // pocket inside for assembly and relieve the upper catch locally.
             y_cyl(-45,40,12.55);
@@ -443,7 +450,7 @@ module ring_blank(top=true) {
             }
             intersection() {
                 sphere(r=band_r);
-                front_station() intersection() {
+                latch_stations() intersection() {
                     box(-16,-42,0,32,42+ledge_y,rim_h);
                     y_cyl(-42,14,arch_r-0.32);
                     union() {
@@ -463,7 +470,7 @@ module ring_blank(top=true) {
                 translate([-lid_spring_width/2-0.33,post_y,post_z])
                     rotate([0,90,0]) cylinder(r=3.36,h=lid_spring_width+0.66,$fn=64);
         }
-        front_station() y_cyl(-44,28,bore);
+        latch_stations() y_cyl(-44,28,bore);
         for(a=lug_angles) rotate([0,0,a]) lug_station() {
             // Keep the ramp clear but reduce axial and circumferential play.
             slot_x=adaptive_fit ? 2.88 : 3.1;
@@ -569,7 +576,7 @@ module raw_upper_ring() {
     difference() {
         union() {
             ring_blank();
-            front_station() {
+            latch_stations() {
                 // Flat first-layer brow hides the hook and anchors the shelf.
                 hull() {
                     box(-3.02,-35.28,rim_h-0.03,6.04,1.30,0.03);
@@ -586,15 +593,15 @@ module raw_upper_ring() {
         if(pinned) rear_station() rod_hole();
         // A tight front bezel must not narrow the path of the hook as
         // the lid starts to swing. Preserve the old clearance at the back.
-        if(button_clearance<0.45) front_station() intersection() {
+        if(button_clearance<0.45) latch_stations() intersection() {
             y_cyl(-33.60,6,disc_r+0.45);
             box(-4.12,-33.70,8,8.24,6.20,3);
         }
         // Clearance above the catch for the nose
-        front_station() box(-4.20,-34.10,catch_z,8.4,8,4);
+        latch_stations() box(-4.20,-34.10,catch_z,8.4,8,4);
         // The steeper skirt of a small ball would bury the locking lip.
         // Trim its inside face back to the fixed shelf, down to the bore.
-        if(ball_r<ref_r) front_station()
+        if(ball_r<ref_r) latch_stations()
             box(-4.20,ledge_y,bore-1,8.4,8,catch_z-bore+1.1);
     }
     rear_station() {
@@ -609,7 +616,7 @@ module raw_upper_ring() {
 module keyway() {
     intersection() {
         sphere(r=inner_r-0.33);
-        front_station() both() box(6.95,-34.2,-rim_h,6.45,5.65,rim_h);
+        latch_stations() both() box(6.95,-34.2,-rim_h,6.45,5.65,rim_h);
     }
 }
 module key_cut() {
@@ -687,7 +694,7 @@ module keeper_guides() {
     }
 }
 module installed_keeper() {
-    if(button_lock) color(keeper_color) front_station() keeper();
+    if(button_lock) color(keeper_color) latch_stations() keeper();
 }
 module raw_lower_ring(tab_offset=0) {
     difference() {
@@ -697,12 +704,12 @@ module raw_lower_ring(tab_offset=0) {
             if(include_lid_spring) mirror([0,0,1]) rear_station() rear_socket();
         }
         if(pinned) mirror([0,0,1]) rear_station() rod_hole();
-        front_station() {
+        latch_stations() {
             both() key_cut();
             profile(14.1) polygon([[-32.46,-14.5],[-27,-14.5],[-27,-8.5],[-31.55,-8.5],[-32.46,-9.6]]);
         }
     }
-    front_station() {
+    latch_stations() {
         both() retaining_tab(tab_offset);
         if(button_lock) keeper_guides();
         // The short bridge behind the blade limits pad travel.
@@ -1484,7 +1491,7 @@ module on_head(t,a) {
 module on_body(t,d) {
     mirror([0,0,1]) dressed(t,false);
     color(look(t)[1]) lower_black_ring();
-    color(look(t)[2]) front_station() compact_cantilever_button(d);
+    color(look(t)[2]) latch_stations() compact_cantilever_button(d);
     if(ms_active && arm_on(t)){
         ms_mounted();
         both() arm_retainer(ms_arm_a);
@@ -1538,7 +1545,7 @@ module display_buddy(t,a){
             if(one_piece(t)) ear(t); else both() ear(t);
         }
     }
-    color(p[2]) translate([47,0,0]) rotate([0,90,0]){
+    color(p[2]) latch_stations() translate([0,-47,0]) rotate([90,0,0]){
         cylinder(h=3.5,r=10.4);
         cylinder(h=5,r=6.1);
     }
@@ -2168,16 +2175,37 @@ module u1_plate(t){
     }
     place(2) on_bed("lower_shell");
     place(3) on_bed("upper_shell");
+    tray=ms_active || show_sign_storage;
     place(0){
         on_bed("lower_ring");
-        if(ms_active || show_sign_storage) ms_tray();
-        else translate([-9,0,0]) on_bed("button");
-        if(button_lock) translate([0,22.5,0]) on_bed("keeper");
-        if(pinned) translate([0,-23,0]) on_bed("spring_axles");
-        translate([-34,0,0]) on_bed("pin");
+        if(!dual_buttons){
+            if(tray) ms_tray();
+            else translate([-9,0,0]) on_bed("button");
+            if(button_lock) translate([0,22.5,0]) on_bed("keeper");
+            if(pinned) translate([0,-23,0]) on_bed("spring_axles");
+            translate([-34,0,0]) on_bed("pin");
+        } else if(tray){
+            // The first button goes beside the sign or in the upper ring. Nest the extra
+            // button and both keepers beside the tray, away from the guides.
+            translate([0,14,0]) ms_tray();
+            translate([0,-17,0]) rotate([0,0,180]) on_bed("button");
+            if(button_lock) for(s=[-1,1])
+                translate([s*21,-17.5,0]) rotate([0,0,90]) on_bed("keeper");
+        } else {
+            for(s=[-1,1]){
+                translate([s*14,0,0]) on_bed("button");
+                if(button_lock) translate([s*15.5,22,0]) on_bed("keeper");
+            }
+            if(pinned) translate([0,-23,0]) on_bed("spring_axles");
+            translate([24,-23,0]) on_bed("pin");
+        }
     }
     place(1){
         on_bed("upper_ring");
+        if(dual_buttons && tray){
+            translate([-33,0,0]) on_bed("pin");
+            if(pinned) translate([33,0,0]) rotate([0,0,90]) on_bed("spring_axles");
+        }
         if(ms_active) translate([0,-(ms_h+(ms_rows?4*(ms_n-1):0))/2,0]) ms_cards(ms_text,true);
         else if(show_sign_storage) on_bed("button");
         if(include_lid_spring) translate([-8,25.8,0]) on_bed("lid_spring");
@@ -2219,6 +2247,10 @@ module shell_pair(){
 module body_plate(){
     translate([0,72,0]) shell_pair();
     translate([0,-36,0]) ring_pair();
+    if(dual_buttons){
+        translate([108,-106,0]) on_bed("button");
+        if(button_lock) translate([-116,-106,0]) on_bed("keeper");
+    }
     translate([-81,-106,0]) on_bed("button");
     if(button_lock) translate([-36,-106,0]) on_bed("keeper");
     translate([-6,-106,0]) on_bed("pin");
