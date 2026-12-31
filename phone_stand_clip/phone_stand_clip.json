@@ -1,0 +1,26 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "Ny uppsättning 1": {
+            "Base_color": "#253949",
+            "Dome_engagement": "0.5",
+            "Dome_gap": "0.14000000000000001",
+            "Engagement": "0.84999999999999998",
+            "Facets": "48",
+            "Frame_color": "#339C99",
+            "Frame_snap": "0.34999999999999998",
+            "From_bottom": "71",
+            "From_side": "38",
+            "Park_snap": "0.45000000000000001",
+            "Phone_length": "160",
+            "Phone_thickness": "11",
+            "Phone_width": "76",
+            "Position": "0",
+            "Prop_color": "#F3A54C",
+            "Show_reference": "true",
+            "Socket_gap": "0.20000000000000001",
+            "Tape": "0.20000000000000001",
+            "View": "Print plate"
+        }
+    }
+}

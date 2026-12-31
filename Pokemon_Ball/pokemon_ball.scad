@@ -88,13 +88,13 @@ fit_trim = 0.00; // [-0.08:0.02:0.08]
 
 /* [Mechanical locks] */
 // Seat the button first. Slide the flat keeper down behind BOTH tongues, pads toward the button, until both outside hooks click.
-button_lock = false;
+button_lock = true;
 // Closed spring eyes use two loose axles. Insert and centre both axles BEFORE fitting the shells. The shells retain them.
-spring_lock = false;
+spring_lock = true;
 
 /* [Button and catch] */
 // Choose a complete button. Use button_section and button_press to check travel.
-button_style = "separate_collar"; // [separate_collar:Separate collar,one_piece:One piece - moving rim,integrated_ring:Integrated ring - fixed rim]
+button_style = "integrated_ring"; // [separate_collar:Separate collar,one_piece:One piece - moving rim,integrated_ring:Integrated ring - fixed rim]
 // Visible gap per side in mm around the centre. Extra clearance at the top allows tilt. One piece uses a decorative groove.
 button_face_gap = 0.30; // [0.25:0.05:0.75]
 // Gap per side in mm for a 20.8 mm white rim. A smaller moving rim adds clearance. Reprint both black rings after changes.
