@@ -1,3 +1,8 @@
 *.mp4
 *.freebuff
 [Dd]ev/
+
+# Large local snake exports
+/snake_articulated/3mf/Snake_135_20mm_ExtraFine_Adder_SnapOrca_Color.3mf
+/snake_articulated/3mf/Snake_articulated_12_links-color.3mf
+/snake_articulated/3mf/Snake_articulated_135_links_20mm-color.3mf
