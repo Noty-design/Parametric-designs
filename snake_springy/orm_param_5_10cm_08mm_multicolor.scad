@@ -53,10 +53,14 @@
 
 
 /* [Material export] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_material_export = false;
 // Choose one material at a time for export. Keep the same origin in the slicer.
 part = "all"; // [all:All parts, body:Body, belly:Belly, stripe:Stripe, eyes:Eyes, tongue:Tongue]
 
 /* [Body size] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_body_size = false;
 // Length of the flexible body in mm, excluding the head and tail.
 body_length = 100; // 0.1
 // Widest part of the flexible body in mm.
@@ -73,6 +77,8 @@ wall_thickness = 0.8; // 0.01
 snake_height = 11.5; // 0.1
 
 /* [Head shape] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_head_shape = false;
 // Length in mm from the neck to the base of the snout.
 head_length = 20; // 0.1
 // Additional length in mm from the snout base to its tip.
@@ -87,18 +93,24 @@ snout_height = 8; // 0.1
 head_flare_pos = 0.65; // [0:0.01:1]
 
 /* [Colour bands] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_colour_bands = false;
 // Lower band height from the build plate in mm. Keep within the straight side wall.
 belly_height = 2.6; // 0.1
 // Height of the upper band in mm for a three-colour body.
 stripe_height = 3.0; // 0.1
 
 /* [Tail] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_tail = false;
 // Length of the flexible tail beyond the body in mm.
 tail_length = 30; // 0.1
 // Taper exponent. A value of 1 gives a linear transition along the tail.
 tail_taper_curve = 1.4; // 0.01
 
 /* [Jaw and lower taper] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_jaw_and_lower_taper = false;
 // Gap in mm between the jaws. Increase if they fuse during printing.
 jaw_clearance = 0.2; // [0.05:0.01:1.5]
 // Distance in mm from the snout tip to the jaw hinge.
@@ -117,6 +129,8 @@ lower_jaw_taper_fade_length = 9.5; // 0.01
 mouth_z_eval = 2.8; // 0.1
 
 /* [Upper jaw] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_upper_jaw = false;
 // Extend the top lip down to follow the lower taper.
 upper_jaw_lip_enabled = true;
 // Length of the upper lip along the jaw in mm.
@@ -129,6 +143,8 @@ upper_jaw_lip_overlap = 0.22; // 0.01
 upper_jaw_lip_side_skin = 0; // 0.01
 
 /* [Tongue] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_tongue = false;
 // Add a thin projecting tongue. Leave off for a less fragile print.
 enable_tongue = false;
 // Width of the tongue in mm when enabled.
@@ -137,6 +153,8 @@ tongue_width = 2.0; // 0.01
 length_from_snout_tip = 0; // 0.1
 
 /* [Flexible hinge] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_flexible_hinge = false;
 // Length of the flexible web in mm.
 living_hinge_length = 1.2; // 0.01
 // Web thickness in mm. A thinner web bends more easily.
@@ -153,6 +171,8 @@ living_hinge_overlap = 0.2; // 0.01
 living_hinge_side_skin = 0.8; // 0.01
 
 /* [Eyes] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_eyes = false;
 // Higher values move the eye socket deeper into the head.
 eye_depth_into_head = 0.7; // 0.01
 // Fraction of head height. Use 0.5 for the middle and 1 for the top.
@@ -161,12 +181,16 @@ eye_vertical_pos = 0.47; // [0:0.01:1]
 eye_horizontal_pos = 10.0; // 0.01
 
 /* [Back profile] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_back_profile = false;
 // Fraction of the back that stays flat. Use 0 for a dome or 1 for a flat top.
 back_flatness = 0; // [0:0.01:1]
 // Straight side height in mm before the back starts to curve.
 vertical_wall_height = 3.5; // 0.01
 
 /* [Scales] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_scales = false;
 // Add scales to the body. Turn off while adjusting dimensions to speed up previews.
 enable_scales = false;
 // Size of individual scales in mm.
@@ -175,6 +199,8 @@ scale_size = 4.8; // 0.1
 scale_overlap = 0.55; // [0.1:0.01:1]
 
 /* [Color] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_color = false;
 // Choose how many height bands to use on the body.
 color_scheme = 2; // [0:One colour,1:Two colours,2:Three colours]
 // Choose Egen to use the individual custom colours below.
@@ -916,3 +942,173 @@ intersection() {
     translate([0, 0, snake_height_eff*1.5]) 
         cube([body_length*3, body_max_width*3, snake_height_eff*3], center=true);
 }
+
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _w=max(body_max_width,head_jaw_width)/2;
+    _pg_loc0=[body_length/2,0,snake_height_eff/2];
+    _pg_loc1=[flare_x,0,get_envelope_height(flare_x)];
+    _pg_loc2=[body_length+tail_length/2,0,snake_height_eff/4];
+    _pg_loc3=[snout_tip_x,0,mouth_z_eval];
+    _pg_loc4=[body_length*.33,0,0];
+    _pg_loc5=[body_length*.4,0,snake_height_eff];
+    _pg_loc6=enable_tongue?[snout_tip_x,0,mouth_z_eval]:undef;
+    _pg_loc7=[living_hinge_flex_cx,0,mouth_z_eval];
+    _pg_loc8=[eye_x*eye_horizontal_pos/10,eye_w/2,eye_h*eye_vertical_pos];
+    _pg_cards=[
+        if(Labels_material_export) [undef,"Material export",[
+            _pg_line("part",part)],0],
+        if(Labels_body_size) [_pg_loc0,"Body",[
+            _pg_line("body_length",body_length),
+            _pg_line("body_max_width",body_max_width),
+            _pg_line("zig_zags",zig_zags),
+            _pg_line("wall_thickness",wall_thickness),
+            _pg_line("snake_height",snake_height)],1],
+        if(Labels_body_size) [_pg_loc1,"Head",[
+            _pg_line("neck_width",neck_width)],1],
+        if(Labels_body_size) [_pg_loc2,"Tip",[
+            _pg_line("tail_start_width",tail_start_width)],1],
+        if(Labels_head_shape) [_pg_loc1,"Head",[
+            _pg_line("head_length",head_length),
+            _pg_line("snout_length",snout_length),
+            _pg_line("snout_width",snout_width),
+            _pg_line("snout_height",snout_height),
+            _pg_line("head_flare_pos",head_flare_pos)],2],
+        if(Labels_head_shape) [_pg_loc3,"Mouth",[
+            _pg_line("head_jaw_width",head_jaw_width)],2],
+        if(Labels_colour_bands) [_pg_loc4,"Belly",[
+            _pg_line("belly_height",belly_height)],3],
+        if(Labels_colour_bands) [_pg_loc5,"Back",[
+            _pg_line("stripe_height",stripe_height)],3],
+        if(Labels_tail) [_pg_loc2,"Tail",[
+            _pg_line("tail_length",tail_length),
+            _pg_line("tail_taper_curve",tail_taper_curve)],4],
+        if(Labels_jaw_and_lower_taper) [_pg_loc3,"Jaw and lower taper",[
+            _pg_line("jaw_clearance",jaw_clearance),
+            _pg_line("jaw_slit_depth",jaw_slit_depth),
+            _pg_line("lower_jaw_taper_enabled",lower_jaw_taper_enabled),
+            _pg_line("lower_jaw_taper_length",lower_jaw_taper_length),
+            _pg_line("lower_jaw_taper_min_thickness",lower_jaw_taper_min_thickness),
+            _pg_line("lower_jaw_taper_side_skin",lower_jaw_taper_side_skin),
+            _pg_line("lower_jaw_taper_fade_length",lower_jaw_taper_fade_length)],5],
+        if(Labels_jaw_and_lower_taper) [undef,"Jaw and lower taper +",[
+            _pg_line("mouth_z_eval",mouth_z_eval)],5],
+        if(Labels_upper_jaw) [_pg_loc3,"Upper jaw",[
+            _pg_line("upper_jaw_lip_enabled",upper_jaw_lip_enabled),
+            _pg_line("upper_jaw_lip_length",upper_jaw_lip_length),
+            _pg_line("upper_jaw_lip_gap",upper_jaw_lip_gap),
+            _pg_line("upper_jaw_lip_overlap",upper_jaw_lip_overlap),
+            _pg_line("upper_jaw_lip_side_skin",upper_jaw_lip_side_skin)],6],
+        if(Labels_tongue) [_pg_loc6,"Tongue",[
+            _pg_line("enable_tongue",enable_tongue),
+            _pg_line("tongue_width",tongue_width),
+            _pg_line("length_from_snout_tip",length_from_snout_tip)],7],
+        if(Labels_flexible_hinge) [_pg_loc7,"Flexible hinge",[
+            _pg_line("living_hinge_length",living_hinge_length),
+            _pg_line("living_hinge_thickness",living_hinge_thickness),
+            _pg_line("living_hinge_width",living_hinge_width),
+            _pg_line("living_hinge_anchor_length",living_hinge_anchor_length),
+            _pg_line("living_hinge_anchor_thickness",living_hinge_anchor_thickness),
+            _pg_line("living_hinge_overlap",living_hinge_overlap),
+            _pg_line("living_hinge_side_skin",living_hinge_side_skin)],8],
+        if(Labels_eyes) [_pg_loc8,"Eyes",[
+            _pg_line("eye_depth_into_head",eye_depth_into_head),
+            _pg_line("eye_vertical_pos",eye_vertical_pos),
+            _pg_line("eye_horizontal_pos",eye_horizontal_pos)],9],
+        if(Labels_back_profile) [_pg_loc5,"Back",[
+            _pg_line("back_flatness",back_flatness)],10],
+        if(Labels_back_profile) [_pg_loc0,"Body",[
+            _pg_line("vertical_wall_height",vertical_wall_height)],10],
+        if(Labels_scales) [_pg_loc5,"Scales",[
+            _pg_line("enable_scales",enable_scales),
+            _pg_line("scale_size",scale_size),
+            _pg_line("scale_overlap",scale_overlap)],11],
+        if(Labels_color) [_pg_loc0,"Body",[
+            _pg_line("color_scheme",color_scheme),
+            _pg_line("color_preset",color_preset),
+            _pg_line("body_color_custom",body_color_custom)],12],
+        if(Labels_color) [_pg_loc4,"Belly",[
+            _pg_line("belly_color_custom",belly_color_custom)],12],
+        if(Labels_color) [_pg_loc5,"Back",[
+            _pg_line("stripe_color_custom",stripe_color_custom)],12],
+        if(Labels_color) [_pg_loc8,"Eye",[
+            _pg_line("eye_color_custom",eye_color_custom)],12],
+        if(Labels_color) [_pg_loc6,"Tongue",[
+            _pg_line("tongue_color",tongue_color)],12]
+    ];
+    _pg_layout(_pg_cards,[snout_tip_x,-_w,0],[body_length+tail_length,_w,snake_height_eff]);
+}
+if($preview && (Labels_material_export ||
+    Labels_body_size ||
+    Labels_head_shape ||
+    Labels_colour_bands ||
+    Labels_tail ||
+    Labels_jaw_and_lower_taper ||
+    Labels_upper_jaw ||
+    Labels_tongue ||
+    Labels_flexible_hinge ||
+    Labels_eyes ||
+    Labels_back_profile ||
+    Labels_scales ||
+    Labels_color)) _pg_annotations();

@@ -29,6 +29,8 @@
    ========================================================================== */ 
 
 /* [View and assembly] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_view_and_assembly = false;
 // Selects the complete assembly or a layout of separately printable components.
 view_mode = "print_layout"; // [assembled:Assembled, print_layout:Print layout]
 // Selects the visual motif generated on the curved face plate.
@@ -41,6 +43,8 @@ joint_style = "magnet"; // [magnet:Magnet, ball:Ball, fixed:Fixed, link:Straight
 explode_distance = 0; // [0:2:50]
 
 /* [Body and face] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_body_and_face = false;
 // Diameter shared by the head, torso, and pelvis spheres (mm).
 body_diameter = 50; // [10:1:80]
 // Vertical centre-to-centre spacing between adjacent body spheres (mm).
@@ -49,6 +53,8 @@ body_z_offset = 40; // [20:1:60]
 face_diameter = 28; // [10:1:50]
 
 /* [Arms and legs] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_arms_and_legs = false;
 // Depth removed from a sphere to create each flat body/limb contact surface (mm).
 flat_cut_depth = 1.5; // [0:0.5:10]
 // Additional outward spacing between limb bases and body contact surfaces (mm).
@@ -65,6 +71,8 @@ limb_tip_diameter = 9; // [2:1:30]
 limb_length = 80; // [30:1:120]
 
 /* [Joints and magnets] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_joints_and_magnets = false;
 // Magnet diameter in mm before the print tolerance is added.
 magnet_diameter = 4.96; // [3:0.01:15]
 // Depth of the magnet pocket in mm. Check the measured magnet thickness.
@@ -75,12 +83,16 @@ joint_ball_diameter = 9; // [4:0.2:20]
 joint_neck_diameter = 6; // [2:0.2:16]
 
 /* [Print fit] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_print_fit = false;
 // Extra radial clearance in mm for sockets and magnet holes. Increase if tight.
 fdm_tolerance = 0.2; // [0:0.05:0.5]
 // Depth removed from loose connector bottoms to create stable print surfaces (mm).
 connector_print_flat_cut = 1.5; // [0:0.1:4.5]
 
 /* [Color] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_color = false;
 // Main body preview colour. Use a name or #RRGGBB.
 body_color = "#1E66AE";
 // Light face details in the preview.
@@ -587,3 +599,120 @@ module features_color2_2d() {
         translate([0, -4]) square([16, 4], center=true);
     }
 }
+
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _p=view_mode=="print_layout"; _s=body_r*2.8; _r=max(_s*2,limb_length+body_diameter);
+    _pg_loc0=_p?[_s*1.8,0,2]:[0,-body_r-explode_distance,body_z_offset+explode_distance];
+    _pg_loc1=_p?[0,0,body_z_offset]:[0,0,body_z_offset/2+explode_distance/2];
+    _pg_loc2=[body_r,0,_p?body_z_offset/2:0];
+    _pg_loc3=_p?[-_s,_s,limb_length*.5]:[-body_r-limb_length*.45,0,0];
+    _pg_cards=[
+        if(Labels_view_and_assembly) [undef,"View and assembly",[
+            _pg_line("view_mode",view_mode),
+            _pg_line("explode_distance",explode_distance)],0],
+        if(Labels_view_and_assembly) [_pg_loc0,"Face",[
+            _pg_line("face_style",face_style),
+            _pg_line("face_mount",face_mount)],0],
+        if(Labels_view_and_assembly) [_pg_loc1,"Connector",[
+            _pg_line("joint_style",joint_style)],0],
+        if(Labels_body_and_face) [_pg_loc2,"Torso",[
+            _pg_line("body_diameter",body_diameter),
+            _pg_line("body_z_offset",body_z_offset)],1],
+        if(Labels_body_and_face) [_pg_loc0,"Face",[
+            _pg_line("face_diameter",face_diameter)],1],
+        if(Labels_arms_and_legs) [_pg_loc3,"Arms and legs",[
+            _pg_line("flat_cut_depth",flat_cut_depth),
+            _pg_line("limb_outward_offset",limb_outward_offset),
+            _pg_line("limb_base_diameter",limb_base_diameter),
+            _pg_line("limb_cone_base_diameter",limb_cone_base_diameter),
+            _pg_line("limb_transition_length",limb_transition_length),
+            _pg_line("limb_tip_diameter",limb_tip_diameter),
+            _pg_line("limb_length",limb_length)],2],
+        if(Labels_joints_and_magnets) [_pg_loc1,"Joints and magnets",[
+            _pg_line("magnet_diameter",magnet_diameter),
+            _pg_line("magnet_depth",magnet_depth),
+            _pg_line("joint_ball_diameter",joint_ball_diameter),
+            _pg_line("joint_neck_diameter",joint_neck_diameter)],3],
+        if(Labels_print_fit) [_pg_loc1,"Print fit",[
+            _pg_line("fdm_tolerance",fdm_tolerance),
+            _pg_line("connector_print_flat_cut",connector_print_flat_cut)],4],
+        if(Labels_color) [_pg_loc2,"Torso",[
+            _pg_line("body_color",body_color)],5],
+        if(Labels_color) [_pg_loc0,"Face",[
+            _pg_line("feature_white",feature_white),
+            _pg_line("feature_black",feature_black),
+            _pg_line("face_color",face_color),
+            _pg_line("mouth_color",mouth_color)],5],
+        if(Labels_color) [_pg_loc1,"Connector",[
+            _pg_line("joint_color",joint_color)],5]
+    ];
+    _pg_layout(_pg_cards,[_p?-2*_s:-_r,-_r,_p?0:-_r],[_r,_r,_p?limb_length+limb_base_diameter:_r]);
+}
+if($preview && (Labels_view_and_assembly ||
+    Labels_body_and_face ||
+    Labels_arms_and_legs ||
+    Labels_joints_and_magnets ||
+    Labels_print_fit ||
+    Labels_color)) _pg_annotations();

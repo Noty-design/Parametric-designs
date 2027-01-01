@@ -13,6 +13,8 @@
 
 
 /* [Parts to show] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_parts_to_show = false;
 // Render the main storage bin body.
 show_box = true;
 // Show the bracket after enabling the wall mount and selecting a bracket type.
@@ -23,6 +25,8 @@ show_mounting_rails = true;
 show_lid = true;
 
 /* [Box Dimensions] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_box_dimensions = false;
 // Overall outside length of the bin along Y (mm).
 box_length = 150; // 0.1
 // Overall outside width of the bin along X (mm).
@@ -39,6 +43,8 @@ front_lip_angle = 20; // 0.01
 top_flat_length = 83; // 0.01
 
 /* [Lid] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_lid = false;
 // Main lid panel thickness (mm).
 lid_thickness = 2; // 0.01
 // Clearance around the inner lip so the lid fits after printing (mm).
@@ -51,12 +57,16 @@ lid_follow_box_top = true;
 lid_show_flat_lid = false;
 
 /* [Lid - hinge type] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_lid_hinge_type = false;
 // Use snap joints at the lid split. This takes priority over the knuckle hinge.
 lid_show_snap_hinge = true;
 // Turn off the snap hinge to use barrels. Turn both off for a flexible hinge.
 lid_show_knuckle_hinge = false;
 
 /* [Lid - flexible hinge] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_lid_flexible_hinge = false;
 // Width of the thin living-hinge zone when snap/knuckle hinges are disabled (mm).
 lid_flex_hinge_width = 3; // 0.01
 // Thickness of the flexible living-hinge membrane (mm).
@@ -67,6 +77,8 @@ lid_flex_hinge_gap = 0.6; // 0.01
 lid_flex_hinge_overlap = 0.4; // 0.01
 
 /* [Lid - barrels and pin] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_lid_barrels_and_pin = false;
 // Outer diameter for hinge barrels and snap reference geometry (mm).
 lid_hinge_knuckle_diameter = 5; // 0.01
 // Diameter of hinge pins/rods (mm).
@@ -79,6 +91,8 @@ lid_hinge_gap = 0.35; // 0.01
 lid_hinge_leaf_depth = 5; // 0.01
 
 /* [Lid - snap sockets] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_lid_snap_sockets = false;
 // Number of snap-hinge clusters along the lid split line.
 lid_snap_socket_count = 3;
 // Length of each snap socket cluster along X (mm).
@@ -95,6 +109,8 @@ lid_snap_end_knob_diameter = 5; // 0.01
 lid_snap_gap = 2; // 0.01
 
 /* [Lid - plug and grip] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_lid_plug_and_grip = false;
 // Height of the lid plug/lip that fits down inside the bin (mm).
 lid_inner_lip_height = 0; // 0.01
 // Inner edge bevel in mm. Set to 0 to use the lid chamfer.
@@ -109,6 +125,8 @@ lid_grip_depth = 8; // 0.01
 lid_grip_height = 4; // 0.1
 
 /* [Sliding rails] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_sliding_rails = false;
 // Add side rails to the bin so it can slide in external rail brackets.
 enable_sliding_rails = true;
 // Rail protrusion width away from the side wall (mm).
@@ -121,6 +139,8 @@ slider_rail_length = 140; // 0.1
 slider_rail_offset_y = 3.4; // 0.01
 
 /* [Fixed mounting rails] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_fixed_mounting_rails = false;
 // Extra clearance between sliding rails and fixed mounting rails (mm).
 mount_rail_tolerance = 1; // 0.01
 // Width of the top horizontal part of the fixed rail (mm).
@@ -139,6 +159,8 @@ mount_rail_lip_thickness = 3.6; // 0.01
 mount_rail_length_extra = 0.02; // 0.1
 
 /* [Fixed rails - screws and stops] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_fixed_rails_screws_and_stops = false;
 // Through-hole diameter for mounting screws (mm).
 mount_screw_hole_diameter = 4; // 0.01
 // Countersink/counterbore diameter for screw heads (mm).
@@ -151,6 +173,8 @@ mount_back_stopper = true;
 mount_front_chamfer = 8; // 0.01
 
 /* [Back recess] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_back_recess = false;
 // Cut a centered indentation in the back wall.
 enable_rail_indent = false;
 // Depth of the back-wall indentation (mm).
@@ -159,6 +183,8 @@ rail_indent_depth_val = 26.5; // 0.01
 rail_indent_width = 28; // 0.01
 
 /* [Wall mount and dovetail] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_wall_mount_and_dovetail = false;
 // Enable the female dovetail cutout in the box.
 enable_wall_mount = false;
 // Select the bracket to generate with Show bracket and Enable wall mount on.
@@ -181,6 +207,8 @@ dovetail_screw_row_spacing = 20; // 0.1
 dovetail_screw_edge_margin = 6; // 0.01
 
 /* [Stacking Optimizations] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_stacking_optimizations = false;
 // Bottom plug height for stacking into another bin (mm).
 stacking_lip_height = 5; // 0.01
 // Clearance around the stacking plug (mm).
@@ -195,6 +223,8 @@ corner_radius = 5; // 0.01
 include_label_holder = false;
 
 /* [Exterior Surface Pattern] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_exterior_surface_pattern = false;
 // Add decorative/functional wall texture.
 enable_exterior_pattern = false;
 // Choose raised features or cut into the wall. Check the remaining thickness.
@@ -211,6 +241,8 @@ pattern_scale = 11; // 0.1
 pattern_spacing = 13; // 0.1
 
 /* [Ventilation holes] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_ventilation_holes = false;
 // Cut design holes in the left side wall.
 enable_holes_left = true;
 // Cut design holes in the right side wall.
@@ -231,6 +263,8 @@ hole_shape = "Slot"; // [Circle, Slot, Teardrop, Hexagon, Diamond, Triangle]
 slot_rotation_angle = 25; // 0.1
 
 /* [Elfa mounting] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_elfa_mounting = false;
 // Number of Elfa hook teeth in the bracket.
 number_of_teeth = 2;
 // Overall width of the bracket body (mm).
@@ -245,6 +279,8 @@ tooth_vertical_offset = 2.5; // 0.01
 bracket_top_margin = 14; // 0.01
 
 /* [Elfa hook profile] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_elfa_hook_profile = false;
 // Hook tooth depth (mm).
 tooth_depth = 8; // 0.01
 // Front top reference of the hook tooth profile (mm).
@@ -269,6 +305,8 @@ tooth_outer_distance = 13.5; // 0.1
 tooth_root_chamfer = 2.5; // 0.01
 
 /* [Print Reinforcement] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_print_reinforcement = false;
 // Extra width around hook base fillets (mm).
 hook_base_width_fillet = 2; // 0.01
 // Extra height around hook base fillets (mm).
@@ -277,6 +315,8 @@ hook_base_height_fillet = 0.5; // 0.01
 hook_base_fillet_depth = 3; // 0.01
 
 /* [Color] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_color = false;
 // Main bin and lid color in preview.
 box_color = "#02C1D1";
 // Elfa bracket color in preview.
@@ -1599,3 +1639,256 @@ module punch_z(depth, hole_radius, shape) {
     linear_extrude(depth, center = true)
     hole_2d(hole_radius, shape);
 }
+
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _lx=show_box?box_width+18:0; _y=box_length/2; _z=box_height/2; _w=box_width/2;
+    _pg_loc0=show_box?[_w,_y,_z]:undef;
+    _pg_loc1=show_bracket && enable_wall_mount?[0,show_box?bracket_base_y:0,show_box?tilt_z_origin:0]:undef;
+    _pg_loc2=show_box && enable_sliding_rails?[_w,_y,box_height]:undef;
+    _pg_loc3=show_lid?[_lx,_y,lid_form_z(_y)+lid_thickness]:undef;
+    _pg_loc4=show_box?[0,box_length,_z]:undef;
+    _pg_loc5=show_box?[0,box_length,box_height]:undef;
+    _pg_loc6=show_box?[0,top_shift_y,front_lip_height]:undef;
+    _pg_loc7=show_lid?[_lx,lid_split_y,lid_thickness+lid_form_z(lid_split_y)]:undef;
+    _pg_loc8=show_lid?[_lx,0,lid_thickness]:undef;
+    _pg_loc9=show_box?[0,bracket_base_y,_z]:undef;
+    _pg_loc10=show_box?[0,_y,0]:undef;
+    _pg_cards=[
+        if(Labels_parts_to_show) [_pg_loc0,"Wall",[
+            _pg_line("show_box",show_box)],0],
+        if(Labels_parts_to_show) [_pg_loc1,"Bracket",[
+            _pg_line("show_bracket",show_bracket)],0],
+        if(Labels_parts_to_show) [_pg_loc2,"Rails",[
+            _pg_line("show_mounting_rails",show_mounting_rails)],0],
+        if(Labels_parts_to_show) [_pg_loc3,"Lid",[
+            _pg_line("show_lid",show_lid)],0],
+        if(Labels_box_dimensions) [_pg_loc4,"Back",[
+            _pg_line("box_length",box_length)],1],
+        if(Labels_box_dimensions) [_pg_loc0,"Wall",[
+            _pg_line("box_width",box_width),
+            _pg_line("wall_thickness",wall_thickness)],1],
+        if(Labels_box_dimensions) [_pg_loc5,"Top",[
+            _pg_line("box_height",box_height),
+            _pg_line("top_flat_length",top_flat_length)],1],
+        if(Labels_box_dimensions) [_pg_loc6,"Front",[
+            _pg_line("front_lip_height",front_lip_height),
+            _pg_line("front_lip_angle",front_lip_angle)],1],
+        if(Labels_lid) [_pg_loc3,"Lid",[
+            _pg_line("lid_thickness",lid_thickness),
+            _pg_line("lid_clearance",lid_clearance),
+            _pg_line("lid_chamfer",lid_chamfer),
+            _pg_line("lid_follow_box_top",lid_follow_box_top),
+            _pg_line("lid_show_flat_lid",lid_show_flat_lid)],2],
+        if(Labels_lid_hinge_type) [_pg_loc7,"Lid - hinge type",[
+            _pg_line("lid_show_snap_hinge",lid_show_snap_hinge),
+            _pg_line("lid_show_knuckle_hinge",lid_show_knuckle_hinge)],3],
+        if(Labels_lid_flexible_hinge) [_pg_loc7,"Lid - flexible hinge",[
+            _pg_line("lid_flex_hinge_width",lid_flex_hinge_width),
+            _pg_line("lid_flex_hinge_thickness",lid_flex_hinge_thickness),
+            _pg_line("lid_flex_hinge_gap",lid_flex_hinge_gap),
+            _pg_line("lid_flex_hinge_overlap",lid_flex_hinge_overlap)],4],
+        if(Labels_lid_barrels_and_pin) [_pg_loc7,"Lid - barrels and pin",[
+            _pg_line("lid_hinge_knuckle_diameter",lid_hinge_knuckle_diameter),
+            _pg_line("lid_hinge_pin_diameter",lid_hinge_pin_diameter),
+            _pg_line("lid_hinge_knuckle_count",lid_hinge_knuckle_count),
+            _pg_line("lid_hinge_gap",lid_hinge_gap),
+            _pg_line("lid_hinge_leaf_depth",lid_hinge_leaf_depth)],5],
+        if(Labels_lid_snap_sockets) [_pg_loc7,"Lid - snap sockets",[
+            _pg_line("lid_snap_socket_count",lid_snap_socket_count),
+            _pg_line("lid_snap_socket_length",lid_snap_socket_length),
+            _pg_line("lid_snap_socket_wall",lid_snap_socket_wall),
+            _pg_line("lid_snap_socket_clearance",lid_snap_socket_clearance),
+            _pg_line("lid_snap_mouth_width",lid_snap_mouth_width),
+            _pg_line("lid_snap_end_knob_diameter",lid_snap_end_knob_diameter),
+            _pg_line("lid_snap_gap",lid_snap_gap)],6],
+        if(Labels_lid_plug_and_grip) [_pg_loc3,"Lid",[
+            _pg_line("lid_inner_lip_height",lid_inner_lip_height),
+            _pg_line("lid_inner_lip_chamfer",lid_inner_lip_chamfer),
+            _pg_line("lid_inner_lip_into_lid",lid_inner_lip_into_lid)],7],
+        if(Labels_lid_plug_and_grip) [_pg_loc8,"Grip",[
+            _pg_line("lid_grip_width",lid_grip_width),
+            _pg_line("lid_grip_depth",lid_grip_depth),
+            _pg_line("lid_grip_height",lid_grip_height)],7],
+        if(Labels_sliding_rails) [_pg_loc2,"Sliding rails",[
+            _pg_line("enable_sliding_rails",enable_sliding_rails),
+            _pg_line("slider_rail_width",slider_rail_width),
+            _pg_line("slider_rail_height",slider_rail_height),
+            _pg_line("slider_rail_length",slider_rail_length),
+            _pg_line("slider_rail_offset_y",slider_rail_offset_y)],8],
+        if(Labels_fixed_mounting_rails) [_pg_loc2,"Fixed mounting rails",[
+            _pg_line("mount_rail_tolerance",mount_rail_tolerance),
+            _pg_line("mount_rail_horizontal_width",mount_rail_horizontal_width),
+            _pg_line("mount_rail_horizontal_thickness",mount_rail_horizontal_thickness),
+            _pg_line("mount_rail_vertical_thickness",mount_rail_vertical_thickness),
+            _pg_line("mount_rail_slot_height",mount_rail_slot_height),
+            _pg_line("mount_rail_lip_width",mount_rail_lip_width),
+            _pg_line("mount_rail_lip_thickness",mount_rail_lip_thickness)],9],
+        if(Labels_fixed_mounting_rails) [undef,"Fixed mounting rails +",[
+            _pg_line("mount_rail_length_extra",mount_rail_length_extra)],9],
+        if(Labels_fixed_rails_screws_and_stops) [_pg_loc2,"Fixed rails - screws and stops",[
+            _pg_line("mount_screw_hole_diameter",mount_screw_hole_diameter),
+            _pg_line("mount_screw_head_diameter",mount_screw_head_diameter),
+            _pg_line("mount_screw_count",mount_screw_count),
+            _pg_line("mount_back_stopper",mount_back_stopper),
+            _pg_line("mount_front_chamfer",mount_front_chamfer)],10],
+        if(Labels_back_recess) [_pg_loc9,"Back recess",[
+            _pg_line("enable_rail_indent",enable_rail_indent),
+            _pg_line("rail_indent_depth_val",rail_indent_depth_val),
+            _pg_line("rail_indent_width",rail_indent_width)],11],
+        if(Labels_wall_mount_and_dovetail) [_pg_loc1,"Wall mount and dovetail",[
+            _pg_line("enable_wall_mount",enable_wall_mount),
+            _pg_line("wall_mount_mode",wall_mount_mode),
+            _pg_line("dovetail_width_wide",dovetail_width_wide),
+            _pg_line("dovetail_width_narrow",dovetail_width_narrow),
+            _pg_line("dovetail_depth",dovetail_depth),
+            _pg_line("dovetail_tolerance",dovetail_tolerance),
+            _pg_line("dovetail_screw_count",dovetail_screw_count)],12],
+        if(Labels_wall_mount_and_dovetail) [undef,"Wall mount and dovetail +",[
+            _pg_line("dovetail_screw_row_count",dovetail_screw_row_count),
+            _pg_line("dovetail_screw_row_spacing",dovetail_screw_row_spacing),
+            _pg_line("dovetail_screw_edge_margin",dovetail_screw_edge_margin)],12],
+        if(Labels_stacking_optimizations) [_pg_loc10,"Bottom",[
+            _pg_line("stacking_lip_height",stacking_lip_height),
+            _pg_line("stacking_tolerance",stacking_tolerance),
+            _pg_line("stacking_transition_height",stacking_transition_height),
+            _pg_line("base_chamfer",base_chamfer)],13],
+        if(Labels_stacking_optimizations) [_pg_loc0,"Wall",[
+            _pg_line("corner_radius",corner_radius)],13],
+        if(Labels_stacking_optimizations) [_pg_loc6,"Front",[
+            _pg_line("include_label_holder",include_label_holder)],13],
+        if(Labels_exterior_surface_pattern) [_pg_loc0,"Exterior Surface Pattern",[
+            _pg_line("enable_exterior_pattern",enable_exterior_pattern),
+            _pg_line("pattern_style",pattern_style),
+            _pg_line("maintain_wall_thickness",maintain_wall_thickness),
+            _pg_line("pattern_type",pattern_type),
+            _pg_line("pattern_depth",pattern_depth),
+            _pg_line("pattern_scale",pattern_scale),
+            _pg_line("pattern_spacing",pattern_spacing)],14],
+        if(Labels_ventilation_holes) [_pg_loc0,"Wall",[
+            _pg_line("enable_holes_left",enable_holes_left),
+            _pg_line("enable_holes_right",enable_holes_right),
+            _pg_line("hole_diameter",hole_diameter),
+            _pg_line("hole_spacing",hole_spacing),
+            _pg_line("hole_shape",hole_shape),
+            _pg_line("slot_rotation_angle",slot_rotation_angle)],15],
+        if(Labels_ventilation_holes) [_pg_loc6,"Front",[
+            _pg_line("enable_holes_front",enable_holes_front)],15],
+        if(Labels_ventilation_holes) [_pg_loc4,"Back",[
+            _pg_line("enable_holes_back",enable_holes_back)],15],
+        if(Labels_ventilation_holes) [_pg_loc10,"Bottom",[
+            _pg_line("enable_holes_bottom",enable_holes_bottom)],15],
+        if(Labels_elfa_mounting) [_pg_loc1,"Elfa mounting",[
+            _pg_line("number_of_teeth",number_of_teeth),
+            _pg_line("bracket_width",bracket_width),
+            _pg_line("backplate_thickness",backplate_thickness),
+            _pg_line("tooth_pitch_y",tooth_pitch_y),
+            _pg_line("tooth_vertical_offset",tooth_vertical_offset),
+            _pg_line("bracket_top_margin",bracket_top_margin)],16],
+        if(Labels_elfa_hook_profile) [_pg_loc1,"Elfa hook profile",[
+            _pg_line("tooth_depth",tooth_depth),
+            _pg_line("tooth_top_y_front",tooth_top_y_front),
+            _pg_line("tooth_top_y_back",tooth_top_y_back),
+            _pg_line("tooth_hook_height",tooth_hook_height),
+            _pg_line("notch_depth",notch_depth),
+            _pg_line("notch_distance_from_bottom",notch_distance_from_bottom),
+            _pg_line("base_bottom_y",base_bottom_y)],17],
+        if(Labels_elfa_hook_profile) [undef,"Elfa hook profile +",[
+            _pg_line("hook_tip_chamfer",hook_tip_chamfer),
+            _pg_line("tooth_inner_distance",tooth_inner_distance),
+            _pg_line("tooth_outer_distance",tooth_outer_distance),
+            _pg_line("tooth_root_chamfer",tooth_root_chamfer)],17],
+        if(Labels_print_reinforcement) [_pg_loc1,"Print Reinforcement",[
+            _pg_line("hook_base_width_fillet",hook_base_width_fillet),
+            _pg_line("hook_base_height_fillet",hook_base_height_fillet),
+            _pg_line("hook_base_fillet_depth",hook_base_fillet_depth)],18],
+        if(Labels_color) [_pg_loc0,"Wall",[
+            _pg_line("box_color",box_color)],19],
+        if(Labels_color) [_pg_loc1,"Bracket",[
+            _pg_line("bracket_color",bracket_color)],19],
+        if(Labels_color) [_pg_loc2,"Rails",[
+            _pg_line("mount_color",mount_color)],19]
+    ];
+    _pg_layout(_pg_cards,[-box_width*.8,top_shift_y,0],[max(box_width*.8,_lx+box_width*.6),box_length+25,box_height+20]);
+}
+if($preview && (Labels_parts_to_show ||
+    Labels_box_dimensions ||
+    Labels_lid ||
+    Labels_lid_hinge_type ||
+    Labels_lid_flexible_hinge ||
+    Labels_lid_barrels_and_pin ||
+    Labels_lid_snap_sockets ||
+    Labels_lid_plug_and_grip ||
+    Labels_sliding_rails ||
+    Labels_fixed_mounting_rails ||
+    Labels_fixed_rails_screws_and_stops ||
+    Labels_back_recess ||
+    Labels_wall_mount_and_dovetail ||
+    Labels_stacking_optimizations ||
+    Labels_exterior_surface_pattern ||
+    Labels_ventilation_holes ||
+    Labels_elfa_mounting ||
+    Labels_elfa_hook_profile ||
+    Labels_print_reinforcement ||
+    Labels_color)) _pg_annotations();

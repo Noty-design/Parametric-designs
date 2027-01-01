@@ -1,17 +1,21 @@
 /* ========================================================================== 
 
-   Modular Articulated Dragon
+   dragon_articulated
    Designed by Notydesign
    License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
    Source: https://github.com/Noty-design/Parametric-designs
 
-   Description: A highly customizable parametric snake toy designed for print-in-place.
+   Description
+   A modular dragon with a print-in-place articulated spine and tail.
+   The head, neck, wings and legs are printed separately and fitted after printing.
 
-    This file is intentionally heavily commented so future parameter and geometry
-   changes are easier to make safely.
+   Choose Assembly to pose the dragon or Plate to lay out all parts for printing.
+   Use Fit to test the joint clearances before printing the full model.
    ========================================================================== */ 
 
 /* [View] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_view = false;
 Layout = "Assembly"; // [Assembly,Plate,Spine,Head,Neck,Wings,Front_legs,Rear_legs,Keys,Fit,Section]
 // Preview the assembly with its tail bending to the side.
 Tail_sweep = 0; // [-45:1:45]
@@ -22,10 +26,14 @@ Show_wings = true;
 Show_bed = true;
 
 /* [Printing] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_printing = false;
 // Show the space for an 8 mm outer brim around the chin in preview only.
 Brim_guide = true;
 
 /* [Dragon] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_dragon = false;
 Tail_links = 8; // [6:1:8]
 Horn_length = 1; // [0.75:0.05:1.15]
 Wing_span = 1.10; // [0.85:0.05:1.15]
@@ -33,6 +41,8 @@ Spines = 1; // [0.6:0.05:1.2]
 Eye_depth = 1; // [0.7:0.05:1.15]
 
 /* [Fit in mm] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_fit_in_mm = false;
 // Radial gap in the captured joints.
 Clearance = 0.38; // [0.32:0.02:0.46]
 // Per side for keyed legs and wing tabs.
@@ -41,6 +51,8 @@ Fit_gap = 0.16; // [0.10:0.02:0.30]
 Pivot_gap = 0.20; // [0.12:0.02:0.32]
 
 /* [Colors] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_colors = false;
 Body_color = "#E8DDCB";
 Horn_color = "#E8DDCB";
 Wing_color = "#E8DDCB";
@@ -491,3 +503,117 @@ module dragon(){
     }
 }
 dragon();
+
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _p=Layout=="Plate"; _a=Layout=="Assembly"; _tail=floor(N/2);
+    _pg_loc0=_a?origin(_tail)+[0,0,10+dim(_tail)*.5]:_p || Layout=="Spine"?[run(_tail)-35,0,dim(_tail)*.5]:undef;
+    _pg_loc1=_p?[81,-59,18]:_a?[-6,0,0]+_pg_z([-11,0,0]+_pg_z([-4,0,72],Head_turn),Neck_turn):Layout=="Head"?[-9,0,18]:undef;
+    _pg_loc2=_p?[98,50,12]:_a?[-11,0,51]:Layout=="Neck"?[0,0,12]:undef;
+    _pg_loc3=!Show_wings?undef:_a?[0,0,23]+_pg_x([60,14.7+45*Wing_span,3],49):_p?[-85,36.7+45*Wing_span,2]:Layout=="Wings"?[-8,14.7+45*Wing_span,2]:undef;
+    _pg_loc4=_p?[-103,0,15]:_a?[0,0,24]:undef;
+    _pg_cards=[
+        if(Labels_view) [undef,"View",[
+            _pg_line("Layout",Layout),
+            _pg_line("Show_bed",Show_bed)],0],
+        if(Labels_view) [_pg_loc0,"Tail",[
+            _pg_line("Tail_sweep",Tail_sweep)],0],
+        if(Labels_view) [_pg_loc1,"Head",[
+            _pg_line("Head_turn",Head_turn)],0],
+        if(Labels_view) [_pg_loc2,"Neck",[
+            _pg_line("Neck_turn",Neck_turn)],0],
+        if(Labels_view) [_pg_loc3,"Wing",[
+            _pg_line("Show_wings",Show_wings)],0],
+        if(Labels_printing) [_pg_loc1,"Printing",[
+            _pg_line("Brim_guide",Brim_guide)],1],
+        if(Labels_dragon) [_pg_loc0,"Tail",[
+            _pg_line("Tail_links",Tail_links),
+            _pg_line("Spines",Spines)],2],
+        if(Labels_dragon) [_pg_loc1,"Head",[
+            _pg_line("Horn_length",Horn_length),
+            _pg_line("Eye_depth",Eye_depth)],2],
+        if(Labels_dragon) [_pg_loc3,"Wing",[
+            _pg_line("Wing_span",Wing_span)],2],
+        if(Labels_fit_in_mm) [_pg_loc0,"Tail",[
+            _pg_line("Clearance",Clearance)],3],
+        if(Labels_fit_in_mm) [_pg_loc4,"Body",[
+            _pg_line("Fit_gap",Fit_gap)],3],
+        if(Labels_fit_in_mm) [_pg_loc2,"Neck",[
+            _pg_line("Pivot_gap",Pivot_gap)],3],
+        if(Labels_colors) [_pg_loc4,"Body",[
+            _pg_line("Body_color",Body_color)],4],
+        if(Labels_colors) [_pg_loc1,"Head",[
+            _pg_line("Horn_color",Horn_color)],4],
+        if(Labels_colors) [_pg_loc3,"Wing",[
+            _pg_line("Wing_color",Wing_color)],4],
+        if(Labels_colors) [undef,"Colors",[
+            _pg_line("Claw_color",Claw_color)],4]
+    ];
+    _pg_layout(_pg_cards,[_p?-135:-60,_p?-135:-75,0],[max(135,run(N)+90),_p?135:75,95]);
+}
+if($preview && (Labels_view ||
+    Labels_printing ||
+    Labels_dragon ||
+    Labels_fit_in_mm ||
+    Labels_colors)) _pg_annotations();

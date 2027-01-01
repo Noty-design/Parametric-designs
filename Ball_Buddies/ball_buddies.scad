@@ -7,6 +7,8 @@
    ========================================================================== */
 
 /* [Character] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_character = false;
 character = "pacman"; // [sonic:Sonic,tails:Tails,knuckles:Knuckles,amy:Amy Rose,shadow:Shadow,metal:Metal Sonic,pacman:Pac-Man,wall_e:WALL-E,droid:Astrodroid,crew:Among Us,mouse:Mouse,mario:Mario,luigi:Luigi,kirby:Kirby,blinky:Blinky,boo:Boo,vader:Darth Vader,trooper:Stormtrooper,grogu:Grogu,bb8:BB-8,eve:EVE,bender:Bender,cat:Cat,pup:Dog,panda:Panda,frog:Frog,bunny:Bunny,cyclops:Cyclops,vamp:Vampire,dragon:Dragon,zombie:Zombie,unicorn:Unicorn,viking:Viking]
 // Print Plate fits the full figure on a 270 mm U1. Keep the layout when slicing.
 display_mode = "assembled"; // [assembled:Assembly,print_plate:Print Plate,gallery:Gallery - current series,gallery_original:Gallery - Original,gallery_sonic:Gallery - Sonic,gallery_arcade:Gallery - Arcade,gallery_space:Gallery - Space,gallery_animals:Gallery - Animals,gallery_legends:Gallery - Legends]
@@ -21,6 +23,8 @@ lid_open_angle = 19; // [0:1:80]
 // Preview button travel on all fitted latches. Press both before lifting in dual mode.
 button_press = 0; // [0:5:100]
 /* [Accessories] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_accessories = false;
 // Auto follows the character. Off also removes the matching sockets.
 arms = "auto"; // [auto:Auto,on:On,off:Off]
 legs = "auto"; // [auto:Auto,on:On,off:Off]
@@ -51,6 +55,8 @@ long_heels = true;
 // Side clearance for the legs and head accessories only.
 peg_gap = 0.13; // [0:0.01:0.35]
 /* [Mechanism] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_mechanism = false;
 // Two working latches hold the mouth on both sides. Reprint both shells and rings together. Turn off for the original single-button parts.
 dual_buttons = true;
 // Radial overlap on the upper ring. Reprint the buttons only. Use the same engagement on both sides.
@@ -70,6 +76,8 @@ spring_strength = 100; // [60:5:130]
 crown_profile = "light"; // [light:Light,dome:Dome - 0.20 mm,dome_light:Dome Light - variable layers,fine:Fine,coarse:Standard,sphere:Sphere]
 
 /* [Message sign] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_message_sign = false;
 // Select two holders or replace just one standard hand.
 sign_enabled = false;
 // The side is the viewer's side when looking at the front of the figure.
@@ -84,6 +92,8 @@ sign_peg_trim = 0.10; // [0:0.01:0.18]
 // Show the removable tray inside the lower shell.
 show_sign_storage = false;
 /* [Message] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_message = false;
 // Full card and individual lines fit the same frame.
 message_format = "whole"; // [whole:Whole message,rows:Interchangeable rows]
 // Select Custom for your own words. Use | to choose line breaks.
@@ -96,6 +106,8 @@ message_font = "Liberation Sans:style=Bold";
 letter_relief = 0.6; // [0.4:0.2:1.0]
 letter_scale = 1.0; // [0.70:0.05:1.0]
 /* [Sign details] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_sign_details = false;
 // Per-side sliding clearance. Increase if parts bind.
 slide_gap = 0.25; // [0.15:0.05:0.40]
 // Flexible tab at the back. Press it away from the card to release.
@@ -103,6 +115,8 @@ card_catch = true;
 sign_badge = "spark"; // [spark:Spark,heart:Heart,none:None]
 
 /* [Color] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_color = false;
 // Off follows the selected character except for colours you edit. Reset a colour to follow the character again. On uses the manual palette.
 override_character_colors = false;
 shell_color = "#FFCC05";
@@ -2713,3 +2727,190 @@ else if(display_mode=="print_body" || display_mode=="print_accessories")
     print_plate(display_mode);
 else on_bed(display_mode);
 
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _a=display_mode=="assembled"; _b=display_mode=="print_plate"; _r=_b?135:ball_r*1.6;
+        _e=ear_type(character); _family=is_in(_e,["cap","viking"])?3:_e=="quills" && character!="tails"?2:is_in(_e,["grogu","pup"])?1:0;
+        _sign=!ms_active?0:ms_single?1:2;
+        _poses=_b?u1_layout(_family,leg_on(character) && twin(character),_sign):[];
+        function _slot(i,z,dx=0,dy=0)=let(t=_poses[i],hand=_sign==1?ms_side_sign:1) [hand*t.x,t.y,z]+_pg_z([dx,dy,0],hand*t.z);
+        function _cap(q)=[0,axis_y,0]+_pg_x(q-[0,axis_y,0],-opening(lid_open_angle));
+    _pg_loc0=_b?_slot(3,ball_r):_a?_cap([0,0,ball_r]):undef;
+    _pg_loc1=_a?[ball_r,0,0]:_b?_slot(0,3,dual_buttons?14:-9):undef;
+    _pg_loc2=!arm_on(character)?undef:_b?_slot(6,5):_a?[44,0,-26]:undef;
+    _pg_loc3=!leg_on(character)?undef:_b?_slot(4,4):_a?[18,0,-53]:undef;
+    _pg_loc4=!ear_on(character)?undef:_b?_slot(8,5):_a?_cap([22,0,48]):undef;
+    _pg_loc5=_b?_slot(0,4,0,-ball_r):_a?[0,-ball_r,0]:undef;
+    _pg_loc6=_a?[0,axis_y,0]:_b && include_lid_spring?_slot(1,3,-8,25.8):undef;
+    _pg_loc7=!ms_active?undef:_a?[0,ms_hand_y,ms_bottom+ms_h/2]:_b?_slot(_family==1 || _family==2?10:9,2):undef;
+    _pg_cards=[
+        if(Labels_character) [undef,"Character",[
+            _pg_line("character",character),
+            _pg_line("display_mode",display_mode),
+            _pg_line("section_position",section_position),
+            _pg_line("portrait_gallery",portrait_gallery),
+            _pg_line("gallery_labels",gallery_labels)],0],
+        if(Labels_character) [_pg_loc0,"Shell",[
+            _pg_line("lid_open_angle",lid_open_angle)],0],
+        if(Labels_character) [_pg_loc1,"Button",[
+            _pg_line("button_press",button_press)],0],
+        if(Labels_accessories) [_pg_loc2,"Arm",[
+            _pg_line("arms",arms),
+            _pg_line("arm_style",arm_style),
+            _pg_line("shoulder_joint",shoulder_joint),
+            _pg_line("arm_gap",arm_gap),
+            _pg_line("cylinder_gap",cylinder_gap),
+            _pg_line("arm_pin_relief",arm_pin_relief),
+            _pg_line("arm_lock",arm_lock)],1],
+        if(Labels_accessories) [undef,"Arm +",[
+            _pg_line("shoulder_gap",shoulder_gap),
+            _pg_line("hub_clearance",hub_clearance),
+            _pg_line("arm_angle",arm_angle)],1],
+        if(Labels_accessories) [_pg_loc3,"Feet",[
+            _pg_line("legs",legs),
+            _pg_line("footwear",footwear),
+            _pg_line("long_heels",long_heels)],1],
+        if(Labels_accessories) [_pg_loc4,"Head",[
+            _pg_line("ears",ears),
+            _pg_line("tails_style",tails_style)],1],
+        if(Labels_accessories) [undef,"Accessories",[
+            _pg_line("peg_gap",peg_gap)],1],
+        if(Labels_mechanism) [_pg_loc1,"Button",[
+            _pg_line("dual_buttons",dual_buttons),
+            _pg_line("hook_engagement",hook_engagement),
+            _pg_line("hook_gap",hook_gap)],2],
+        if(Labels_mechanism) [_pg_loc5,"Ring",[
+            _pg_line("Ring fit","Press Fit")],2],
+        if(Labels_mechanism) [_pg_loc6,"Hinge",[
+            _pg_line("hinge_pin_diameter",hinge_pin_diameter),
+            _pg_line("include_lid_spring",include_lid_spring),
+            _pg_line("auto_spring_strength",auto_spring_strength),
+            _pg_line("spring_strength",spring_strength)],2],
+        if(Labels_mechanism) [undef,"Mechanism",[
+            _pg_line("head_accessory_grams",head_accessory_grams)],2],
+        if(Labels_mechanism) [_pg_loc0,"Shell",[
+            _pg_line("crown_profile",crown_profile)],2],
+        if(Labels_message_sign) [_pg_loc7,"Message sign",[
+            _pg_line("sign_enabled",sign_enabled),
+            _pg_line("sign_grip",sign_grip),
+            _pg_line("sign_height",sign_height),
+            _pg_line("stem_gap",stem_gap),
+            _pg_line("sign_peg_trim",sign_peg_trim),
+            _pg_line("show_sign_storage",show_sign_storage)],3],
+        if(Labels_message) [_pg_loc7,"Message",[
+            _pg_line("message_format",message_format),
+            _pg_line("message_choice",message_choice),
+            _pg_line("custom_message",custom_message),
+            _pg_line("message_lines",message_lines),
+            _pg_line("message_font",message_font),
+            _pg_line("letter_relief",letter_relief),
+            _pg_line("letter_scale",letter_scale)],4],
+        if(Labels_sign_details) [_pg_loc7,"Sign details",[
+            _pg_line("slide_gap",slide_gap),
+            _pg_line("card_catch",card_catch),
+            _pg_line("sign_badge",sign_badge)],5],
+        if(Labels_color) [undef,"Color",[
+            _pg_line("override_character_colors",override_character_colors),
+            _pg_line("trim_color",trim_color),
+            _pg_line("ivory_color",ivory_color),
+            _pg_line("skin_color",skin_color),
+            _pg_line("red_detail_color",red_detail_color),
+            _pg_line("gold_detail_color",gold_detail_color),
+            _pg_line("highlight_color",highlight_color)],6],
+        if(Labels_color) [undef,"Color +",[
+            _pg_line("keeper_color",keeper_color)],6],
+        if(Labels_color) [_pg_loc0,"Shell",[
+            _pg_line("shell_color",shell_color),
+            _pg_line("ink_color",ink_color),
+            _pg_line("eye_color",eye_color)],6],
+        if(Labels_color) [_pg_loc5,"Ring",[
+            _pg_line("ring_color",ring_color)],6],
+        if(Labels_color) [_pg_loc1,"Button",[
+            _pg_line("button_color",button_color)],6],
+        if(Labels_color) [_pg_loc2,"Arm",[
+            _pg_line("arm_color",arm_color),
+            _pg_line("glove_color",glove_color)],6],
+        if(Labels_color) [_pg_loc3,"Feet",[
+            _pg_line("shoe_color",shoe_color)],6],
+        if(Labels_color) [_pg_loc6,"Hinge",[
+            _pg_line("lid_spring_color",lid_spring_color),
+            _pg_line("pin_color",pin_color),
+            _pg_line("spring_axle_color",spring_axle_color)],6],
+        if(Labels_color) [_pg_loc7,"Sign",[
+            _pg_line("sign_theme",sign_theme),
+            _pg_line("override_sign_colors",override_sign_colors),
+            _pg_line("sign_frame_color",sign_frame_color),
+            _pg_line("sign_paper_color",sign_paper_color),
+            _pg_line("sign_text_color",sign_text_color),
+            _pg_line("sign_accent_color",sign_accent_color)],6]
+    ];
+    _pg_layout(_pg_cards,[-_r,-_r,-_r],[_r,_r,_r]);
+}
+if($preview && (Labels_character ||
+    Labels_accessories ||
+    Labels_mechanism ||
+    Labels_message_sign ||
+    Labels_message ||
+    Labels_sign_details ||
+    Labels_color)) _pg_annotations();

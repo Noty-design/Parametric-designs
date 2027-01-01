@@ -17,6 +17,8 @@
 // X is width, Y is depth/thickness, and Z is height. 
 
 /* [Display options] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_display_options = false;
 // Shows the male dovetail part.
 show_dovetail = true;
 // Shows the female bracket part.
@@ -27,6 +29,8 @@ mirror_backstop = false;
 distance_between_brackets = -5.0; // 0.1
 
 /* [Rail dimensions] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_rail_dimensions = false;
 // Outer width in mm. Use a larger value than the neck width.
 dovetail_width_wide = 22; // 0.01
 // Neck width in mm where the rail meets the plate.
@@ -43,6 +47,8 @@ dovetail_plate_thickness = 2.4; // 0.01
 dovetail_plate_height = 70; // 0.1
 
 /* [Rail screw holes] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_rail_screw_holes = false;
 // Enables through screw holes in the male part.
 show_dovetail_screw_holes = true;
 // Number of screw holes per row in the X direction.
@@ -57,6 +63,8 @@ dovetail_screw_edge_margin = 6; // 0.01
 mount_screw_hole_diameter = 4; // 0.01
 
 /* [Rail recesses] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_rail_recesses = false;
 // Choose a flat head, cylindrical head or captured hex nut on the rail.
 male_screw_countersink_style = "none"; // [none:None, cone:Conical, cylinder:Cylindrical, nut:Hex nut]
 // Face of the rail to recess around each screw hole.
@@ -69,6 +77,8 @@ male_screw_countersink_depth = 1.6; // 0.01
 male_screw_nut_size = "M4"; // [M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14]
 
 /* [Socket dimensions] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_socket_dimensions = false;
 // Adds extra height above the nominal male-part height (mm).
 dovetail_female_extra_height = 5; // 0.1
 // Adds extra side material to the female block (mm).
@@ -81,6 +91,8 @@ dovetail_female_backstop_bridge_height = 0.6; // 0.1
 female_backstop = 5.0; // 0.1
 
 /* [Socket screw holes] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_socket_screw_holes = false;
 // Enables through screw holes in the female part.
 show_female_screw_holes = true;
 // Number of female screw holes per row in the X direction.
@@ -95,10 +107,14 @@ dovetail_female_screw_edge_margin = 6; // 0.01
 dovetail_female_mount_screw_hole_diameter = 4; // 0.01
 
 /* [Nut fit] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_nut_fit = false;
 // Extra space across the flats of the nut in mm. Increase for a looser fit.
 metric_nut_countersink_clearance = 0.25; // 0.01
 
 /* [Socket recesses] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_socket_recesses = false;
 // Choose a flat head, cylindrical head or captured hex nut on the socket.
 female_screw_countersink_style = "none"; // [none:None, cone:Conical, cylinder:Cylindrical, nut:Hex nut]
 // Face of the socket to recess around each screw hole.
@@ -111,6 +127,8 @@ female_screw_countersink_depth = 1.6; // 0.01
 female_screw_nut_size = "M4"; // [M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14]
 
 /* [Color] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_color = false;
 // Main colour for the rail and bracket.
 color = "#4682B4";
 // Change to override the main colour on the bracket.
@@ -374,3 +392,140 @@ module screw_countersink_at( // Defines one countersink at a specified surface.
         } // Ends the countersink-style selection.
     } // Ends the countersink rotation block.
 } // Ends the single-countersink module.
+
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _w=dovetail_plate_width/2; _h=dovetail_plate_height; _fy=distance_between_brackets-dovetail_depth-dovetail_plate_thickness;
+        function _flip(x,y,z)=mirror_backstop?[-x,y,_h-z]:[x,y,z];
+    _pg_loc0=show_dovetail?_flip(_w,0,_h*.75):undef;
+    _pg_loc1=show_bracket?_flip(0,_fy,_h*.75):undef;
+    _pg_loc2=show_dovetail && show_dovetail_screw_holes?_flip(0,dovetail_plate_thickness,_h/2):undef;
+    _pg_loc3=show_bracket && show_female_screw_holes?_flip(0,_fy,_h/2):undef;
+    _pg_cards=[
+        if(Labels_display_options) [_pg_loc0,"Rail",[
+            _pg_line("show_dovetail",show_dovetail)],0],
+        if(Labels_display_options) [_pg_loc1,"Socket",[
+            _pg_line("show_bracket",show_bracket),
+            _pg_line("distance_between_brackets",distance_between_brackets)],0],
+        if(Labels_display_options) [undef,"Display options",[
+            _pg_line("mirror_backstop",mirror_backstop)],0],
+        if(Labels_rail_dimensions) [_pg_loc0,"Rail",[
+            _pg_line("dovetail_width_wide",dovetail_width_wide),
+            _pg_line("dovetail_width_narrow",dovetail_width_narrow),
+            _pg_line("dovetail_depth",dovetail_depth),
+            _pg_line("dovetail_plate_width",dovetail_plate_width),
+            _pg_line("dovetail_plate_thickness",dovetail_plate_thickness),
+            _pg_line("dovetail_plate_height",dovetail_plate_height)],1],
+        if(Labels_rail_dimensions) [_pg_loc1,"Socket",[
+            _pg_line("dovetail_tolerance",dovetail_tolerance)],1],
+        if(Labels_rail_screw_holes) [_pg_loc2,"Rail screw holes",[
+            _pg_line("show_dovetail_screw_holes",show_dovetail_screw_holes),
+            _pg_line("dovetail_screw_count",dovetail_screw_count),
+            _pg_line("dovetail_screw_row_count",dovetail_screw_row_count),
+            _pg_line("dovetail_screw_row_spacing",dovetail_screw_row_spacing),
+            _pg_line("dovetail_screw_edge_margin",dovetail_screw_edge_margin),
+            _pg_line("mount_screw_hole_diameter",mount_screw_hole_diameter)],2],
+        if(Labels_rail_recesses) [_pg_loc2,"Rail recesses",[
+            _pg_line("male_screw_countersink_style",male_screw_countersink_style),
+            _pg_line("male_screw_countersink_side",male_screw_countersink_side),
+            _pg_line("male_screw_countersink_diameter",male_screw_countersink_diameter),
+            _pg_line("male_screw_countersink_depth",male_screw_countersink_depth),
+            _pg_line("male_screw_nut_size",male_screw_nut_size)],3],
+        if(Labels_socket_dimensions) [_pg_loc1,"Socket dimensions",[
+            _pg_line("dovetail_female_extra_height",dovetail_female_extra_height),
+            _pg_line("dovetail_female_extra_width",dovetail_female_extra_width),
+            _pg_line("dovetail_female_rail_rib_depth",dovetail_female_rail_rib_depth),
+            _pg_line("dovetail_female_backstop_bridge_height",dovetail_female_backstop_bridge_height),
+            _pg_line("female_backstop",female_backstop)],4],
+        if(Labels_socket_screw_holes) [_pg_loc3,"Socket screw holes",[
+            _pg_line("show_female_screw_holes",show_female_screw_holes),
+            _pg_line("dovetail_female_screw_count",dovetail_female_screw_count),
+            _pg_line("dovetail_female_screw_row_count",dovetail_female_screw_row_count),
+            _pg_line("dovetail_female_screw_row_spacing",dovetail_female_screw_row_spacing),
+            _pg_line("dovetail_female_screw_edge_margin",dovetail_female_screw_edge_margin),
+            _pg_line("dovetail_female_mount_screw_hole_diameter",dovetail_female_mount_screw_hole_diameter)],5],
+        if(Labels_nut_fit) [_pg_loc2,"Nut fit",[
+            _pg_line("metric_nut_countersink_clearance",metric_nut_countersink_clearance)],6],
+        if(Labels_socket_recesses) [_pg_loc3,"Socket recesses",[
+            _pg_line("female_screw_countersink_style",female_screw_countersink_style),
+            _pg_line("female_screw_countersink_side",female_screw_countersink_side),
+            _pg_line("female_screw_countersink_diameter",female_screw_countersink_diameter),
+            _pg_line("female_screw_countersink_depth",female_screw_countersink_depth),
+            _pg_line("female_screw_nut_size",female_screw_nut_size)],7],
+        if(Labels_color) [_pg_loc0,"Rail",[
+            _pg_line("color",color)],8],
+        if(Labels_color) [_pg_loc1,"Socket",[
+            _pg_line("bracket_color",bracket_color)],8]
+    ];
+    _pg_layout(_pg_cards,[-_w,distance_between_brackets-dovetail_depth-5,-female_backstop],[_w,dovetail_plate_thickness,_h+dovetail_female_extra_height]);
+}
+if($preview && (Labels_display_options ||
+    Labels_rail_dimensions ||
+    Labels_rail_screw_holes ||
+    Labels_rail_recesses ||
+    Labels_socket_dimensions ||
+    Labels_socket_screw_holes ||
+    Labels_nut_fit ||
+    Labels_socket_recesses ||
+    Labels_color)) _pg_annotations();

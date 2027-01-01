@@ -44,6 +44,8 @@
 //   renaming or extending parameters.
 
 /* [Head and expression] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_head_and_expression = false;
 // Choose a silhouette. The skull and robot helmet use their own 3D profiles.
 head_shape = "circle"; // [circle:Circle, square:Square, hexagon:Hexagon, triangle:Triangle, cat:Cat, bear:Bear, enderman:Enderman, dragon:Dragon, trex:Trex, triceratops:Triceratops, brachiosaurus:Brachiosaurus, stegosaurus:Stegosaurus, dilophosaurus:Dilophosaurus, creature_skull:Creature skull, robot_helmet:Robot helmet]
 // Rotate the head in degrees to orient the face on the standing figure.
@@ -54,6 +56,8 @@ face_expression = "happy"; // [surprised:Surprised, happy:Happy, sad:Sad, angry:
 head_radius = 20; // [10:1:50]
 
 /* [Flexible body] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_flexible_body = false;
 // Choose straight zigzags or a curved wave for the flexible body.
 spring_style = "zigzag"; // [zigzag:Zigzag, wave:Wave]
 // End-to-end body length along X, excluding the head radius.
@@ -68,6 +72,8 @@ strut_width = 3; // [1:0.5:10]
 print_thickness = 10; // [2:1:30]
 
 /* [Head 3D Profile] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_head_3d_profile = false;
 // Selects how a generic 2D head silhouette gains depth above print_thickness.
 head_profile = "half_sphere"; // [flat:Flat, half_sphere:Half sphere, contoured_curve:Contoured curve, chamfered:Chamfered]
 // Additional vertical height of the dome, contour, or chamfer above the base.
@@ -78,6 +84,8 @@ head_profile_inset = 6; // [1:1:30]
 face_extrusion = 1.0; // [0.2:0.2:5.0]
 
 /* [Body & Arms] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_body_arms = false;
 // Adds a rigid rectangular torso around the flexible spring path.
 add_center_body = true;
 // Choose straight arms, flexible zigzags or no arms.
@@ -98,6 +106,8 @@ arm_reach = 30; // [10:5:80]
 arm_zigzags = 3; // [1:1:10]
 
 /* [Base & Feet Settings] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_base_feet_settings = false;
 // Adds mirrored rounded shoes beside the main base.
 add_feet = true;
 // Length of each shoe from its spherical root to its tapered tip.
@@ -126,6 +136,8 @@ base_depth = 15; // [5:1:50]
 base_height = 12; // [2:1:40]
 
 /* [Base Assembly Fit] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_base_assembly_fit = false;
 // Socket radius in mm. Leave clearance above the peg radius.
 base_hole_radius = 1.7; // [1.0:0.1:4.0]
 // Peg radius in mm. Reduce slightly if the base is too tight.
@@ -134,6 +146,8 @@ base_peg_radius = 1.5; // [1.0:0.1:4.0]
 base_peg_length = 4.0; // [1.0:0.5:10.0]
 
 /* [Color] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_color = false;
 // Colors affect OpenSCAD preview only. Regular STL export is geometry-only. Main and secondary base color.
 base_color = "SteelBlue";
 // Flexible spring and arm-strut color.
@@ -795,3 +809,140 @@ module face_2d() {
         }
     }
 }
+
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _w=max(arm_reach+body_width/2,base_width/2);
+    _pg_loc0=[spring_length+head_radius-1,0,print_thickness+head_profile_height];
+    _pg_loc1=[spring_length*.25,0,print_thickness];
+    _pg_loc2=[body_position+body_offset_x,0,print_thickness];
+    _pg_loc3=[body_position,arm_reach+arm_start_width,print_thickness];
+    _pg_loc4=[-base_depth/2,base_width/4,base_height];
+    _pg_cards=[
+        if(Labels_head_and_expression) [_pg_loc0,"Head and expression",[
+            _pg_line("head_shape",head_shape),
+            _pg_line("head_rotation",head_rotation),
+            _pg_line("face_expression",face_expression),
+            _pg_line("head_radius",head_radius)],0],
+        if(Labels_flexible_body) [_pg_loc1,"Flexible body",[
+            _pg_line("spring_style",spring_style),
+            _pg_line("spring_length",spring_length),
+            _pg_line("spring_width",spring_width),
+            _pg_line("zigzags",zigzags),
+            _pg_line("strut_width",strut_width),
+            _pg_line("print_thickness",print_thickness)],1],
+        if(Labels_head_3d_profile) [_pg_loc0,"Head 3D Profile",[
+            _pg_line("head_profile",head_profile),
+            _pg_line("head_profile_height",head_profile_height),
+            _pg_line("head_profile_inset",head_profile_inset),
+            _pg_line("face_extrusion",face_extrusion)],2],
+        if(Labels_body_arms) [_pg_loc2,"Torso",[
+            _pg_line("add_center_body",add_center_body),
+            _pg_line("body_position",body_position),
+            _pg_line("body_offset_x",body_offset_x),
+            _pg_line("body_width",body_width),
+            _pg_line("body_length",body_length)],3],
+        if(Labels_body_arms) [_pg_loc3,"Arm",[
+            _pg_line("arm_style",arm_style),
+            _pg_line("arm_offset_x",arm_offset_x),
+            _pg_line("arm_reach",arm_reach),
+            _pg_line("arm_zigzags",arm_zigzags)],3],
+        if(Labels_base_feet_settings) [_pg_loc4,"Base & Feet Settings",[
+            _pg_line("add_feet",add_feet),
+            _pg_line("shoe_height",shoe_height),
+            _pg_line("shoe_size",shoe_size),
+            _pg_line("shoe_offset_x",shoe_offset_x),
+            _pg_line("shoe_offset_y",shoe_offset_y),
+            _pg_line("shoe_offset_z",shoe_offset_z),
+            _pg_line("shoe_rot_x",shoe_rot_x)],4],
+        if(Labels_base_feet_settings) [undef,"Base & Feet Settings +",[
+            _pg_line("shoe_rot_y",shoe_rot_y),
+            _pg_line("shoe_rot_z",shoe_rot_z),
+            _pg_line("two_piece_base",two_piece_base),
+            _pg_line("base_width",base_width),
+            _pg_line("base_depth",base_depth),
+            _pg_line("base_height",base_height)],4],
+        if(Labels_base_assembly_fit) [_pg_loc4,"Base Assembly Fit",[
+            _pg_line("base_hole_radius",base_hole_radius),
+            _pg_line("base_peg_radius",base_peg_radius),
+            _pg_line("base_peg_length",base_peg_length)],5],
+        if(Labels_color) [_pg_loc4,"Base",[
+            _pg_line("base_color",base_color)],6],
+        if(Labels_color) [_pg_loc1,"Spring",[
+            _pg_line("spring_color",spring_color)],6],
+        if(Labels_color) [_pg_loc0,"Head",[
+            _pg_line("head_color",head_color),
+            _pg_line("eye_color",eye_color)],6],
+        if(Labels_color) [_pg_loc2,"Torso",[
+            _pg_line("body_color",body_color)],6]
+    ];
+    _pg_layout(_pg_cards,[-base_depth,-_w,0],[spring_length+2*head_radius,_w,max(print_thickness+head_profile_height,base_height)]);
+}
+if($preview && (Labels_head_and_expression ||
+    Labels_flexible_body ||
+    Labels_head_3d_profile ||
+    Labels_body_arms ||
+    Labels_base_feet_settings ||
+    Labels_base_assembly_fit ||
+    Labels_color)) _pg_annotations();

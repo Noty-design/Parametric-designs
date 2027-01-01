@@ -7,20 +7,21 @@
 
    DESCRIPTION
    -----------
-   A configurable link with independent ball (male), socket (female), or
-   unused connectors on four side faces and the top. The link body can be
-   a rounded cube, cylinder, sphere, or truncated pyramid, with optional
-   Swedish-letter or stylized animal-head decoration. 
+   A configurable link with independent ball (male), socket (female), or unused connectors on four side faces and the top. The link body can be a rounded cube, cylinder, sphere, or truncated pyramid, with optional Swedish-letter or stylized animal-head decoration. 
 
    This file is intentionally heavily commented so future parameter and geometry
    changes are easier to understand and make safely.
    ========================================================================== */
 
 /* [Preview and layouts] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_preview_and_layouts = false;
 // Choose Single to edit ports. Pair views check fit and galleries compare designs.
 view_mode = "single"; // [single:Single, gallery:Gallery, shape_gallery:Shape gallery, decoration_gallery:Decoration gallery, alphabet_gallery:Alphabet gallery, pair:Pair, print_pair:Print pair, top_pair:Top pair, top_print_pair:Top print pair]
 
 /* [Connections] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_connections = false;
 // Independent port selections for a single link: LEFT (+Y) port of a single link: none, ball (male) or socket (female).
 left = "male"; // [none:None, male:Ball, female:Socket]
 // FRONT (+X) port. A front decoration needs this connection set to none.
@@ -33,6 +34,8 @@ back = "male"; // [none:None, male:Ball, female:Socket]
 top = "male"; // [none:None, male:Ball, female:Socket]
 
 /* [Body and Decoration] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_body_and_decoration = false;
 // Selects a rounded cube, cylindrical, spheroid or truncated-pyramid body.
 body_shape = "Cube"; // [Cube, Cylinder, Sphere, Pyramid]
 // No decoration, one Swedish letter, or a stylized snake, shark or dragon head.
@@ -47,6 +50,8 @@ decoration_height = 1.1; // [0.6:0.1:2.0]
 decoration_scale = 1.0; // [0.7:0.1:1.4]
 
 /* [Body dimensions] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_body_dimensions = false;
 // Nominal link-body length along X, excluding the external connectors (mm).
 body_length = 14; // 0.1
 // Nominal width along Y (mm).
@@ -57,6 +62,8 @@ body_height = 5.6; // 0.1
 body_corner_r = 2.0; // 0.1
 
 /* [Joint fit and socket dimensions] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_joint_fit_and_socket_dimensions = false;
 // Outside radius of the spherical male connector (mm).
 ball_radius = 2.8; // 0.01
 // Height of the ball centre in mm. Keep below the ball radius.
@@ -75,12 +82,16 @@ mouth_half_width = 2.30; // 0.01
 stem_radius = 1.45; // 0.01
 
 /* [Connector placement] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_connector_placement = false;
 // Distance in mm from the body edge. Use more than the outer socket radius.
 neighbor_attach = 5.5; // 0.1
 // Centre spacing in mm between separated test parts.
 print_pitch = 39; // 0.01
 
 /* [Color] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_color = false;
 body_color = "#4682B4";
 connector_color = "#9AB8CD";
 decoration_color = "#F4A640";
@@ -449,3 +460,129 @@ if(view_mode=="single") {
   translate([print_pitch,0,0])
     C_five_side(["none","none","none","none","female"],shape="Cube",deco="None");
 }
+
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _r=max(body_length,body_width)+neighbor_attach; _single=view_mode=="single"; _xc=joint_offset; _yc=body_width/2+neighbor_attach; _zc=ball_center_z; _top=top_ball_z; _z=body_height;
+    _pg_loc0=_single && left!="none"?[0,_yc,_zc]:undef;
+    _pg_loc1=_single && front!="none"?[_xc,0,_zc]:undef;
+    _pg_loc2=_single && right!="none"?[0,-_yc,_zc]:undef;
+    _pg_loc3=_single && back!="none"?[-_xc,0,_zc]:undef;
+    _pg_loc4=_single && top!="none"?[0,0,_top]:undef;
+    _pg_loc5=_single?[0,0,_z]:undef;
+    _pg_loc6=_single?(front!="none"?[_xc,0,_zc]:left!="none"?[0,_yc,_zc]:back!="none"?[-_xc,0,_zc]:right!="none"?[0,-_yc,_zc]:top!="none"?[0,0,_top]:undef):undef;
+    _pg_cards=[
+        if(Labels_preview_and_layouts) [undef,"Preview and layouts",[
+            _pg_line("view_mode",view_mode)],0],
+        if(Labels_connections) [_pg_loc0,"Left",[
+            _pg_line("left",left)],1],
+        if(Labels_connections) [_pg_loc1,"Front",[
+            _pg_line("front",front)],1],
+        if(Labels_connections) [_pg_loc2,"Right",[
+            _pg_line("right",right)],1],
+        if(Labels_connections) [_pg_loc3,"Back",[
+            _pg_line("back",back)],1],
+        if(Labels_connections) [_pg_loc4,"Top",[
+            _pg_line("top",top)],1],
+        if(Labels_body_and_decoration) [_pg_loc5,"Body and Decoration",[
+            _pg_line("body_shape",body_shape),
+            _pg_line("decoration_mode",decoration_mode),
+            _pg_line("letter_text",letter_text),
+            _pg_line("decoration_position",decoration_position),
+            _pg_line("decoration_height",decoration_height),
+            _pg_line("decoration_scale",decoration_scale)],2],
+        if(Labels_body_dimensions) [_pg_loc5,"Body dimensions",[
+            _pg_line("body_length",body_length),
+            _pg_line("body_width",body_width),
+            _pg_line("body_height",body_height),
+            _pg_line("body_corner_r",body_corner_r)],3],
+        if(Labels_joint_fit_and_socket_dimensions) [_pg_loc6,"Joint fit and socket dimensions",[
+            _pg_line("ball_radius",ball_radius),
+            _pg_line("ball_center_z",ball_center_z),
+            _pg_line("joint_fit",joint_fit),
+            _pg_line("socket_outer_radius",socket_outer_radius),
+            _pg_line("socket_height",socket_height),
+            _pg_line("socket_top_hole_radius",socket_top_hole_radius),
+            _pg_line("mouth_half_width",mouth_half_width)],4],
+        if(Labels_joint_fit_and_socket_dimensions) [undef,"Joint fit and socket dimensions +",[
+            _pg_line("stem_radius",stem_radius)],4],
+        if(Labels_connector_placement) [_pg_loc6,"Connector",[
+            _pg_line("neighbor_attach",neighbor_attach)],5],
+        if(Labels_connector_placement) [undef,"Connector placement",[
+            _pg_line("print_pitch",print_pitch)],5],
+        if(Labels_color) [_pg_loc5,"Body",[
+            _pg_line("body_color",body_color),
+            _pg_line("decoration_color",decoration_color)],6],
+        if(Labels_color) [_pg_loc6,"Connector",[
+            _pg_line("connector_color",connector_color)],6]
+    ];
+    _pg_layout(_pg_cards,[-_r,-_r,-_r/2],[_r,_r,_r]);
+}
+if($preview && (Labels_preview_and_layouts ||
+    Labels_connections ||
+    Labels_body_and_decoration ||
+    Labels_body_dimensions ||
+    Labels_joint_fit_and_socket_dimensions ||
+    Labels_connector_placement ||
+    Labels_color)) _pg_annotations();

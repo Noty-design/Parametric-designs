@@ -16,11 +16,15 @@
    ========================================================================== */
 
 /* [View] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_view = false;
 Layout = "Plate"; // [Plate:Print plate,Pose:Lifted display only,Wave:Display curve,Straight:Straight,Test:Both joint tests,Head:Head only,Section:Joint section,Part:Single part]
 // Head is 0. The last part is the tapered tip.
 Part_index = 1; // [0:1:200]
 
 /* [Print plate and links] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_print_plate_and_links = false;
 // Width along X in mm
 Plate_width = 270; // [70:1:600]
 // Depth along Y in mm
@@ -43,9 +47,13 @@ Show_plate = true;
 Fast_preview = true;
 
 /* [Snake skin] */
-// Continuous colours run through the links. Choose Scales for the separate scale and spine controls.
-Skin = "Saddles"; // [Saddles:Saddles,Zigzag:Viper zigzag,Stripes:Longitudinal stripes,Scales:Scales and spines]
-// Cream eye spots on the sides of the saddle pattern.
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_snake_skin = false;
+// A species supplies the pattern and palette. Select Scales below to give it raised scales.
+Species = "Manual"; // [Manual:Manual pattern,Corn:Corn snake,Adder:European adder,Garter:Common garter snake,Diamondback:Eastern diamondback,Scarlet:Scarlet kingsnake,California:California kingsnake,Cobra:Spectacled cobra]
+// For a species choose any smooth skin or Scales. In Manual mode this also selects the pattern.
+Skin = "Saddles"; // [Saddles:Saddles,Zigzag:Viper zigzag,Stripes:Dorsal stripe,Garter:Three stripes,Diamonds:Outlined diamonds,Rings:Tricolour rings,King:Light bands,Scales:Scales and spines]
+// Light spots on both flanks of the saddle pattern.
 Side_spots = true;
 // Length of one pattern cycle in links.
 Repeat_links = 3.5; // [2:0.25:8]
@@ -55,20 +63,38 @@ Pattern_width = 100; // [70:5:120]
 Relief_height = 0.35; // [0:0.05:0.6]
 
 /* [Colors] */
-// F5 shows the palette. For a single solid, leave Color_part on All.
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_colors = false;
+// Keep on for F5, F6 and 3MF. Switch off for a faster plain STL with All selected.
 Use_colors = true;
-// Pick colors in the same order as the four extruders.
+// Auto matches Species. Custom uses the four colour pickers below.
+Palette = "Auto"; // [Auto:Match species,Custom:Custom colours,Corn:Corn snake,Adder:European adder,Garter:Common garter snake,Diamondback:Eastern diamondback,Scarlet:Scarlet kingsnake,California:California kingsnake,Cobra:Spectacled cobra]
+// Body, belly or scales, markings and details. Match the four colours to your loaded filaments.
 Body_color = "#296759"; // color
 // Belly on continuous skin. Scale colour on separate scales.
 Scale_color = "#F3DFAD"; // color
 Marking_color = "#D99038"; // color
 Detail_color = "#16282B"; // color
-// Scale pattern for Scales and spines only.
-Pattern = "Diamonds"; // [Diamonds,Bands,Plain]
-// Export each part without moving it. Import all four as one multipart object.
-Color_part = "All"; // [All:All colors,Body:1 Body,Scales:2 Belly or scales,Markings:3 Markings,Details:4 Details]
+// F6 and U1 colour 3MF use All. Export single channels at the same origin for solid colour inserts.
+Color_part = "All"; // [All:All colours,Body:1 Body,Scales:2 Belly or scales,Markings:3 Markings,Details:4 Details,Eyes:Iris only,Sclera:Eye whites only]
+
+/* [Eyes] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_eyes = false;
+// The two areas beside the iris. Auto uses the belly or scale colour.
+Sclera_source = "Auto"; // [Auto:Belly or scales,Scales:2 Belly or scales,Body:1 Body,Markings:3 Markings,Details:4 Details,Custom:Custom eye whites]
+// Set Sclera source to Custom to use this colour.
+Sclera_color = "#FFF7E5"; // color
+// Iris around the vertical pupil. The pupil and outer rim use Details.
+Eye_source = "Markings"; // [Markings:3 Markings,Body:1 Body,Scales:2 Belly or scales,Details:4 Details,Custom:Custom iris]
+// Used only with Custom. A distinct fifth colour needs remapping for four tools.
+Eye_color = "#E69B27"; // color
 
 /* [Scales] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_scales = false;
+// Manual species only. Natural patterns run continuously across the scales and the skin.
+Pattern = "Diamonds"; // [Diamonds:Diamond scales,Bands:Banded scales,Plain:Plain scales,Saddles:Corn snake,Zigzag:European adder,Garter:Common garter,Diamondback:Eastern diamondback,Rings:Scarlet kingsnake,King:California kingsnake]
 // Raised scales follow the crown, back and straight tail.
 Scales = true;
 // Jade is the original low relief. The other shapes use Spine height.
@@ -89,19 +115,26 @@ Spine_lean = 100; // [0:5:100]
 Scale_height = 0.55; // [0.30:0.05:0.75]
 // Full body density. Small makes more spikes, Large makes fewer, larger ones.
 Scale_size = "Medium"; // [Large,Medium,Small]
+// The cobra leaves the spectacle marking smooth even with body scales.
 Head_scales = true;
 Tail_scales = true;
 
 /* [Body] */
-// Nominal maximum body diameter in millimetres
-Diameter = 27; // [24:1:32]
-// Width at the last functional joint. Keep large enough for the pin and walls.
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_body = false;
+// Body diameter in mm. 15 mm is print-tested. Check plate fit after changing size or link count.
+Diameter = 15; // [11:0.5:45]
+// Last joint in mm, limited to body diameter so the tail cannot flare out.
 Tip_diameter = 10.5; // [10.5:0.5:14]
 Taper = 1.65; // [1.3:0.05:2.1]
 // Fraction of the display bend
 Wave_amount = 1; // [0:0.05:1]
 
 /* [Head] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_head = false;
+// Spectacled cobra only. Zero keeps the original head with the cobra markings.
+Cobra_hood = 90; // [0:5:100]
 Head_length = 1.00; // [0.90:0.025:1.15]
 Cheek_width = 1.00; // [0.9:0.025:1.1]
 Eye_depth = 1.00; // [0.5:0.05:1.3]
@@ -110,17 +143,23 @@ Mouth = true;
 Nostrils = true;
 
 /* [Tail] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_tail = false;
 // Tip length from the front rim, in multiples of the last joint diameter
 Tip_length = 2.70; // [2.35:0.05:3.1]
 // Decorative grooves on the straight, solid tip. Set to 0 for a smooth tip.
 Tip_grooves = 0.40; // [0:0.04:0.52]
 
 /* [Segment spacing] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_segment_spacing = false;
 // Straight seam at the outer rim, in percent of the local diameter.
 // 14.5 restores the original profile. Small links keep a safe minimum.
 Segment_gap = 7.5; // [6:0.5:14.5]
 
 /* [Joint] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_joint = false;
 // Radial clearance in mm, independent of body diameter
 Clearance = 0.38; // [0.30:0.02:0.46]
 
@@ -131,11 +170,15 @@ Quality = "Fine"; // [Draft,Normal,Fine,Extra_Fine]
 /* [Hidden] */
 Plate_turn = 13.5; // Pair test only
 D = Diameter;
+tip_mm = min(Tip_diameter,D);
+if (Tip_diameter>D) echo("Last joint limited to body diameter (mm)",tip_mm);
+cobra = Species=="Cobra";
+hood = cobra ? Cobra_hood/100 : 0;
 C = Clearance;
 fn = Quality=="Extra_Fine"?128:Quality=="Fine"?64:Quality=="Normal"?48:32;
 hn = Quality=="Extra_Fine"?200:Quality=="Fine"?128:Quality=="Normal"?96:64;
 $fn = fn;
-function dia(i) = D-(D-Tip_diameter)*pow(min(1,i/(N-extra_count-1)),Taper);
+function dia(i) = D-(D-tip_mm)*pow(min(1,i/(N-extra_count-1)),Taper);
 function pitch(i) = .48*(dia(i)+dia(i-1));
 function length_to(i) = i<=0 ? 0 : pitch(i)+length_to(i-1);
 function xyz(x,a) = [x*cos(a),x*sin(a),0];
@@ -147,7 +190,7 @@ function mix(a,b,t) = a+(b-a)*t;
 function unit_angle(i) = Layout=="Wave"?Wave_amount*min(1,(N-1)/16)*lookup((i-1)*16/(N-1),
     [[0,-8],[1,-19],[2,-23],[3,-7],[4,10],[5,26],[6,41],[7,32],[8,16],[9,-1],[10,-18],[11,-31],[12,-28],[13,-13],[14,2],[15,17],[16,31]]) : 0;
 function pos(i) = i==0?[0,0,0]:pos(i-1)+xyz(pitch(i),unit_angle(i));
-function full_length() = (1.60*Head_length+.006)*D + length_to(N-1) + (.505+Tip_length)*Tip_diameter;
+function full_length() = (1.60*Head_length+.006)*D + length_to(N-1) + (.505+Tip_length)*tip_mm;
 // Rings wind counterclockwise in the YZ plane. Triangulate curved strips
 // explicitly so all faces stay planar at any setting.
 module loft(rings,tip=undef,round_end=false) {
@@ -200,16 +243,20 @@ function dorsal_ring(i,x,w,d,e,p,u) = let(
     [for(q=edge_ring(x,w,0))let(
         s=smooth((q[2]/w-.53)/.22),
         edge=abs(q[1]-c)-r,
-        lift=h*s*(.35*gauss(edge/(.064*w))+.65*smooth(-edge/(.11*w))))
+        lift=rings || cobra?0:h*s*(.35*gauss(edge/(.064*w))+.65*smooth(-edge/(.11*w))))
         q+[0,0,lift]];
 module shell(a,b,p,i=1) {
     start=.505*a; end=p+.36*b;
     fillet=.085;
+    // Band patterns have no raised dorsal relief. The regular back uses
+    // extra axial stations only when Extra Fine is selected.
+    raised=Skin!="Scales" && Relief_height>0 && !rings && !cobra;
+    rows=fn>64?24:12;
     k=fn/8;
     scale([1,flank_factor(b),1]) loft(concat(
         front(a,flank_factor(b)),
-        Skin!="Scales" && Relief_height>0 ?
-        [for(j=[1:11]) let(t=j/12) dorsal_ring(i,mix(start+fillet*a,end-fillet*b,t),
+        raised ?
+        [for(j=[1:rows-1]) let(t=j/rows) dorsal_ring(i,mix(start+fillet*a,end-fillet*b,t),
             mix(a,b,t)*(1+.009*sin(180*t)),a,b,p,t)] :
         [for(j=[1:4]) let(t=j/5) edge_ring(mix(start+fillet*a,end-fillet*b,t),mix(a,b,t)*(1+.009*sin(180*t)),0)],
         [for(j=[0:k]) let(t=90*j/k,u=fillet*sin(t)) edge_ring(end-fillet*b+u*b,b,fillet*(1-cos(t)))]
@@ -224,9 +271,19 @@ function tip_radius(d,t) = d*.50*tip_size(t)-
 function tip_section(d,t) = let(
     x=d*(.59+(Tip_length-.085)*t),radius=tip_radius(d,t))
     body_ring(x,radius,1.864*radius);
+// Spend the longitudinal samples at the two grooves and the rounded tip.
+// The same stations drive the print outline and the solid.
+function tail_band(a,b,n) = let(k=max(2,round(n*fn/64)))
+    [for(j=[1:k]) mix(a,b,j/k)];
+function tail_stations()=Tip_grooves<=0 ? tail_band(0,.963,16) :
+    concat(tail_band(0,.300,5),tail_band(.300,.344,5),
+           tail_band(.344,.388,10),tail_band(.388,.432,5),
+           tail_band(.432,.620,4),tail_band(.620,.658,5),
+           tail_band(.658,.696,10),tail_band(.696,.734,5),
+           tail_band(.734,.963,4));
 function tip_rings(d) = let(k=fn/8) concat(
         front(d),
-        [for(j=[1:fn*2]) tip_section(d,.963*j/(fn*2))],
+        [for(t=tail_stations()) tip_section(d,t)],
         [for(j=[1:k]) tip_section(d,.963+.037*sin(66*j/k))]
     );
 module tail(d) {
@@ -286,34 +343,127 @@ function sculpt(x,a,w,h,bottom) = let(
     s=a>90?180-a:a,
     ss=sin(s),cs=max(0,cos(s)),v=ss>=0?sp(ss,.92):ss,
     z=h*(v+bottom)/(1+bottom),
-    u=(x-.758)/.193,
-    // Firmer upper eyelid, fuller lower lid and a softly raised inner lens.
-    eyeline=.478+.535*(x-.758)-.029*max(0,1-u*u),
-    eyev=(z-eyeline)/.132,
-    er=sqrt(u*u+eyev*eyev*(1+.35*u*u)),
-    eye=Eye_depth*(.107*exp(-pow(er/.988,11))-.069*exp(-pow(er/.824,4))),
-    rim=.003*gauss((er-1.11)/.24),
     brow=Brow*.063*gauss((x-.84)/.39)*gauss((s-39)/14),
     cheek=.034*gauss((x-1.05)/.40)*gauss((s+13)/20),
     nostril=Nostrils?.043*exp(-pow(norm([(x-.154)/.031,(s-21)/8.6]),4)):0,
     lipz=.109+.075*x+.011*sin(205*x),
     slit=Mouth?.019*gauss((z-lipz)/.011)*smooth((1.08-x)/.58):0,
-    y=w*sp(cs,.93)+cs*(brow+cheek+rim-eye-nostril-slit),
-    zz=z+max(ss,0)*(.48*brow+.6*(rim-eye)-.84*nostril),
+    // Flare behind the eye, tapering back before the first moving link.
+    // The lower edge is broad enough to grow from the bed.
+    fan=.47*hood*smooth((x-.96)/.36)*smooth((1.78-x)/.41),
+    wing=fan*(s<0?1-.12*pow(ss/bottom,2):pow(cs,3.6)),
+    y=w*sp(cs,.93)+cs*(brow+cheek-nostril-slit)+wing,
+    zz=z+max(ss,0)*(.48*brow-.84*nostril),
     jaw=.098*gauss(x/.23)*pow(max(0,1-z/.168),1.58),
     nose=.017*gauss(x/.21)*pow((z-.182)/.17,2))
     [x-1.60+(Head_length-1)*min(x-1.60,0)+jaw+nose,a>90?-y:y,zz];
-function skull_ring(x) = let(
-    i=station(x),w=hermite(x,i,1)*(1+(Cheek_width-1)*gauss((x-1.08)/.45)),
-    h=hermite(x,i,2),bt=sqrt(1-pow(hermite(x,i,3),2)))
-    [for(j=[0:hn]) let(a=-asin(bt)+(180+2*asin(bt))*j/hn,pt=sculpt(x,a,w,h,bt))
-        [pt[0],pt[1],j==0||j==hn?0:pt[2]]];
-function skull_rings() = let(xs=concat([for(j=[0:fn/2-1]) .28*2*j/fn],
-        [for(j=[0:2*fn-1]) .28+1.00*j/(2*fn)],
-        [for(j=[0:fn/2-1]) 1.28+.57*2*j/fn],
-        [for(j=[0:fn/4]) 1.85+.11*sin(90*j/(fn/4))])) [for(x=xs) skull_ring(x)];
-module skull() {
-    scale(D) loft(need_plate?head_sections:skull_rings(),[-1.60*Head_length-.006,0,.148]);
+// The eye is a continuous patch of the skin. Concentric sample rows follow
+// the lid, while the smooth parts of the skull use longer strips.
+// All surface coordinates below are in body diameters.
+head_q = fn==32?.60:fn==48?.80:fn==64?1:1.55;
+function count_h(n)=max(2,round(n*head_q));
+function band_h(a,b,n)=[for(i=[0:count_h(n)-1])mix(a,b,i/count_h(n))];
+hx0=.488;
+hx1=1.028;
+front_h=concat(band_h(0,.045,7),band_h(.045,.100,5),
+    band_h(.100,.208,18),band_h(.208,hx0,14));
+nx_h=count_h(26);
+head_x=concat(front_h,band_h(hx0,hx1,26),band_h(hx1,1.28,10),
+    band_h(1.28,1.85,17),[for(j=[0:count_h(10)])1.85+.11*sin(90*j/count_h(10))]);
+ix_h=len(front_h);
+ny_h=count_h(22);
+ia_h=count_h(7)+count_h(8)+count_h(5);
+ib_h=ia_h+ny_h;
+half_h=ib_h+count_h(12);
+row_h=half_h*2+1;
+function side_angle(z,h,b)=let(v=max(-1,min(1,z*(1+b)/h-b)))
+    asin(v>0?pow(v,1/.92):v);
+function head_dims(x)=let(i=station(x))
+    [hermite(x,i,1)*(1+(Cheek_width-1)*gauss((x-1.08)/.45)),
+    hermite(x,i,2),sqrt(1-pow(hermite(x,i,3),2))];
+function cheek_bound(x,top)=.454+(top?.186:-.181)+(top?.32:.27)*(x-.758);
+function skin_half(x)=let(d=head_dims(x),w=d[0],h=d[1],b=d[2],
+    t=smooth((x-.27)/.218)*smooth((1.32-x)/.292),
+    lip=.109+.075*x+.011*sin(205*x),
+    a=side_angle(lip-.026,h,b),c=side_angle(lip+.026,h,b),
+    low=max(c+1.6,mix(max(c+2,1),side_angle(cheek_bound(x,false),h,b),t)),
+    high=mix(48,side_angle(cheek_bound(x,true),h,b),t),
+    aa=concat(band_h(-asin(b),a,7),band_h(a,c,8),band_h(c,low,5),
+        band_h(low,high,22),band_h(high,90,12),[90]))
+    [for(j=[0:half_h])let(p=sculpt(x,aa[j],w,h,b))
+        [p[0],j==half_h?0:p[1],j==0?0:p[2]]];
+function skull_ring(x)=let(half=skin_half(x))
+    concat(half,[for(j=[half_h-1:-1:0]) [half[j][0],-half[j][1],half[j][2]]]);
+function skull_rings()=[for(x=head_x)skull_ring(x)];
+function patch_edge()=concat(
+    [for(i=[0:nx_h-1])[ix_h+i,ia_h]],
+    [for(j=[0:ny_h-1])[ix_h+nx_h,ia_h+j]],
+    [for(i=[nx_h:-1:1])[ix_h+i,ib_h]],
+    [for(j=[ny_h:-1:1])[ix_h,ia_h+j]]);
+function ellipse_pos(x,z)=[(x-.758)/.188,(z-.454-.535*(x-.758))/.120];
+function patch_uv(id)=let(x=head_x[id[0]],d=head_dims(x),
+    a=mix(side_angle(cheek_bound(x,false),d[1],d[2]),
+          side_angle(cheek_bound(x,true),d[1],d[2]),(id[1]-ia_h)/ny_h),
+    z=d[1]*(d[2]+(a<0?sin(a):sp(sin(a),.92)))/(1+d[2]))
+    ellipse_pos(x,z);
+// Rounded transition at the socket, shallow convex cornea. Keep lid depth
+// independent of the pigment masks so that eye-only export remains possible.
+function orbital_point(uv)=let(
+    x=.758+.188*uv[0],z=.454+.535*(x-.758)+.120*uv[1],
+    d=head_dims(x),a=side_angle(z,d[1],d[2]),p=sculpt(x,a,d[0],d[1],d[2]),
+    r=norm(ellipse_pos(p[0]/Head_length+1.6,p[2])),
+    // Keep the coloured aperture in place. A broader trough and a gentle
+    // shoulder return to the original cheek before the shared boundary.
+    fade=smooth((1.39-norm(uv))/.32),
+    dip=Eye_depth*(.034*gauss((r-.938)/.265)+.031*gauss(r/1.13)
+        -.041*gauss(r/.67))*fade,
+    roll=.002*gauss((r-1.265)/.15)*fade)
+    [p[0],p[1]+cos(a)*(roll-dip),p[2]];
+function mirror_pt(p,s)=[p[0],s*p[1],p[2]];
+function orient_h(f,s)=s>0?f:[f[2],f[1],f[0]];
+// Skip the two windows. Their perimeter vertices are shared by the patches.
+function open_cell(i,j)=let(k=min(j,row_h-2-j))
+    i>=ix_h&&i<ix_h+nx_h&&k>=ia_h&&k<ib_h;
+function in_window(i)=i>ix_h && i<ix_h+nx_h;
+function mesh_table(rs)=let(
+    m=len(rs), n=row_h,
+    edge=patch_edge(), l=len(edge),
+    rays=[for(q=edge)patch_uv(q)],
+    // Concentrate rows near the lip of the socket. Short steps at the
+    // crease and longer ones on the shallow cornea and outer cheek.
+    samples=concat(band_h(.058,.54,7),band_h(.54,.86,7),
+                   band_h(.86,1.116,9),band_h(1.116,1.35,7)),
+    extra=count_h(5),
+    nr=len(samples)+extra,
+    patch=concat([orbital_point([0,0])],
+        [for(k=[0:nr-1],v=rays)let(r=k<len(samples)?samples[k]:
+        mix(1.35,norm(v),(k-len(samples))/extra))
+            orbital_point(v*r/norm(v))]),
+    skip=ny_h-1,
+    tip=m*n-2*skip*(nx_h-1),
+    index=[for(i=[0:m-1])let(t=i*n-2*skip*max(0,min(i-ix_h-1,nx_h-1)),active=in_window(i))
+        [for(j=[0:n-1]) t+j-(active?skip*((j>=ib_h?1:0)+(j>=n-1-ia_h?1:0)):0)]],
+    pts=concat([for(i=[0:m-1])each (!in_window(i)?rs[i]:
+        [for(j=[0:n-1])let(k=min(j,n-1-j)) if(k<=ia_h || k>=ib_h) rs[i][j]])],[[-1.60*Head_length-.006,0,.148]],
+        [for(s=[1,-1],p=patch)mirror_pt(p,s)]),
+    skin=concat([for(j=[0:n-1])[tip,j,(j+1)%n]],
+        [for(i=[0:m-2],j=[0:n-1]) if(!open_cell(i,j))
+            let(k=(j+1)%n,a=index[i][j],b=index[i][k],c=index[i+1][j],d=index[i+1][k])
+            each [[a,c,d],[a,d,b]]],
+        [[for(j=[n-1:-1:0])tip-n+j]]),
+    lids=[for(s=[1,-1])let(base=tip+1+(s==1?0:len(patch)),
+        rim=[for(q=edge)index[q[0]][s==1?q[1]:n-1-q[1]]])
+        for(k=[0:nr],j=[0:l-1])let(o=(j+1)%l,
+        a=base+1+(k-1)*l+j,b=base+1+(k-1)*l+o,
+        u=k<nr?a+l:rim[j],v=k<nr?b+l:rim[o])
+        each (k==0?[orient_h([base,u,v],s)]:
+          [orient_h([a,u,v],s),orient_h([a,v,b],s)])]
+) [pts,concat(skin,lids)];
+// One evaluated surface for the socket and all pigment operations.
+cached_rings=skull_rings();
+cached_skull=mesh_table(cached_rings);
+module skull(){
+    scale(D)polyhedron(points=cached_skull[0],faces=cached_skull[1],convexity=14);
 }
 module solid_link(i) {
     if(i==0) difference() { skull(); pocket(D); }
@@ -330,11 +480,40 @@ module solid_link(i) {
 $bad_fit = false;
 // The scale layout lives on the developed surface of each link.
 // A record contains the color, centre (x, angle), half length and half angle.
-palette = [Body_color,Scale_color,Marking_color,Detail_color];
-channel = Color_part=="Body"?0:Color_part=="Scales"?1:
-          Color_part=="Markings"?2:Color_part=="Details"?3:-1;
-function ink(k) = $bad_fit ? "#EB5334" : Use_colors?palette[k]:"#E8D4BB";
+// The pattern and the pigments are independent. Named palettes are approximations for four filaments.
+function colours(p) =
+    p=="Corn"        ? ["#DD833B","#FFE3AF","#AC3022","#321E1A"] :
+    p=="Adder"       ? ["#AAA398","#E5D8BD","#28252B","#151619"] :
+    p=="Garter"      ? ["#38452E","#D7CD90","#F4C84C","#181E1B"] :
+    p=="Diamondback" ? ["#A5835C","#F6E2B1","#67412B","#2B201B"] :
+    p=="Scarlet"     ? ["#C82519","#FFE3A0","#FFBF28","#191518"] :
+    p=="Cobra"       ? ["#805232","#FFE5AF","#DB963B","#241A19"] :
+    p=="California"  ? ["#282126","#E2D6AF","#FFF1C8","#100F14"] :
+    [Body_color,Scale_color,Marking_color,Detail_color];
+palette = colours(Palette=="Auto"?Species:Palette);
+scaled = Skin=="Scales";
+manual_tiles = scaled && Species=="Manual" &&
+    (Pattern=="Diamonds" || Pattern=="Bands" || Pattern=="Plain");
+motif = Species=="Cobra"?"Cobra":Species=="Corn"?"Saddles":Species=="Adder"?"Zigzag":
+    Species=="Scarlet"?"Rings":Species=="California"?"King":
+    Species=="Diamondback"?"Diamonds":Species=="Garter"?"Garter":
+    !scaled?Skin:Pattern=="Diamondback"?"Diamonds":Pattern;
+rings = motif=="Rings" || motif=="King";
+function slot(name) = name=="Body"?0:name=="Scales"?1:
+    name=="Markings"?2:name=="Details"?3:-1;
+iris_slot = Eye_source=="Custom"?4:slot(Eye_source);
+white_slot = Sclera_source=="Auto"?1:
+    Sclera_source=="Custom"?5:slot(Sclera_source);
+channel = Color_part=="Eyes"?4:Color_part=="Sclera"?5:slot(Color_part);
+iris_ink = iris_slot==4?Eye_color:palette[iris_slot];
+white_ink = white_slot==5?Sclera_color:palette[white_slot];
+function ink(k) = $bad_fit ? "#EB5334" : !Use_colors?"#E8D4BB":
+    k==4?iris_ink:k==5?white_ink:palette[k];
 function selected(k) = channel<0 || channel==k;
+inks = concat(palette,[iris_ink,white_ink]);
+if(Use_colors && channel<0 && len([for(i=[0:5])
+    if(len([for(j=[0:5]) if(j<i && inks[i]==inks[j]) j])==0)i])>4)
+    echo("More than four colours. Choose palette slots for the eyes to print with four filaments.");
 function density(d) = max(2,min(6,round(d/(Scale_size=="Large"?7.6:Scale_size=="Small"?4.65:5.82))));
 function pigment(i,r,count,j) = let(
     t=(i-1)+(r+.5)/count,
@@ -362,7 +541,7 @@ function tail_tiles() = [for(r=[0:4],j=[-2:2])
     [r==0 && j==0 ? 2 : r==1 ? 3 : 1,[.067,.169,.269,.456,.571][r],
         j*18,r<3?.099:.102,18]];
 function tiles(i) = !Scales?[] :
-    i==0 ? (Head_scales?crown_tiles():[]) :
+    i==0 ? (Head_scales && !cobra?crown_tiles():[]) :
     i==N ? (Tail_scales?tail_tiles():[]) :
     Scale_type=="Jade"?body_tiles(i,dia(i-1),dia(i),pitch(i)):
     Coverage=="Full"?dense_tiles(i,dia(i-1),dia(i),pitch(i)):
@@ -391,16 +570,18 @@ function scale_vertices(i,z,d,e,p) = let(
     h=min(Scale_height,d*(i==N?.032:.025)),
     depth=min(.72,d*(i==N?.041:.054)),
     // The base is embedded. The outer rim rounds into the skin.
-    levels=[[.89,-depth],[.94,.11*h],[.73,.65*h],[.37,.93*h]])
+    levels=fn<=48 ? [[.89,-depth],[.94,.11*h],[.76,.61*h],[.42,.90*h]] :
+        [[.89,-depth],[.94,.11*h],[.84,.49*h],[.625,.78*h],[.33,.945*h]])
     concat([for(l=levels,v=scute)
         tile_point(i,z[1]+inset*l[0]*z[3]*v[0],z[2]+inset*l[0]*z[4]*v[1],l[1],d,e,p)],
         [for(y=[-depth,h]) tile_point(i,z[1],z[2],y,d,e,p)]);
 // OpenSCAD orders an exterior face clockwise as seen from outside.
-function scale_faces(k)=concat(
-    [for(j=[0:k-1]) each [[4*k,j,(j+1)%k],[4*k+1,3*k+(j+1)%k,3*k+j]]],
-    [for(l=[0:2],j=[0:k-1]) let(a=l*k+j,b=l*k+(j+1)%k)
+scale_rows=fn<=48?4:5;
+function scale_faces(k,rows=4)=concat(
+    [for(j=[0:k-1]) each [[rows*k,j,(j+1)%k],[rows*k+1,(rows-1)*k+(j+1)%k,(rows-1)*k+j]]],
+    [for(l=[0:rows-2],j=[0:k-1]) let(a=l*k+j,b=l*k+(j+1)%k)
          each [[a,a+k,b+k],[a,b+k,b]]]);
-tile_faces = scale_faces(len(scute));
+tile_faces = scale_faces(len(scute),scale_rows);
 // Alternate profiles use a coarser staggered lattice. Each high tile
 // grows from the upper shell only, well behind the ball and clear of
 // the socket opening. The taper limits both width and height.
@@ -456,7 +637,7 @@ function spine_vertices(i,z,d,e,p) = let(
         [root-(flank?[0,depth*sin(a),depth*cos(min(abs(a),85))]:[0,0,depth]),root+[sweep,flare,ht]]);
 spine_faces=scale_faces(8);
 module relief_mesh(i,subset,d,e,p,high) {
-    stride=high?34:4*len(scute)+2;
+    stride=high?34:scale_rows*len(scute)+2;
     fs=high?spine_faces:tile_faces;
     if(len(subset)>0) polyhedron(
         points=[for(z=subset) each (high?spine_vertices(i,z,d,e,p):scale_vertices(i,z,d,e,p))],
@@ -473,19 +654,33 @@ module plates(i,all_tiles,k=-1) {
 module eye_mask(r) {
     scale(D) translate([-.842*Head_length,0,.454])
         multmatrix([[Head_length,0,0,0],[0,1,0,0],[.535,0,1,0],[0,0,0,1]])
-        scale([r[0],1,r[1]]) rotate([90,0,0]) cylinder(r=1,h=2,center=true,$fn=48);
+        scale([r[0],1,r[1]]) rotate([90,0,0]) cylinder(r=1,h=2,center=true,$fn=max(48,round(96*head_q)));
 }
-module eye_color(k) {
-    outer=[.188,.120]; iris=[.141,.088]; pupil=[.037,.084];
-    intersection() {
+// The sclera fills both sides inside the dark eyelid. The iris extends
+// to the lids, with the narrower vertical pupil cut into its centre.
+module eye_region(part) {
+    e=seam/D;
+    outer=[.188,.120];
+    opening=[.153,.095];
+    iris=[.054,.120];
+    pupil=[.027,.073];
+    intersection(){
         skull();
-        if(k==2) difference() { eye_mask(iris); eye_mask(pupil); }
-        else union() {
-            difference(){eye_mask(outer); eye_mask(iris);}
+        if(part==5) difference(){
+            eye_mask(opening+[e,e]);
+            eye_mask(iris);
+        }
+        else if(part==4) difference(){
+            intersection(){eye_mask(opening+[e,e]);eye_mask(iris+[e,e]);}
+            eye_mask(pupil-[e,e]);
+        }
+        else union(){
+            difference(){eye_mask(outer);eye_mask(opening);}
             eye_mask(pupil);
         }
     }
 }
+
 
 module base_link(i,fast=false) {
     if(fast && i>0 && i<N) {
@@ -507,109 +702,229 @@ function skin_row(i,x,d,e,p) = let(
     phase=360*(t+.15)/Repeat_links,
     wave=.5+.5*cos(phase),
     zig=asin(sin(phase))/90,
-    wide=Skin=="Saddles"?.115+.417*pow(wave,1.5):Skin=="Zigzag"?.146:.098,
-    shift=Skin=="Zigzag"?.326*zig:Skin=="Saddles"?.024*sin(phase*2):0,
+    wide=motif=="Saddles"?.115+.417*pow(wave,1.5):
+         motif=="Diamonds"?.034+.328*(1-abs(zig)):
+         motif=="Zigzag"?.146:motif=="Garter"?.063:.098,
+    shift=motif=="Zigzag"?.326*zig:motif=="Saddles"?.024*sin(phase*2):0,
     fade=head?smooth((x/D+.62)/.67):1,
     size=wide*Pattern_width/100,
     w=head?mix(.041,size,fade):size,
     border=max(.63,r*.053),
     belly=head?.125+.087*smooth((x/D+1.23)/.99)+.167*gauss((x/D+.765)/.32):
              .213+.022*cos(phase+64),
-    line=head?.012+.046*smooth((x/D+1.405)/.48)+.09*gauss((x/D+.73)/.30):.058)
-    [r*shift*fade,r*w,border,r*belly,r*(belly+line)];
+    line=head?.012+.046*smooth((x/D+1.405)/.48)+.09*gauss((x/D+.73)/.30):.058,
+    // Keep the lip above the densely triangulated nose tip, then blend
+    // back to the cheek contour before the eye. Do not cut the nose fan.
+    snout=head?smooth((-x/(D*Head_length)-1.12)/.33):0,
+    lip=mix(belly,.20,snout),
+    rim=mix(line,.07,snout))
+    [r*shift*fade,r*w,border,r*lip,r*(lip+rim)];
 
 // Horizontal bands and vertical markings span the full solid. Their
 // common cutting faces give matching edges on all four colour exports.
-module skin_mask(i,k) {
+// Two pale eye spots linked by a bowed line across the upper hood.
+// Only the outside of the hood is marked, leaving the chin clear.
+module spectacles(light,pad) {
+    w=.263+.175*hood;
+    extra=pad/D;
+    radius=(light?.151:.192)+extra;
+    half=(light?.035:.067)+extra;
+    scale([D*Head_length,D,D]) translate([0,0,.435])
+        linear_extrude(height=1.1,convexity=10)
+        difference(){
+            union(){
+                for(side=[-1,1]) translate([-.26,side*w]) circle(r=radius,$fn=56);
+                polygon([for(d=[1,-1],j=[0:32]) let(u=d*(j/16-1))
+                    [-.26+.154*(1-u*u)+d*half,w*u]]);
+            }
+            if(light)for(side=[-1,1]) translate([-.26,side*w]) circle(r=.087-extra,$fn=48);
+        }
+}
+// Narrow amber crossbars on an umber body. The belly and dark edging
+// use the same pigment boundaries as the other continuous patterns.
+module cobra_bars(i,k,pad) {
+    d=dia(i-1); e=dia(i);
+    stride=i==N?.96*d:pitch(i)+.395*(e-d);
+    j=floor((i-1)/Repeat_links);
+    span=(.086*Pattern_width/100+(k==2?.057:0))*d+pad;
+    for(q=[j-1:j+2]) let(t=(q+.205)*Repeat_links-(i-1))
+        if(t> -1.5 && t<4) translate([.395*d+t*stride,0,-d])
+            linear_extrude(height=3*d,convexity=6)
+                polygon([for(side=[1,-1],a=[0:16]) let(y=side*(a/8-1))
+                    [side*span-.16*d*cos(180*y),d*y]]);
+}
+module skin_mask(i,k,pad=0) {
+    if(cobra && k>=2) {
+        if(i==0) spectacles(k==3,pad);
+        else cobra_bars(i,k,pad);
+    } else regular_mask(i,k,pad);
+}
+module regular_mask(i,k,pad=0) {
     d=i==0?D:dia(i-1); e=dia(i); p=i>0?pitch(i):0;
-    lo=i==0?(k<2?-2.02*D:(k==2?-.58:-.52)*D):-.37*d;
+    lo=i==0?(k<2?-2.02*D:(k==2?-.58:k==4?-.55:-.52)*D):-.37*d;
     hi=i==0?.58*D:i==N?(Tip_length+.78)*d:p+.54*e;
     steps=i==0?42:i==N?46:20;
+    // The two flanks meet the same horizontal stripe at opposite sides.
+    if(motif=="Garter" && k>=2 && i>0)
+        loft([for(j=[0:steps])let(
+            x=mix(lo,hi,j/steps),u=clip((x-.395*d)/max(.01,p+.395*(e-d))),
+            r=i==N?d*max(.15,tip_size((x/d-.59)/(Tip_length-.085))):mix(d,e,u),
+            a=r*.49,b=pad+r*.058*Pattern_width/100+(k==2?.034*r:0))
+            [[x,-d,a-b],[x,d,a-b],[x,d,a+b],[x,-d,a+b]]]);
     loft([for(j=[0:steps])let(
-        x=mix(lo,hi,j/steps),v=skin_row(i,x,d,e,p),
-        half=v[1]+(k==2?v[2]:0),y=v[0],
+        x=mix(lo,hi,j/steps)-(j==0 && k>=2 ? pad : 0),v=skin_row(i,x,d,e,p),
+        half=v[1]+pad+(k==2?(motif=="Diamonds"?1.8:1)*v[2]:k==4?.85*v[2]:0),y=v[0],
         a=k<2?-2*d:y-half,b=k<2?2*d:y+half,
-        z=k<2?v[3+k]:1.62*d,low=k<2?-d:-.57*d)
+        z=k<2?v[3+k]+pad:1.62*d,low=k<2?-d:-.57*d)
         [[x,a,low],[x,b,low],[x,b,z],[x,a,z]]]);
 }
 // A pair of flank markings midway between neighbouring saddles. Each
 // centre is evaluated in the same coordinates on both sides of a seam.
 function spot_phase(i) = let(step=Repeat_links,t=i-1+.5)
     (round((t+.15)/step-.5)+.5)*step-.15-(i-1);
-function spotted(i) = Side_spots && Skin=="Saddles" && i>0 && i<N &&
+function spotted(i) = Side_spots && motif=="Saddles" && i>0 && i<N &&
     spot_phase(i)>-.49 && spot_phase(i)<1.49;
-module ocellus(i,inner) {
+module ocellus(i,inner,pad=0) {
     d=dia(i-1); e=dia(i); u=spot_phase(i);
     x=.395*d+u*(pitch(i)+.395*(e-d));
     s=mix(d,e,clip(u));
-    r=inner?.60:1;
+    r=(inner?.60:1)+pad/s;
     for(side=[-1,1])loft([for(j=[0:24]) let(
         a=-88+176*j/24,t=sin(a),
         xx=x+.324*s*r*t,
         z=s*(.512+.052*r*t+.023*cos(165*t)),
         h=s*r*.137*pow(cos(a),1.37),
-        y0=side>0?.322*s:-.68*s,y1=side>0?.68*s:-.322*s)
+        y0=side>0?.322*s-pad:-.68*s-pad,y1=side>0?.68*s+pad:-.322*s+pad)
         [[xx,y0,z-h],[xx,y1,z-h],[xx,y1,z+h],[xx,y0,z+h]]]);
 }
 // Build the outline and eye rim in a single cut. Adjacent dark areas
 // must share a volume instead of leaving coincident internal shells.
+// Merge pigment seams only in the combined render. Individual channels
+// keep the exact mating faces, with no gaps or changed joint clearances.
+seam = !$preview && channel<0 ? .012 : 0;
+// A scale takes the pigment at its root. The curved bar continues on
+// the core, without cutting slivers off the tips of individual spines.
+function cobra_tile(i,z) = let(
+    d=dia(i-1),e=dia(i),p=pitch(i),
+    stride=i==N?.96*d:p+.395*(e-d),
+    pt=tile_point(i,z[1],z[2],0,d,e,p),
+    y=pt[1]*(i==N?1:flank_factor(e))/d,
+    u=(i-1+(pt[0]-.395*d+.16*d*cos(180*y))/stride)/Repeat_links-.205,
+    gap=abs(u-round(u))*Repeat_links*stride/d,
+    span=.086*Pattern_width/100)
+    gap<span?2:gap<span+.057?3:0;
 module skin_cut(i,k,fast) {
+    whole_scales=cobra && scaled && i>0;
+    if(whole_scales) plates(i,[for(z=tiles(i)) if(cobra_tile(i,z)==k) z]);
     intersection(){
         difference(){
-            base_link(i,fast);
-            if(i==0 && k!=3)eye_mask([.188,.120]);
-            if(k==0 || k==2)skin_mask(i,1);
-            if(k==0)skin_mask(i,2);
-            if(spotted(i) && (k==0 || k==2))ocellus(i,false);
+            if(whole_scales) band_core(i,fast);
+            else surface_link(i,fast);
+            if(i==0)eye_mask([.188,.120]-[1,1]*seam/D);
+            if(k==0 || k==2)skin_mask(i,1,-seam);
+            if(k==0)skin_mask(i,2,-seam);
+            if(spotted(i) && (k==0 || k==2))ocellus(i,false,-seam);
         }
         if(k==1)union(){
-            skin_mask(i,0);
-            if(spotted(i))ocellus(i,true);
+            skin_mask(i,0,seam);
+            if(spotted(i))ocellus(i,true,seam);
+            if(motif=="Diamonds") diamond_edge(i,seam);
+            if(cobra && i==0) spectacles(true,seam);
         }
-        if(k==2)skin_mask(i,3);
+        if(k==2)skin_mask(i,3,seam);
         if(k==3)difference(){
             union(){
                 difference(){
                     union(){
                         skin_mask(i,1);
-                        difference(){skin_mask(i,2);skin_mask(i,3);}
+                        difference(){skin_mask(i,motif=="Diamonds"?4:2);skin_mask(i,3);}
                     }
                     skin_mask(i,0);
                 }
-                if(i==0)eye_mask([.188,.120]);
                 if(spotted(i))ocellus(i,false);
             }
-            if(i==0)eye_mask([.141,.088]);
             if(spotted(i))ocellus(i,true);
         }
     }
-    if(i==0 && k==3)intersection(){skull();eye_mask([.037,.084]);}
-    if(i==0 && k==2)eye_color(k);
 }
-module skin_link(i,fast) {
-    if(channel<0 && (!$preview || !Use_colors)) base_link(i,fast);
-    else for(k=[0:3]) if(selected(k))color(ink(k))skin_cut(i,k,fast);
+// Cream piping outside the dark rim of the diamonds.
+module diamond_edge(i,pad=0) {
+    difference() {
+        skin_mask(i,2,pad);
+        skin_mask(i,4,-pad);
+        skin_mask(i,1,-pad);
+    }
+}
+// Band centres are measured in link pitches, including the tapered tip.
+module band_mask(i,outer,pad=0) {
+    d=dia(i-1); e=dia(i);
+    stride=i==N?.96*d:pitch(i)+.395*(e-d);
+    w=(motif=="King"?.127:.092)*Pattern_width/100+(outer && motif=="Rings"?.105:0);
+    j=floor((i-1)/Repeat_links);
+    for(q=[j-1:j+2]) let(t=(q+.51)*Repeat_links-(i-1),h=w*Repeat_links+pad/stride)
+        if(t+h> -1.5 && t-h<4)
+            translate([.395*d+(t-h)*stride,-2*d,-d]) cube([2*h*stride,4*d,3*d]);
+}
+module surface_link(i,fast) {
+    union(){
+        base_link(i,fast);
+        if(scaled) plates(i,tiles(i));
+    }
+}
+// Keep each raised scale in a single filament. Cutting through a narrow
+// fin at the edge of a ring can otherwise leave tiny fragments.
+function band_slot(i,z) = let(d=dia(i-1),e=dia(i),
+    step=i==N?.96*d:pitch(i)+.395*(e-d),
+    x=i==N?d*(.59+(Tip_length-.085)*z[1]):z[1],
+    t=((i-1)+(x-.395*d)/step)/Repeat_links-.51,
+    r=abs(t-round(t)), w=(motif=="King"?.127:.092)*Pattern_width/100)
+    r<w?2:motif=="Rings" && r<w+.105?3:0;
+module band_core(i,fast) {
+    difference() {
+        base_link(i,fast);
+        if(scaled && seam==0) plates(i,tiles(i));
+    }
+}
+module band_part(i,k,fast) {
+    if(scaled) plates(i,[for(z=tiles(i)) if(band_slot(i,z)==k) z]);
+    if(k==0) difference(){band_core(i,fast);band_mask(i,true,-seam);}
+    if(k==2) intersection(){band_core(i,fast);band_mask(i,false,seam);}
+    if(k==3 && motif=="Rings") intersection(){
+        band_core(i,fast);
+        difference(){band_mask(i,true);band_mask(i,false);}
+    }
+}
+// Original tile patterns keep the solid-colour core and inset scale roots.
+module tile_part(i,k,fast) {
+    ts=tiles(i);
+    if(k==0) difference(){
+        base_link(i,fast);
+        if(seam==0) plates(i,ts);
+        if(i==0)eye_mask([.188,.120]-[1,1]*seam/D);
+    }
+    else {
+        plates(i,ts,k);
+    }
+}
+module pigment_part(i,k,fast) {
+    if(k<4) {
+        if(manual_tiles) tile_part(i,k,fast);
+        else if(rings && i>0) band_part(i,k,fast);
+        else if(!(cobra && i==0 && k==2)) skin_cut(i,k,fast);
+    }
+    if(i==0) {
+        if(k==3) eye_region(3);
+        if(k==iris_slot || channel==4) eye_region(4);
+        if(k==white_slot || channel==5) eye_region(5);
+    }
 }
 module link(i,fast=false) {
-    if(Skin=="Scales") scaled_link(i,fast);
-    else skin_link(i,fast);
-}
-module scaled_link(i,fast=false) {
-    ts=tiles(i);
-    split=channel>=0;
-    // F6 All fuses the relief into the original closed link. F5 shows
-    // colors directly. A single-channel export cuts the matching recesses.
-    eyes=i==0 && (split || ($preview && Use_colors));
-    if(selected(0)) color(ink(0)) difference() {
-        base_link(i,fast);
-        if(split) plates(i,ts);
-        if(eyes) eye_mask([.188,.120]);
-    }
-    if(!split && (!$preview || !Use_colors)) color(ink(0)) plates(i,ts);
-    else for(k=[1:3]) if(selected(k)) color(ink(k)) {
-        plates(i,ts,k);
-        if(eyes && k>1) eye_color(k);
-    }
+    if(channel<0 && !Use_colors) surface_link(i,fast);
+    else for(k=[0:5])
+        if(selected(k) && (k<4 || (i==0 && (k==iris_slot || k==white_slot || channel==k))))
+            color(ink(k))
+                if($preview) render(convexity=16) pigment_part(i,k,fast);
+                else pigment_part(i,k,false);
 }
 
 // A rigid display pose with the same pivot centres as the printed links.
@@ -643,7 +958,7 @@ function angle_delta(a,b) = abs(atan2(sin(a-b),cos(a-b)));
 // Test every count from the top down. The orientation of the head can
 // change at each step, so the sequence of fits need not be monotone.
 function radii_data(n,g) = let(
-    d=[for(i=[0:n-1]) D-(D-Tip_diameter)*pow(i/(n-1),Taper)],
+    d=[for(i=[0:n-1]) D-(D-tip_mm)*pow(i/(n-1),Taper)],
     L=[for(i=[1:n-1]) .48*(d[i]+d[i-1])],
     S=[for(i=[0:n-2]) (L[i]/.96+g+(i<9?.14*D:0))/PI],
     // Squared radius at each joint, less the squared inner radius.
@@ -657,7 +972,7 @@ function core_radius(data) = let(L=data[1],S=data[2],R=data[3],
     limit=16.45,c=cos(limit),s2=pow(sin(limit),2),
     r2=max([for(i=[1:len(L)-1]) let(A=(L[i-1]-S[i-1])/2,B=(L[i]+S[i])/2)
             (A*A+B*B+2*A*B*c)/s2-R[i]]),
-    lo=2*Tip_diameter,hi=5*D,step=(hi-lo)/1024)
+    lo=2*tip_mm,hi=5*D,step=(hi-lo)/1024)
     min(hi,lo+max(1,ceil((sqrt(max(0,r2))-lo)/step))*step);
 
 function path(data,r) = let(L=data[1],R=data[3],
@@ -680,14 +995,14 @@ function too_wide(data,short,long) = let(d=data[0],L=data[1],S=data[2],R=data[3]
     // of its tangent-angle bound. Use the original as an upper bound.
     cap=pow(core_radius(data)+.2,2),extra=4.75/PI,
     span=[for(i=[0:len(L)-1]) let(
-        r=sqrt(pow(2*Tip_diameter,2)+R[i+1]), l=L[i],s=S[i]+extra,
+        r=sqrt(pow(2*tip_mm,2)+R[i+1]), l=L[i],s=S[i]+extra,
         upper=sqrt(cap+R[i]+(len(L)-i)*l*extra))
         l*sqrt(max(0,1-pow(s/(2*r),2)))/upper],
     ends=[for(i=0,t=0;i<len(L);t=t+span[i],i=i+1) t+span[i]],
     // First sector guaranteed to reach each quarter of the outer turn.
     corners=[for(j=[1:4])first_past(ends,j*PI/2,0,len(L))],
     reach=[for(i=corners) i>=len(L)?-1e4:let(
-        r=sqrt(pow(2*Tip_diameter,2)+R[i+1]),l=L[0],s=S[0]+extra,
+        r=sqrt(pow(2*tip_mm,2)+R[i+1]),l=L[0],s=S[0]+extra,
         tangent=sqrt(max(0,1-pow((l+s)/(2*r),2))))
         r-l*l/(4*r)+.506*d[i]*tangent])
     // One of the plate axes lies in the first quadrant of the turn,
@@ -707,7 +1022,7 @@ function group_box(ps)=let(b=bounds2(ps)) rect2(b[0],b[1],b[2],b[3]);
 function head_outline(rs)=let(block=fn==32?3:fn==48?4:6) concat([[-D*(1.60*Head_length+.006),0]],
     [for(j=[0:block:len(rs)-1]) each group_box(
     [for(k=[j:min(j+block-1,len(rs)-1)],v=rs[k])D*[v[0],v[1]]])]);
-function tail_outline(rs)=let(tb=fn==32?2:fn==48?3:4) concat(rect2(.32*Tip_diameter,.59*Tip_diameter,-.5*Tip_diameter,.5*Tip_diameter),
+function tail_outline(rs)=let(tb=fn==32?2:fn==48?3:4) concat(rect2(.32*tip_mm,.59*tip_mm,-.5*tip_mm,.5*tip_mm),
     [for(j=[0:tb:len(rs)-1]) each group_box(
     [for(k=[j:min(j+tb-1,len(rs)-1)],v=rs[k]) [v[0],v[1]]])]);
 function body_outline(i,d)=let(a=d[i-1],b=d[i])
@@ -723,7 +1038,7 @@ function clear_pair(p,q,a,b,gap) =
     separated(p,q,axis2(a+90),gap) || separated(p,q,axis2(b+90),gap) ||
     separated(p,q,axis2(a),gap) || separated(p,q,axis2(b),gap);
 function conflicts(q,a,f,d,gap=.55) = let(n=len(q),orig=concat([q[0]],q),
-    reach=concat([2.25*D],[for(i=[0:n-2])1.6*d[i]],[4*Tip_diameter]))
+    reach=concat([2.25*D],[for(i=[0:n-2])1.6*d[i]],[4*tip_mm]))
     [for(i=[0:n-2],j=[i+2:n])
        if(norm(orig[i]-orig[j]) < reach[i]+reach[j]+gap+1)
        if(!clear_pair(f[i],f[j],a[i],a[j],gap)) [i,j]];
@@ -801,7 +1116,7 @@ function adaptive_radius(data)=let(d=data[0],L=data[1],S=data[2],R=data[3],
     r2=max([for(i=[1:len(L)-1]) let(A=(L[i-1]-S[i-1])/2,B=(L[i]+S[i])/2,
             limit=bend_cap(d[i])-.022)
             (A*A+B*B+2*A*B*cos(limit))/pow(sin(limit),2)-R[i]]))
-    max(2*Tip_diameter,sqrt(max(0,r2))+.01);
+    max(2*tip_mm,sqrt(max(0,r2))+.01);
 function adaptive(n,h,t,g,k=0)=let(
     data=radii_data(n,g),d=data[0],r=adaptive_radius(data),
     q=path(data,r),a=headings(q))
@@ -824,7 +1139,7 @@ function extended_outline(i,d) = let(a=d[i-1],b=d[i],p=.48*(a+b),
         [for(k=[0:6]) [p+(.275+.085*sin(15*k))*b,(.416+.085*cos(15*k))*b]]))
     concat(upper,[for(v=upper)[v[0],-v[1]]]);
 function try_inner(row,h,t) = let(base_n=row[0],a=row[2]/1000,n=len(a)-1,
-    d=[for(i=[0:n-1]) D-(D-Tip_diameter)*pow(min(1,i/(base_n-1)),Taper)])
+    d=[for(i=[0:n-1]) D-(D-tip_mm)*pow(min(1,i/(base_n-1)),Taper)])
     !bend_ok(a,d) ? undef :
     let(q=wind([for(i=[1:n-1]) .48*(d[i-1]+d[i])],a))
     checked_winding(q,a,h,t,d,n-base_n);
@@ -861,7 +1176,96 @@ function choose_count(n,h,t,automatic) = let(
 // Precomputed direction sets, indexed by link count and reference diameter.
 // The first heading is absolute. Later entries are signed turns.
 function unpack(v)=[for(i=0,a=0;i<len(v);a=a+v[i],i=i+1) (a+v[i])%360000];
-windings = [for(row=[
+// The wider hood needs additional space in the outer turn. All candidates
+// pass the same footprint and joint checks as the standard spirals.
+windings = [for(row=concat(hood>0?[
+    [25,27,[146888,17946,12297,17123,17946,17946,17946,17946,17946,17946,17946,17946,17946,8536,17946,17946,17946,17946,17946,17946,17946,14728,-4521,17946,17265,16431]],
+    [26,27,[146892,17946,12305,17182,17946,17946,17946,17946,17946,17946,17946,17946,17946,15439,17946,17946,17946,17946,17946,17946,17946,6593,-6840,17620,17946,16556,15605]],
+    [27,27,[146897,17946,12311,15774,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,2734,4909,17620,17946,16556,9605,16431]],
+    [28,27,[146901,17946,12317,13606,17946,17946,17946,17946,17638,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,2997,14800,10854,17946,17946,8746,16185,16431]],
+    [29,27,[146904,17946,12323,12444,17946,17946,17946,17946,16798,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,4732,10215,17946,17946,17946,15497,2752,12862,14814]],
+    [30,27,[146907,17946,12328,11430,17946,17946,17946,17946,16037,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,6417,10884,17946,17946,17946,13183,8543,17798,8814,8433]],
+    [31,27,[146910,17946,12333,10539,17946,17946,17946,17946,15348,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,8007,11377,17946,17946,17946,14604,15463,17946,2814,2275,16431]],
+    [32,27,[146913,17946,12337,9753,17946,17946,17946,17946,14722,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,9488,12553,17946,17350,15934,17946,13630,17946,-339,14079,8965,16431]],
+    [33,27,[146915,17946,12341,9055,17946,17946,17946,17946,14151,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,10860,13373,17946,17946,14368,17946,16278,17946,6054,6765,11673,11730,16431]],
+    [34,27,[146918,17946,12344,8432,17946,17946,17946,17946,13630,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,12123,13635,17946,17946,17579,13496,17946,17946,6382,8348,17946,8966,9953,16431]],
+    [35,27,[146920,17946,12353,7869,17946,17946,17946,17946,13155,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,13247,15794,15877,17946,17946,17415,13253,17946,11815,10453,17946,6351,9203,15314,14797]],
+    [36,27,[146922,17946,12350,7370,17946,17946,17946,17946,12717,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,14356,14264,17946,17946,17946,17943,16462,11318,16041,11328,14356,10242,14723,17568,4010,16431]],
+    [37,27,[146924,17946,12352,6914,17946,17946,17946,17946,12311,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,15326,14880,17946,17946,17946,17946,17946,13390,8869,17946,15267,15025,17946,-1373,17537,12164,16431]],
+    [38,27,[146925,17946,12351,6503,17946,17946,17946,17946,11931,17946,17946,17946,17946,17711,17946,17946,17946,17946,17946,17946,17946,16830,14975,17946,17946,17946,17946,17946,14336,12745,12336,17946,16774,15186,4873,17946,13685,8557,16431]],
+    [39,27,[146927,17946,12356,6091,17946,17946,17946,17946,11994,17495,17946,17946,17946,17843,17910,17946,17946,17946,17946,17946,17946,17590,15776,17946,17946,17946,17946,17946,15166,14192,16877,10238,17946,17946,13484,12819,11811,11300,13905,12954]],
+    [40,27,[146928,17946,12363,4228,17946,17946,17946,17946,13628,14346,17946,17946,17946,17946,15835,17946,17946,17946,17946,17946,17946,17946,10770,17946,17946,17946,17946,17946,17946,13909,11542,15689,15439,15606,9377,17946,12655,14262,4029,16947,16431]],
+    [41,27,[146930,17946,12361,4711,17946,17946,17946,17946,13213,15407,17946,17946,17946,17946,17673,17946,17946,17946,17946,17946,17946,17946,16958,17946,17946,17946,17946,17946,17582,14584,16156,16734,16370,15759,11746,17946,15695,13670,8246,17429,11445,16431]],
+    [42,27,[146931,17946,14468,2046,17946,17946,17946,17946,13713,16065,17011,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,15847,16214,16959,16884,16455,15878,15165,11640,17946,15075,12745,8102,16921,16431]],
+    [43,27,[146933,17946,12350,2213,17799,17946,17946,17946,15577,10836,17946,17946,17946,17946,15258,17946,17946,17946,17946,17946,17946,17946,15105,17946,17946,17946,17946,17946,17946,16171,14375,17100,17227,16804,11669,17946,15008,15123,13740,9493,17846,13030,9670,16431]],
+    [44,27,[146933,17946,12360,2201,17338,17946,17946,17946,16015,10261,17946,17946,17946,17946,15402,17946,17946,17946,17946,17946,17946,17946,16710,17946,17946,17946,17946,17946,17946,16500,15809,17737,17782,17437,15034,15759,10910,17946,17946,17084,17946,-3121,17360,16899,16431]],
+    [45,27,[146934,17946,12369,2196,16851,17946,17946,17946,16461,9634,17946,17946,17946,17946,15202,17946,17946,17946,17946,17946,17946,17946,17556,17946,17946,17946,17946,17946,17946,16801,16897,17946,17946,17946,15066,15782,16283,17694,9252,17946,17946,13587,12704,9132,16889,16431]],
+    [46,27,[141936,17946,16798,6552,17267,13425,13247,17946,17946,12186,17946,17946,17946,17946,12925,17946,17946,17946,17946,17946,17946,17946,15283,17946,17946,17946,17946,17946,17946,16126,16968,17946,17946,17946,14902,16480,16319,14755,17289,15709,14157,15749,13590,16556,12467,13614,16420]],
+    [47,27,[146936,17946,12372,2197,15926,17946,17946,17946,17313,8388,17946,17946,17946,17946,14099,17946,17946,17946,17946,17946,17946,17946,17762,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,15318,16824,17260,17022,16615,16136,15540,11743,17946,15335,13903,11890,13442,16431]],
+    [48,27,[146937,17946,12373,2198,15456,17946,17946,17946,17748,7726,17946,17946,17946,17946,12531,17946,17946,17946,17946,17946,17946,17946,16140,17946,17946,17946,17946,17946,17946,17946,17768,17946,17946,17946,15090,16125,17482,17428,17077,16629,17946,9455,17946,17946,16838,1980,16579,16859,16431]],
+    [49,27,[140716,17946,17946,2648,12527,17946,17946,17946,17946,6306,17946,17946,17742,17946,15170,14722,17946,17946,17946,17946,17946,17946,16956,17078,17946,17946,17946,17946,17946,17946,17636,17946,17946,17946,17925,14841,16560,17579,17467,17116,16680,17946,8798,17946,17657,11836,14219,15062,11691,16431]],
+    [50,27,[143699,17946,15200,2507,13095,17946,17946,17946,17946,5876,17946,17946,17946,17946,14813,16785,16200,17946,17946,17946,17946,16723,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17164,16249,17498,17743,17514,17158,15664,15701,17473,9034,17946,17946,13376,12765,13209,16431]],
+    [51,27,[146939,17946,12378,2198,13645,17946,17946,17946,17946,5663,17946,17946,17946,17946,14435,14055,17946,17946,17946,17946,17946,17946,15553,17043,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,14776,16943,17946,17946,17946,17740,17233,14974,14217,14711,16863,14708,17946,5988,17232,15722,16431]],
+    [52,27,[146940,17946,12378,2199,12731,17946,17946,17946,17946,4669,17714,17946,17946,17946,16364,9342,17946,17946,17946,17946,17946,17946,17946,11944,17946,17946,17946,17946,17946,17946,15098,17946,17946,17946,17946,17946,9736,17509,17946,17946,17497,17200,16951,17946,8198,13702,14618,17946,8043,17601,14324,11301,16431]],
+    [53,27,[146941,17946,12378,2200,12389,17946,17946,17946,17946,4939,17049,17946,17946,17946,17042,8210,17946,17946,17946,17946,17946,17946,17946,11589,17946,17946,17946,17946,17946,17946,15530,17946,17946,17946,17946,17946,9947,17946,17946,17946,17946,17707,17139,16944,10092,16083,11543,16531,16575,17946,5186,17202,14598,16431]],
+    [54,27,[146941,17946,12380,2200,12059,17946,17946,17946,17946,5211,16391,17946,17946,17946,17704,6983,17946,17946,17946,17946,17946,17946,17946,10914,17946,17946,17946,17946,17946,17946,15879,17872,17946,17946,17946,17946,10741,17946,17946,17946,17946,17946,17946,17946,8156,15547,16004,15744,17946,7211,17924,17558,11481,13927,16431]],
+    [55,27,[146942,17946,12381,2200,11745,17946,17946,17946,17946,5472,15882,17946,17946,17946,17946,6155,17946,17946,17946,17946,17946,17946,17946,12455,16166,17946,17946,17946,17946,17946,16905,17816,17946,17946,17946,17946,14909,17946,17946,17946,17946,17946,17946,16793,13935,15678,16602,13428,17946,17946,15085,13924,13235,12273,16805,16431]],
+    [56,27,[146943,17946,12381,2201,10802,17946,17946,17946,17946,6249,14378,17946,17946,17946,17946,10546,13695,17337,17946,17946,17946,17946,17946,14883,13887,17946,17946,17946,17946,17946,17946,16258,17946,17946,17946,17946,14788,17946,17946,17946,17946,17946,17946,17946,13744,14641,16751,14090,17946,17946,17946,17946,6470,12279,16613,16797,16431]],
+    [57,27,[146017,17946,13155,2314,10280,17946,17946,17946,17946,6704,14325,17946,17946,17946,16300,8697,16414,17946,17946,17946,17946,17946,17946,12719,15758,17946,17946,17946,17946,17946,17946,17278,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,15596,17152,17579,17415,17109,16754,16368,15395,14887,14491,13960,17147,16791,16431]],
+    [58,27,[146391,17946,12829,2280,9444,17946,17946,17946,17946,7384,12275,17946,17946,17946,17946,7622,17946,17946,17946,17382,15019,16978,17946,17946,13658,17946,17946,17946,17946,17946,17946,16408,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,15639,16981,17833,17765,17499,17174,16833,15203,15028,15204,14748,14373,17135,16784,16431]],
+    [59,27,[141504,17946,17225,2635,6662,17946,17946,17946,17946,9826,8720,17946,17946,17946,17946,9468,10398,17946,17946,17946,17946,17946,17946,17946,8923,17859,16935,16697,17946,17946,17946,17946,17706,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17125,16434,17354,17429,17194,16869,16296,15986,16172,11099,17463,17122,16601,16431]],
+    [60,27,[134951,17946,17946,9058,2649,17946,17446,16981,15343,16378,3796,17946,17946,17946,16221,16104,12632,13608,16305,17946,17946,17946,17946,17946,8522,17946,17946,17946,17946,17946,17946,17946,14360,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,16367,15481,17946,17946,17946,17946,17946,17386,14178,14845,16331,15360,16306,14210,16815,16543,16142]],
+    [61,27,[146946,17946,12373,2210,8186,17946,17946,17946,17946,8419,10124,17946,17946,17946,17946,8089,10244,17946,17946,17946,17946,17946,17946,17946,5364,17598,17777,17308,17946,17946,17946,17330,15685,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,15730,17946,17946,17946,17946,17946,17365,15081,15918,16429,16177,15717,12940,17258,17099,16767,16431]],
+    [62,27,[140019,17946,17946,3225,4372,17946,17946,17946,17946,11955,4592,17946,17946,17946,17946,13354,3442,17946,17946,17946,17946,17946,17946,17946,10779,9975,17946,17946,17946,17946,17946,17946,14335,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,16513,17946,17946,17946,17946,17946,17946,15369,16236,16846,16692,16323,15873,15328,14922,17089,16762,16431]],
+    [63,27,[146946,17946,12385,2203,6736,17946,17946,17946,17946,9637,7495,17946,17946,17946,17946,10509,3618,17946,17946,17946,17946,17946,17946,17946,13660,6458,17061,15868,17946,17946,17946,17946,15861,16013,17946,17946,17946,16268,15684,17946,17946,17946,17946,17946,17946,17946,13915,17946,15603,17946,17946,17946,17128,14804,13339,17946,17946,16291,14148,14411,14519,17061,16742,16420]],
+    [64,27,[143594,17946,15313,2519,5138,17946,17946,17946,17946,11089,5323,17946,17946,17946,17946,12588,3021,16144,17946,17946,17946,17946,17946,17946,16222,2617,17946,17946,17946,17583,17015,17946,16407,15893,17946,17946,17946,17946,17616,17946,17946,17946,17946,17946,17946,17946,17299,17946,17946,17946,17946,17946,17946,15682,17014,17339,17165,16866,16248,15929,15591,14903,17068,16752,16431]],
+    [65,27,[146947,17946,12388,2202,5133,17946,17946,17946,17946,11010,4317,17946,17946,17946,17946,13471,6735,17946,15661,13756,17946,17946,17946,17946,17946,6517,17946,17946,15436,17946,17946,17946,13859,17833,17946,17946,17946,17946,16019,17946,17946,17946,17946,17946,17946,17946,17060,17946,17946,17946,17946,17946,16129,16800,17783,17788,17557,17274,15356,15481,15924,14061,17367,17058,16747,16431]],
+    [66,27,[146948,17946,12670,1626,4888,17946,17946,17946,17946,11472,3217,17946,17946,17946,17946,14505,5166,10353,16779,17946,17946,17946,17946,17946,17684,5668,13703,16969,15597,17946,17946,17946,17946,13450,17946,17946,17946,17946,13971,17946,17946,17946,17946,17946,17946,17946,15139,17946,17946,16592,17946,17946,17946,16822,15541,17607,17740,17946,10546,17946,15564,16766,15922,15195,16353,16741,16431]],
+    [67,27,[146948,17946,12382,2208,4336,17946,17946,17946,17946,11700,2703,17946,17946,17946,17946,15003,2485,9867,17946,17946,17946,17946,17946,17946,17946,6329,10919,17946,14776,17946,17946,17946,17946,13544,17946,17946,17946,17946,13255,17946,17946,17946,17946,17946,17946,17946,17946,14057,17946,17946,17946,17946,17946,17043,15826,17946,17946,17933,14746,10889,17946,17946,16279,17115,13526,17040,16736,16431]],
+    [68,27,[146948,17946,12389,2203,3590,17946,17946,17946,17946,12349,2212,16790,17946,17946,17946,16581,2610,8014,17946,17946,17946,17946,17946,17946,17946,5683,12003,17637,14221,17946,17946,17946,17946,12897,17946,17946,17946,17946,15562,15688,17946,17946,17946,17946,17946,17946,17946,15029,17946,17946,17946,17946,17946,16968,16452,17946,17946,17946,16644,14783,15595,16714,13950,17908,17618,15939,15394,16485,16431]],
+    [69,27,[146948,17946,12382,2209,3108,17946,17946,17946,17946,12771,2259,15659,17946,17946,17946,17629,2684,6058,17946,17946,17946,17946,17235,17946,17946,10769,6381,17946,13696,17946,17946,17946,17946,14184,15951,17946,17946,17946,17946,15121,17946,17946,17946,17946,17946,17946,17946,17946,17654,17946,17946,17946,17946,17946,17574,17946,17946,17946,17946,15896,17022,17334,17172,16892,16580,17340,17313,17022,16728,16431]],
+    [70,27,[143618,17946,15329,2495,633,17946,17946,17946,17946,15049,2480,12037,17946,17946,17946,17946,5340,6097,17946,17946,17946,17946,17946,17946,12450,10864,14881,14171,15726,17946,17946,17946,17946,13441,16685,17946,17946,17946,16919,15653,17575,17946,17946,17946,17946,17946,17946,17350,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,16178,16994,17536,17491,17258,16969,16659,17213,17301,17013,16724,16431]],
+    [71,27,[146949,17946,12391,2203,1477,17946,17946,17946,17946,14210,2403,12763,17946,17946,17946,17946,5483,8223,13570,15277,17946,17946,17194,17946,17946,17946,247,17946,15096,14676,17733,17946,17946,17946,11567,17946,17946,17946,17946,11471,17946,17946,17946,17946,17946,17946,17946,16364,15260,16474,17854,17946,17946,17946,17946,16632,17946,17658,17946,11721,16462,16057,17946,17946,15675,17408,16499,16046,14229,13045,16719,16431]],
+    [72,27,[137004,17946,17946,5655,1265,13136,17946,17946,17946,17946,4112,6434,17946,17946,17946,17946,10406,1990,12764,17946,17946,17946,17946,17946,17946,14923,1462,16345,15413,15320,17946,17946,17946,17946,12644,14934,17946,17946,17946,17581,13846,17946,17946,17946,17946,17946,17946,16408,17946,17946,17946,17946,17946,17946,17946,17927,17946,17946,17946,17946,16245,17946,16801,17400,17946,17880,17214,16112,17552,17277,16997,16715,16431]],
+    [73,27,[135132,17946,17946,7175,1523,10970,17946,17946,17946,17946,5942,2956,17946,17946,17946,17946,13769,2397,13361,14652,17946,16093,17946,17946,17946,17946,1409,17946,14193,14045,17946,17946,17946,17946,13662,13929,17946,17946,17946,17946,15193,17673,17690,16293,17946,17946,17946,17752,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,16239,17428,17582,17412,17770,17808,17537,17265,16989,16712,16431]],
+    [74,27,[146950,17946,12392,2204,452,16497,17946,17946,17946,16434,2592,8711,17946,17946,17946,17946,8114,1669,13130,17946,17946,17946,17946,13348,17946,17946,9230,8341,17946,10612,17946,17946,17946,17946,13977,13971,17946,17946,17946,17946,6771,17946,17946,17946,17946,17946,17946,17946,17946,11401,17946,14948,17946,17946,17946,17946,16414,17946,17946,17946,17946,9003,14784,17480,17858,17731,17495,17236,16934,17789,9985,11201,16982,16707,16431]],
+    [75,27,[146950,17946,12392,2205,452,15799,17946,17946,17946,17070,2639,7614,17946,17946,17946,17946,9045,1804,11736,17946,17946,17946,17946,15661,17946,12056,12545,10563,15935,10937,17946,17946,17946,17946,14929,12976,17946,17946,17946,17946,6869,17946,17946,17946,17946,17946,17946,17946,17946,12030,15676,17219,17946,17946,17946,17946,16636,17946,17946,17946,17946,8849,15872,17946,17946,17946,17866,17547,17272,16977,11751,14341,13664,16974,16704,16431]],
+    [76,27,[140914,17946,17791,2676,616,12743,17946,17946,17946,17946,4331,4246,17946,17946,17946,17946,12346,2218,7102,17946,17946,17946,17946,17946,15408,16623,8579,7439,17946,14202,14517,17946,17946,17946,17946,9259,17946,17946,17946,17946,11712,14672,17946,17946,17946,17946,17946,17946,17946,13819,15703,17946,17946,17946,17946,17946,17946,17946,17946,17946,17891,13898,17946,17946,17946,17946,17946,17946,17946,16543,16330,17753,17494,17232,16967,16700,16431]],
+    [77,27,[146950,17946,12567,1859,622,14337,17946,17946,17946,17946,3082,5123,17946,17946,17946,17946,11292,2095,8050,17946,17946,17946,17946,10920,17946,17946,17376,1022,17946,14244,12041,17946,17946,17946,17946,9148,17946,17946,17946,17946,13462,11540,17946,17946,17946,17946,17946,17946,17946,11529,17946,17946,16557,17946,17946,17946,16169,17946,17946,17946,17946,16390,12803,17946,17946,17946,17946,17946,16177,17946,12026,15891,16900,15295,17222,16960,16697,16431]],
+    [78,27,[139786,17946,17946,3411,834,11226,17946,17946,17946,17946,5578,1625,17946,17946,17946,17946,14906,2484,2601,17946,17946,17946,17946,14619,17946,17946,12650,2523,16404,16728,10648,17946,17946,17946,17946,12591,13029,17946,17946,17946,17946,8229,17946,17946,17946,17946,17946,17946,17946,11679,17946,17946,16714,17946,17946,17946,17946,16312,17946,17946,17946,17946,17721,17946,17946,15812,17946,17946,17946,17625,17235,17946,17946,17720,17467,17211,16954,16693,16431]],
+    [79,27,[146951,17946,12682,1633,733,13330,17946,17946,17946,17946,3871,3198,17946,17946,17946,17946,13159,2304,4775,17946,17946,17946,17946,11362,16819,17946,17946,3339,13771,17946,8382,17946,17946,17946,17946,11760,13970,17946,17946,17946,17946,5402,16737,17946,17946,17946,17946,17946,17946,16327,12168,17757,14652,17946,17946,17946,17946,17405,17946,17946,17946,17946,11535,17946,17946,17946,17946,17946,17946,17946,13994,16740,16887,17946,17704,17454,17201,16947,16690,16431]],
+    [80,27,[140749,17946,17946,2689,617,10093,17946,17946,17946,17946,6496,1408,15193,17946,17946,17946,17792,2763,459,15009,17946,17946,17946,17882,13080,17946,17946,-314,14496,17946,9723,15818,17946,17946,17946,17225,7222,17946,17946,17946,17946,13309,13093,17946,17946,17946,17946,16800,14919,17946,15914,17946,16654,17946,17946,17946,17946,15196,17946,17946,17946,17946,17946,17946,17946,17946,17946,17710,14972,17946,17946,17946,17946,17946,17933,17688,17441,17192,16940,16687,16431]],
+    [81,27,[128647,17946,17946,12694,2243,1133,17946,17946,17946,17946,14538,2435,3030,17946,17946,17946,17946,12921,2281,1749,17946,17946,17946,17946,17946,17946,17946,1505,3947,17946,17946,9681,17946,17946,17946,17946,15473,4872,17946,17946,17946,17946,13353,9548,17946,17946,17946,17946,17946,17946,13590,9942,17946,16973,17946,17946,17946,17946,17946,10996,17946,17946,17946,17946,16299,17946,17946,17946,17934,15398,17946,15741,17946,17946,17946,17914,17673,17429,17182,16934,16683,16431]],
+    [82,27,[135329,17946,17946,7035,1488,5370,17946,17946,17946,17238,11217,2083,8168,17946,17946,17946,17946,8427,6586,11987,17731,16826,10045,17946,16992,17946,17946,1946,16482,17946,11109,15064,17177,17623,17946,17946,4782,17946,17946,17946,17946,14942,7817,17944,17528,17569,17946,17946,17946,17532,9340,17946,15497,17946,17946,17946,17946,17946,14526,17946,17946,17946,17946,14772,17946,17946,17946,17946,17946,17946,17946,14257,16348,16368,17946,17946,17897,17658,17416,17173,16928,16680,16431]],
+    [83,27,[134205,17946,17946,7965,1632,4329,17946,17946,17946,17946,11551,2120,6908,17946,17946,17946,17946,9498,1865,4679,17946,17946,17946,17946,15426,17946,17946,5362,2873,17946,17946,8350,17946,17946,17946,17946,13744,8036,17946,17946,17946,17946,10660,10778,17946,17946,17946,17946,17946,17946,16555,8722,17946,15467,17946,17946,17946,17946,17946,14419,17946,17946,17946,16956,13836,17946,17946,17946,17946,17946,17946,17946,11579,17508,15072,17263,17622,17447,17204,16955,15536,16921,16678,16431]],
+    [84,27,[135585,17946,17946,6821,1459,4607,17946,17946,17946,17946,11256,2087,6907,17946,17946,17946,17946,9485,1868,4413,17946,17946,17946,17946,14094,17946,17946,7806,1649,17946,17946,7154,17945,17946,17946,17946,14945,6372,17946,17946,17946,17946,12234,8052,17946,17946,17946,17946,17946,17946,17946,6158,17946,17946,15831,17946,17946,17946,17946,14281,17946,17946,17946,17946,13748,17946,17946,17946,17946,17946,17946,17946,11258,17946,17946,15851,17507,17655,17400,17229,13719,17155,16916,16674,16431]],
+    [85,27,[133697,17946,17946,8391,1693,3224,17946,17946,17946,17946,12532,2230,4962,17946,17946,17946,17946,11191,2082,1836,17946,17946,17946,17946,13867,15399,17946,17946,-404,9871,17946,11469,14678,17946,17946,17946,17946,5233,15213,17946,17946,17946,17946,3214,17093,17946,17946,17946,17946,17946,17946,10948,11227,17946,17946,17946,17946,17946,17946,13513,17946,17946,17946,17946,14742,16680,17946,17946,17946,17946,17946,17946,16995,10541,17946,17946,17946,17946,17946,17345,12215,16952,17147,16910,16671,16431]],
+    [86,27,[139308,17946,17946,3792,923,5924,17946,17946,17946,17946,9996,1931,8165,17946,17946,17946,17946,8378,1716,5749,17946,17946,17946,17946,10336,16163,17946,17946,-392,14828,17946,6369,16338,17946,17946,17946,17946,3386,17946,17946,17946,17946,15097,2515,17614,17946,17946,17946,17946,17946,17946,11616,12746,17946,13699,17946,17946,17946,17946,15403,17946,17946,17946,17946,14362,15772,17946,17946,17946,17946,17946,17946,17946,14813,17034,13534,17946,17946,17946,17825,14172,16998,17196,16914,16627,15617,16431]],
+    [87,27,[142495,17946,16503,2277,730,6713,17946,17946,17946,17946,9306,1832,8536,17946,17946,17946,17946,8053,1657,7369,17946,16899,16732,17946,10886,15393,17946,17946,2300,13970,17946,5524,15992,17946,17946,17946,17699,3579,17946,17946,17946,17946,15031,2751,15352,17946,17946,17946,17946,17946,17946,14573,10585,17443,11506,17946,17946,17946,17946,16181,16581,17946,17946,17946,17946,11816,17946,17946,17946,17946,17946,17946,17946,16597,17946,10926,17946,17946,17946,17946,15953,15626,17159,17187,16964,16710,14708,16431]],
+    [88,27,[144100,17946,14907,2460,542,6574,17946,17946,17946,17946,9421,1848,7724,17946,17946,17946,17946,8735,2672,7400,17946,17946,11367,17946,13854,15128,17946,17946,3550,13539,17946,5394,15189,17946,17946,17946,17946,3588,17228,17946,17946,17946,16048,5495,11147,17946,17946,17946,17946,17946,17946,16029,10529,17132,10669,17876,17876,17946,17946,16963,15964,17946,17946,17946,17946,11954,17946,17946,17946,17946,17946,17946,17946,17946,17760,10568,17946,17946,17946,17946,17867,14327,17799,17574,17221,17062,16269,16663,16431]],
+    [89,27,[146953,17946,12397,2205,455,7101,17946,17946,17946,17946,8979,1786,7848,17946,17946,17946,17946,8615,1738,4018,17946,17946,17946,17946,11860,10609,17946,17946,7759,10788,17946,7566,12089,17946,17946,17946,17946,6118,14698,17946,17946,17946,17866,4055,8706,17946,17946,17946,17946,17946,17946,17946,10225,14391,13658,13426,17657,17946,17946,17946,16011,17946,17946,17946,17946,11159,17946,17946,17946,17946,17946,17946,17946,17946,17946,14872,13044,17946,17946,17946,17946,17266,16681,17783,17562,17339,15547,16888,16661,16431]],
+    [90,27,[146953,17946,12397,2206,455,6330,17946,17946,17946,17946,9629,1875,6330,17946,17946,17946,17946,9921,1919,1529,17946,17946,17946,17946,14092,6639,17946,17946,13899,5113,17946,10697,8351,17946,17946,17946,17946,9449,11118,17946,17946,17946,17946,7522,4835,17946,17946,17946,17946,15300,17946,17946,17589,9483,14892,11773,17762,16948,16865,16573,17946,17946,17946,17946,17946,15145,13624,17946,17946,17946,17946,17946,17946,17946,17946,17946,11655,17946,17946,17946,17946,17057,17946,17946,17768,17496,17329,17107,16884,16658,16431]],
+    [91,27,[146953,17946,12397,2223,420,5249,17946,17946,17946,17946,10564,1997,4053,17946,17946,17946,17946,11910,2165,433,15671,17946,17946,17946,15518,3953,17946,17946,17946,850,17946,15296,2528,17422,17946,17946,17946,14589,4583,17460,17946,17946,17946,14066,3271,10388,17946,17946,17946,17946,15761,17946,17946,8660,14267,17242,8428,17946,17946,17946,17946,12450,17069,17946,17946,17946,17946,3710,16172,17946,17946,17946,17946,17946,17946,16266,11698,17249,9853,14770,17946,17946,17946,13694,14964,16108,17537,17236,16950,12327,15636,15087]],
+    [92,27,[140755,17946,17946,2704,589,2537,17946,17946,17946,17946,12908,2270,535,17946,17946,17946,17946,15093,2541,423,11069,17946,17946,17946,17946,8441,17946,10676,17946,1787,17946,17946,3669,15199,17946,17946,17946,16744,3625,16150,17946,17946,17946,16438,3482,9574,17946,17946,17946,17946,17946,16759,17946,5295,17022,17946,10344,17946,17946,17946,17946,13711,17946,17946,17946,17946,13376,14662,17946,17946,17946,17946,17946,17946,17946,17946,17946,11187,17005,17946,17946,17946,17419,17946,17946,17946,17739,17526,17309,17093,16873,16653,16431]],
+    [93,27,[146953,17946,12398,2206,456,5800,17946,17946,16205,17946,11040,2514,3740,17946,17946,17946,17946,12339,2213,450,13943,17946,17946,17946,17946,3403,16101,17946,17946,850,17946,16622,2793,14553,17946,17946,17946,17946,3759,14861,17946,17946,17946,16541,3718,7900,17946,17946,17946,17946,16118,17946,17946,9116,14316,17946,7596,17946,17946,17946,17946,14218,17227,17946,17946,17946,16274,9455,17946,17946,17946,17946,17946,17946,17946,17574,17946,10922,15782,17946,17946,17946,16790,17580,17946,17946,17935,17678,17514,17300,17085,16869,16651,16431]],
+    [94,27,[146953,17946,12398,2206,457,3457,17946,17946,17946,17946,12091,2181,442,17674,17946,17946,17946,15393,2511,551,9595,17946,17946,17946,17946,6917,11764,17946,17946,7230,11440,17946,5830,10624,17946,17946,17946,17946,7202,10556,17946,17946,17946,17946,7824,1809,17946,17946,17946,17946,14652,17946,17946,14588,10710,16490,10342,14474,17148,17946,17946,17946,12695,17946,17946,17946,17946,12418,9617,17946,17946,17946,17946,17946,17946,17946,14665,17587,9359,14324,17946,17946,17946,17946,12993,17603,17946,17920,17657,10954,12893,17079,16864,16648,16431]],
+    [95,27,[142125,17946,16689,2606,592,494,17946,17946,17946,17946,14699,2447,533,13144,17946,17946,17946,17946,4032,969,6173,17946,17946,17946,13946,13251,10312,17946,17946,6578,10050,17946,9600,7138,17946,17946,17946,17946,10671,6140,17946,17946,17946,17946,11972,2335,11926,17946,17946,17946,17826,16280,17946,15758,9363,14677,14049,11182,17946,17946,17946,17946,12753,16538,17946,17946,17946,17524,5060,17946,17946,17946,17946,17946,17946,17946,15235,15695,14074,13096,17946,17946,17946,17545,14282,17785,17946,17946,17904,17699,17491,17282,17072,16859,16646,16431]],
+    [96,27,[139680,17946,17946,3517,846,27,16292,17946,17946,17946,16631,2605,588,10634,17946,17946,17946,17946,6070,1341,1409,17946,17946,17946,17946,14015,6639,17946,17946,8108,6949,16174,15561,2794,17221,17946,17946,17946,15459,3153,14584,17946,17946,17946,17085,4005,4548,17946,17946,17946,17946,15589,17946,17946,11336,9147,17946,10187,14430,17946,17946,17946,17946,11077,17946,17946,17946,17946,11075,10734,17946,17946,17946,17946,17946,17946,17946,12557,17614,10888,14927,17946,17946,17946,17946,13972,16190,17946,17946,17889,17686,17480,17273,17065,16855,16644,16431]],
+    [97,27,[139783,17946,13983,6640,1425,182,15050,17946,17946,17946,17769,2686,615,8763,17946,17946,17946,17946,7604,1588,233,16486,17946,17946,17946,15372,6037,17946,17946,9848,1725,17946,17946,3707,13356,17946,17946,17946,17946,4477,10599,17946,17946,17946,17946,6681,1744,16430,17946,17946,17946,16767,17804,17946,13464,2845,17799,17946,8969,17946,17946,17946,17946,11080,16766,17946,17946,17946,15486,7262,17946,17946,17946,17946,17946,17946,17946,10444,17315,17797,11224,17946,17946,17946,17946,12511,17246,17946,17946,16443,17867,17673,17469,17265,17058,16851,16641,16431]],
+    [98,27,[125328,17946,17946,15821,2179,732,5705,17946,17946,17946,17946,10168,1946,363,14556,17946,17946,17946,17946,2933,693,1497,17946,17946,17946,17946,13819,10878,17946,17723,-196,4552,17946,17946,4786,14196,17946,17946,17946,17946,4309,7341,17946,17946,17946,17946,9826,2822,13658,17946,17946,17946,17946,17946,17946,7123,7346,17803,15190,16874,15271,17946,17946,17946,11091,13844,17946,17946,17946,17574,11457,15878,17946,17946,17278,17946,17946,14882,11258,17946,17946,17946,17946,17946,17941,15324,11561,17946,17946,17946,17946,17860,17661,17458,17257,17052,16846,16639,16431]],
+    [99,27,[140319,17946,17946,3015,731,5,13215,17946,17946,17946,17946,3967,952,4771,17946,17946,17946,17946,11001,2057,9602,11843,14071,16894,11715,8705,16563,17946,17946,12664,3449,17946,17226,2973,16184,16459,12995,17946,17946,7140,9372,17946,17946,17946,17946,8273,9035,11873,17946,17946,17946,14716,15583,15150,11842,17738,17946,10424,16060,14186,17946,17946,17946,14925,17946,15589,12860,17946,17215,11192,17946,17946,17946,17946,17946,17172,15552,15998,14928,14162,17946,17946,17946,17946,17946,17946,17265,17946,10764,17946,14365,17554,17846,17648,17448,17248,17046,16842,16637,16431]],
+    [100,27,[134416,17946,17946,7798,1607,247,10670,17946,17946,17946,17946,6036,1330,2344,17946,17946,17946,17946,13195,2305,483,7184,17946,17946,17946,17946,8918,11656,17946,17946,-196,10681,17946,12969,2978,17946,17946,17946,17946,14919,2866,11840,17946,17946,17946,17946,5792,4466,16755,17946,17946,17946,17946,12376,17946,11157,12462,13094,17103,16532,15018,16050,17946,17946,12968,17199,16255,17157,17946,14343,10535,17946,17946,17946,17946,17946,17946,16585,14078,11604,17946,17946,17946,17946,17946,17946,13627,17946,17598,17471,17012,11647,17098,17832,17636,17438,17240,17040,16838,16635,16431]],
+    [101,27,[146524,17946,12738,2275,480,0,16125,17946,17946,17946,16793,2604,598,8021,17946,17946,17946,17946,8221,1682,267,13691,17946,17946,17946,17946,3601,11195,17946,17946,4946,13648,17946,5721,6392,17946,17946,17946,17946,10855,2522,17946,17946,17946,17946,15412,2458,13341,17429,15881,10246,17946,17946,17946,17946,10440,15210,17778,6948,17946,17251,13995,17946,17946,14588,16100,17946,17946,17946,8820,12571,17946,17946,17946,17946,17946,16485,17546,15942,17946,8844,17048,17946,17946,17946,17946,17177,17946,17946,17946,14095,10560,17946,17946,17819,17624,17428,17232,17033,16834,16634,16431]],
+    [102,27,[138266,17946,17946,4636,1103,67,11835,17946,17946,17946,17946,5074,1180,2893,17946,17946,17946,17946,12668,2248,464,9990,17946,17946,13981,17476,10294,10950,17946,17946,2922,11139,17946,10826,2837,17946,17946,17946,17946,14523,2882,12249,17946,17946,17946,17946,5506,786,17563,17946,16258,17946,15946,17698,17946,12205,8415,15810,14495,9161,17946,17946,17946,17946,12519,14156,17946,17946,17946,17946,5847,16346,17212,17765,17946,17946,17946,17946,15977,15020,15489,11455,17946,17946,17946,17946,16453,17946,17946,17946,17946,12608,12102,17946,17946,17805,17613,17418,17224,17028,16830,15966,16431]],
+    [103,27,[146955,17946,12399,2207,457,0,14769,17946,17946,17946,17946,2765,642,5672,17946,17946,17946,17946,10201,1954,362,10479,17946,17946,17946,17946,6196,6806,17946,17946,12166,7353,17946,9018,1886,17646,17946,17946,17946,15064,2971,12068,17946,17946,17946,17946,5380,1262,16522,17946,17946,17946,15302,11726,17946,17946,11741,14609,13165,6333,17946,17946,17946,17946,14114,13257,17946,17946,17946,17946,6701,11022,17946,17946,17946,17946,17946,17946,17946,15933,14566,9531,14914,17946,17946,17946,17946,16559,17946,17946,17946,17946,7700,11974,17946,17946,17792,17601,17409,17216,17022,16826,15733,14503]],
+    [104,27,[139659,17946,17946,3535,852,28,11274,17946,17946,17946,17946,5536,1252,995,17946,17946,17946,17946,14364,2419,523,7942,17946,15428,17946,12970,14747,7534,17946,17297,7961,7218,17946,13810,2584,13228,17946,17946,17946,17946,4245,7485,17946,17946,17946,17946,9557,1996,10467,17946,17946,17946,17707,12367,17946,17946,8653,12345,17234,8178,14287,17946,17946,17946,17946,8368,17946,17946,17946,17946,13009,4160,17946,17946,17946,17946,17946,17946,17946,13130,17946,11625,11622,17946,17946,17946,17946,14994,17946,17946,17946,17946,15571,4155,17012,17946,17946,17778,17590,17400,17209,15443,16823,14015,16420]],
+    [105,27,[145718,17946,13478,2325,497,2,13072,17946,17946,17946,17946,4083,977,2503,17946,17946,17946,17946,12974,2280,476,5681,17946,17946,17946,17946,10191,1957,17312,17946,17520,1186,17946,15600,2310,9352,17946,17946,17946,17946,7112,4714,17946,17946,17946,17946,12032,2698,7080,17946,17946,17946,17946,8944,16628,17946,17946,8214,17906,10243,7372,17946,17946,17946,17946,12427,13313,17946,17946,17946,17946,4993,9145,17946,17946,17946,17946,17111,17946,17946,12606,17231,11687,9004,17946,17946,17946,17946,14858,17946,17946,17946,17946,11864,6949,12883,17946,17946,17767,17579,17390,17202,16366,15624,10343,16153]],
+    [106,27,[141041,17946,17687,2674,635,-39,11184,17946,17946,17946,17946,5631,1266,122,17946,17946,17946,17946,15149,2532,454,2438,17946,17946,17946,17946,13036,3739,17946,11352,17946,1763,17946,17946,3569,7164,17946,17946,17946,17946,8781,2571,17946,17946,17946,17946,14313,2985,4056,17946,17946,17946,17946,12552,16210,14986,17946,7644,17946,12743,7400,17946,17946,17946,17946,11282,14642,17946,17946,17946,17946,6018,10289,17946,17946,17946,17946,17946,17946,17946,12298,17946,8525,15541,17946,17946,17946,16918,17019,17946,17946,17946,17946,8562,15610,17946,17946,17946,17938,17754,17568,17382,17194,15582,16815,16624,16431]],
+    [107,27,[140760,17946,17946,2682,629,4,10433,17946,17946,17946,17946,6229,1397,81,16360,17946,17946,17946,16613,2610,588,121,17946,17946,17946,17946,15038,2488,12337,17946,17946,2158,14593,17946,6119,4033,17946,17946,17946,17946,13116,656,14155,17946,17946,17946,17946,4345,1271,15208,17946,17946,17946,16300,10864,17946,17946,6711,17946,14770,5699,15267,17946,17946,17946,17946,7757,17946,17946,17946,17946,12086,3697,17946,17946,17946,17946,17946,17946,17946,11073,17856,16232,7702,17946,17946,17946,17946,15770,17736,17946,17946,17946,15600,4593,17561,17946,17946,17946,17924,17741,17558,13999,17187,15789,13307,16621,16431]],
+    [108,27,[146618,17946,12693,2240,469,1,12123,17946,17946,17946,17946,4841,1141,78,17946,17946,17946,17946,15149,2530,457,1523,17946,17946,17946,17946,13841,2371,11569,17946,17946,5950,13099,17946,4781,3461,17946,17946,17946,17946,13306,2487,12128,17946,17946,17946,17946,4603,1569,14753,17946,17946,17946,16402,8763,17946,17946,10792,14293,17946,6126,11701,17946,17946,17946,17946,8339,17946,17946,17946,17946,12755,3296,16322,17946,17946,17946,17763,17201,17946,14586,15040,17946,7801,14832,17946,17946,17946,17171,17236,17946,17946,17946,17054,5085,15863,17946,17946,17946,17946,17910,17729,17548,16054,12899,16762,16808,16620,16431]],
+    [109,27,[136215,17946,17946,6326,1370,163,6536,17946,17946,17946,17946,9463,1851,331,10655,17946,17946,17946,17946,6056,1336,145,10857,17946,17946,17946,17946,5888,9216,17946,17946,1450,10464,17946,13257,2530,12353,17946,17946,17946,17946,5166,3061,17946,17946,17946,17946,13771,2405,2096,17946,17946,17946,17946,13327,17600,17946,9685,7826,15961,16321,5299,17741,17946,17946,17946,15303,7826,17946,17946,17946,17946,11773,4105,17946,17946,17946,17946,17946,17946,17946,10652,14576,17323,10353,17946,17946,17946,17946,14996,16998,17946,17946,17946,15938,8197,17946,17946,17946,17946,17946,17897,17717,17538,17355,17174,16989,16804,16618,16431]],
+    [110,27,[140760,17946,17946,2687,625,4,8338,17946,17946,17946,17946,7953,1635,255,12154,17946,17946,17946,17946,4820,1143,75,14116,17946,17946,17946,11696,8345,8686,17946,17946,6271,10374,17946,10285,2033,12965,17946,17946,17946,17946,4460,3926,17946,17946,17946,17946,12802,2384,3788,17946,17946,17946,17946,11432,15040,17946,14080,9746,16243,13880,4316,17863,17946,17946,17946,15009,8686,17946,17946,17946,17946,10866,4256,16422,17946,17946,17946,17946,17946,17946,13071,14859,15449,7633,17946,17946,17946,17946,16934,16249,17946,17946,17946,16232,6406,15540,17946,17946,17946,17946,17946,17884,17706,14829,15403,17167,16984,16801,16617,16431]]
+]:[],[
     [35,27,[140669,17945,17945,10007,17945,17945,17945,17945,17861,17945,17945,17945,17945,16928,17945,17945,17945,17945,17945,17945,17945,17945,17945,14426,14821,16639,16415,15693,12732,17945,13980,17945,6352,7512,17005,12450]],
     [36,27,[140674,17945,17945,9169,17945,17945,17945,17945,17116,17945,17945,17945,17945,16053,17945,17945,17945,17945,17945,17945,17945,17945,17945,15004,14083,16902,16934,16341,12870,17945,17945,7666,15050,9734,17546,5718,16420]],
     [37,27,[135651,17945,17945,10755,17945,17945,17945,17945,15928,17945,17945,17945,17945,17945,17945,17945,17945,17945,17945,17945,17945,17945,17945,15666,16323,17762,17605,17112,14882,14531,11659,17945,17273,17711,-2653,17515,15486,11771]],
@@ -998,8 +1402,16 @@ windings = [for(row=[
     [145,27,[118566,17945,17945,17945,6091,1331,904,-1498,8815,17945,17945,17945,17945,8190,1668,270,-1,7636,17945,17945,17945,17945,8837,1115,610,10129,4705,10324,13424,17012,17945,13602,2344,8961,17945,1834,8864,17945,17945,14002,2768,1470,11554,10469,17067,17925,17656,6895,5651,3165,17297,12075,16622,17777,17776,5305,1356,10492,12970,11139,14061,15984,17875,8495,14166,10225,6677,17884,17945,17945,4077,5092,17918,13598,13777,12659,14583,10426,8804,17730,17913,17945,16737,10564,2007,10390,17203,11393,17769,17945,13228,14854,11552,13134,17945,17945,12814,5932,14001,15708,15573,14159,15998,16226,16171,12987,17638,17945,17945,2956,9591,17945,17945,17945,17108,15974,13474,17945,17945,11740,17945,13455,12306,11891,17945,17945,17945,17945,17945,17945,17945,14796,5567,17945,17915,17783,17649,17515,17381,17245,17109,16973,16836,16317,16560,16420]],
     [147,27,[110991,17945,17945,17945,12465,2216,463,5,154,17945,17945,17945,17945,15018,2473,548,420,-465,17134,17810,17945,17721,12555,5503,1248,117,13393,7689,14818,9004,17945,16110,8891,1814,15398,17945,-137,11059,17945,17945,8045,1815,6551,13189,12154,16026,15397,15042,9542,2472,10450,13106,16040,17063,13588,16321,2987,190,17466,14371,10226,12533,15315,16831,7599,17746,8738,11147,14378,17945,12988,2432,6453,17945,13689,17853,17945,12063,3687,9585,17945,17945,17945,17945,6981,1645,12608,16506,12021,17945,16559,13320,15533,12622,11537,17942,17945,10711,11750,14909,5587,17945,17945,17945,12238,17489,15885,16311,15899,16596,3286,11600,17945,17945,17734,16526,16480,14732,13745,17945,17945,13599,16163,8225,15037,16187,17945,17945,17945,17945,17945,17945,17945,1558,17048,17945,17895,17765,17632,17501,17367,17235,17099,16966,16829,16694,16557,16420]],
     [149,27,[123448,17945,17945,17369,2653,611,7,-4,10555,17945,17945,17945,17945,6147,1345,154,-2,9098,17945,17945,17945,17945,7342,1542,223,-3,4312,17945,17945,17945,17945,11376,2099,417,12270,17945,2628,15440,17945,17945,4396,1248,137,10579,17945,17945,17945,17945,5950,1420,187,14548,17945,17945,17945,17598,3410,539,17,11933,17945,17945,17945,17945,5416,1375,17945,10720,13274,17945,17945,9075,2198,6191,17945,13719,14552,16924,17945,2330,12238,13800,17945,17945,17945,8304,2023,6182,17945,17945,17870,16241,9502,10935,13886,15763,17945,17945,13776,3376,5425,17945,17945,17945,17945,9986,10133,17945,17945,17945,17945,8103,2625,17945,17945,16357,13024,17670,13446,17945,17945,17945,17945,8542,16238,5979,15623,17945,17945,17945,17945,17945,17945,17945,13960,3966,17945,17945,17876,17746,17617,17486,17355,17223,17091,16958,16824,16690,16556,16420]]
-]) [row[0],row[1],unpack(row[2])]];
-inner_patterns = [for(row=[
+])) [row[0],row[1],unpack(row[2])]];
+inner_patterns = [for(row=concat(hood>0?[
+    [103,27,[142163,17946,16662,2600,591,3,10926,17946,17946,17946,17946,5825,1295,133,16706,17946,17946,17946,16265,2580,577,-2,17946,17946,17946,17946,15154,2492,11389,17946,17946,3715,13090,17946,6798,1699,17946,17946,17946,17946,14751,2875,8393,17946,17946,17946,17946,8648,1460,8248,17946,17946,17946,17946,8208,17946,17946,12129,9906,17084,11212,4354,17946,17946,17946,17946,14303,6535,16452,17946,17946,17946,17185,-2618,8567,17946,17946,17946,17946,14799,17946,17946,8100,15108,11922,9327,6887,17946,17946,17946,17946,11341,11618,17946,17946,17946,8306,8262,15471,16166,17022,16826,16629,16431,16431,16431,16431,16431,16431,16431,16431,16431]],
+    [104,27,[139588,17946,17946,3589,867,30,9603,17946,17946,17946,17946,6906,1472,197,14745,17946,17946,17946,17946,2790,696,-104,15595,17946,17946,17946,17331,2663,10825,17946,17946,1823,13347,17946,8629,1745,16513,17946,17946,17946,16166,3159,6787,17946,17946,17946,17946,10070,1797,6456,17946,17946,17946,17946,12552,14577,17946,11360,9699,17188,12427,4847,17946,17946,17946,17946,14376,6431,16707,17946,17946,17946,15027,2253,7979,17946,17946,17946,17946,16919,17714,16723,5640,17203,12599,8373,12279,17946,17946,17946,17384,8877,15820,17946,17946,17946,8306,8262,15471,15400,17208,17016,16823,16627,16431,16431,16431,16431,16431,16431,16431,16431,16431]],
+    [105,27,[140759,17946,17946,2685,626,4,9053,17946,17946,17946,17946,7358,1545,222,13324,17946,17946,17946,17946,3888,938,38,13281,17946,17946,17946,17946,3924,7507,17946,17946,6490,9525,17946,10943,2143,12207,17946,17946,17946,17946,4923,2720,17946,17946,17946,17946,13448,2788,635,17946,17946,17946,17946,14031,8998,17946,17946,8618,15602,14093,7400,8938,17946,17946,17946,17946,10120,11640,15408,17946,17946,17946,9298,1912,14015,17946,17946,17462,15810,17835,17844,16670,15949,16050,11382,10907,15265,17945,17945,14490,17946,17946,17946,17946,16646,13125,360,17766,15703,15623,17201,16722,16819,16625,16431,16431,12225,12474,16375,16431,16431,16431,16431]],
+    [106,27,[141761,17946,17024,2631,601,3,9109,17946,17946,17946,17946,7314,1537,219,13100,17946,17946,17946,17946,4068,975,47,12869,17946,17946,17946,17946,4250,6580,17946,17946,8136,8329,17946,11402,2221,11371,17946,17946,17946,17946,5577,2029,17946,17946,17946,17946,14067,2965,662,17047,17946,17946,17946,14725,8160,17946,17946,9822,14908,14395,7636,8475,17946,17946,17946,17946,10414,9449,17946,17946,17946,17946,8772,1203,13490,17946,17946,17946,17427,14129,16789,15943,13014,14024,12062,12282,12589,17301,17945,17287,17946,13452,17946,17946,17946,16004,-1184,15427,17754,13586,17382,15427,17005,16815,16624,16431,14192,9948,16431,16431,16431,16431,16431,16431]],
+    [107,27,[125328,17946,17946,15652,2522,565,2,16542,17946,17946,17946,16412,2588,584,1127,17946,17946,17946,17946,14149,2397,516,-3,17037,17946,17946,17946,15973,5986,17946,17946,-100,2765,17946,17946,10077,2090,17757,17946,17946,17946,14889,3030,5638,17946,17946,17946,17946,10518,2273,2861,17946,17946,17946,17946,17178,17946,17946,1245,6043,17946,16714,7363,15523,17946,17946,17946,17703,4326,13976,17946,17946,17946,17198,4651,8976,17946,17946,17946,17946,17946,17946,11298,7010,16316,17868,8138,17946,17946,17946,17946,14772,4820,17813,17946,17946,17946,15970,-765,10443,16311,17558,17373,17186,17000,16812,12707,8168,15358,14927,16431,16431,16431,16431,16431,16431]],
+    [108,27,[128611,17946,17946,12742,2245,471,575,17946,17946,17946,17946,14634,2439,533,2777,17946,17946,17946,17946,12697,2250,466,915,17946,17946,17946,17946,14336,6630,17946,16731,241,4688,17946,17946,8509,2870,17946,17946,17946,17946,13774,2893,6993,17946,17946,17946,17946,9361,2097,4517,17946,17946,17946,17946,15996,17946,17946,860,8555,17946,15578,6779,16841,17946,17946,17946,15885,5788,14917,17946,17946,17946,15854,3707,11882,17946,17946,17946,17946,17946,17946,8514,9738,17946,17148,9143,17946,17946,17946,17946,12123,10422,17517,17946,17946,17946,8146,6975,13847,17911,17729,17547,17365,17180,11866,13291,5122,16431,16087,12676,16431,16431,16431,16431,16431,16431]],
+    [109,27,[146955,17946,12401,2207,458,1,8602,17946,17946,17946,17946,7734,1601,243,10530,17946,17946,17946,17946,6157,1353,151,8545,17946,17946,17946,17946,7785,1617,14462,17946,17946,1311,17946,17114,2869,1081,17946,17946,17946,17946,13541,3114,6292,17946,17946,17946,17946,9762,2309,2486,17946,17946,17946,17946,14266,5452,17803,17946,9719,14532,17946,6482,4612,17946,17946,17946,17946,11243,6410,17946,17946,17946,17946,10713,4317,7269,17946,17946,17946,16083,12745,15300,17945,17945,12789,9372,11185,13106,17621,17945,17945,10025,17945,17945,17945,17946,12538,7438,10026,16890,12606,17718,17537,9189,17173,16989,16805,16618,16431,4814,11233,16431,16431,16431,16431,16431,16431]]
+]:[],[
     [110,27,[126249,17945,17945,14829,2452,571,-61,17117,17945,17945,17945,15925,2550,567,1614,17945,17945,17945,17945,13726,3651,-2023,1154,17945,17945,17945,17945,15226,2498,10608,17945,6625,12039,17945,17945,6217,1179,11666,17945,17945,17945,17945,4940,2201,17945,17945,17945,17945,14434,2553,-472,17945,17945,17945,17945,14808,9510,16993,9960,15671,17945,16321,5624,6510,17945,17945,17945,17945,10951,10167,17945,17945,17945,17945,8228,1319,16946,17945,17945,17945,17509,14554,13581,14539,17945,17945,8995,6087,15641,17945,17945,17945,14454,10843,17945,17945,17945,17945,9375,733,11264,17717,17858,17682,17505,15443,12775,12679,14563,16604,11496,11268,12388,16420,16420,16420,16420,16420,16420]],
     [110,27,[140817,17945,17895,2687,621,3,8246,17945,17945,17945,17945,8034,1646,259,11964,17945,17945,17945,17945,4980,1168,84,11759,17945,17945,17945,17945,5147,1197,10048,17945,17945,17354,17945,7377,1426,2555,17945,17945,17945,17945,11928,2774,10909,17945,17945,17945,17945,6139,1604,10614,17945,17945,17945,17945,5884,10174,17945,17945,17945,17945,7508,2822,13399,17945,17945,17945,17770,4817,17945,17945,17945,17945,13145,3255,11210,17945,17945,17945,17838,8982,17748,17936,17945,17945,12789,3907,11487,17945,17945,17945,17945,10025,17945,17945,17945,17945,8938,5037,10028,17265,17945,17859,17682,9189,15284,17148,16968,16786,16604,40,16025,16420,16420,16420,16420,16420,16420]],
     [110,27,[123966,17945,17945,16887,2638,559,286,15894,17945,17945,17945,16765,2615,593,1658,17945,17945,17945,17945,13684,2352,500,891,17945,17945,17945,17945,14363,2420,13779,17945,2282,14974,17945,17945,4190,1280,14807,17945,17945,17945,17002,3378,5362,17945,17945,17945,17945,10827,2357,4918,17945,17945,17945,17945,10805,14516,17945,7060,17945,17945,12281,3653,14109,17945,17945,17945,17594,6010,15786,17945,17945,17945,16711,2730,8764,17945,17945,17945,17945,16014,17945,9982,17647,17945,14339,3828,16102,17945,17945,17945,15660,11699,17945,17945,17945,17945,8908,5763,11283,17945,17945,17858,17683,17505,13239,11941,14270,16786,15654,5311,16420,16420,16420,16420,16420,16420]],
@@ -1015,13 +1427,13 @@ inner_patterns = [for(row=[
     [86,30,[140753,17945,17945,2689,618,10400,17945,17945,17945,17945,6251,1367,16152,17945,17945,17945,16906,2631,589,16946,17945,17945,17945,16047,2887,17945,17945,15294,17945,16124,3650,10507,17945,17945,17945,17945,8283,17945,17945,17945,17945,14558,3084,17598,17945,17945,17945,14999,16336,17945,17945,17945,17945,5140,16504,17945,17945,17945,16764,17945,17945,17945,17945,17945,3845,17945,17945,17945,17945,16669,17945,17945,17945,17945,10831,7709,15260,16908,16865,16587,15199,15440,15496,15110,13391,16698,16420,9571,16420,16420,16420,16420,16420,16420,16420]],
     [80,31,[132133,17945,17945,9700,1877,10529,17945,17945,17945,17945,6420,3780,17945,17945,17945,17945,13172,2305,7702,17945,17945,17945,17945,11592,17945,17945,6995,17945,17945,7658,13463,17945,17945,17945,17945,11315,17945,17945,17945,17945,10754,12825,17945,17945,17945,17945,17945,17945,16066,17662,17945,12345,17945,17945,17945,17945,17945,17945,17945,17945,17945,17945,17945,17945,17945,17040,16235,17945,17945,17945,17945,17945,17945,17945,12149,10528,17662,16672,17046,16734,15522,16420,16420,16420,16420,16420,16420,16420,16420]],
     [73,32,[140743,17945,17945,2688,2688,17945,17945,17945,17945,13288,2312,17047,17945,17945,17945,16383,2595,9089,17945,17945,17945,17945,9917,17945,17945,14946,17945,15894,4551,17785,17945,17945,17945,14076,17508,17945,17945,17945,17608,4347,17945,17945,17945,17945,17506,17945,17945,17945,17945,12201,9013,17945,17945,17945,17436,16092,17945,17945,17945,13926,17945,17211,17945,17945,17081,16511,17945,5110,15645,14951,17495,10999,16781,16420,16420,16420,16420,16420,16420,16420,16420,16420]]
-]) [row[0],row[1],unpack(row[2])]];
+])) [row[0],row[1],unpack(row[2])]];
 
 // One result drives every layout, including single parts and joint tests.
 inner_enabled = Inner_tail && Tight_packing && Extra_limit>0;
 need_plate = Auto_max_links || Layout=="Plate" || inner_enabled;
-head_sections = need_plate ? skull_rings() : undef;
-tail_sections = need_plate ? tip_rings(Tip_diameter) : undef;
+head_sections = need_plate ? cached_rings : undef;
+tail_sections = need_plate ? tip_rings(tip_mm) : undef;
 requested = Auto_max_links ? 200 :
     assert(Link_count>=12 && Link_count<=200 && Link_count==floor(Link_count),
            "Link_count must be a whole number between 12 and 200.") Link_count;
@@ -1035,7 +1447,7 @@ no_fit = Auto_max_links ? !selection[3] : false;
 N = Auto_max_links ? selection[0] : requested;
 if(Auto_max_links) echo(no_fit?"AUTO: No fit in 12-200. Showing minimum for reference":
                        N==200?"AUTO: Model limit reached":"AUTO: Maximum fitting links",N);
-echo("Nominal rim gap, neck to tip (mm)",D*Segment_gap/100, Tip_diameter*Segment_gap/100);
+echo("Nominal rim gap, neck to tip (mm)",D*Segment_gap/100, tip_mm*Segment_gap/100);
 echo("Approx. centreline length (mm)",full_length(),"Joints",N,"Radial clearance (mm)",C);
 
 function up1(x)=ceil(x*10)/10;
@@ -1082,7 +1494,7 @@ if(Layout=="Pose") display_pose();
 else if(Layout=="Part") link(min(N,Part_index));
 else if(Layout=="Test") {
     test_pair(1);
-    translate([0,-D-(extra_count>0?3.5*Tip_diameter:0),0]) test_pair(N-1);
+    translate([0,-D-(extra_count>0?3.5*tip_mm:0),0]) test_pair(N-1);
 }
 else if(Layout=="Head") link(0);
 else if(Layout=="Section") difference(){
@@ -1090,3 +1502,183 @@ else if(Layout=="Section") difference(){
     translate([-D,-D,-1]) cube([5*D,D,2*D]);
 }
 else chain(0,N);
+
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _p=Layout=="Plate" || no_fit; _pose=Layout=="Pose"; _chain=Layout=="Straight" || Layout=="Wave"; _i=Layout=="Part"?min(N,Part_index):Layout=="Head"?0:1;
+        _y=_p?Plate_depth/2:_pose?D*2:D; _xmin=_p?-Plate_width/2:-2*D; _xmax=_p?Plate_width/2:_pose || _chain?full_length():2*D;
+        function _node(i,x,z)=_p?let(f=selection[2],plan=selection[1],q=f[2]+rot2(plan[0][max(0,i-1)],f[1]))
+            [q.x,q.y,z]+xyz(x,plan[1][i]+f[1]):
+            _pose?origin(i)+orient(i,x,z):_chain?(i==0?[0,0,z]:pos(i-1)+[0,0,z])+xyz(x,i==0?0:unit_angle(i)):
+            _i==i?[x,0,z]:undef;
+        _mid=_p || _pose || _chain?floor(N/2):_i; _d=dia(_mid);
+    _pg_loc0=_p?[Plate_width/2-Edge_margin,0,0]:undef;
+    _pg_loc1=_node(N,Tip_length*tip_mm*.7,tip_mm*.38);
+    _pg_loc2=_node(_mid,_d*.3,_d*.68);
+    _pg_loc3=_node(_mid,_d*.6,_d*.74);
+    _pg_loc4=_node(_mid,_d*.45,_d*.86);
+    _pg_loc5=_node(0,-.842*D*Head_length,.454*D);
+    _pg_loc6=_node(0,-.65*D*Head_length,.65*D);
+    _pg_loc7=_node(0,-1.47*D*Head_length,.36*D);
+    _pg_loc8=_node(max(1,_mid),0,.392*dia(max(0,_mid-1)));
+    _pg_cards=[
+        if(Labels_view) [undef,"View",[
+            _pg_line("Layout",Layout),
+            _pg_line("Part_index",Part_index)],0],
+        if(Labels_print_plate_and_links) [_pg_loc0,"Bed",[
+            _pg_line("Plate_width",Plate_width),
+            _pg_line("Plate_depth",Plate_depth),
+            _pg_line("Edge_margin",Edge_margin),
+            _pg_line("Tight_packing",Tight_packing)],1],
+        if(Labels_print_plate_and_links) [_pg_loc1,"Tail",[
+            _pg_line("Inner_tail",Inner_tail)],1],
+        if(Labels_print_plate_and_links) [undef,"Print plate and links",[
+            _pg_line("Extra_limit",Extra_limit),
+            _pg_line("Auto_max_links",Auto_max_links),
+            _pg_line("Show_plate",Show_plate),
+            _pg_line("Fast_preview",Fast_preview)],1],
+        if(Labels_print_plate_and_links) [_pg_loc2,"Body",[
+            _pg_line("Link_count",Link_count)],1],
+        if(Labels_snake_skin) [undef,"Snake skin",[
+            _pg_line("Species",Species)],2],
+        if(Labels_snake_skin) [_pg_loc3,"Skin",[
+            _pg_line("Skin",Skin),
+            _pg_line("Side_spots",Side_spots),
+            _pg_line("Repeat_links",Repeat_links),
+            _pg_line("Pattern_width",Pattern_width),
+            _pg_line("Relief_height",Relief_height)],2],
+        if(Labels_colors) [undef,"Colors",[
+            _pg_line("Use_colors",Use_colors),
+            _pg_line("Palette",Palette),
+            _pg_line("Color_part",Color_part)],3],
+        if(Labels_colors) [_pg_loc2,"Body",[
+            _pg_line("Body_color",Body_color)],3],
+        if(Labels_colors) [_pg_loc4,"Scales",[
+            _pg_line("Scale_color",Scale_color)],3],
+        if(Labels_colors) [_pg_loc3,"Skin",[
+            _pg_line("Marking_color",Marking_color)],3],
+        if(Labels_colors) [_pg_loc1,"Tail",[
+            _pg_line("Detail_color",Detail_color)],3],
+        if(Labels_eyes) [undef,"Eyes",[
+            _pg_line("Sclera_source",Sclera_source),
+            _pg_line("Sclera_color",Sclera_color)],4],
+        if(Labels_eyes) [_pg_loc5,"Eye",[
+            _pg_line("Eye_source",Eye_source),
+            _pg_line("Eye_color",Eye_color)],4],
+        if(Labels_scales) [_pg_loc3,"Skin",[
+            _pg_line("Pattern",Pattern)],5],
+        if(Labels_scales) [_pg_loc4,"Scales",[
+            _pg_line("Scales",Scales),
+            _pg_line("Scale_type",Scale_type),
+            _pg_line("Coverage",Coverage),
+            _pg_line("Spine_height",Spine_height),
+            _pg_line("Spine_width",Spine_width),
+            _pg_line("Spine_length",Spine_length),
+            _pg_line("Tip_percent",Tip_percent)],5],
+        if(Labels_scales) [undef,"Scales +",[
+            _pg_line("Spine_lean",Spine_lean),
+            _pg_line("Scale_height",Scale_height),
+            _pg_line("Scale_size",Scale_size)],5],
+        if(Labels_scales) [_pg_loc6,"Head",[
+            _pg_line("Head_scales",Head_scales)],5],
+        if(Labels_scales) [_pg_loc1,"Tail",[
+            _pg_line("Tail_scales",Tail_scales)],5],
+        if(Labels_body) [_pg_loc2,"Body",[
+            _pg_line("Diameter",Diameter),
+            _pg_line("Taper",Taper),
+            _pg_line("Wave_amount",Wave_amount)],6],
+        if(Labels_body) [_pg_loc1,"Tail",[
+            _pg_line("tip_mm",tip_mm)],6],
+        if(Labels_head) [undef,"Head",[
+            _pg_line("Cobra_hood",Cobra_hood)],7],
+        if(Labels_head) [_pg_loc6,"Head",[
+            _pg_line("Head_length",Head_length),
+            _pg_line("Cheek_width",Cheek_width)],7],
+        if(Labels_head) [_pg_loc5,"Eye",[
+            _pg_line("Eye_depth",Eye_depth),
+            _pg_line("Brow",Brow)],7],
+        if(Labels_head) [_pg_loc7,"Snout",[
+            _pg_line("Mouth",Mouth),
+            _pg_line("Nostrils",Nostrils)],7],
+        if(Labels_tail) [_pg_loc1,"Tail",[
+            _pg_line("Tip_length",Tip_length),
+            _pg_line("Tip_grooves",Tip_grooves)],8],
+        if(Labels_segment_spacing) [_pg_loc8,"Segment spacing",[
+            _pg_line("Segment_gap",Segment_gap)],9],
+        if(Labels_joint) [_pg_loc8,"Joint",[
+            _pg_line("Clearance",Clearance)],10]
+    ];
+    _pg_layout(_pg_cards,[_xmin,-_y,0],[_xmax,_y,2*D]);
+}
+if($preview && (Labels_view ||
+    Labels_print_plate_and_links ||
+    Labels_snake_skin ||
+    Labels_colors ||
+    Labels_eyes ||
+    Labels_scales ||
+    Labels_body ||
+    Labels_head ||
+    Labels_tail ||
+    Labels_segment_spacing ||
+    Labels_joint)) _pg_annotations();

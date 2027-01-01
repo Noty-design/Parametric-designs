@@ -7,7 +7,9 @@
    All measurements in mm.
    ========================================================================== */
 
-// --- Roll and Wall Dimensions ---
+/* [Roll and Wall Dimensions] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_roll_and_wall_dimensions = false;
 // Outer diameter of the largest paper roll
 roll_maximum_diameter = 115; 
 
@@ -17,7 +19,9 @@ roll_maximum_height = 160;
 // Thickness of the dispenser walls
 wall_thickness = 2.5; 
 
-// --- Tearing Hole Parameters ---
+/* [Tearing Hole Parameters] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_tearing_hole_parameters = false;
 // Average diameter of the central dispensing hole
 hole_diameter = 25; 
 
@@ -27,7 +31,9 @@ dispenser_tooth_depth = 7;
 // Number of teeth for tearing the paper
 dispenser_tooth_count = 16;
 
-// --- Decorative Support-Free Patterns (Base) ---
+/* [Decorative Support-Free Patterns (Base)] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_decorative_support_free_patterns_base = false;
 // Enable or disable the decorative FDM-safe hole pattern on the main base container
 enable_base_pattern = true;
 
@@ -46,7 +52,9 @@ base_pattern_rows = 3;
 // Number of columns (shapes around the perimeter) for the base
 base_pattern_columns = 12;
 
-// --- Decorative Support-Free Patterns (Lid) ---
+/* [Decorative Support-Free Patterns (Lid)] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_decorative_support_free_patterns_lid = false;
 // Enable or disable the decorative FDM-safe hole pattern on the lid lip
 enable_lid_pattern = true;
 
@@ -65,7 +73,9 @@ lid_pattern_rows = 1.76;
 // Number of columns around the lid
 lid_pattern_columns = 23; 
 
-// --- 3D Printer Frame Mounting ---
+/* [3D Printer Frame Mounting] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_3d_printer_frame_mounting = false;
 // Add a flat bracket and slots for mounting on FDM extrusions (e.g., Ender, Prusa, 2020 profiles)
 enable_printer_mount = true; 
 
@@ -84,11 +94,15 @@ mount_slot_length = 30;
 // Depth of the internal flat area so screw heads don't bite into a curved internal surface
 mount_inner_flat_depth = 4;
 
-// --- Lid Fit ---
+/* [Lid Fit] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_lid_fit = false;
 // Tolerance gap between the lid and base for a smooth sliding fit
 fit_clearance = 0.5;
 
-// --- Visual Output ---
+/* [Visual Output] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_visual_output = false;
 // Color of the base container
 dispenser_base_color = "SteelBlue";
 
@@ -97,7 +111,7 @@ dispenser_lid_color = "LightGray";
 $fn = 120;
 
 
-// --- Computed Dimensions ---
+/* [Hidden] */
 inner_radius = roll_maximum_diameter / 2 + 2; 
 outer_radius = inner_radius + wall_thickness;
 body_height = roll_maximum_height + 5; 
@@ -281,3 +295,121 @@ module pattern_cutout(shape_type, w, h, depth) {
         }
     }
 }
+
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _x=outer_radius+lid_outer_radius+15;
+    _pg_loc0=[-outer_radius,0,body_height/2];
+    _pg_loc1=[outer_radius,0,body_height];
+    _pg_loc2=[_x+hole_diameter/2,0,wall_thickness];
+    _pg_loc3=[_x,-lid_outer_radius,lid_lip_height/2];
+    _pg_loc4=enable_printer_mount?[0,outer_radius+mount_thickness,z_slot_top]:undef;
+    _pg_cards=[
+        if(Labels_roll_and_wall_dimensions) [_pg_loc0,"Body",[
+            _pg_line("roll_maximum_diameter",roll_maximum_diameter)],0],
+        if(Labels_roll_and_wall_dimensions) [_pg_loc1,"Rim",[
+            _pg_line("roll_maximum_height",roll_maximum_height),
+            _pg_line("wall_thickness",wall_thickness)],0],
+        if(Labels_tearing_hole_parameters) [_pg_loc2,"Tearing Hole Parameters",[
+            _pg_line("hole_diameter",hole_diameter),
+            _pg_line("dispenser_tooth_depth",dispenser_tooth_depth),
+            _pg_line("dispenser_tooth_count",dispenser_tooth_count)],1],
+        if(Labels_decorative_support_free_patterns_base) [_pg_loc0,"Body",[
+            _pg_line("enable_base_pattern",enable_base_pattern),
+            _pg_line("base_pattern_shape",base_pattern_shape),
+            _pg_line("base_pattern_width",base_pattern_width),
+            _pg_line("base_pattern_rows",base_pattern_rows),
+            _pg_line("base_pattern_columns",base_pattern_columns)],2],
+        if(Labels_decorative_support_free_patterns_base) [_pg_loc1,"Rim",[
+            _pg_line("base_pattern_height",base_pattern_height)],2],
+        if(Labels_decorative_support_free_patterns_lid) [_pg_loc3,"Decorative Support-Free Patterns (Lid)",[
+            _pg_line("enable_lid_pattern",enable_lid_pattern),
+            _pg_line("lid_pattern_shape",lid_pattern_shape),
+            _pg_line("lid_pattern_width",lid_pattern_width),
+            _pg_line("lid_pattern_height",lid_pattern_height),
+            _pg_line("lid_pattern_rows",lid_pattern_rows),
+            _pg_line("lid_pattern_columns",lid_pattern_columns)],3],
+        if(Labels_3d_printer_frame_mounting) [_pg_loc4,"3D Printer Frame Mounting",[
+            _pg_line("enable_printer_mount",enable_printer_mount),
+            _pg_line("mount_face_width",mount_face_width),
+            _pg_line("mount_thickness",mount_thickness),
+            _pg_line("mount_bolt_diameter",mount_bolt_diameter),
+            _pg_line("mount_slot_length",mount_slot_length),
+            _pg_line("mount_inner_flat_depth",mount_inner_flat_depth)],4],
+        if(Labels_lid_fit) [_pg_loc3,"Lid Fit",[
+            _pg_line("fit_clearance",fit_clearance)],5],
+        if(Labels_visual_output) [_pg_loc0,"Body",[
+            _pg_line("dispenser_base_color",dispenser_base_color)],6],
+        if(Labels_visual_output) [_pg_loc3,"Lid",[
+            _pg_line("dispenser_lid_color",dispenser_lid_color)],6]
+    ];
+    _pg_layout(_pg_cards,[-outer_radius,-lid_outer_radius,0],[_x+lid_outer_radius,lid_outer_radius,body_height]);
+}
+if($preview && (Labels_roll_and_wall_dimensions ||
+    Labels_tearing_hole_parameters ||
+    Labels_decorative_support_free_patterns_base ||
+    Labels_decorative_support_free_patterns_lid ||
+    Labels_3d_printer_frame_mounting ||
+    Labels_lid_fit ||
+    Labels_visual_output)) _pg_annotations();

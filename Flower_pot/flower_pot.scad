@@ -16,6 +16,8 @@
    ========================================================================== */
 
 /* [Quick setup] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_quick_setup = false;
 // Hybrid uses upright dowels between levels and removable keys in both directions.
 joint_system = "hybrid"; // [hybrid:Hybrid, clips:Press clips, dowels:Loose dowels, both:Dowels and clips on all seams, classic:Integral round pegs, plain:Plain sections, custom:Custom connectors]
 // Base and side thickness are independent of socket size.
@@ -34,6 +36,8 @@ pot_height = 150; // [50:1:400]
 drain_hole_radius = 15; // [0:0.5:60]
 
 /* [View and export] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_view_and_export = false;
 // Single piece exports one sector at Z=0. One per level exports the unique shapes.
 display_mode = "assembled"; // [assembled:Assembly, single_piece:Single piece, unique:One per level, print_layout:All parts, pegs_only:All dowels, press_clips_only:All clips, peg:One dowel, clip:One clip, press_recesses_only:Inspect recesses, section:Cutaway]
 explode_distance = 8; // [0:1:80]
@@ -44,6 +48,8 @@ show_loose_pegs = false;
 show_press_clips = false;
 
 /* [Custom thickness and rim] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_custom_thickness_and_rim = false;
 // Select Custom thickness to use these two dimensions. Wall is measured radially.
 wall_thickness = 2.4; // [1.2:0.1:20]
 bottom_thickness = 3.2; // [1.6:0.2:30]
@@ -55,6 +61,8 @@ lip_transition_height = 14; // [0:0.5:60]
 inner_rim_bevel = 3; // [0:0.5:12]
 
 /* [Custom connectors] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_custom_connectors = false;
 // These five switches apply to the Custom connectors system.
 use_socket_pegs = true;
 use_side_pegs = false;
@@ -63,6 +71,8 @@ use_vertical_seam_press_clips = true;
 use_horizontal_seam_press_clips = true;
 
 /* [Dowels and integral pegs] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_dowels_and_integral_pegs = false;
 // Radius for both loose and integral pegs. Integral pegs are limited by wall size.
 connector_radius = 2; // [0.8:0.1:6]
 // Overall length including the tapered ends.
@@ -78,6 +88,8 @@ socket_outer_skin = 1.2; // [0.8:0.1:3]
 socket_inner_skin = 1.2; // [0.8:0.1:3]
 
 /* [Press clips] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_press_clips = false;
 // A narrow waist locks the joint against separation along the surface.
 press_clip_style = "dogbone"; // [dogbone:Dog bone, rounded_bar:Rounded bar]
 // Distance between the two end centres.
@@ -95,6 +107,8 @@ vertical_press_clips_per_seam = 1; // [1:1:4]
 horizontal_press_clips_per_section = 1; // [1:1:4]
 
 /* [Inspection] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_inspection = false;
 show_radius_report = true;
 // Preview guides are excluded from all STL exports.
 show_radius_report_in_model = false;
@@ -107,6 +121,8 @@ radius_report_text_size = 6; // [3:0.5:16]
 radius_report_panel_offset = 30; // [5:1:150]
 
 /* [Color] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_color = false;
 piece_color_1 = "#477B77"; // 7
 piece_color_2 = "#D79269"; // 7
 piece_color_3 = "#739B8C"; // 7
@@ -425,3 +441,178 @@ else if(display_mode=="section") {
     if($preview && show_installed && explode_distance==0) installed();
     if($preview) %guides();
 }
+
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _r=max(pot_bottom_radius,pot_top_radius)+lip_width+explode_distance;
+        _show=display_mode=="assembled" || display_mode=="section" || display_mode=="exploded";
+        _mid=(pot_top_radius+pot_bottom_radius)/2; _h=pot_height/2;
+    _pg_loc0=_show && radial_pieces>1?[_mid,0,_h]:undef;
+    _pg_loc1=_show && height_pieces>1?[0,_mid,pot_height/height_pieces]:undef;
+    _pg_loc2=_show?[pot_bottom_radius,0,0]:undef;
+    _pg_loc3=_show?[-pot_top_radius,0,pot_height]:undef;
+    _pg_loc4=_show?[drain_hole_radius,0,bottom_thickness]:undef;
+    _pg_loc5=_show?[0,_mid,_h]:undef;
+    _pg_loc6=_show && use_inner_press_clips?[_mid-wall_thickness,0,_h]:undef;
+    _pg_cards=[
+        if(Labels_quick_setup) [undef,"Quick setup",[
+            _pg_line("joint_system",joint_system),
+            _pg_line("profile",profile)],0],
+        if(Labels_quick_setup) [_pg_loc0,"Side seam",[
+            _pg_line("radial_pieces",radial_pieces)],0],
+        if(Labels_quick_setup) [_pg_loc1,"Horizontal seam",[
+            _pg_line("height_pieces",height_pieces)],0],
+        if(Labels_quick_setup) [_pg_loc2,"Bottom",[
+            _pg_line("continuous_base",continuous_base),
+            _pg_line("pot_bottom_radius",pot_bottom_radius)],0],
+        if(Labels_quick_setup) [_pg_loc3,"Rim",[
+            _pg_line("pot_top_radius",pot_top_radius),
+            _pg_line("pot_height",pot_height)],0],
+        if(Labels_quick_setup) [_pg_loc4,"Drain",[
+            _pg_line("drain_hole_radius",drain_hole_radius)],0],
+        if(Labels_view_and_export) [undef,"View and export",[
+            _pg_line("display_mode",display_mode),
+            _pg_line("explode_distance",explode_distance),
+            _pg_line("single_piece_height_index",single_piece_height_index)],1],
+        if(Labels_view_and_export) [_pg_loc0,"Side seam",[
+            _pg_line("single_piece_radial_index",single_piece_radial_index)],1],
+        if(Labels_view_and_export) [_pg_loc1,"Horizontal seam",[
+            _pg_line("show_loose_pegs",show_loose_pegs)],1],
+        if(Labels_view_and_export) [_pg_loc3,"Rim",[
+            _pg_line("show_press_clips",show_press_clips)],1],
+        if(Labels_custom_thickness_and_rim) [_pg_loc5,"Wall",[
+            _pg_line("wall_thickness",wall_thickness)],2],
+        if(Labels_custom_thickness_and_rim) [_pg_loc2,"Bottom",[
+            _pg_line("bottom_thickness",bottom_thickness)],2],
+        if(Labels_custom_thickness_and_rim) [_pg_loc3,"Rim",[
+            _pg_line("lip_width",lip_width),
+            _pg_line("lip_height",lip_height),
+            _pg_line("lip_transition_height",lip_transition_height),
+            _pg_line("inner_rim_bevel",inner_rim_bevel)],2],
+        if(Labels_custom_connectors) [_pg_loc1,"Horizontal seam",[
+            _pg_line("use_socket_pegs",use_socket_pegs),
+            _pg_line("use_side_pegs",use_side_pegs)],3],
+        if(Labels_custom_connectors) [_pg_loc3,"Rim",[
+            _pg_line("use_inner_press_clips",use_inner_press_clips),
+            _pg_line("use_vertical_seam_press_clips",use_vertical_seam_press_clips),
+            _pg_line("use_horizontal_seam_press_clips",use_horizontal_seam_press_clips)],3],
+        if(Labels_dowels_and_integral_pegs) [_pg_loc1,"Dowels and integral pegs",[
+            _pg_line("connector_radius",connector_radius),
+            _pg_line("connector_length",connector_length),
+            _pg_line("connector_clearance",connector_clearance),
+            _pg_line("end_clearance",end_clearance),
+            _pg_line("vertical_pegs_per_section",vertical_pegs_per_section),
+            _pg_line("side_pegs_per_section",side_pegs_per_section),
+            _pg_line("socket_outer_skin",socket_outer_skin)],4],
+        if(Labels_dowels_and_integral_pegs) [undef,"Dowels and integral pegs +",[
+            _pg_line("socket_inner_skin",socket_inner_skin)],4],
+        if(Labels_press_clips) [_pg_loc3,"Rim",[
+            _pg_line("press_clip_style",press_clip_style),
+            _pg_line("press_clip_length",press_clip_length),
+            _pg_line("press_clip_end_radius",press_clip_end_radius),
+            _pg_line("press_clip_neck_width",press_clip_neck_width),
+            _pg_line("press_clip_depth",press_clip_depth),
+            _pg_line("press_clip_clearance",press_clip_clearance),
+            _pg_line("press_clip_split_gap",press_clip_split_gap)],5],
+        if(Labels_press_clips) [undef,"Rim +",[
+            _pg_line("vertical_press_clips_per_seam",vertical_press_clips_per_seam),
+            _pg_line("horizontal_press_clips_per_section",horizontal_press_clips_per_section)],5],
+        if(Labels_press_clips) [_pg_loc6,"Press clip",[
+            _pg_line("spring_preload",spring_preload)],5],
+        if(Labels_inspection) [undef,"Inspection",[
+            _pg_line("show_radius_report",show_radius_report),
+            _pg_line("show_radius_report_in_model",show_radius_report_in_model),
+            _pg_line("show_radius_guide_rings",show_radius_guide_rings),
+            _pg_line("show_installed",show_installed),
+            _pg_line("radius_report_text_size",radius_report_text_size),
+            _pg_line("radius_report_panel_offset",radius_report_panel_offset)],6],
+        if(Labels_inspection) [_pg_loc3,"Rim",[
+            _pg_line("show_press_clip_recess_debug",show_press_clip_recess_debug)],6],
+        if(Labels_inspection) [_pg_loc1,"Horizontal seam",[
+            _pg_line("include_bosses_in_radius_report",include_bosses_in_radius_report)],6],
+        if(Labels_color) [_pg_loc5,"Wall",[
+            _pg_line("piece_color_1",piece_color_1),
+            _pg_line("piece_color_2",piece_color_2),
+            _pg_line("piece_color_3",piece_color_3),
+            _pg_line("piece_color_4",piece_color_4)],7],
+        if(Labels_color) [_pg_loc1,"Horizontal seam",[
+            _pg_line("peg_color",peg_color)],7],
+        if(Labels_color) [_pg_loc3,"Rim",[
+            _pg_line("press_clip_color",press_clip_color)],7],
+        if(Labels_color) [undef,"Color",[
+            _pg_line("radius_guide_ring_color",radius_guide_ring_color),
+            _pg_line("radius_report_color",radius_report_color)],7],
+        if(Labels_color) [_pg_loc6,"Press clip",[
+            _pg_line("press_recess_debug_color",press_recess_debug_color)],7]
+    ];
+    _pg_layout(_pg_cards,[-_r,-_r,0],[_r,_r,pot_height]);
+}
+if($preview && (Labels_quick_setup ||
+    Labels_view_and_export ||
+    Labels_custom_thickness_and_rim ||
+    Labels_custom_connectors ||
+    Labels_dowels_and_integral_pegs ||
+    Labels_press_clips ||
+    Labels_inspection ||
+    Labels_color)) _pg_annotations();

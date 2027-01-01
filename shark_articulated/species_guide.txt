@@ -1,0 +1,35 @@
+shark_articulated
+Notydesign  |  CC BY-NC-SA 4.0
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Open shark_articulated.scad with shark_articulated.json in the same folder.
+Choose a species under Model > Species. Under View > Layout, select Gallery
+to compare the six designs, Assembly for the upright tail or Swim for a
+curved pose. Select Plate to export a single model for printing.
+
+Species                 U1 project in the 3mf folder
+Great White Shark       great_white_shark_u1.3mf
+Hammerhead Shark        hammerhead_shark_u1.3mf
+Thresher Shark          thresher_shark_u1.3mf
+Bluefin Tuna            bluefin_tuna_u1.3mf
+Salmon                  salmon_u1.3mf
+Northern Pike           northern_pike_u1.3mf
+
+Colour
+Natural selects four colours for each species. Custom lets you choose all
+four. Original restores the two manual colours. Markings controls the
+spots on salmon and pike. Gills controls gill slits on sharks. Bony fish
+have a gill cover on each side.
+Use F5 in older OpenSCAD versions. Use OpenSCAD Nightly with Manifold
+for a colour F6 render. STL files contain geometry only.
+
+Printing
+Print joint_test.3mf first to try both types of joint. Open the full
+3MF file as a project in Snapmaker Orca. Match the four colours to the
+loaded spools. Their order varies by species. The six projects use the
+Snapmaker U1, PETG, a 0.4 mm nozzle and a 0.20 mm layer height.
+Check for local support under the snout and jaw. Keep supports out of
+the joints. Check bridges in the slicer before printing. Let the model
+cool, lift it off the bed and rotate the tail fin by 90 degrees. Take
+extra care with the long upper lobe of the thresher shark.
+The geometry has been checked digitally. Physical print tests are pending.

@@ -3,14 +3,20 @@
    Source: https://github.com/Noty-design/Parametric-designs */
 
 /* [Visning och utskrift] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_visning_och_utskrift = false;
 // Visa hela montaget, välj en provbit eller lägg ut alla delar för utskrift.
 view_mode = "print_layout"; // [assembly: Komplett fodermontage, print_layout: Utskriftslayout alla delar, corner: Enskild hörnbit, straight: Enskild rak sektion, splice_key: Enskilt skarvkex]
 
 /* [Uppdelningsmetod] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_uppdelningsmetod = false;
 // Välj lika långa delar eller maximala längder med en kortare passbit.
 split_mode = "max_plus_passbit"; // [max_plus_passbit: Maxlängd med passbit, jamn_fordelning: Jämnt fördelade bitar]
 
 /* [Val av sidor] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_val_av_sidor = false;
 // Ta med det övre fodret.
 include_top = true;
 // Ta med det nedre fodret.
@@ -21,6 +27,8 @@ include_left = true;
 include_right = true;
 
 /* [Fönstermått och delning] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_fonstermatt_och_delning = false;
 // Öppningens fria bredd i mm. Mät mellan karmens insidor.
 window_width = 900; // [300:1:2000]
 // Öppningens fria höjd i mm.
@@ -31,6 +39,8 @@ max_piece_length = 260; // [100:1:300]
 corner_arm_length = 130; // [70:5:200]
 
 /* [Profilmått] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_profilmatt = false;
 // Välj tvärsnitt. Klackens mått gäller endast klackfoder.
 profile_style = "klackfoder"; // [klackfoder: Klackfoder med ren 90 graders fals, slat_single: Slät med en rundad ytterkant, slat_double: Slät med två rundade kanter, allmoge: Klassisk allmogeprofil]
 // Fodrets totala bredd på väggen mm.
@@ -47,6 +57,8 @@ klack_thickness = 5; // [4:1:25]
 inner_corner_radius = 0; // [0.0:0.5:3.0]
 
 /* [Avfasning av klacken] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_avfasning_av_klacken = false;
 // Fasa av klackens kant på klackfoder.
 enable_klack_chamfer = true;
 // Avfasningens bredd i botten mm.
@@ -57,6 +69,8 @@ klack_chamfer_depth = 25; // [1:0.5:25]
 chamfer_blend_radius = 1.5; // [0.5:0.5:4]
 
 /* [Skarvning och montering] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_skarvning_och_montering = false;
 // Gör fickor för att sammanfoga delarna med skarvkex.
 enable_splice_slots = true;
 // Öka om kexet kärvar. Måttet i mm vidgar fickan och minskar skarvkexet på varje sida.
@@ -71,6 +85,8 @@ screw_diameter = 4; // [3.0:0.5:6.0]
 pocket_depth = 270; // 0.01
 
 /* [Color] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_color = false;
 // Fodrets färg i förhandsvisningen.
 casing_color = "#F4F5F7";
 // Skarvkexets färg i förhandsvisningen.
@@ -563,3 +579,129 @@ module full_kit_print_layout() {
         }
     }
 }
+
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _a=view_mode=="assembly"; _p=view_mode=="print_layout"; _k=view_mode=="splice_key";
+        _w=_a?window_width+2*casing_width:_p?max(total_straights*(casing_width+15),total_corners*(corner_arm_length+20)):_k?28:view_mode=="corner"?corner_arm_length:casing_width;
+        _h=_a?window_height+casing_width:_p?corner_arm_length+max_piece_length+30:_k?40:view_mode=="corner"?corner_arm_length:max_piece_length;
+        _y=_a?window_height/2:_p && total_corners>0?corner_arm_length/2:min(_h*.4,75);
+    _pg_loc0=_k?undef:[0,_y,casing_thickness];
+    _pg_loc1=(_a || _p || view_mode=="corner") && total_corners>0?[casing_width*.5,_a?window_height:20,casing_thickness]:undef;
+    _pg_loc2=_k?undef:[casing_width/2,_y,casing_thickness];
+    _pg_loc3=_k?[0,0,0]:_p && enable_splice_slots && total_keys>0?[0,-45,0]:undef;
+    _pg_cards=[
+        if(Labels_visning_och_utskrift) [undef,"Visning och utskrift",[
+            _pg_line("view_mode",view_mode)],0],
+        if(Labels_uppdelningsmetod) [undef,"Uppdelningsmetod",[
+            _pg_line("split_mode",split_mode)],1],
+        if(Labels_val_av_sidor) [_pg_loc0,"Val av sidor",[
+            _pg_line("include_top",include_top),
+            _pg_line("include_bottom",include_bottom),
+            _pg_line("include_left",include_left),
+            _pg_line("include_right",include_right)],2],
+        if(Labels_fonstermatt_och_delning) [_pg_loc0,"Side",[
+            _pg_line("window_width",window_width),
+            _pg_line("window_height",window_height),
+            _pg_line("max_piece_length",max_piece_length)],3],
+        if(Labels_fonstermatt_och_delning) [_pg_loc1,"Corner",[
+            _pg_line("corner_arm_length",corner_arm_length)],3],
+        if(Labels_profilmatt) [_pg_loc2,"Profile",[
+            _pg_line("profile_style",profile_style),
+            _pg_line("casing_width",casing_width),
+            _pg_line("casing_thickness",casing_thickness),
+            _pg_line("edge_radius",edge_radius),
+            _pg_line("klack_depth",klack_depth),
+            _pg_line("klack_thickness",klack_thickness)],4],
+        if(Labels_profilmatt) [_pg_loc1,"Corner",[
+            _pg_line("inner_corner_radius",inner_corner_radius)],4],
+        if(Labels_avfasning_av_klacken) [_pg_loc2,"Avfasning av klacken",[
+            _pg_line("enable_klack_chamfer",enable_klack_chamfer),
+            _pg_line("klack_chamfer_width",klack_chamfer_width),
+            _pg_line("klack_chamfer_depth",klack_chamfer_depth),
+            _pg_line("chamfer_blend_radius",chamfer_blend_radius)],5],
+        if(Labels_skarvning_och_montering) [_pg_loc3,"Keys",[
+            _pg_line("enable_splice_slots",enable_splice_slots),
+            _pg_line("joint_clearance",joint_clearance),
+            _pg_line("pocket_depth",pocket_depth)],6],
+        if(Labels_skarvning_och_montering) [_pg_loc1,"Corner",[
+            _pg_line("decorative_miter_line",decorative_miter_line)],6],
+        if(Labels_skarvning_och_montering) [_pg_loc2,"Profile",[
+            _pg_line("enable_screw_holes",enable_screw_holes),
+            _pg_line("screw_diameter",screw_diameter)],6],
+        if(Labels_color) [_pg_loc2,"Profile",[
+            _pg_line("casing_color",casing_color)],7],
+        if(Labels_color) [_pg_loc3,"Keys",[
+            _pg_line("key_color",key_color)],7]
+    ];
+    _pg_layout(_pg_cards,[_a?-casing_width:0,_p?-80:0,0],[_w,_h,klack_depth+casing_thickness]);
+}
+if($preview && (Labels_visning_och_utskrift ||
+    Labels_uppdelningsmetod ||
+    Labels_val_av_sidor ||
+    Labels_fonstermatt_och_delning ||
+    Labels_profilmatt ||
+    Labels_avfasning_av_klacken ||
+    Labels_skarvning_och_montering ||
+    Labels_color)) _pg_annotations();

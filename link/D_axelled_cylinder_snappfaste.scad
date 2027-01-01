@@ -20,12 +20,16 @@
    ========================================================================== */
 
 /* [Layout] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_layout = false;
 // Configure individual faces with Five Sides or repeat hinges along an Array.
 layout_mode = "Five Sides"; // [Five Sides, Array]
 // Choose Custom to set each face independently in Five Sides mode.
 all_sides = "Custom"; // [Custom, None, Male, Female]
 
 /* [Connections (Five Sides)] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_connections_five_sides = false;
 // Custom only. Choose a shaft, a socket or no connector on the front face.
 front = "female"; // [none:None, male:Shaft, female:Socket]
 // Custom only. Choose a shaft, a socket or no connector on the back face.
@@ -38,6 +42,8 @@ right = "none"; // [none:None, male:Shaft, female:Socket]
 top = "none"; // [none:None, male:Shaft, female:Socket]
 
 /* [Hinge configuration] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_hinge_configuration = false;
 // Array view/export choice. Five Sides displays the selected face ports.
 view_mode = "Assembly"; // [Male, Female, Assembly, Print Male, Print Female]
 // Axis for the array and side connectors. The top axis stays horizontal.
@@ -48,6 +54,8 @@ shaft_mode = "Separate"; // [Separate, Continuous]
 include_cube_body = true;
 
 /* [Station distribution] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_station_distribution = false;
 // Width in mm along the shaft of each station or face connector.
 link_width = 10; // [6:0.5:40]
 // Number of stations, in Array mode only.
@@ -56,6 +64,8 @@ link_count = 5; // [1:1:30]
 total_width = 200; // [0:1:400]
 
 /* [Joint dimensions] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_joint_dimensions = false;
 // Pin radius in mm. The socket mouth must be narrower than the pin diameter.
 shaft_radius = 2.6; // [1.5:0.1:6]
 // Outer bearing radius in mm. Allow the shaft radius, positive clearance and over 1.1 mm of wall.
@@ -72,6 +82,8 @@ fork_end_radius = 3.6; // [2.5:0.1:8]
 joint_fit = "Loose"; // [Firm, Loose, Very Loose]
 
 /* [Mount and optional cube] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_mount_and_optional_cube = false;
 // Distance in mm from the mount. Allow the outer socket radius plus at least 1.6 mm.
 mount_offset = 7.2; // 0.01
 // Thickness of the carrier bar in mm.
@@ -86,6 +98,8 @@ cube_height = 7; // 0.1
 assembly_angle = 0; // [-90:5:90]
 
 /* [Color] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_color = false;
 male_color = "#4682B4";
 female_color = "#F4A640";
 body_color = "#9AB8CD";
@@ -318,3 +332,134 @@ else if(view_mode=="Print Male")
   upright_print_pose() D_male_array();
 else if(view_mode=="Print Female")
   upright_print_pose() D_female_array();
+
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _single=layout_mode=="Five Sides"; _r=_single?max(cube_length,link_width)+mount_offset:total_width/2;
+        _xc=cube_length/2+mount_offset-.6; _yc=link_width/2+mount_offset-.6; _zc=0; _top=cube_height/2+mount_offset-.6; _z=cube_height/2;
+    _pg_loc0=_single && selected_side(0)!="none"?[_xc,0,_zc]:undef;
+    _pg_loc1=_single && selected_side(1)!="none"?[-_xc,0,_zc]:undef;
+    _pg_loc2=_single && selected_side(2)!="none"?[0,_yc,_zc]:undef;
+    _pg_loc3=_single && selected_side(3)!="none"?[0,-_yc,_zc]:undef;
+    _pg_loc4=_single && selected_side(4)!="none"?[0,0,_top]:undef;
+    _pg_loc5=_single?(front!="none"?[_xc,0,_zc]:left!="none"?[0,_yc,_zc]:back!="none"?[-_xc,0,_zc]:right!="none"?[0,-_yc,_zc]:top!="none"?[0,0,_top]:undef):undef;
+    _pg_loc6=_single?[0,0,_z]:undef;
+    _pg_cards=[
+        if(Labels_layout) [undef,"Layout",[
+            _pg_line("layout_mode",layout_mode),
+            _pg_line("all_sides",all_sides)],0],
+        if(Labels_connections_five_sides) [_pg_loc0,"Front",[
+            _pg_line("front",front)],1],
+        if(Labels_connections_five_sides) [_pg_loc1,"Back",[
+            _pg_line("back",back)],1],
+        if(Labels_connections_five_sides) [_pg_loc2,"Left",[
+            _pg_line("left",left)],1],
+        if(Labels_connections_five_sides) [_pg_loc3,"Right",[
+            _pg_line("right",right)],1],
+        if(Labels_connections_five_sides) [_pg_loc4,"Top",[
+            _pg_line("top",top)],1],
+        if(Labels_hinge_configuration) [undef,"Hinge configuration",[
+            _pg_line("view_mode",view_mode)],2],
+        if(Labels_hinge_configuration) [_pg_loc5,"Connector",[
+            _pg_line("hinge_axis",hinge_axis),
+            _pg_line("shaft_mode",shaft_mode)],2],
+        if(Labels_hinge_configuration) [_pg_loc6,"Body",[
+            _pg_line("include_cube_body",include_cube_body)],2],
+        if(Labels_station_distribution) [_pg_loc6,"Body",[
+            _pg_line("link_width",link_width)],3],
+        if(Labels_station_distribution) [undef,"Station distribution",[
+            _pg_line("link_count",link_count),
+            _pg_line("total_width",total_width)],3],
+        if(Labels_joint_dimensions) [_pg_loc5,"Joint dimensions",[
+            _pg_line("shaft_radius",shaft_radius),
+            _pg_line("socket_outer_radius",socket_outer_radius),
+            _pg_line("mouth_half_width",mouth_half_width),
+            _pg_line("fork_arm_thickness",fork_arm_thickness),
+            _pg_line("axial_end_gap",axial_end_gap),
+            _pg_line("fork_end_radius",fork_end_radius),
+            _pg_line("joint_fit",joint_fit)],4],
+        if(Labels_mount_and_optional_cube) [_pg_loc5,"Connector",[
+            _pg_line("mount_offset",mount_offset),
+            _pg_line("mount_bar_thickness",mount_bar_thickness),
+            _pg_line("mount_bar_height",mount_bar_height)],5],
+        if(Labels_mount_and_optional_cube) [_pg_loc6,"Body",[
+            _pg_line("cube_length",cube_length),
+            _pg_line("cube_height",cube_height)],5],
+        if(Labels_mount_and_optional_cube) [undef,"Mount and optional cube",[
+            _pg_line("assembly_angle",assembly_angle)],5],
+        if(Labels_color) [undef,"Color",[
+            _pg_line("male_color",male_color),
+            _pg_line("female_color",female_color)],6],
+        if(Labels_color) [_pg_loc6,"Body",[
+            _pg_line("body_color",body_color)],6]
+    ];
+    _pg_layout(_pg_cards,[-_r,-_r,-_r/2],[_r,_r,_r]);
+}
+if($preview && (Labels_layout ||
+    Labels_connections_five_sides ||
+    Labels_hinge_configuration ||
+    Labels_station_distribution ||
+    Labels_joint_dimensions ||
+    Labels_mount_and_optional_cube ||
+    Labels_color)) _pg_annotations();

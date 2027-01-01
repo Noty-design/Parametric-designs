@@ -29,10 +29,14 @@
    ========================================================================== */ 
 
 /* [View and print layout] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_view_and_print_layout = false;
 // Inspect the assembled bank or lay out the parts with the lid upside down.
 display_mode = "print_layout"; // [assembled:Assembled, print_layout:Print layout]
 
 /* [Size] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_size = false;
 // Outside width along X in mm.
 body_width = 120; // [60:5:140]
 // Outside depth along Y in mm.
@@ -45,6 +49,8 @@ wall_thickness = 3; // [2.4:0.2:6]
 bottom_thickness = 3; // [3:0.5:8]
 
 /* [Removable Lid] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_removable_lid = false;
 // Thickness of the flat top plate.
 lid_thickness = 4; // [3:0.5:7]
 // Distance the lid extends beyond each outside body wall.
@@ -61,6 +67,8 @@ coin_slot_length = 50; // [25:1:60]
 coin_slot_width = 6; // [3:0.5:10]
 
 /* [Minecraft Patterns] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_minecraft_patterns = false;
 // Design on the front wall. Choose Plain for a smooth face.
 front_pattern = "creeper"; // [plain:Plain, creeper:Creeper, grass:Grass, stone:Stone, diamond_ore:Diamond ore, crafting:Crafting]
 // Design on the back wall. Choose Plain for a smooth face.
@@ -83,6 +91,8 @@ pattern_protrusion = 2; // [0.3:0.1:3]
 pattern_recess_depth = 1.2; // [0.5:0.1:2.4]
 
 /* [Arms and Legs] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_arms_and_legs = false;
 // Independently enable block-style arm and leg pairs.
 include_arms = false;
 // Add a pair of feet under the box.
@@ -101,6 +111,8 @@ leg_depth = 15; // [8:1:25]
 leg_height = 36; // [20:2:55]
 
 /* [Color] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_color = false;
 // Preview colours assigned to the body, lid, limbs, and pixel details.
 body_color = "ForestGreen";
 // Lid preview colour.
@@ -383,3 +395,132 @@ if (display_mode == "assembled") {
         translate([body_width+arm_width+24, body_depth, lid_thickness])
             rotate([180,0,0]) removable_lid();
 }
+
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _p=display_mode!="assembled"; _w=body_width; _d=body_depth; _h=body_height;
+        _x=_p?_w/2:0; _y=_p?_d/2:0; _lid=_p?[1.5*_w+arm_width+24,_y,lid_thickness]:[0,0,_h+lid_thickness];
+    _pg_loc0=[_x+_w/2,_y,_h];
+    _pg_loc1=_lid+[-_w*.4,0,0];
+    _pg_loc2=_lid+[coin_slot_length/2,0,0];
+    _pg_loc3=[_x,_y-_d/2,_h/2];
+    _pg_loc4=include_arms?[_x-_w/2-arm_width/2,_y,arm_height/2]:undef;
+    _pg_loc5=include_legs?[_x+4+leg_width/2,_y-_d/2-leg_depth/2,leg_height/2]:undef;
+    _pg_cards=[
+        if(Labels_view_and_print_layout) [undef,"View and print layout",[
+            _pg_line("display_mode",display_mode)],0],
+        if(Labels_size) [_pg_loc0,"Size",[
+            _pg_line("body_width",body_width),
+            _pg_line("body_depth",body_depth),
+            _pg_line("body_height",body_height),
+            _pg_line("wall_thickness",wall_thickness),
+            _pg_line("bottom_thickness",bottom_thickness)],1],
+        if(Labels_removable_lid) [_pg_loc1,"Lid",[
+            _pg_line("lid_thickness",lid_thickness),
+            _pg_line("lid_overhang",lid_overhang),
+            _pg_line("lid_plug_depth",lid_plug_depth),
+            _pg_line("lid_plug_wall",lid_plug_wall),
+            _pg_line("lid_clearance",lid_clearance)],2],
+        if(Labels_removable_lid) [_pg_loc2,"Slot",[
+            _pg_line("coin_slot_length",coin_slot_length),
+            _pg_line("coin_slot_width",coin_slot_width)],2],
+        if(Labels_minecraft_patterns) [_pg_loc3,"Minecraft Patterns",[
+            _pg_line("front_pattern",front_pattern),
+            _pg_line("back_pattern",back_pattern),
+            _pg_line("left_pattern",left_pattern),
+            _pg_line("right_pattern",right_pattern),
+            _pg_line("pattern_mode",pattern_mode),
+            _pg_line("pattern_size",pattern_size),
+            _pg_line("pattern_gap",pattern_gap)],3],
+        if(Labels_minecraft_patterns) [undef,"Minecraft Patterns +",[
+            _pg_line("pattern_depth",pattern_depth),
+            _pg_line("pattern_protrusion",pattern_protrusion),
+            _pg_line("pattern_recess_depth",pattern_recess_depth)],3],
+        if(Labels_arms_and_legs) [_pg_loc4,"Arm",[
+            _pg_line("include_arms",include_arms),
+            _pg_line("arm_width",arm_width),
+            _pg_line("arm_depth",arm_depth),
+            _pg_line("arm_height",arm_height)],4],
+        if(Labels_arms_and_legs) [_pg_loc5,"Leg",[
+            _pg_line("include_legs",include_legs),
+            _pg_line("leg_width",leg_width),
+            _pg_line("leg_depth",leg_depth),
+            _pg_line("leg_height",leg_height)],4],
+        if(Labels_color) [_pg_loc0,"Box",[
+            _pg_line("body_color",body_color)],5],
+        if(Labels_color) [_pg_loc1,"Lid",[
+            _pg_line("lid_color",lid_color)],5],
+        if(Labels_color) [_pg_loc4,"Arm",[
+            _pg_line("limb_color",limb_color)],5],
+        if(Labels_color) [_pg_loc3,"Front",[
+            _pg_line("pattern_color",pattern_color)],5]
+    ];
+    _pg_layout(_pg_cards,[-_w/2,-_d/2,0],[_p?2*_w+arm_width+24:_w,_d,_h+lid_thickness]);
+}
+if($preview && (Labels_view_and_print_layout ||
+    Labels_size ||
+    Labels_removable_lid ||
+    Labels_minecraft_patterns ||
+    Labels_arms_and_legs ||
+    Labels_color)) _pg_annotations();

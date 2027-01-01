@@ -20,6 +20,8 @@
    ========================================================================== */
 
 /* [Main settings] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_main_settings = false;
 // The displayed name. Leave empty for a sign with decorative graphics only.
 name_text = "ELLA";
 // Select a wall/door sign or a keychain with an integral attachment tab.
@@ -28,6 +30,8 @@ plate_type = "door_sign"; // [door_sign:Door sign, keychain:Keychain]
 theme = "unicorn"; // [spiderman:Spider-Man, minecraft:Minecraft, unicorn:Unicorn]
 
 /* [Dimensions and mounting] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_dimensions_and_mounting = false;
 // Fit the sign to the name. Turn off to set the width and height manually.
 auto_size = true;
 // Sign width in mm when automatic sizing is off.
@@ -48,6 +52,8 @@ mount_holes = false;
 hole_diameter = 4; // [2.5:0.5:6.0]
 
 /* [Modular printing] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_modular_printing = false;
 // Modular export requires a full unicorn door sign with a name. Choose Standard for all other designs.
 modular_output = "standard"; // [standard:Standard complete sign, assembly:Modular assembly, base:Base, parts:Separate parts, exploded:Exploded view, mane:Mane, tail:Tail, name:Name, horn:Horn, base_color:Base colour volume, name_color:Name colour volume, horn_color:Horn colour volume, mane_color:Mane colour volume, tail_color:Tail colour volume]
 // Choose the colour layout for the modular mane and tail.
@@ -68,6 +74,8 @@ modular_hair_height = 1.2; // [0.6:0.1:2.0]
 modular_color_index = 0; // [0:Colour 1,1:Colour 2,2:Colour 3,3:Colour 4]
 
 /* [Unicorn graphics] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_unicorn_graphics = false;
 // Select the complete unicorn silhouette, a head above the sign, or an inset motif.
 unicorn_variant = "full_horse"; // [full_horse:Full unicorn, head_top:Head above sign, inside:Unicorn inside sign]
 // Display small decorative sparkles.
@@ -78,6 +86,8 @@ unicorn_eye_style = "closed"; // [closed:Closed eyes, open:Open eyes]
 unicorn_eye_lashes = true;
 
 /* [Unicorn - keyring hole] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_unicorn_keyring_hole = false;
 // Choose an attached loop or a hole in the mane. Auto uses the mane for a full unicorn and a loop for a sign.
 unicorn_keyhole_position = "auto"; // [auto:Automatic, loop:External loop, mane:Mane]
 // Move the hole or loop horizontally (mm). Near an edge, the base grows locally to support the hole.
@@ -86,6 +96,8 @@ unicorn_keyhole_offset_x = 0; // [-30:0.5:30]
 unicorn_keyhole_offset_y = 0; // [-30:0.5:30]
 
 /* [Unicorn - placement] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_unicorn_placement = false;
 // Horizontal name position adjustment (mm).
 unicorn_text_offset_x = 0; // [-40:0.5:40]
 // Vertical name position adjustment (mm).
@@ -94,6 +106,8 @@ unicorn_text_offset_y = 0; // [-25:0.5:25]
 unicorn_motif_scale = 100; // [70:5:120]
 
 /* [Spider-Man graphics] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_spider_man_graphics = false;
 // Select the stylized spider emblem or mask motif.
 spiderman_motif = "emblem"; // [emblem:Spider emblem, mask:Mask]
 // Motif size relative to its theme-specific reference size. Zero hides it.
@@ -106,12 +120,16 @@ motif_offset_y = 0; // [-20:1:20]
 show_spider_web = true;
 
 /* [Spider-Man - text] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_spider_man_text = false;
 // Horizontal adjustment of the name (mm).
 spiderman_text_offset_x = 0; // [-40:0.5:40]
 // Vertical adjustment of the name (mm).
 spiderman_text_offset_y = 0; // [-25:0.5:25]
 
 /* [Minecraft text] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_minecraft_text = false;
 // Horizontal adjustment of the name (mm).
 minecraft_text_offset_x = 0; // [-40:0.5:40]
 // Vertical adjustment of the name (mm).
@@ -120,6 +138,8 @@ minecraft_text_offset_y = 0; // [-25:0.5:25]
 minecraft_limit_text_position = true;
 
 /* [Color] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_color = false;
 // Turn off to use the four custom colours below.
 use_theme_palette = true;
 // Custom backing-plate color.
@@ -1257,3 +1277,160 @@ module p_color(part,i) {
     }
 
  }
+
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _u=theme=="unicorn"; _w=_u?u_width:plate_w; _h=_u?u_h:plate_h; _z=base_thickness;
+        _txt=_u?[u_text_x,u_text_y,_z+text_height]:theme=="minecraft"?[badge_w*.4+minecraft_text_offset_x,minecraft_text_offset_y,_z+text_height]:[badge_w*.4+spiderman_text_offset_x,spiderman_text_offset_y,_z+text_height];
+    _pg_loc0=_txt;
+    _pg_loc1=[-_w*.4,0,_z];
+    _pg_loc2=_u?[u_full?-_w*.27:u_head_x,u_full?_h*.44:u_head_y+u_hs*24,_z+relief_height]:undef;
+    _pg_loc3=_u?_txt:undef;
+    _pg_loc4=theme=="spiderman"?[-_w/2+badge_w,0,_z+relief_height]:undef;
+    _pg_loc5=theme=="spiderman"?_txt:undef;
+    _pg_loc6=theme=="minecraft"?_txt:undef;
+    _pg_cards=[
+        if(Labels_main_settings) [_pg_loc0,"Text",[
+            _pg_line("name_text",name_text)],0],
+        if(Labels_main_settings) [undef,"Main settings",[
+            _pg_line("plate_type",plate_type),
+            _pg_line("theme",theme)],0],
+        if(Labels_dimensions_and_mounting) [undef,"Dimensions and mounting",[
+            _pg_line("auto_size",auto_size)],1],
+        if(Labels_dimensions_and_mounting) [_pg_loc1,"Panel",[
+            _pg_line("manual_width",manual_width),
+            _pg_line("manual_height",manual_height),
+            _pg_line("base_thickness",base_thickness),
+            _pg_line("relief_height",relief_height),
+            _pg_line("mount_holes",mount_holes),
+            _pg_line("hole_diameter",hole_diameter)],1],
+        if(Labels_dimensions_and_mounting) [_pg_loc0,"Text",[
+            _pg_line("text_height",text_height),
+            _pg_line("text_frame_ratio",text_frame_ratio)],1],
+        if(Labels_modular_printing) [undef,"Modular printing",[
+            _pg_line("modular_output",modular_output)],2],
+        if(Labels_modular_printing) [_pg_loc2,"Unicorn",[
+            _pg_line("modular_hair_style",modular_hair_style),
+            _pg_line("modular_separate_horn",modular_separate_horn),
+            _pg_line("modular_hair_height",modular_hair_height)],2],
+        if(Labels_modular_printing) [_pg_loc0,"Text",[
+            _pg_line("modular_separate_name",modular_separate_name)],2],
+        if(Labels_modular_printing) [_pg_loc1,"Panel",[
+            _pg_line("modular_pocket_depth",modular_pocket_depth),
+            _pg_line("modular_fit_clearance",modular_fit_clearance),
+            _pg_line("modular_glue_gap",modular_glue_gap),
+            _pg_line("modular_color_index",modular_color_index)],2],
+        if(Labels_unicorn_graphics) [_pg_loc2,"Unicorn graphics",[
+            _pg_line("unicorn_variant",unicorn_variant),
+            _pg_line("unicorn_show_stars",unicorn_show_stars),
+            _pg_line("unicorn_eye_style",unicorn_eye_style),
+            _pg_line("unicorn_eye_lashes",unicorn_eye_lashes)],3],
+        if(Labels_unicorn_keyring_hole) [_pg_loc2,"Unicorn - keyring hole",[
+            _pg_line("unicorn_keyhole_position",unicorn_keyhole_position),
+            _pg_line("unicorn_keyhole_offset_x",unicorn_keyhole_offset_x),
+            _pg_line("unicorn_keyhole_offset_y",unicorn_keyhole_offset_y)],4],
+        if(Labels_unicorn_placement) [_pg_loc3,"Unicorn text",[
+            _pg_line("unicorn_text_offset_x",unicorn_text_offset_x),
+            _pg_line("unicorn_text_offset_y",unicorn_text_offset_y)],5],
+        if(Labels_unicorn_placement) [_pg_loc2,"Unicorn",[
+            _pg_line("unicorn_motif_scale",unicorn_motif_scale)],5],
+        if(Labels_spider_man_graphics) [_pg_loc4,"Spider-Man graphics",[
+            _pg_line("spiderman_motif",spiderman_motif),
+            _pg_line("motif_scale_percent",motif_scale_percent),
+            _pg_line("motif_offset_x",motif_offset_x),
+            _pg_line("motif_offset_y",motif_offset_y),
+            _pg_line("show_spider_web",show_spider_web)],6],
+        if(Labels_spider_man_text) [_pg_loc5,"Spider-Man - text",[
+            _pg_line("spiderman_text_offset_x",spiderman_text_offset_x),
+            _pg_line("spiderman_text_offset_y",spiderman_text_offset_y)],7],
+        if(Labels_minecraft_text) [_pg_loc6,"Minecraft text",[
+            _pg_line("minecraft_text_offset_x",minecraft_text_offset_x),
+            _pg_line("minecraft_text_offset_y",minecraft_text_offset_y),
+            _pg_line("minecraft_limit_text_position",minecraft_limit_text_position)],8],
+        if(Labels_color) [undef,"Color",[
+            _pg_line("use_theme_palette",use_theme_palette)],9],
+        if(Labels_color) [_pg_loc1,"Panel",[
+            _pg_line("custom_base_color",custom_base_color),
+            _pg_line("custom_detail_color",custom_detail_color),
+            _pg_line("custom_accent_color",custom_accent_color)],9],
+        if(Labels_color) [_pg_loc0,"Text",[
+            _pg_line("custom_text_color",custom_text_color)],9],
+        if(Labels_color) [_pg_loc2,"Unicorn",[
+            _pg_line("hair_color_1",hair_color_1),
+            _pg_line("hair_color_2",hair_color_2),
+            _pg_line("hair_color_3",hair_color_3),
+            _pg_line("hair_color_4",hair_color_4)],9]
+    ];
+    _pg_layout(_pg_cards,[-_w/2,-_h*.8,0],[_w/2,_h*1.3,base_thickness+relief_height+text_height]);
+}
+if($preview && (Labels_main_settings ||
+    Labels_dimensions_and_mounting ||
+    Labels_modular_printing ||
+    Labels_unicorn_graphics ||
+    Labels_unicorn_keyring_hole ||
+    Labels_unicorn_placement ||
+    Labels_spider_man_graphics ||
+    Labels_spider_man_text ||
+    Labels_minecraft_text ||
+    Labels_color)) _pg_annotations();

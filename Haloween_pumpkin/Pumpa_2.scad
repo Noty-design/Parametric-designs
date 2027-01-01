@@ -60,10 +60,14 @@ include <BOSL2/rounding.scad>
 // =============================================================================
 
 /* [View and print layout] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_view_and_print_layout = false;
 // Inspect the assembly or arrange parts for printing. Arms only isolates the arm pair.
 layout = "Print layout"; // [Assembled, Print layout, Arms only]
 
 /* [Dimensions] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_dimensions = false;
 // The pumpkin's maximum width along the X axis.
 pumpkin_width = 150; // [80:5:280]
 // The pumpkin's maximum depth along the Y axis.
@@ -74,6 +78,8 @@ pumpkin_height = 125; // [70:5:240]
 wall_thickness = 3; // [2:0.5:6]
 
 /* [Face and pattern] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_face_and_pattern = false;
 // Selects which 2D mask is cut through the pumpkin's front wall.
 face_expression = "Scary"; // [Happy, Laughing, Silly, Winking, Surprised, Mischievous, Angry, Scary, Vampire, Ghost]
 // Chooses radial pattern or separate ornaments on the pumpkin's exterior.
@@ -84,6 +90,8 @@ rib_count = 10; // [6:1:18]
 pattern_depth = 4; // [1:0.5:8]
 
 /* [Lids] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_lids = false;
 // Portions of the upper section as a separate top lid.
 removable_top = true;
 // Portions of the lower section as a separate bottom plate.
@@ -96,6 +104,8 @@ lip_height = 10; // [8:1:12]
 lid_fastening = "Bayonet"; // [Bayonet, Slip_fit:Slip fit]
 
 /* [Bayonet lock] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_bayonet_lock = false;
 // How far the bayonet lug is rotated from entry hole to locked position.
 locking_turn_angle = 20; // [15:1:30]
 // Diameter of the three cylindrical bayonet lugs.
@@ -108,10 +118,14 @@ locking_ring_thickness = 3; // [3:0.5:5]
 locking_clearance = 0.3; // [0.15:0.05:0.6]
 
 /* [FDM settings] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_fdm_settings = false;
 // Angle limit in degrees for the sloped printing transitions.
 maximum_overhang_angle = 40; // [30:1:45]
 
 /* [Cable hole] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_cable_hole = false;
 // Creates a teardrop-shaped cable hole through the pumpkin's rear wall.
 cable_hole_enabled = false;
 // Diameter of the cable hole's round main section.
@@ -120,6 +134,8 @@ cable_hole_diameter = 8; // [4:0.5:20]
 cable_hole_height = 30; // [15:1:80]
 
 /* [Stem] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_stem = false;
 // Visible height of the detachable, curved stem.
 stem_height = 22; // [12:1:40]
 // Radius where the stem meets the pumpkin's top side.
@@ -134,6 +150,8 @@ stem_curve = 8; // [0:1:15]
 attachment_clearance = 0.25; // [0.01:0.01:0.6]
 
 /* [Handle and pins] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_handle_and_pins = false;
 // Enables handle plus the two holes in the pumpkin body.
 print_handle = true;
 // Handle width as a percentage of the pumpkin width.
@@ -152,6 +170,8 @@ handle_fit_clearance = 0.2; // [0.05:0.05:0.5]
 handle_mount_fraction = 0.73; // [0.65:0.01:0.78]
 
 /* [Arms and feet] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_arms_and_feet = false;
 // Enables arms plus arm holes in the pumpkin body.
 print_arms = true;
 // Lay flat keeps base angle. Reaching up rotates profile by 25 degrees.
@@ -164,6 +184,8 @@ attachment_diameter = 8; // [6:1:12]
 attachment_length = 7; // [5:1:10]
 
 /* [Arm style and details] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_arm_style_and_details = false;
 // Selects the arm's and hand's 2D silhouette.
 arm_type = "Normal"; // [Normal, Claws, Skeleton, Holding lantern]
 // For skeleton arms, export the base and details separately for two colours.
@@ -176,6 +198,8 @@ skeleton_detail_height = 0.8; // [0.4:0.1:1.2]
 arm_edge_radius = 1; // [0.5:0.1:1.4]
 
 /* [Color] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_color = false;
 // Color/material marking for the skeleton's supporting arm geometry.
 skeleton_base_color = "Black";
 // Color/material marking for the raised bone inlays.
@@ -1503,3 +1527,167 @@ if (layout == "Assembled") {
             translate([side * 30, -pumpkin_depth - 75, 0])
                 printable_foot();
 }
+
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _p=layout=="Print layout"; _w=pumpkin_width*(_p?1.9:.9); _h=pumpkin_height;
+    _pg_loc0=[pumpkin_width/2,0,_h/2];
+    _pg_loc1=[0,-pumpkin_depth/2,_h*.5];
+    _pg_loc2=_p && removable_top?[pumpkin_width+25,0,0]:[0,0,_h];
+    _pg_loc3=[0,0,0];
+    _pg_loc4=cable_hole_enabled?[0,pumpkin_depth/2,cable_hole_height]:undef;
+    _pg_loc5=_p?[pumpkin_width+25,-pumpkin_depth*.6-25,stem_base_radius]:[0,0,_h+stem_height/2];
+    _pg_loc6=!print_handle?undef:_p?[0,pumpkin_depth/2+25,0]:[0,0,_h+handle_clearance];
+    _pg_loc7=print_arms?(_p?[45,-pumpkin_depth-25,0]:[pumpkin_width/2,0,_h*.49]):undef;
+    _pg_loc8=print_feet?(_p?[30,-pumpkin_depth-75,0]:[pumpkin_width*.12,0,-10]):undef;
+    _pg_cards=[
+        if(Labels_view_and_print_layout) [undef,"View and print layout",[
+            _pg_line("layout",layout)],0],
+        if(Labels_dimensions) [_pg_loc0,"Body",[
+            _pg_line("pumpkin_width",pumpkin_width),
+            _pg_line("wall_thickness",wall_thickness)],1],
+        if(Labels_dimensions) [_pg_loc1,"Face",[
+            _pg_line("pumpkin_depth",pumpkin_depth)],1],
+        if(Labels_dimensions) [_pg_loc2,"Lid",[
+            _pg_line("pumpkin_height",pumpkin_height)],1],
+        if(Labels_face_and_pattern) [_pg_loc1,"Face and pattern",[
+            _pg_line("face_expression",face_expression),
+            _pg_line("surface_pattern",surface_pattern),
+            _pg_line("rib_count",rib_count),
+            _pg_line("pattern_depth",pattern_depth)],2],
+        if(Labels_lids) [_pg_loc2,"Lid",[
+            _pg_line("removable_top",removable_top),
+            _pg_line("fit_clearance",fit_clearance),
+            _pg_line("lip_height",lip_height),
+            _pg_line("lid_fastening",lid_fastening)],3],
+        if(Labels_lids) [_pg_loc3,"Bottom",[
+            _pg_line("removable_bottom",removable_bottom)],3],
+        if(Labels_bayonet_lock) [_pg_loc2,"Bayonet lock",[
+            _pg_line("locking_turn_angle",locking_turn_angle),
+            _pg_line("locking_tab_diameter",locking_tab_diameter),
+            _pg_line("locking_tab_height",locking_tab_height),
+            _pg_line("locking_ring_thickness",locking_ring_thickness),
+            _pg_line("locking_clearance",locking_clearance)],4],
+        if(Labels_fdm_settings) [undef,"FDM settings",[
+            _pg_line("maximum_overhang_angle",maximum_overhang_angle)],5],
+        if(Labels_cable_hole) [_pg_loc4,"Port",[
+            _pg_line("cable_hole_enabled",cable_hole_enabled),
+            _pg_line("cable_hole_diameter",cable_hole_diameter)],6],
+        if(Labels_cable_hole) [_pg_loc2,"Lid",[
+            _pg_line("cable_hole_height",cable_hole_height)],6],
+        if(Labels_stem) [_pg_loc5,"Stem",[
+            _pg_line("stem_height",stem_height),
+            _pg_line("stem_base_radius",stem_base_radius),
+            _pg_line("stem_peg_diameter",stem_peg_diameter),
+            _pg_line("stem_peg_length",stem_peg_length),
+            _pg_line("stem_curve",stem_curve),
+            _pg_line("attachment_clearance",attachment_clearance)],7],
+        if(Labels_handle_and_pins) [_pg_loc6,"Handle and pins",[
+            _pg_line("print_handle",print_handle),
+            _pg_line("handle_width_percent",handle_width_percent),
+            _pg_line("handle_thickness",handle_thickness),
+            _pg_line("handle_plate_thickness",handle_plate_thickness),
+            _pg_line("handle_clearance",handle_clearance),
+            _pg_line("handle_pin_diameter",handle_pin_diameter),
+            _pg_line("handle_fit_clearance",handle_fit_clearance)],8],
+        if(Labels_handle_and_pins) [undef,"Handle and pins +",[
+            _pg_line("handle_mount_fraction",handle_mount_fraction)],8],
+        if(Labels_arms_and_feet) [_pg_loc7,"Arm",[
+            _pg_line("print_arms",print_arms),
+            _pg_line("arm_pose",arm_pose),
+            _pg_line("attachment_diameter",attachment_diameter),
+            _pg_line("attachment_length",attachment_length)],9],
+        if(Labels_arms_and_feet) [_pg_loc8,"Foot",[
+            _pg_line("print_feet",print_feet)],9],
+        if(Labels_arm_style_and_details) [_pg_loc7,"Arm style and details",[
+            _pg_line("arm_type",arm_type),
+            _pg_line("arm_part",arm_part),
+            _pg_line("skeleton_details",skeleton_details),
+            _pg_line("skeleton_detail_height",skeleton_detail_height),
+            _pg_line("arm_edge_radius",arm_edge_radius)],10],
+        if(Labels_color) [_pg_loc7,"Arm",[
+            _pg_line("skeleton_base_color",skeleton_base_color),
+            _pg_line("skeleton_detail_color",skeleton_detail_color),
+            _pg_line("limb_color",limb_color)],11],
+        if(Labels_color) [_pg_loc0,"Body",[
+            _pg_line("body_color",body_color)],11],
+        if(Labels_color) [_pg_loc5,"Stem",[
+            _pg_line("stem_color",stem_color)],11],
+        if(Labels_color) [_pg_loc6,"Handle",[
+            _pg_line("handle_color",handle_color)],11]
+    ];
+    _pg_layout(_pg_cards,[-_w,_p?-pumpkin_depth-100:-pumpkin_depth,-15],[_w,pumpkin_depth,pumpkin_height+stem_height+handle_clearance]);
+}
+if($preview && (Labels_view_and_print_layout ||
+    Labels_dimensions ||
+    Labels_face_and_pattern ||
+    Labels_lids ||
+    Labels_bayonet_lock ||
+    Labels_fdm_settings ||
+    Labels_cable_hole ||
+    Labels_stem ||
+    Labels_handle_and_pins ||
+    Labels_arms_and_feet ||
+    Labels_arm_style_and_details ||
+    Labels_color)) _pg_annotations();

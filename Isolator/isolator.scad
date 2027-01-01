@@ -39,6 +39,8 @@
 
 
 /* [Chain] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_chain = false;
 // Number of complete insulators in the chain.
 insulator_count = 1; // [1:1:20]
 // Number of ceramic plates, or sheds, in each repeated insulator unit.
@@ -51,6 +53,8 @@ link_style = "half_donuts"; // [full_rings:Full rings, half_donuts:Half donuts, 
 show_end_half_links = false;
 
 /* [Dimension Display] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_dimension_display = false;
 // Annotate the first unit, every unit or none. Switch off for a clean export.
 dimension_display = "first_insulator"; // [off:Off, first_insulator:First insulator, all_insulators:All insulators]
 // Clearance between the model envelope and its dimension lines.
@@ -65,6 +69,8 @@ _dimension_tick_length = 2.5; // [1:0.5:10]
 _dimension_decimals = 1; // [0:1:2]
 
 /* [Holes for Custom Links] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_holes_for_custom_links = false;
 // Cut holes in the end caps for separate connectors or cord.
 custom_link_holes_enabled = true;
 // Drill just the chain ends or both ends of each unit.
@@ -79,6 +85,8 @@ custom_link_hole_cap_position = 0.5; // [0.15:0.05:0.85]
 custom_link_hole_extra_cut = 6; // [1:1:20]
 
 /* [Half-Link Rotation] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_half_link_rotation = false;
 // Tilt the half rings about X in degrees.
 half_link_rotation_x = 0; // [-90:5:90]
 // Global Y rotation applied to every half link, providing a sideways tilt.
@@ -89,6 +97,8 @@ half_link_rotation_z = 0; // [0:5:355]
 half_link_rotation_step_per_insulator = 0; // [-90:5:90]
 
 /* [Individual end rotations] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_individual_end_rotations = false;
 // Lower-link-only X adjustment, added after the global X rotation.
 lower_half_link_extra_rotation_x = 0; // [-90:5:90]
 // Lower-link-only Y adjustment, added after the global Y rotation.
@@ -103,6 +113,8 @@ upper_half_link_extra_rotation_y = 0; // [-90:5:90]
 upper_half_link_extra_rotation_z = 0; // [-180:5:180]
 
 /* [Ceramic Insulator Plates] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_ceramic_insulator_plates = false;
 // Maximum outside radius of each ceramic plate or shed.
 plate_outer_radius = 4; // [4:1:70]
 // Radius of the central ceramic neck running through the plate stack.
@@ -117,6 +129,8 @@ plate_spacing = 3; // [3:1:28]
 edge_bead_radius = 0.5; // [0.4:0.1:4]
 
 /* [Plate profile] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_plate_profile = false;
 // Use sloped undersides in place of the classic beaded profile.
 support_friendly_plates = true;
 // Adjust the underside curve together with Plate bowl curve.
@@ -135,6 +149,8 @@ plate_bowl_curve = 1.65; // [0.7:0.05:3]
 plate_bowl_fill = 0.12; // [0:0.02:1]
 
 /* [Metal Hardware] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_metal_hardware = false;
 // Radius of the continuous metal rod passing through each insulator unit.
 center_rod_radius = 2; // [1.5:0.1:10]
 // Main radius of the cylindrical metal fitting at each end of a unit.
@@ -149,6 +165,8 @@ end_terminal_height = 2; // [0.2:0.1:30]
 connection_overlap = 1; // [0.2:0.1:5]
 
 /* [Links] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_links = false;
 // Major radius from a link's centre to the centreline of its round section.
 link_ring_radius = 3; // [3:1:40]
 // Minor radius, or material thickness, of full and partial torus links.
@@ -159,6 +177,8 @@ half_link_overlap_angle = 8; // [0:1:24]
 link_lug_radius = 2; // [2:0.2:12]
 
 /* [Color] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_color = false;
 // Preview colour shared by all dimension lines, ticks, and labels.
 dimension_color = "DeepSkyBlue"; // 24
 // Preview colour of the ceramic plates.
@@ -762,3 +782,159 @@ module partial_torus(major_radius, minor_radius, start_angle, sweep_angle) {
             translate([major_radius, 0, 0])
                 circle(r=minor_radius);
 }
+
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _r=insulator_visual_radius+3; _h=body_chain_height/2; _l=link_style!="none" && (insulator_count>1 || show_end_half_links);
+    _pg_loc0=[plate_outer_radius,0,-_h+end_cap_height+plate_height/2];
+    _pg_loc1=_l?[0,0,-_h+unit_height+insulator_gap/2]:undef;
+    _pg_loc2=dimension_display!="off"?[-_r,0,-_h+unit_height/2]:undef;
+    _pg_loc3=[0,0,-_h+end_cap_height/2];
+    _pg_loc4=[center_rod_radius,0,-_h+unit_height/2];
+    _pg_cards=[
+        if(Labels_chain) [undef,"Chain",[
+            _pg_line("insulator_count",insulator_count),
+            _pg_line("link_style",link_style)],0],
+        if(Labels_chain) [_pg_loc0,"Plate",[
+            _pg_line("plates_per_insulator",plates_per_insulator)],0],
+        if(Labels_chain) [_pg_loc1,"Link",[
+            _pg_line("insulator_gap",insulator_gap),
+            _pg_line("show_end_half_links",show_end_half_links)],0],
+        if(Labels_dimension_display) [_pg_loc2,"Dimension Display",[
+            _pg_line("dimension_display",dimension_display),
+            _pg_line("dimension_offset",dimension_offset),
+            _pg_line("dimension_text_size",dimension_text_size),
+            _pg_line("_dimension_line_radius",_dimension_line_radius),
+            _pg_line("_dimension_tick_length",_dimension_tick_length),
+            _pg_line("_dimension_decimals",_dimension_decimals)],1],
+        if(Labels_holes_for_custom_links) [_pg_loc3,"Holes for Custom Links",[
+            _pg_line("custom_link_holes_enabled",custom_link_holes_enabled),
+            _pg_line("custom_link_hole_placement",custom_link_hole_placement),
+            _pg_line("custom_link_hole_radius",custom_link_hole_radius),
+            _pg_line("custom_link_hole_rotation_z",custom_link_hole_rotation_z),
+            _pg_line("custom_link_hole_cap_position",custom_link_hole_cap_position),
+            _pg_line("custom_link_hole_extra_cut",custom_link_hole_extra_cut)],2],
+        if(Labels_half_link_rotation) [_pg_loc1,"Half-Link Rotation",[
+            _pg_line("half_link_rotation_x",half_link_rotation_x),
+            _pg_line("half_link_rotation_y",half_link_rotation_y),
+            _pg_line("half_link_rotation_z",half_link_rotation_z),
+            _pg_line("half_link_rotation_step_per_insulator",half_link_rotation_step_per_insulator)],3],
+        if(Labels_individual_end_rotations) [_pg_loc1,"Individual end rotations",[
+            _pg_line("lower_half_link_extra_rotation_x",lower_half_link_extra_rotation_x),
+            _pg_line("lower_half_link_extra_rotation_y",lower_half_link_extra_rotation_y),
+            _pg_line("lower_half_link_extra_rotation_z",lower_half_link_extra_rotation_z),
+            _pg_line("upper_half_link_extra_rotation_x",upper_half_link_extra_rotation_x),
+            _pg_line("upper_half_link_extra_rotation_y",upper_half_link_extra_rotation_y),
+            _pg_line("upper_half_link_extra_rotation_z",upper_half_link_extra_rotation_z)],4],
+        if(Labels_ceramic_insulator_plates) [_pg_loc0,"Ceramic Insulator Plates",[
+            _pg_line("plate_outer_radius",plate_outer_radius),
+            _pg_line("plate_neck_radius",plate_neck_radius),
+            _pg_line("plate_rim_thickness",plate_rim_thickness),
+            _pg_line("plate_height",plate_height),
+            _pg_line("plate_spacing",plate_spacing),
+            _pg_line("edge_bead_radius",edge_bead_radius)],5],
+        if(Labels_plate_profile) [_pg_loc0,"Plate profile",[
+            _pg_line("support_friendly_plates",support_friendly_plates),
+            _pg_line("plate_underside_slope",plate_underside_slope),
+            _pg_line("plate_upward_rounding",plate_upward_rounding),
+            _pg_line("plate_cone_depth",plate_cone_depth),
+            _pg_line("plate_cone_rounding",plate_cone_rounding),
+            _pg_line("plate_support_rim_thickness",plate_support_rim_thickness),
+            _pg_line("plate_bowl_curve",plate_bowl_curve)],6],
+        if(Labels_plate_profile) [undef,"Plate profile +",[
+            _pg_line("plate_bowl_fill",plate_bowl_fill)],6],
+        if(Labels_metal_hardware) [_pg_loc4,"Core",[
+            _pg_line("center_rod_radius",center_rod_radius)],7],
+        if(Labels_metal_hardware) [_pg_loc3,"Cap",[
+            _pg_line("end_cap_radius",end_cap_radius),
+            _pg_line("end_cap_height",end_cap_height),
+            _pg_line("end_terminal_radius",end_terminal_radius),
+            _pg_line("end_terminal_height",end_terminal_height),
+            _pg_line("connection_overlap",connection_overlap)],7],
+        if(Labels_links) [_pg_loc1,"Links",[
+            _pg_line("link_ring_radius",link_ring_radius),
+            _pg_line("link_ring_thickness",link_ring_thickness),
+            _pg_line("half_link_overlap_angle",half_link_overlap_angle),
+            _pg_line("link_lug_radius",link_lug_radius)],8],
+        if(Labels_color) [_pg_loc2,"Dimensions",[
+            _pg_line("dimension_color",dimension_color)],9],
+        if(Labels_color) [_pg_loc0,"Plate",[
+            _pg_line("ceramic_color",ceramic_color)],9],
+        if(Labels_color) [_pg_loc3,"Cap",[
+            _pg_line("metal_color",metal_color)],9],
+        if(Labels_color) [_pg_loc1,"Link",[
+            _pg_line("link_color",link_color)],9]
+    ];
+    _pg_layout(_pg_cards,[-_r,-_r,-_h-insulator_gap],[_r,_r,_h+insulator_gap]);
+}
+if($preview && (Labels_chain ||
+    Labels_dimension_display ||
+    Labels_holes_for_custom_links ||
+    Labels_half_link_rotation ||
+    Labels_individual_end_rotations ||
+    Labels_ceramic_insulator_plates ||
+    Labels_plate_profile ||
+    Labels_metal_hardware ||
+    Labels_links ||
+    Labels_color)) _pg_annotations();

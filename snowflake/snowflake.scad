@@ -23,6 +23,8 @@
   ========================================================================== */
 
 /* [Ornament and display] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_ornament_and_display = false;
 // Make one flat snowflake or two slotted panels that fit together.
 ornament_type = "flat"; // [flat:Flat ornament, interlocking:Two-panel 3D ornament]
 // View mode applies to an individual design and to the selected gallery.
@@ -41,6 +43,8 @@ variation_seed = 17; // [0:1:99999]
 export_component = "all"; // [all:Show both materials, base:Base only, accent:Through-body accent only, accent_top:Overlay top only, accent_bottom:Overlay bottom only]
 
 /* [Snowflake dimensions] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_snowflake_dimensions = false;
 // Diameter is the primary size setting. Everything decorative follows it.
 snowflake_diameter = 90; // [30:5:300]
 // Keep material thickness independent: it controls printed strength and slot fit.
@@ -51,6 +55,8 @@ minimum_feature_width = 1.2; // [0.8:0.2:2.0]
 print_spacing = 12; // [4:1:30]
 
 /* [Geometry proportions] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_geometry_proportions = false;
 // Main arm width multiplier. Use 1 for the original proportions.
 arm_thickness_factor = 1.00; // [0.60:0.05:1.60]
 // Branch width multiplier relative to the selected design.
@@ -65,6 +71,8 @@ center_size_factor = 1.00; // [0.65:0.05:1.35]
 center_line_factor = 1.00; // [0.65:0.05:1.40]
 
 /* [Procedural branching] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_procedural_branching = false;
 // Angle in degrees between the main arm and its branches.
 branch_angle = 45; // [20:1:75]
 // Amount of procedural variation. Set to 0 for a more regular pattern.
@@ -73,6 +81,8 @@ branch_variation = 0.25; // [0:0.05:0.45]
 detail_factor = 1.00; // [0.00:0.25:1.50]
 
 /* [Center decoration] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_center_decoration = false;
 // Enable the centre frame selected below, including circular and star frames.
 show_hexagon = true;
 // Frame around the centre. Requires Show hexagon.
@@ -83,6 +93,8 @@ hexagon_radius_ratio = 0.40; // [0.25:0.01:0.55]
 flat_center_cutout = false;
 
 /* [Hanging feature] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_hanging_feature = false;
 // The hanging feature is always attached directly to a selected radial arm.
 hanger_style = "arm_hole"; // [arm_hole:Reinforced hole in arm, arm_loop:Ring on arm tip, none:No hanging feature]
 // Choose the hanging arm. The six arms are numbered 0 to 5.
@@ -91,18 +103,24 @@ hanger_arm_index = 1; // [0:1:5]
 hanger_size_factor = 1.00; // [0.75:0.05:1.40]
 
 /* [Surface finish] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_surface_finish = false;
 // Convex clips the complete snowflake against a single spherical-cap lens.
 surface_finish = "flat"; // [flat:Flat upper surface, convex:Convex raised upper surface]
 // Extra height in mm at the peak of the convex surface.
 convex_height = 1.0; // [0.2:0.2:2.6]
 
 /* [Coloured accent] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_coloured_accent = false;
 // Add a second material along the branches. Choose its construction below.
 accent_enabled = false;
 // Through-body is the recommended mode for precise multi-material slicing.
 accent_construction = "through"; // [through:Through-body material, overlay:Surface-only icing]
 
 /* [Surface overlay] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_surface_overlay = false;
 // Overlay only. Choose which faces receive the surface detail.
 accent_sides = "both"; // [top:Top side, bottom:Bottom side, both:Both sides]
 // Automatic accent height: a fraction of the structural panel thickness.
@@ -111,6 +129,8 @@ accent_height_factor = 0.25; // [0.05:0.05:0.50]
 accent_thickness = 0; // [0:0.01:2.00]
 
 /* [Through-body relief] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_through_body_relief = false;
 // Follow matches the base surface and its convex lens. Raised adds extra height.
 accent_height_mode = "follow"; // [follow:Same thickness as snowflake, raised:Raised color]
 // Raised through-body colour only. Choose the faces it extends beyond.
@@ -119,6 +139,8 @@ accent_raise_sides = "both"; // [top:Top side, bottom:Bottom side, both:Both sid
 accent_raise_factor = 0.10; // [0:0.05:0.75]
 
 /* [Accent line widths] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_accent_line_widths = false;
 // Relative length of the branch tracing, retaining the same design topology.
 accent_scale = 0.99; // [0.80:0.01:1.00]
 // Fraction removed from the line width. At 0.45 the accent keeps 55 percent.
@@ -131,10 +153,14 @@ accent_main_arm_factor = 0.75; // [0.40:0.05:1.00]
 accent_center_factor = 0.75; // [0.40:0.05:1.00]
 
 /* [Interlocking fit] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_interlocking_fit = false;
 // Extra slot width in mm for interlocking panels. Increase if assembly is tight.
 slot_clearance = 0.30; // [0.10:0.05:0.80]
 
 /* [Color] */
+// Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
+Labels_color = false;
 // Accent colour in the preview. Use a colour name or #RRGGBB.
 accent_color = "#6EC9EF";
 // Preview colour of panel A.
@@ -673,3 +699,155 @@ else if (gallery == "gallery_2") gallery_preview(2);
 else if (gallery == "gallery_3") gallery_preview(3);
 else if (view_mode == "assembled") assembled_preview();
 else print_layout();
+
+// Parameter guides for the preview. Each card groups controls for one feature.
+// A card without a leader refers to the view or to an unavailable feature.
+function _pg_x(p,t)=[p.x,p.y*cos(t)-p.z*sin(t),p.y*sin(t)+p.z*cos(t)];
+function _pg_y(p,t)=[p.x*cos(t)+p.z*sin(t),p.y,p.z*cos(t)-p.x*sin(t)];
+function _pg_z(p,t)=[p.x*cos(t)-p.y*sin(t),p.x*sin(t)+p.y*cos(t),p.z];
+function _pg_screen(p)=_pg_x(_pg_y(_pg_z(p,-$vpr.z),-$vpr.y),-$vpr.x);
+function _pg_rot(p,v)=_pg_z(_pg_y(_pg_x(p,v.x),v.y),v.z);
+function _pg_clip(s,n=38)=len(s)<=n?s:str(_pg_clip_tail(s,n-3),"...");
+function _pg_clip_tail(s,n)=n<1?"":str(_pg_clip_tail(s,n-1),s[n-1]);
+function _pg_line(name,v)=str(name,"  ",_pg_clip(str(v),max(9,43-len(name))));
+function _pg_h(card)=2.8+1.79*len(card[2]);
+function _pg_sum(a,i=0)=i==len(a)?0:a[i]+_pg_sum(a,i+1);
+function _pg_yp(c,mid)=is_undef(c[0])?mid:_pg_screen(c[0]).y;
+module _pg_draw(c,side,at,sz){
+    hue=["#126987","#873E83","#1E7761","#B54425","#39509A","#9C395D","#675028"][c[3]%7];
+    lines=c[2];
+    w=(max([for(t=concat([c[1]],lines)) len(t)])*.88+2.25)*sz;
+    h=(_pg_h(c)-.52)*sz;
+    translate(at) {
+        color("#F3F7FC") translate([side<0?-w:0,-h/2,0]) cube([w,h,.08*sz]);
+        color(hue) translate([side<0?-.3*sz:0,-h/2,.08*sz]) cube([.3*sz,h,.10*sz]);
+        for(i=[-1:len(lines)-1])
+            color(i<0?hue:"#112D44")
+                translate([side*.87*sz,h/2-sz*(1.16+(i+1)*1.79),.13*sz])
+                    linear_extrude(.09*sz)
+                        text(i<0?c[1]:lines[i],size=sz,font="Liberation Mono:style=Bold",
+                            halign=side<0?"right":"left",valign="center",$fn=10);
+    }
+    if(!is_undef(c[0])){
+        p=_pg_screen(c[0]);
+        tip=p+[0,0,.62*sz];
+        src=at+[0,0,.13*sz]; v=tip-src;
+        az=atan2(v.y,v.x); el=atan2(v.z,norm([v.x,v.y]));
+        color(hue) translate(p) cylinder(h=.62*sz,r=.09*sz,$fn=8);
+        for(edge=[1,0]) color(edge?"#FFFFFF":hue) translate([0,0,-edge*.18*sz]){
+            translate(src) rotate([0,90-el,az]) cylinder(h=norm(v),r=(edge?.16:.09)*sz,$fn=8);
+            translate(tip) rotate([0,-el,az]) scale(edge?[1.17,1.34,1]:[1,1,1])
+                linear_extrude(.14*sz) polygon([[0,0],[-1.45*sz,.54*sz],[-1.45*sz,-.54*sz]]);
+        }
+    }
+}
+module _pg_layout(cards,lo,hi){
+    pts=concat([for(x=[lo.x,hi.x],y=[lo.y,hi.y],z=[lo.z,hi.z]) _pg_screen([x,y,z])],
+               [for(c=cards) if(!is_undef(c[0])) _pg_screen(c[0])]);
+    x0=min([for(p=pts)p.x]); x1=max([for(p=pts)p.x]);
+    y0=min([for(p=pts)p.y]); y1=max([for(p=pts)p.y]); ym=(y0+y1)/2;
+    sz=max(.08,max(x1-x0,y1-y0)*.023);
+    front=max([for(p=pts)p.z])+sz;
+    for(side=[-1,1]){
+        col=[for(i=[0:len(cards)-1]) let(q=cards[i][0])
+             if(is_undef(q)?(i%2==0?1:-1)==side:(_pg_screen(q).x<(x0+x1)/2?-1:1)==side) cards[i]];
+        total=_pg_sum([for(c=col)_pg_h(c)])*sz;
+        space=max(0,y1-y0-total);
+        if(len(col)) for(i=[0:len(col)-1]){
+            y=_pg_yp(col[i],ym);
+            before=_pg_sum([for(j=[0:len(col)-1]) let(yj=_pg_yp(col[j],ym))
+                if(yj<y || (yj==y && j<i)) _pg_h(col[j])]);
+            cy=ym-total/2+(before+_pg_h(col[i])/2)*sz+space*(y-ym)/max(.001,y1-y0);
+            rotate($vpr) _pg_draw(col[i],side,[side<0?x0-3.5*sz:x1+3.5*sz,cy,front],sz);
+        }
+    }
+}
+module _pg_annotations(){
+    _flat=ornament_type=="flat"; _g=gallery!="none"; _split=!_flat && view_mode=="print" && part_selection=="both";
+        _d=R+hanger_outer_diameter; _w=_split?_d*2:_d; _x=_split?-(snowflake_diameter+hanger_outer_diameter+print_spacing)/2:0; _z=panel_thickness; _c=_g?undef:[_x,0,_z];
+    _pg_loc0=_g?undef:[_x-R,0,_z];
+    _pg_loc1=_g?undef:[_x+R*.66,0,_z];
+    _pg_loc2=_c;
+    _pg_loc3=_g || hanger_style=="none"?undef:[-_x,0,_z]+_pg_z([hanger_style=="arm_loop"?R:hole_position,0,0],hanger_arm_index*60);
+    _pg_cards=[
+        if(Labels_ornament_and_display) [undef,"Ornament and display",[
+            _pg_line("ornament_type",ornament_type),
+            _pg_line("view_mode",view_mode),
+            _pg_line("gallery",gallery),
+            _pg_line("part_selection",part_selection),
+            _pg_line("snowflake_style",snowflake_style),
+            _pg_line("design_number",design_number),
+            _pg_line("variation_seed",variation_seed)],0],
+        if(Labels_ornament_and_display) [undef,"Ornament and display +",[
+            _pg_line("export_component",export_component)],0],
+        if(Labels_snowflake_dimensions) [_pg_loc0,"Tip",[
+            _pg_line("snowflake_diameter",snowflake_diameter),
+            _pg_line("panel_thickness",panel_thickness),
+            _pg_line("minimum_feature_width",minimum_feature_width)],1],
+        if(Labels_snowflake_dimensions) [undef,"Snowflake dimensions",[
+            _pg_line("print_spacing",print_spacing)],1],
+        if(Labels_geometry_proportions) [_pg_loc1,"Arm",[
+            _pg_line("arm_thickness_factor",arm_thickness_factor),
+            _pg_line("branch_thickness_factor",branch_thickness_factor),
+            _pg_line("branch_length_factor",branch_length_factor),
+            _pg_line("branch_density_factor",branch_density_factor)],2],
+        if(Labels_geometry_proportions) [_pg_loc2,"Center",[
+            _pg_line("center_size_factor",center_size_factor),
+            _pg_line("center_line_factor",center_line_factor)],2],
+        if(Labels_procedural_branching) [_pg_loc1,"Procedural branching",[
+            _pg_line("branch_angle",branch_angle),
+            _pg_line("branch_variation",branch_variation),
+            _pg_line("detail_factor",detail_factor)],3],
+        if(Labels_center_decoration) [_pg_loc2,"Center decoration",[
+            _pg_line("show_hexagon",show_hexagon),
+            _pg_line("center_pattern",center_pattern),
+            _pg_line("hexagon_radius_ratio",hexagon_radius_ratio),
+            _pg_line("flat_center_cutout",flat_center_cutout)],4],
+        if(Labels_hanging_feature) [_pg_loc3,"Hanging feature",[
+            _pg_line("hanger_style",hanger_style),
+            _pg_line("hanger_arm_index",hanger_arm_index),
+            _pg_line("hanger_size_factor",hanger_size_factor)],5],
+        if(Labels_surface_finish) [_pg_loc0,"Surface finish",[
+            _pg_line("surface_finish",surface_finish),
+            _pg_line("convex_height",convex_height)],6],
+        if(Labels_coloured_accent) [_pg_loc1,"Coloured accent",[
+            _pg_line("accent_enabled",accent_enabled),
+            _pg_line("accent_construction",accent_construction)],7],
+        if(Labels_surface_overlay) [_pg_loc1,"Surface overlay",[
+            _pg_line("accent_sides",accent_sides),
+            _pg_line("accent_height_factor",accent_height_factor),
+            _pg_line("accent_thickness",accent_thickness)],8],
+        if(Labels_through_body_relief) [_pg_loc1,"Through-body relief",[
+            _pg_line("accent_height_mode",accent_height_mode),
+            _pg_line("accent_raise_sides",accent_raise_sides),
+            _pg_line("accent_raise_factor",accent_raise_factor)],9],
+        if(Labels_accent_line_widths) [_pg_loc1,"Arm",[
+            _pg_line("accent_scale",accent_scale),
+            _pg_line("accent_inset",accent_inset),
+            _pg_line("accent_min_line_width",accent_min_line_width),
+            _pg_line("accent_main_arm_factor",accent_main_arm_factor)],10],
+        if(Labels_accent_line_widths) [_pg_loc2,"Center",[
+            _pg_line("accent_center_factor",accent_center_factor)],10],
+        if(Labels_interlocking_fit) [_pg_loc2,"Interlocking fit",[
+            _pg_line("slot_clearance",slot_clearance)],11],
+        if(Labels_color) [_pg_loc1,"Arm",[
+            _pg_line("accent_color",accent_color)],12],
+        if(Labels_color) [_pg_loc0,"Tip",[
+            _pg_line("assembled_first_color",assembled_first_color),
+            _pg_line("assembled_second_color",assembled_second_color)],12]
+    ];
+    _pg_layout(_pg_cards,[-_w,-_d,-_d*.15],[_w,_d,_flat?panel_thickness*2:_d]);
+}
+if($preview && (Labels_ornament_and_display ||
+    Labels_snowflake_dimensions ||
+    Labels_geometry_proportions ||
+    Labels_procedural_branching ||
+    Labels_center_decoration ||
+    Labels_hanging_feature ||
+    Labels_surface_finish ||
+    Labels_coloured_accent ||
+    Labels_surface_overlay ||
+    Labels_through_body_relief ||
+    Labels_accent_line_widths ||
+    Labels_interlocking_fit ||
+    Labels_color)) _pg_annotations();

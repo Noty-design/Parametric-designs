@@ -1,0 +1,111 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "01 U1 - Great White Shark - PETG - 0.4 mm": {
+            "Layout": "Plate",
+            "Length": "256",
+            "Quality": "Normal",
+            "Open_mouth": "false",
+            "Clearance": "0.38",
+            "Swivel_clearance": "0.4",
+            "Species": "Classic",
+            "Colour_mode": "Natural"
+        },
+        "02 U1 - Joint Test": {
+            "Layout": "Fit",
+            "Length": "256",
+            "Quality": "Normal",
+            "Clearance": "0.38",
+            "Swivel_clearance": "0.4",
+            "Species": "Classic",
+            "Colour_mode": "Natural"
+        },
+        "03 Upright Tail": {
+            "Layout": "Assembly",
+            "Fin_rotation": "90",
+            "Open_mouth": "false",
+            "Length": "256",
+            "Species": "Classic",
+            "Colour_mode": "Natural"
+        },
+        "04 Swimming": {
+            "Layout": "Swim",
+            "Length": "256",
+            "Tail_sweep": "48",
+            "Fin_rotation": "90",
+            "Species": "Classic",
+            "Colour_mode": "Natural"
+        },
+        "05 Open Jaws": {
+            "Layout": "Assembly",
+            "Length": "256",
+            "Open_mouth": "true",
+            "Fin_rotation": "90",
+            "Species": "Classic",
+            "Colour_mode": "Natural"
+        },
+        "06 Species Gallery": {
+            "Species": "Classic",
+            "Layout": "Gallery",
+            "Quality": "Draft",
+            "Fin_rotation": "90",
+            "Length": "256",
+            "Colour_mode": "Natural"
+        },
+        "07 U1 - Hammerhead Shark": {
+            "Layout": "Plate",
+            "Length": "256",
+            "Quality": "Normal",
+            "Open_mouth": "false",
+            "Clearance": "0.38",
+            "Swivel_clearance": "0.4",
+            "Species": "Hammerhead",
+            "Colour_mode": "Natural"
+        },
+        "08 U1 - Thresher Shark": {
+            "Layout": "Plate",
+            "Length": "256",
+            "Quality": "Normal",
+            "Open_mouth": "false",
+            "Clearance": "0.38",
+            "Swivel_clearance": "0.4",
+            "Species": "Thresher",
+            "Colour_mode": "Natural"
+        },
+        "09 U1 - Bluefin Tuna": {
+            "Layout": "Plate",
+            "Length": "256",
+            "Quality": "Normal",
+            "Open_mouth": "false",
+            "Clearance": "0.38",
+            "Swivel_clearance": "0.4",
+            "Species": "Tuna",
+            "Colour_mode": "Natural"
+        },
+        "10 U1 - Salmon": {
+            "Layout": "Plate",
+            "Length": "256",
+            "Quality": "Normal",
+            "Open_mouth": "false",
+            "Clearance": "0.38",
+            "Swivel_clearance": "0.4",
+            "Species": "Salmon",
+            "Colour_mode": "Natural"
+        },
+        "11 U1 - Northern Pike": {
+            "Layout": "Plate",
+            "Length": "256",
+            "Quality": "Normal",
+            "Open_mouth": "false",
+            "Clearance": "0.38",
+            "Swivel_clearance": "0.4",
+            "Species": "Pike",
+            "Colour_mode": "Natural"
+        },
+        "12 Original Colours": {
+            "Species": "Classic",
+            "Layout": "Plate",
+            "Colour_mode": "Original"
+        }
+    }
+}
