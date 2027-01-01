@@ -3,7 +3,6 @@
     "parameterSets": {
         "00 Galleri": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "gallery_original",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -36,7 +35,6 @@
         },
         "01 Pac-Man": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -69,7 +67,6 @@
         },
         "02 Pac-Man stängd": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "0",
             "button_press": "0",
@@ -102,7 +99,6 @@
         },
         "03 Pac-Man klassisk": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "26",
             "button_press": "0",
@@ -135,7 +131,6 @@
         },
         "04 WALL-E": {
             "character": "wall_e",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "9",
             "button_press": "0",
@@ -168,7 +163,6 @@
         },
         "05 Among Us": {
             "character": "crew",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -201,7 +195,6 @@
         },
         "06 Astrodroid": {
             "character": "droid",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "8",
             "button_press": "0",
@@ -234,7 +227,6 @@
         },
         "07 Mus": {
             "character": "mouse",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "9",
             "button_press": "0",
@@ -267,7 +259,6 @@
         },
         "08 Mus med spetsiga öron": {
             "character": "mouse",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "10",
             "button_press": "0",
@@ -300,7 +291,6 @@
         },
         "09 Prov utan fjäder": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "0",
             "button_press": "0",
@@ -333,7 +323,6 @@
         },
         "10 Galleri Sonic": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "gallery_sonic",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -366,7 +355,6 @@
         },
         "11 Sonic": {
             "character": "sonic",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -399,7 +387,6 @@
         },
         "12 Tails": {
             "character": "tails",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -432,7 +419,6 @@
         },
         "13 Knuckles": {
             "character": "knuckles",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -465,7 +451,6 @@
         },
         "14 Amy Rose": {
             "character": "amy",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -498,7 +483,6 @@
         },
         "15 Shadow": {
             "character": "shadow",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -531,7 +515,6 @@
         },
         "16 Metal Sonic": {
             "character": "metal",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -564,7 +547,6 @@
         },
         "30 Galleri Arcade": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "gallery_arcade",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -597,7 +579,6 @@
         },
         "31 Mario": {
             "character": "mario",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -630,7 +611,6 @@
         },
         "32 Luigi": {
             "character": "luigi",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -663,7 +643,6 @@
         },
         "33 Kirby": {
             "character": "kirby",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -696,7 +675,6 @@
         },
         "34 Blinky": {
             "character": "blinky",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -729,7 +707,6 @@
         },
         "35 Boo": {
             "character": "boo",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -762,7 +739,6 @@
         },
         "40 Galleri Space": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "gallery_space",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -795,7 +771,6 @@
         },
         "41 Darth Vader": {
             "character": "vader",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -828,7 +803,6 @@
         },
         "42 Stormtrooper": {
             "character": "trooper",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -861,7 +835,6 @@
         },
         "43 Grogu": {
             "character": "grogu",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -894,7 +867,6 @@
         },
         "44 BB-8": {
             "character": "bb8",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -927,7 +899,6 @@
         },
         "45 EVE": {
             "character": "eve",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -960,7 +931,6 @@
         },
         "46 Bender": {
             "character": "bender",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -993,7 +963,6 @@
         },
         "50 Galleri Animals": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "gallery_animals",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -1026,7 +995,6 @@
         },
         "51 Cat": {
             "character": "cat",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -1059,7 +1027,6 @@
         },
         "52 Dog": {
             "character": "pup",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -1092,7 +1059,6 @@
         },
         "53 Panda": {
             "character": "panda",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -1125,7 +1091,6 @@
         },
         "54 Frog": {
             "character": "frog",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -1158,7 +1123,6 @@
         },
         "55 Bunny": {
             "character": "bunny",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -1191,7 +1155,6 @@
         },
         "60 Galleri Legends": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "gallery_legends",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -1224,7 +1187,6 @@
         },
         "61 Cyclops": {
             "character": "cyclops",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -1257,7 +1219,6 @@
         },
         "62 Vampire": {
             "character": "vamp",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -1290,7 +1251,6 @@
         },
         "63 Dragon": {
             "character": "dragon",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -1323,7 +1283,6 @@
         },
         "64 Zombie": {
             "character": "zombie",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -1356,7 +1315,6 @@
         },
         "65 Unicorn": {
             "character": "unicorn",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -1389,7 +1347,6 @@
         },
         "66 Viking": {
             "character": "viking",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -1422,7 +1379,6 @@
         },
         "17 Sonic - pivot": {
             "character": "sonic",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -1455,7 +1411,6 @@
         },
         "18 Sonic - pivot plate": {
             "character": "sonic",
-            "ring_fit": "normal",
             "display_mode": "print_plate",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -1488,7 +1443,6 @@
         },
         "19 Sonic - centre section": {
             "character": "sonic",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -1522,7 +1476,6 @@
         },
         "20 Pac-Man - cylinder": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -1555,7 +1508,6 @@
         },
         "21 Pac-Man - cylinder plate": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "print_plate",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -1588,7 +1540,6 @@
         },
         "22 Pac-Man - plate with arm wedges": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "print_plate",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -1621,7 +1572,6 @@
         },
         "23 Pac-Man - fixed plate": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "print_plate",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -1654,7 +1604,6 @@
         },
         "24 Pac-Man - sign": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -1698,7 +1647,6 @@
         },
         "25 Sign plate": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "print_plate",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -1742,7 +1690,6 @@
         },
         "26 Sign plate rows": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "print_plate",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -1786,7 +1733,6 @@
         },
         "27 Sign storage": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "80",
             "button_press": "0",
@@ -1830,7 +1776,6 @@
         },
         "28 Sign - centre section": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -1875,7 +1820,6 @@
         },
         "29 Sonic - sign": {
             "character": "sonic",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "6",
             "button_press": "0",
@@ -1919,7 +1863,6 @@
         },
         "70 Cylinder - high": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -1963,7 +1906,6 @@
         },
         "71 Cylinder - middle": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -2007,7 +1949,6 @@
         },
         "72 Cylinder - low": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -2051,7 +1992,6 @@
         },
         "73 Cylinder - sign plate": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "print_plate",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -2095,7 +2035,6 @@
         },
         "74 Right glove - cylinder": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -2139,7 +2078,6 @@
         },
         "75 Right glove - cylinder plate": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "print_plate",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -2183,7 +2121,6 @@
         },
         "76 Left glove - fixed": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -2227,7 +2164,6 @@
         },
         "77 Left glove - fixed plate": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "print_plate",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -2271,7 +2207,6 @@
         },
         "78 Robot claw - cylinder": {
             "character": "wall_e",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -2315,7 +2250,6 @@
         },
         "79 Spiked glove - pivot": {
             "character": "knuckles",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -2359,7 +2293,6 @@
         },
         "80 Sign - plate with printed wedges": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "print_plate",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -2403,7 +2336,6 @@
         },
         "81 Sign - rows with printed wedges": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "print_plate",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -2447,7 +2379,6 @@
         },
         "82 Sign rows - centre section": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -2492,7 +2423,6 @@
         },
         "83 My message - plate": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "print_plate",
             "lid_open_angle": "19",
             "button_press": "0",
@@ -2536,7 +2466,6 @@
         },
         "84 Open with sign tray": {
             "character": "pacman",
-            "ring_fit": "normal",
             "display_mode": "assembled",
             "lid_open_angle": "80",
             "button_press": "0",

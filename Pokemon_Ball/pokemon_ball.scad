@@ -78,10 +78,7 @@ ball_diameter = 77.78; // [60:0.01:140]
 crown_profile = "sphere"; // [sphere:Original sphere,light:Light - variable layers,dome:Dome - 0.20 mm,dome_light:Dome Light - variable layers,fine:Fine - short bridge,coarse:Standard - thicker roof]
 
 /* [Assembly fit] */
-// Total difference between shell ID and ring OD in mm. Reprint both rings only.
-// Press Fit has no nominal clearance. Try Normal first, then Tight if needed.
-ring_fit = "normal"; // [normal:Normal - 0.20 mm,tight:Tight - 0.10 mm,press_fit:Press Fit - 0.00 mm]
-// Adaptive adjusts the button and spring clips. Ring fit is independent.
+// Adaptive adjusts only the button and spring clips. The rings always use Press Fit.
 fit_profile = "adaptive"; // [adaptive:Adaptive - firmer snaps,original:Original]
 // Fine adjustment in mm for adaptive button and spring snaps. Positive increases retention. Start at zero and print the test pieces first.
 fit_trim = 0.00; // [-0.08:0.02:0.08]
@@ -335,10 +332,9 @@ eye_radius=adaptive_fit ? 2.48 : 2.53;
 eye_side=adaptive_fit ? 0.26 : 0.38;
 // The four shell catches need axial clearance even with a line-to-line skirt.
 seat_gap=0.10;
-assert(ring_fit=="normal" || ring_fit=="tight" || ring_fit=="press_fit", "Choose a ring fit.");
-ring_diameter_gap=ring_fit=="normal" ? 0.20 : ring_fit=="tight" ? 0.10 : 0;
+ring_diameter_gap=0; // Press Fit, nominally line to line.
 skirt_gap=ring_diameter_gap/2;
-echo(str("Ring fit ",ring_fit," | diameter gap ",ring_diameter_gap," mm | per side ",skirt_gap," mm | axial gap ",seat_gap," mm"));
+echo(str("Ring fit Press Fit | diameter gap ",ring_diameter_gap," mm | per side ",skirt_gap," mm | axial gap ",seat_gap," mm"));
 pivot_gap=adaptive_fit ? 0.17 : 0.22;
 snap_floor=adaptive_fit ? -1.99 : -1.95;
 step_z=-2.13;

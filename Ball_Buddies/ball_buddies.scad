@@ -53,8 +53,6 @@ peg_gap = 0.13; // [0:0.01:0.35]
 /* [Mechanism] */
 // Two working latches hold the mouth on both sides. Reprint both shells and rings together. Turn off for the original single-button parts.
 dual_buttons = true;
-// Reprint both rings only. Press Fit adds four small contact pads to a zero-clearance skirt.
-ring_fit = "normal"; // [normal:Normal - 0.20 mm,tight:Tight - 0.10 mm,line_fit:Zero - 0.00 mm,press_fit:Press Fit - four grip pads]
 // Radial overlap on the upper ring. Reprint the buttons only. Use the same engagement on both sides.
 hook_engagement = 0.85; // [0.70:0.05:0.85]
 // Vertical play above the latch shelf. Increase if the hook will not seat. Original 0.30 mm.
@@ -297,12 +295,11 @@ eye_mouth=adaptive_fit ? hundredths(bounded(spring_mouth-0.20-0.10*size_bias-fit
 eye_radius=adaptive_fit ? 2.48 : 2.53;
 eye_side=adaptive_fit ? 0.26 : 0.38;
 // The four shell catches need axial clearance even with a line-to-line skirt.
-seat_gap=ring_fit=="press_fit" ? 0.06 : 0.10;
-grip_pad=ring_fit=="press_fit" ? 0.05 : 0;
-assert(ring_fit=="normal" || ring_fit=="tight" || ring_fit=="line_fit" || ring_fit=="press_fit", "Choose a ring fit.");
-ring_diameter_gap=ring_fit=="normal" ? 0.20 : ring_fit=="tight" ? 0.10 : 0;
+seat_gap=0.06;
+grip_pad=0.05; // Four local Press Fit pads per ring.
+ring_diameter_gap=0; // Press Fit, nominally line to line.
 skirt_gap=ring_diameter_gap/2;
-echo(str("Ring fit ",ring_fit," | diameter gap ",ring_diameter_gap," mm | per side ",skirt_gap," mm | grip pads ",grip_pad," mm | axial gap ",seat_gap," mm"));
+echo(str("Ring fit Press Fit | diameter gap ",ring_diameter_gap," mm | per side ",skirt_gap," mm | grip pads ",grip_pad," mm | axial gap ",seat_gap," mm"));
 pivot_gap=adaptive_fit ? 0.17 : 0.22;
 snap_floor=adaptive_fit ? -1.99 : -1.95;
 step_z=-2.13;
@@ -416,7 +413,7 @@ module skirt_pads(arc) {
 module mating_skirt() {
     edge=0.30;
     arc=[for(i=[0:32]) let(p=arc_pt(inner_r,i)) [p[1],p[0]-skirt_gap]];
-    if(grip_pad>0) skirt_pads(arc);
+    skirt_pads(arc);
     rotate_extrude(convexity=4)
         polygon(concat([[0,0],[arc[0][1],0]],
             [for(p=arc) if(p[0]<rim_h-edge) [p[1],p[0]]],
