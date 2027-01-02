@@ -212,14 +212,15 @@ function pos(i) = i==0?[0,0,0]:pos(i-1)+xyz(pitch(i),unit_angle(i));
 function full_length() = (folding?5.8+.943*Head_length:1.60*Head_length+.006)*D + length_to(N-1) + (.505+Tip_length)*tip_mm;
 // Rings wind counterclockwise in the YZ plane. Triangulate curved strips
 // explicitly so all faces stay planar at any setting.
-module loft(rings,tip=undef,round_end=false) {
-    n=len(rings[0]); m=len(rings);
-    polyhedron(points=concat([for(r=rings) each r],is_undef(tip)?[]:[tip]),faces=concat(
+function strip_faces(n,m,tip=undef,round_end=false) = concat(
         is_undef(tip)?[[for(j=[0:n-1]) j]]:[for(j=[0:n-1]) [m*n,j,(j+1)%n]],
         [for(i=[0:m-2],j=[0:n-1]) let(a=i*n+j,b=i*n+(j+1)%n)
             each [[a,a+n,b+n],[a,b+n,b]]],
         round_end ? [for(j=[1:n-2]) let(a=(m-1)*n) [a,a+j+1,a+j]]
-                  : [[for(j=[n-1:-1:0]) (m-1)*n+j]]),convexity=8);
+                  : [[for(j=[n-1:-1:0]) (m-1)*n+j]]);
+module loft(rings,tip=undef,round_end=false) {
+    polyhedron(points=concat([for(r=rings) each r],is_undef(tip)?[]:[tip]),
+        faces=strip_faces(len(rings[0]),len(rings),tip,round_end),convexity=8);
 }
 
 // Cross section of the soft outer shell, with a chord on the bed.
@@ -264,22 +265,19 @@ function dorsal_ring(i,x,w,d,e,p,u) = let(
         edge=abs(q[1]-c)-r,
         lift=rings || cobra?0:h*s*(.35*gauss(edge/(.064*w))+.65*smooth(-edge/(.11*w))))
         q+[0,0,lift]];
-module shell(a,b,p,i=1) {
-    start=.505*a; end=p+.36*b;
-    fillet=.085;
-    // Band patterns have no raised dorsal relief. The regular back uses
-    // extra axial stations only when Extra Fine is selected.
-    raised=Skin!="Scales" && Relief_height>0 && !rings && !cobra;
-    rows=fn>64?24:12;
-    k=fn/8;
-    scale([1,flank_factor(b),1]) loft(concat(
+function shell_points(i) = let(a=dia(i-1),b=dia(i),p=pitch(i),
+    start=.505*a,end=p+.36*b,fillet=.085,k=fn/8,rows=back_steps)
+    [for(r=concat(
         front(a,flank_factor(b)),
-        raised ?
+        raised_back ?
         [for(j=[1:rows-1]) let(t=j/rows) dorsal_ring(i,mix(start+fillet*a,end-fillet*b,t),
             mix(a,b,t)*(1+.009*sin(180*t)),a,b,p,t)] :
         [for(j=[1:4]) let(t=j/5) edge_ring(mix(start+fillet*a,end-fillet*b,t),mix(a,b,t)*(1+.009*sin(180*t)),0)],
         [for(j=[0:k]) let(t=90*j/k,u=fillet*sin(t)) edge_ring(end-fillet*b+u*b,b,fillet*(1-cos(t)))]
-    ));
+    )) each r];
+module shell(b) {
+    scale([1,flank_factor(b),1])
+        polyhedron(points=$shell_points,faces=shell_faces,convexity=8);
 }
 // A rigid print-in-place tip has one straight axis. The plate planner
 // uses the very same sections as the exported part and the unfolded views.
@@ -311,11 +309,18 @@ module tail(d) {
 
 // Revolved captive ball. The tapered foot starts on the bed.
 // The underside of the connecting bar bridges between two printed islands.
+// Use the same angular grid for each mating ball and socket. Base it
+// on the larger radius, rounding up to a multiple of eight to keep the
+// equator, foot and roof stations. Visible surfaces keep their full grid.
+function bearing_steps(d) = let(r=.249*d+C,
+    chord_error=fn>64?.005:fn==64?.011:.015)
+    min(fn,max(32,8*ceil(180/acos(1-chord_error/r)/8)));
 module stud(d) {
+    steps=bearing_steps(d);
     r=.249*d; z=.392*d;
-    rotate_extrude(convexity=4)
+    rotate_extrude(convexity=4,$fn=steps)
         polygon(concat([[0,0],[.109*d,0]],
-            [for(i=[0:fn*3/8]) let(t=-45+135*i/(fn*3/8))
+            [for(i=[0:steps*3/8]) let(t=-45+135*i/(steps*3/8))
                 [max(0,r*cos(t)),z+r*sin(t)]]));
     w=.102*d; h=.12*d; f=.033*d;
     loft([for(x=[.11*d,.56*d])
@@ -325,10 +330,11 @@ module stud(d) {
 // The lower opening provides extra room for the foot. The roof closes
 // on a 45-degree slope. Clearance is an absolute offset in mm.
 module pocket(d) {
+    steps=bearing_steps(d);
     r=.249*d+C; z=.392*d;
-    rotate_extrude(convexity=4)
+    rotate_extrude(convexity=4,$fn=steps)
         polygon(concat([[0,-1],[.178*d+C,-1],[.178*d+C,0]],
-            [for(i=[0:fn/4]) let(t=-35+80*i/(fn/4)) [r*cos(t),z+r*sin(t)]],
+            [for(i=[0:steps/4]) let(t=-35+80*i/(steps/4)) [r*cos(t),z+r*sin(t)]],
             [[0,z+sqrt(2)*r]]));
     // Keep the entire swept opening. Add a pitched roof above its
     // old flat ceiling so the slot closes inwards from both sides.
@@ -491,7 +497,7 @@ module solid_link(i) {
         stud(a);
         if(i==N) tail(a);
         else difference() {
-            shell(a,dia(i),pitch(i),i);
+            shell(dia(i));
             translate([pitch(i),0,0]) pocket(dia(i));
         }
     }
@@ -518,6 +524,12 @@ motif = cobra?"Cobra":Species=="Corn"?"Saddles":Species=="Adder"?"Zigzag":
     Species=="Diamondback"?"Diamonds":Species=="Garter"?"Garter":
     !scaled?Skin:Pattern=="Diamondback"?"Diamonds":Pattern;
 rings = motif=="Rings" || motif=="King";
+// Only the positions change between links. Reuse connectivity across
+// the chain and compute the vertices once per link for all colour cuts.
+raised_back = Skin!="Scales" && Relief_height>0 && !rings && !cobra;
+back_steps = raised_back ? (fn>64?24:12) : 5;
+shell_rows = (Segment_gap>=14.5?fn/8+1:fn/4+2) + back_steps + fn/8;
+shell_faces = strip_faces(fn+1,shell_rows);
 function slot(name) = name=="Body"?0:name=="Scales"?1:
     name=="Markings"?2:name=="Details"?3:-1;
 iris_slot = Eye_source=="Custom"?4:slot(Eye_source);
@@ -834,7 +846,7 @@ function cobra_tile(i,z) = let(
     gap<span?2:gap<span+.057?3:0;
 module skin_cut(i,k,fast) {
     whole_scales=cobra && scaled && i>0;
-    if(whole_scales) plates(i,[for(z=tiles(i)) if(cobra_tile(i,z)==k) z]);
+    if(whole_scales) plates(i,[for(z=$link_tiles) if(cobra_tile(i,z)==k) z]);
     intersection(){
         difference(){
             if(whole_scales) band_core(i,fast);
@@ -887,7 +899,7 @@ module band_mask(i,outer,pad=0) {
 module surface_link(i,fast) {
     union(){
         base_link(i,fast);
-        if(scaled) plates(i,tiles(i));
+        if(scaled) plates(i,$link_tiles);
     }
 }
 // Keep each raised scale in a single filament. Cutting through a narrow
@@ -901,11 +913,11 @@ function band_slot(i,z) = let(d=dia(i-1),e=dia(i),
 module band_core(i,fast) {
     difference() {
         base_link(i,fast);
-        if(scaled && seam==0) plates(i,tiles(i));
+        if(scaled && seam==0) plates(i,$link_tiles);
     }
 }
 module band_part(i,k,fast) {
-    if(scaled) plates(i,[for(z=tiles(i)) if(band_slot(i,z)==k) z]);
+    if(scaled) plates(i,[for(z=$link_tiles) if(band_slot(i,z)==k) z]);
     if(k==0) difference(){band_core(i,fast);band_mask(i,true,-seam);}
     if(k==2) intersection(){band_core(i,fast);band_mask(i,false,seam);}
     if(k==3 && motif=="Rings") intersection(){
@@ -915,7 +927,7 @@ module band_part(i,k,fast) {
 }
 // Original tile patterns keep the solid-colour core and inset scale roots.
 module tile_part(i,k,fast) {
-    ts=tiles(i);
+    ts=$link_tiles;
     if(k==0) difference(){
         base_link(i,fast);
         if(seam==0) plates(i,ts);
@@ -1309,6 +1321,8 @@ module hinged(angle){
 }
 
 module link(i,fast=false) {
+    $shell_points = i>0 && i<N && !fast ? shell_points(i) : [];
+    $link_tiles = scaled ? tiles(i) : [];
     if(i==0 && folding) hinged(Layout=="Raise"?Lift_angle:0);
     else if(channel<0 && !Use_colors) surface_link(i,fast);
     else for(k=[0:5])
@@ -1426,7 +1440,7 @@ function footprints(q,a,h,t,d)=[for(i=[0:len(q)]) let(
     outline=i==0?h:i==len(q)?t:body_outline(i,d),
     origin=q[max(i-1,0)])
     [for(v=outline) origin+rot2(v,a[i])]];
-function extent1(pts,axis)=let(z=[for(p=pts)p*axis]) [min(z),max(z)];
+function extent1(pts,axis)=let(z=pts*axis) [min(z),max(z)];
 function separated(p,q,u,gap)=let(x=extent1(p,u),y=extent1(q,u))
     max(y[0]-x[1],x[0]-y[1])>=gap;
 function clear_pair(p,q,a,b,gap) =
@@ -1480,7 +1494,7 @@ function wind(L,a)=[for(i=0,p=[0,0];i<=len(L);
 // On an early rejection we need only a subset of the outer envelope.
 // For every orientation within +/- 3 degrees of a trial, the same two
 // points give a lower bound on the width. Never reject a borderline fit.
-function min_projection(points,u)=let(x=[for(p=points)p*u],
+function min_projection(points,u)=let(x=points*u,
     lo=search(min(x),x)[0],hi=search(max(x),x)[0],
     v=points[hi]-points[lo])
     (v*u)*cos(3)-abs(v*[-u[1],u[0]])*sin(3);
@@ -1492,7 +1506,7 @@ function coarse_miss(q,a,d)=let(
         if(min_projection(pts,axis2(-j))<=w && min_projection(pts,axis2(90-j))<=y) j])
     len(possible)==0;
 function try_winding(pattern,data,h,t)=let(
-    d=data[0],n=len(d),a=pattern[2]/1000)
+    d=data[0],n=len(d),a=unpack(pattern[2])/1000)
     len(a)!=n+1 || !bend_ok(a,d) ? undef :
     let(q=wind(data[1],a))
     coarse_miss(q,a,d) ? undef :
@@ -1533,7 +1547,7 @@ function extended_outline(i,d) = let(a=d[i-1],b=d[i],p=.48*(a+b),
             [mix(.59*a,p+.275*b,u),mix(a,b,u)*(.501+.0045*sin(180*u))]],
         [for(k=[0:6]) [p+(.275+.085*sin(15*k))*b,(.416+.085*cos(15*k))*b]]))
     concat(upper,[for(v=upper)[v[0],-v[1]]]);
-function try_inner(row,h,t) = let(base_n=row[0],a=row[2]/1000,n=len(a)-1,
+function try_inner(row,h,t) = let(base_n=row[0],a=unpack(row[2])/1000,n=len(a)-1,
     d=[for(i=[0:n-1]) D-(D-tip_mm)*pow(min(1,i/(base_n-1)),Taper)])
     !bend_ok(a,d) ? undef :
     let(q=wind([for(i=[1:n-1]) .48*(d[i-1]+d[i])],a))
@@ -1564,8 +1578,10 @@ function choose_count(n,h,t,automatic) = let(
             adaptive(n,h,t,g2) : undef)
     !is_undef(trial) ? trial :
     let(plan=skip?undef:solve_plate(h,t,g,data),
-        fit=skip?undef:best_fit(plan[2]))
-    automatic && n>12 && (skip || !plan_ok(plan,fit)) ? choose_count(n-1,h,t,true)
+        // A colliding automatic candidate cannot win at any rotation.
+    rejected=skip || (automatic && n>12 && len(plan[3])>0),
+    fit=rejected?undef:best_fit(plan[2]))
+    automatic && n>12 && (rejected || !plan_ok(plan,fit)) ? choose_count(n-1,h,t,true)
         : [n,plan,fit,plan_ok(plan,fit),"Round"];
 
 // Precomputed direction sets, indexed by link count and reference diameter.
@@ -1573,7 +1589,7 @@ function choose_count(n,h,t,automatic) = let(
 function unpack(v)=[for(i=0,a=0;i<len(v);a=a+v[i],i=i+1) (a+v[i])%360000];
 // The wider hood needs additional space in the outer turn. All candidates
 // pass the same footprint and joint checks as the standard spirals.
-windings = [for(row=concat(hood>0?[
+windings = concat(hood>0?[
     [25,27,[146888,17946,12297,17123,17946,17946,17946,17946,17946,17946,17946,17946,17946,8536,17946,17946,17946,17946,17946,17946,17946,14728,-4521,17946,17265,16431]],
     [26,27,[146892,17946,12305,17182,17946,17946,17946,17946,17946,17946,17946,17946,17946,15439,17946,17946,17946,17946,17946,17946,17946,6593,-6840,17620,17946,16556,15605]],
     [27,27,[146897,17946,12311,15774,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,17946,2734,4909,17620,17946,16556,9605,16431]],
@@ -1797,8 +1813,8 @@ windings = [for(row=concat(hood>0?[
     [145,27,[118566,17945,17945,17945,6091,1331,904,-1498,8815,17945,17945,17945,17945,8190,1668,270,-1,7636,17945,17945,17945,17945,8837,1115,610,10129,4705,10324,13424,17012,17945,13602,2344,8961,17945,1834,8864,17945,17945,14002,2768,1470,11554,10469,17067,17925,17656,6895,5651,3165,17297,12075,16622,17777,17776,5305,1356,10492,12970,11139,14061,15984,17875,8495,14166,10225,6677,17884,17945,17945,4077,5092,17918,13598,13777,12659,14583,10426,8804,17730,17913,17945,16737,10564,2007,10390,17203,11393,17769,17945,13228,14854,11552,13134,17945,17945,12814,5932,14001,15708,15573,14159,15998,16226,16171,12987,17638,17945,17945,2956,9591,17945,17945,17945,17108,15974,13474,17945,17945,11740,17945,13455,12306,11891,17945,17945,17945,17945,17945,17945,17945,14796,5567,17945,17915,17783,17649,17515,17381,17245,17109,16973,16836,16317,16560,16420]],
     [147,27,[110991,17945,17945,17945,12465,2216,463,5,154,17945,17945,17945,17945,15018,2473,548,420,-465,17134,17810,17945,17721,12555,5503,1248,117,13393,7689,14818,9004,17945,16110,8891,1814,15398,17945,-137,11059,17945,17945,8045,1815,6551,13189,12154,16026,15397,15042,9542,2472,10450,13106,16040,17063,13588,16321,2987,190,17466,14371,10226,12533,15315,16831,7599,17746,8738,11147,14378,17945,12988,2432,6453,17945,13689,17853,17945,12063,3687,9585,17945,17945,17945,17945,6981,1645,12608,16506,12021,17945,16559,13320,15533,12622,11537,17942,17945,10711,11750,14909,5587,17945,17945,17945,12238,17489,15885,16311,15899,16596,3286,11600,17945,17945,17734,16526,16480,14732,13745,17945,17945,13599,16163,8225,15037,16187,17945,17945,17945,17945,17945,17945,17945,1558,17048,17945,17895,17765,17632,17501,17367,17235,17099,16966,16829,16694,16557,16420]],
     [149,27,[123448,17945,17945,17369,2653,611,7,-4,10555,17945,17945,17945,17945,6147,1345,154,-2,9098,17945,17945,17945,17945,7342,1542,223,-3,4312,17945,17945,17945,17945,11376,2099,417,12270,17945,2628,15440,17945,17945,4396,1248,137,10579,17945,17945,17945,17945,5950,1420,187,14548,17945,17945,17945,17598,3410,539,17,11933,17945,17945,17945,17945,5416,1375,17945,10720,13274,17945,17945,9075,2198,6191,17945,13719,14552,16924,17945,2330,12238,13800,17945,17945,17945,8304,2023,6182,17945,17945,17870,16241,9502,10935,13886,15763,17945,17945,13776,3376,5425,17945,17945,17945,17945,9986,10133,17945,17945,17945,17945,8103,2625,17945,17945,16357,13024,17670,13446,17945,17945,17945,17945,8542,16238,5979,15623,17945,17945,17945,17945,17945,17945,17945,13960,3966,17945,17945,17876,17746,17617,17486,17355,17223,17091,16958,16824,16690,16556,16420]]
-])) [row[0],row[1],unpack(row[2])]];
-inner_patterns = [for(row=concat(hood>0?[
+]);
+inner_patterns = concat(hood>0?[
     [103,27,[142163,17946,16662,2600,591,3,10926,17946,17946,17946,17946,5825,1295,133,16706,17946,17946,17946,16265,2580,577,-2,17946,17946,17946,17946,15154,2492,11389,17946,17946,3715,13090,17946,6798,1699,17946,17946,17946,17946,14751,2875,8393,17946,17946,17946,17946,8648,1460,8248,17946,17946,17946,17946,8208,17946,17946,12129,9906,17084,11212,4354,17946,17946,17946,17946,14303,6535,16452,17946,17946,17946,17185,-2618,8567,17946,17946,17946,17946,14799,17946,17946,8100,15108,11922,9327,6887,17946,17946,17946,17946,11341,11618,17946,17946,17946,8306,8262,15471,16166,17022,16826,16629,16431,16431,16431,16431,16431,16431,16431,16431,16431]],
     [104,27,[139588,17946,17946,3589,867,30,9603,17946,17946,17946,17946,6906,1472,197,14745,17946,17946,17946,17946,2790,696,-104,15595,17946,17946,17946,17331,2663,10825,17946,17946,1823,13347,17946,8629,1745,16513,17946,17946,17946,16166,3159,6787,17946,17946,17946,17946,10070,1797,6456,17946,17946,17946,17946,12552,14577,17946,11360,9699,17188,12427,4847,17946,17946,17946,17946,14376,6431,16707,17946,17946,17946,15027,2253,7979,17946,17946,17946,17946,16919,17714,16723,5640,17203,12599,8373,12279,17946,17946,17946,17384,8877,15820,17946,17946,17946,8306,8262,15471,15400,17208,17016,16823,16627,16431,16431,16431,16431,16431,16431,16431,16431,16431]],
     [105,27,[140759,17946,17946,2685,626,4,9053,17946,17946,17946,17946,7358,1545,222,13324,17946,17946,17946,17946,3888,938,38,13281,17946,17946,17946,17946,3924,7507,17946,17946,6490,9525,17946,10943,2143,12207,17946,17946,17946,17946,4923,2720,17946,17946,17946,17946,13448,2788,635,17946,17946,17946,17946,14031,8998,17946,17946,8618,15602,14093,7400,8938,17946,17946,17946,17946,10120,11640,15408,17946,17946,17946,9298,1912,14015,17946,17946,17462,15810,17835,17844,16670,15949,16050,11382,10907,15265,17945,17945,14490,17946,17946,17946,17946,16646,13125,360,17766,15703,15623,17201,16722,16819,16625,16431,16431,12225,12474,16375,16431,16431,16431,16431]],
@@ -1822,11 +1838,15 @@ inner_patterns = [for(row=concat(hood>0?[
     [86,30,[140753,17945,17945,2689,618,10400,17945,17945,17945,17945,6251,1367,16152,17945,17945,17945,16906,2631,589,16946,17945,17945,17945,16047,2887,17945,17945,15294,17945,16124,3650,10507,17945,17945,17945,17945,8283,17945,17945,17945,17945,14558,3084,17598,17945,17945,17945,14999,16336,17945,17945,17945,17945,5140,16504,17945,17945,17945,16764,17945,17945,17945,17945,17945,3845,17945,17945,17945,17945,16669,17945,17945,17945,17945,10831,7709,15260,16908,16865,16587,15199,15440,15496,15110,13391,16698,16420,9571,16420,16420,16420,16420,16420,16420,16420]],
     [80,31,[132133,17945,17945,9700,1877,10529,17945,17945,17945,17945,6420,3780,17945,17945,17945,17945,13172,2305,7702,17945,17945,17945,17945,11592,17945,17945,6995,17945,17945,7658,13463,17945,17945,17945,17945,11315,17945,17945,17945,17945,10754,12825,17945,17945,17945,17945,17945,17945,16066,17662,17945,12345,17945,17945,17945,17945,17945,17945,17945,17945,17945,17945,17945,17945,17945,17040,16235,17945,17945,17945,17945,17945,17945,17945,12149,10528,17662,16672,17046,16734,15522,16420,16420,16420,16420,16420,16420,16420,16420]],
     [73,32,[140743,17945,17945,2688,2688,17945,17945,17945,17945,13288,2312,17047,17945,17945,17945,16383,2595,9089,17945,17945,17945,17945,9917,17945,17945,14946,17945,15894,4551,17785,17945,17945,17945,14076,17508,17945,17945,17945,17608,4347,17945,17945,17945,17945,17506,17945,17945,17945,17945,12201,9013,17945,17945,17945,17436,16092,17945,17945,17945,13926,17945,17211,17945,17945,17081,16511,17945,5110,15645,14951,17495,10999,16781,16420,16420,16420,16420,16420,16420,16420,16420,16420]]
-])) [row[0],row[1],unpack(row[2])]];
+]);
 
 // One result drives every layout, including single parts and joint tests.
 inner_enabled = Inner_tail && Tight_packing && Extra_limit>0;
-need_plate = !cobra_sample && (Auto_max_links || Layout=="Plate" || inner_enabled);
+// In part and inspection views only an applicable inner winding can
+// change the taper. Skip the spiral search when no such row exists.
+may_extend = inner_enabled && len([for(k=inner_patterns)
+    if(len(k[2])==Link_count+1 && k[1]==D && Link_count-k[0]<=Extra_limit) 1])>0;
+need_plate = !cobra_sample && (Auto_max_links || Layout=="Plate" || may_extend);
 head_sections = need_plate ? cached_rings : undef;
 tail_sections = need_plate ? tip_rings(tip_mm) : undef;
 requested = cobra_sample ? 12 : Auto_max_links ? 200 :
