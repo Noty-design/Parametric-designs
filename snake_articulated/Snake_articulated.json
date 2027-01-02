@@ -154,6 +154,36 @@
             "Tip_percent": "0",
             "Use_colors": "true",
             "Wave_amount": "1"
+        },
+        "Cobra - Full plate - 15 mm": {
+            "Species": "Cobra",
+            "Diameter": "15",
+            "Link_count": "12",
+            "Auto_max_links": "false",
+            "Quality": "Fine",
+            "Use_colors": "true",
+            "Lift_angle": "90",
+            "Layout": "Plate"
+        },
+        "Cobra - Joint sample - 15 mm": {
+            "Species": "Cobra",
+            "Diameter": "15",
+            "Link_count": "12",
+            "Auto_max_links": "false",
+            "Quality": "Fine",
+            "Use_colors": "true",
+            "Lift_angle": "90",
+            "Layout": "Cobra"
+        },
+        "Cobra - Raised preview - 90 degrees": {
+            "Species": "Cobra",
+            "Diameter": "15",
+            "Link_count": "12",
+            "Auto_max_links": "false",
+            "Quality": "Fine",
+            "Use_colors": "true",
+            "Lift_angle": "90",
+            "Layout": "Raise"
         }
     }
 }

@@ -15,10 +15,15 @@
    The lifted Pose is for inspection only. Full resolution can take a while to render.
    ========================================================================== */
 
+/* [Model] */
+// Select Articulated cobra for the folding hood. Choose Plate below for a full flat print.
+Species = "Manual"; // [Manual:Snake - manual pattern,Cobra:Articulated cobra,ClassicCobra:Classic cobra - short head,Corn:Corn snake,Adder:European adder,Garter:Common garter snake,Diamondback:Eastern diamondback,Scarlet:Scarlet kingsnake,California:California kingsnake]
+
 /* [View] */
 // Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
 Labels_view = false;
-Layout = "Plate"; // [Plate:Print plate,Pose:Lifted display only,Wave:Display curve,Straight:Straight,Test:Both joint tests,Head:Head only,Section:Joint section,Part:Single part]
+// Both cobra views select the articulated cobra automatically. Raise is for inspection only.
+Layout = "Plate"; // [Plate:Print plate,Cobra:Cobra - flat joint test,Raise:Cobra - raised preview,Pose:Lifted display only,Wave:Display curve,Straight:Straight,Test:Both joint tests,Head:Head only,Section:Joint section,Part:Single part]
 // Head is 0. The last part is the tapered tip.
 Part_index = 1; // [0:1:200]
 
@@ -49,8 +54,6 @@ Fast_preview = true;
 /* [Snake skin] */
 // Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
 Labels_snake_skin = false;
-// A species supplies the pattern and palette. Select Scales below to give it raised scales.
-Species = "Manual"; // [Manual:Manual pattern,Corn:Corn snake,Adder:European adder,Garter:Common garter snake,Diamondback:Eastern diamondback,Scarlet:Scarlet kingsnake,California:California kingsnake,Cobra:Spectacled cobra]
 // For a species choose any smooth skin or Scales. In Manual mode this also selects the pattern.
 Skin = "Saddles"; // [Saddles:Saddles,Zigzag:Viper zigzag,Stripes:Dorsal stripe,Garter:Three stripes,Diamonds:Outlined diamonds,Rings:Tricolour rings,King:Light bands,Scales:Scales and spines]
 // Light spots on both flanks of the saddle pattern.
@@ -130,10 +133,24 @@ Taper = 1.65; // [1.3:0.05:2.1]
 // Fraction of the display bend
 Wave_amount = 1; // [0:0.05:1]
 
+/* [Articulated cobra] */
+// Hood width in percent. Print flat, lift to 90 degrees and lock the lower pivot with 1.75 mm filament.
+Hood_width = 100; // [80:5:115]
+// Height of the overlapping hood scales in mm.
+Hood_relief = 0.66; // [0:0.02:0.8]
+// Preview angle in degrees for the raised cobra view.
+Lift_angle = 90; // [0:1:90]
+// Clearance at the two hidden head sockets in mm.
+Head_gap = 0.42; // [0.35:0.01:0.50]
+// Clearance on each side of the lower pivot in mm.
+Pivot_gap = 0.39; // [0.30:0.01:0.48]
+// Hole diameter for the filament lock in mm.
+Lock_bore = 2.20; // [2.05:0.05:2.40]
+
 /* [Head] */
 // Show labels in preview. For live rotation use View > Animate, FPS 0, Steps 2.
 Labels_head = false;
-// Spectacled cobra only. Zero keeps the original head with the cobra markings.
+// Classic cobra only. Set to zero for a narrow head with spectacle markings.
 Cobra_hood = 90; // [0:5:100]
 Head_length = 1.00; // [0.90:0.025:1.15]
 Cheek_width = 1.00; // [0.9:0.025:1.1]
@@ -172,8 +189,10 @@ Plate_turn = 13.5; // Pair test only
 D = Diameter;
 tip_mm = min(Tip_diameter,D);
 if (Tip_diameter>D) echo("Last joint limited to body diameter (mm)",tip_mm);
-cobra = Species=="Cobra";
-hood = cobra ? Cobra_hood/100 : 0;
+cobra_sample = Layout=="Cobra" || Layout=="Raise";
+folding = Species=="Cobra" || cobra_sample;
+cobra = folding || Species=="ClassicCobra";
+hood = folding ? Hood_width/100 : cobra ? Cobra_hood/100 : 0;
 C = Clearance;
 fn = Quality=="Extra_Fine"?128:Quality=="Fine"?64:Quality=="Normal"?48:32;
 hn = Quality=="Extra_Fine"?200:Quality=="Fine"?128:Quality=="Normal"?96:64;
@@ -190,7 +209,7 @@ function mix(a,b,t) = a+(b-a)*t;
 function unit_angle(i) = Layout=="Wave"?Wave_amount*min(1,(N-1)/16)*lookup((i-1)*16/(N-1),
     [[0,-8],[1,-19],[2,-23],[3,-7],[4,10],[5,26],[6,41],[7,32],[8,16],[9,-1],[10,-18],[11,-31],[12,-28],[13,-13],[14,2],[15,17],[16,31]]) : 0;
 function pos(i) = i==0?[0,0,0]:pos(i-1)+xyz(pitch(i),unit_angle(i));
-function full_length() = (1.60*Head_length+.006)*D + length_to(N-1) + (.505+Tip_length)*tip_mm;
+function full_length() = (folding?5.8+.943*Head_length:1.60*Head_length+.006)*D + length_to(N-1) + (.505+Tip_length)*tip_mm;
 // Rings wind counterclockwise in the YZ plane. Triangulate curved strips
 // explicitly so all faces stay planar at any setting.
 module loft(rings,tip=undef,round_end=false) {
@@ -460,8 +479,8 @@ function mesh_table(rs)=let(
           [orient_h([a,u,v],s),orient_h([a,v,b],s)])]
 ) [pts,concat(skin,lids)];
 // One evaluated surface for the socket and all pigment operations.
-cached_rings=skull_rings();
-cached_skull=mesh_table(cached_rings);
+cached_rings=folding?undef:skull_rings();
+cached_skull=folding?undef:mesh_table(cached_rings);
 module skull(){
     scale(D)polyhedron(points=cached_skull[0],faces=cached_skull[1],convexity=14);
 }
@@ -490,11 +509,11 @@ function colours(p) =
     p=="Cobra"       ? ["#805232","#FFE5AF","#DB963B","#241A19"] :
     p=="California"  ? ["#282126","#E2D6AF","#FFF1C8","#100F14"] :
     [Body_color,Scale_color,Marking_color,Detail_color];
-palette = colours(Palette=="Auto"?Species:Palette);
+palette = colours(Palette=="Auto"?(cobra?"Cobra":Species):Palette);
 scaled = Skin=="Scales";
-manual_tiles = scaled && Species=="Manual" &&
+manual_tiles = scaled && !cobra && Species=="Manual" &&
     (Pattern=="Diamonds" || Pattern=="Bands" || Pattern=="Plain");
-motif = Species=="Cobra"?"Cobra":Species=="Corn"?"Saddles":Species=="Adder"?"Zigzag":
+motif = cobra?"Cobra":Species=="Corn"?"Saddles":Species=="Adder"?"Zigzag":
     Species=="Scarlet"?"Rings":Species=="California"?"King":
     Species=="Diamondback"?"Diamonds":Species=="Garter"?"Garter":
     !scaled?Skin:Pattern=="Diamondback"?"Diamonds":Pattern;
@@ -918,8 +937,380 @@ module pigment_part(i,k,fast) {
         if(k==white_slot || channel==5) eye_region(5);
     }
 }
+// Folding cobra. Cross sections use body diameters as units.
+// Each row gives the height, centre X, depth radius and half span.
+rise=[
+ [0,-.965,.552,.438],[.09,-.961,.612,.506],[.26,-.945,.649,.567],
+ [.49,-.899,.622,.565],[.72,-.814,.526,.521],[1.04,-.754,.417,.455],
+ [1.32,-.777,.377,.433],[1.65,-.88,.354,.489],[2.01,-1.013,.33,.655],
+ [2.41,-1.102,.314,.908],[2.85,-1.119,.32,1.128],[3.17,-1.073,.328,1.196],
+ [3.47,-.999,.337,1.153],[3.72,-.963,.361,1.025],
+ [3.89,-.981,.409,.855],[3.995,-1.061,.495,.671],
+ [4.065,-1.191,.611,.518],[4.14,-1.247,.681,.438],
+ [4.23,-1.277,.721,.411],[4.315,-1.283,.709,.403],
+ [4.411,-1.265,.643,.376],[4.512,-1.235,.518,.318],
+ [4.577,-1.214,.344,.234],[4.61,-1.215,.185,.134],
+ [4.623,-1.22,.067,.054],[4.625,-1.22,.022,.018]];
+function neckrow(z,i=0)=i>=len(rise)-2||z<rise[i+1][0]?i:neckrow(z,i+1);
+function ns(i,k)=let(a=rise[max(i-1,0)],b=rise[i],c=rise[min(i+1,len(rise)-1)],
+   p=(b[k]-a[k])/max(.001,b[0]-a[0]),q=(c[k]-b[k])/max(.001,c[0]-b[0]))
+   p*q<=0?0:2*p*q/(p+q);
+function nc(z,k)=let(i=neckrow(z),a=rise[i],b=rise[i+1],h=b[0]-a[0],t=(z-a[0])/h)
+   mix(a[k],b[k],smooth(t))+t*(1-t)*h*((1-t)*ns(i,k)-t*ns(i+1,k));
+function spread(z)=smooth((z-1.42)/.92)*smooth((4.25-z)/.51);
+function collar(z)=nc(z,3)*(1+(hood-1)*spread(z));
+// Staggered rows of pointed shields. The arc of each free edge overlaps
+// the crest of the next row without separate solids or undercut tips.
+function shield_relief(z,a,y,g)=let(
+  row=asin(sin(a))/9, j=round(row), q=abs(row-j),
+  phase=z/.186+.5*(abs(j)%2)+.113*abs(j)+.65*q*q+.32*q,
+  f=phase-floor(phase), bevel=.13+.87*smooth((.5-q)/.315),
+  lap=smooth(f/.36)*(1-.82*smooth((f-.33)/.67))*(1-smooth((f-.78)/.22)),
+  keel=.21*gauss(q/.206)*sin(180*f),
+  shield=.334+.072*g, belly=cos(a)<0?smooth((shield-abs(y))/.074):0,
+  stripe=z/.155+.185*pow(min(1,abs(y)/shield),2),t=stripe-floor(stripe),
+  plate=smooth(t/.23)*(1-.77*smooth((t-.23)/.77))*(1-smooth((t-.83)/.17)))
+  Hood_relief/D*smooth((z-.53)/.58)*smooth((4.106-z)/.354)*
+    mix((.88*lap+keel)*bevel,plate,belly);
+function upright_pt(z,a,x,w,d,g)=let(
+   c=cos(a), s=sin(a), y=w*s, edge=pow(abs(s),1.7),
+   crest=.049*gauss(y/.212),sweep=-g*.144*edge,
+   lift=shield_relief(z,a,y,g),
+   thick=d*(1-.37*g*edge)+g*crest+(c<0?.035*g*gauss(y/.35):0),
+   rib=g*.008*cos(180*(z+.32*abs(y))/.23)*smooth((abs(y)-.42)/.45))
+   [x+sweep+c*(thick+lift+rib),y+s*lift*.55,z];
+// The muzzle and the hood share every ring from the throat to the crown.
+function mx(x)=-1.05+(x-.943)*Head_length;
+function jawline(x)=4.196-.034*smooth((x-.05)/.42)+.049*smooth((x-.53)/.41);
+function joined(z,a,xc,w,d,g)=let(
+    raw=upright_pt(z,a,xc,w,d,g), c=cos(a),s=sin(a),
+    top=smooth((z-3.86)/.351),
+    front=xc+d*sp(c,.91), x=.943+front+1.05,
+    r=norm([(x-.526)/.119,(z-4.359)/.113]),
+    lens=Eye_depth*(.031*gauss(r/.77)-.014*gauss((r-1.066)/.258)),
+    brow=Brow*.037*gauss((x-.55)/.245)*gauss((z-4.49)/.061),
+    pit=Nostrils?.053*gauss((x-.188)/.042)*gauss((z-4.311)/.035):0,
+    lip=Mouth?.027*gauss((z-jawline(x))/.018)*smooth((1.05-x)/.26):0,
+    cheek=1+(Cheek_width-1)*gauss((x-.75)/.33),
+    yr=sp(s,.81)*w*(1+.085*c)*cheek,
+    yy=mix(raw[1],yr,top)+s*(lens+brow-pit-lip),
+    xx=mix(raw[0],mx(x),top)+min(0,c)*(lip*-1-pit))
+    [xx,yy,z];
+
+// All masks are expressed in local D units. The spectacle marking
+// follows the back only. The front carries the paired dark ocelli.
+module back_mark(pale,e=0) {
+    translate([P[0]+.015,0,0]) rotate([90,0,90]) scale([hood,1,1])
+    linear_extrude(1.1,convexity=12)
+    difference(){
+        offset(r=(pale?.025:.112)+e,$fn=24) union(){
+            for(side=[-1,1]) translate([side*.406,3.015]) rotate(-side*13)
+                polygon([for(t=[0:6:354])let(r=1+.031*sin(5*t)+.014*cos(9*t))
+                 [.201*r*cos(t)*(1+.22*sin(t)),.312*r*sin(t)]]);
+            polygon([for(d=[1,-1],i=[0:44])let(t=d*(i/22-1))
+              [.379*t,2.302+.638*pow(abs(t),1.39)+d*(.021+.106*t*t)]]);
+        }
+        if(pale)for(side=[-1,1])translate([side*.404,3.061])rotate(-side*14)
+            polygon([for(t=[0:6:354])let(r=1+.045*cos(4*t)+.022*sin(7*t))
+                [(.138-e)*r*cos(t)*(1+.29*sin(t)),(.203-e)*r*sin(t)]]);
+    }
+}
+module lens(r,e=0) {
+    translate([mx(.526),0,4.359])rotate([90,0,0])
+        scale([r*Head_length+e,r*.947+e,1]) cylinder(r=1,h=1.15,center=true,$fn=max(48,round(88*face_q)));
+}
+module fan_dark(e=0) {
+    difference(){back_mark(false,e);back_mark(true,-e);}
+    // The broken collar dips towards the central belly.
+    for(p=[[1.932,.067],[2.215,.123]]) translate([P[0],0,0]) rotate([90,0,-90])
+       linear_extrude(.87) polygon([for(d=[-1,1],i=[0:32])let(t=d*(i/16-1))
+       [.608*t,p[0]+.155*t*t+d*(p[1]*(1-.93*pow(t,4))+e)]]);
+    for(side=[-1,1]) translate([P[0],side*.61*hood,3.259])rotate([90,0,-90])
+        linear_extrude(.94)rotate(side*22)scale([.131+e,.203+e])circle(1,$fn=42);
+    // Dark chevrons trace the marginal scale rows, away from the sockets.
+    for(side=[-1,1],j=[0:7],k=[0:1]) let(
+        z=2.536+j*.176+.083*k,
+        y=collar(z)*(.823-.111*k)*(1-.44*smooth((z-3.29)/.75)),
+        l=(.068+.014*cos(63*j+27*k))*(1-.20*k),
+        w=.045+.008*sin(72*j+23*k))
+        translate([P[0]-.644,side*y,z])rotate([90,0,90])
+            linear_extrude(1.11) rotate(side*(j*6-21))
+            scale([w+e,l+e]) polygon([[-.95,.36],[-.65,.78],[0,1],[.65,.78],[.95,.36],[.69,-.38],[0,-1.14],[-.69,-.38]]);
+}
+// P is the base pivot. Q is concealed inside the skull.
+P=[-1.23,0,.248];
+Q=[P[0],0,4.353];
+barrel=.285;
+halfweb=.141;
+sidegap=Pivot_gap/D;
+function swivel(angle)=[-(Q[2]-P[2])*cos(angle),0,(Q[2]-P[2])*sin(angle)];
+module across(r,length=1){
+    rotate([90,0,0]) cylinder(r=r,h=length,center=true,$fn=48);
+}
+// Leave room for a filament lock even when the body shrinks.
+// Keep the two bores coaxial at 90 degrees. Move the small-size lock
+// away from the trunnion and keep the rotating shoulder clear of the ear.
+small_lock = clip((24-D)/9);
+lock_at = [-.143+.071*small_lock,0,.139+.117*small_lock+max(0,15-D)*.007];
+ear_r = (Lock_bore/2+.92)/D;
+neck_start = max(.321,norm(lock_at)+ear_r+sidegap+.008);
+module lockcut(){
+    translate(lock_at) across(Lock_bore/(2*D),1.32);
+}
+// Two short 45 degree trunnions grow out of the web. Grooves clear the
+// ends as well as the sloping surface. No bridging across the joint.
+module trunnions(g=0){
+    for(side=[-1,1]) translate([0,side*(halfweb-.018),0])
+        rotate([-90*side,0,0])
+        cylinder(r1=.127+g*1.43,r2=.025,h=.102+g*1.43,$fn=40);
+}
+module knuckle() {
+    difference(){
+        intersection(){
+            union(){
+                across(barrel,halfweb*2);
+                translate([-.248,-halfweb,0]) cube([.485,2*halfweb,neck_start+.418]);
+                trunnions();
+            }
+            translate([-.248,-.6,-1])cube([1,1.2,2]);
+            // Limit the first layers of the flat heel to a 45-degree rise.
+            rotate([90,0,0]) linear_extrude(1.3,center=true)
+                polygon([[-.248,-.014],[.4,-.662],[.4,1],[-.248,1]]);
+            // Clear the bed throughout rotation, preserving the upper lock rim.
+            union(){
+                across(.248);
+                translate([-1,-1,0])cube([2,2,1]);
+                translate([0,-1,-.248])cube([1,2,1]);
+            }
+        }
+        lockcut();
+    }
+}
+module fork(){
+    difference(){
+        intersection(){
+            union(){
+                hull(){
+                    across(barrel,.778);
+                    translate(lock_at) across(ear_r,.778);
+                }
+                translate([0,-.389,-.248])
+                    cube([.386,.778,.498]);
+            }
+            translate([-1,-1,-.248])cube([2,2,1.1]);
+        }
+        translate([-1,-halfweb-sidegap,-.8])cube([2,2*(halfweb+sidegap),1.6]);
+        trunnions(sidegap);
+        lockcut();
+    }
+}
+module foot(){
+    difference(){
+        union(){
+            translate(P)fork();
+            loft([for(p=[[-.904,.382,.507,.819],[-.751,.465,.673,.711],
+                [-.482,.519,.886,.613],[-.16,.515,.948,.57],[.11,.507,.942,.56],
+                [.25,.5,.932,.56],[.275,.498,.93,.56],[.318,.486,.916,.56],
+                [.346,.464,.89,.56],[.36,.415,.847,.56]])body_ring(p[0],p[1],p[2],p[3])]);
+        }
+        scale(1/D) pocket(D);
+    }
+}
+// The cross section has a continuous bed chord and a rounded back.
+// Rows become narrower towards the edges of the hood.
+function flat_ring(z,n)=let(
+ g=spread(z), w=mix(.356,collar(z),smooth((z-.57)/.91))*(1-.44*smooth((z-3.29)/.75)),
+ d=.253+.091*g, b=min(.161-.108*g,.35*w), f=1-b/w, theta=acos(f))
+ // Six samples per 9-degree shield in Fine. Keep centres and valleys
+ // on the same meridians as the hood widens. Preserve the bed chord.
+ [for(j=[0:n])let(q=abs(j-n/2), z0=8*shield_steps,
+   azi=q<=z0?9*q/shield_steps:mix(72,90+theta,(q-z0)/(n/2-z0)),
+   a=90+sign(j-n/2)*azi,c=cos(a),s=sin(a),
+   y=w*c, v=(s+sin(theta))/(1+sin(theta)),
+   // Grow the thin margins from a wider bed chord. Leave the top of the hood alone.
+   supported_v = v+.88*g*v*pow(1-v,4),
+   wave=shield_relief(z,90-a,y,g)*smooth(v/.49),
+   height=(.249+d-.173*g*abs(c)*abs(c)+.042*g*gauss(y/.211))*supported_v+wave)
+   [P[0]-.248+(j==0||j==n?0:height),-y,z]];
+// One solid tongue. Only the two opposing hemispheres protrude into the
+// skull cheeks. Q is the transverse pivot; the neck prints pointing left.
+web=.104;
+boss=.115;
+running=Head_gap/D;
+nose_shift=Q[0]+.93;
+module tongue(){
+    translate([0,0,-.214])rotate([90,0,0])
+        linear_extrude(2*web,center=true,convexity=6)
+        polygon([[-.248,-.36],[.192,-.36],[.192,.048],[.146,.218],
+            [.133,.274],[.092,.322],[-.016,.356],[-.106,.356],[-.192,.270],[-.248,.214]]);
+    for(s=[-1,1])translate([0,s*web,0]) sphere(r=boss,$fn=48);
+}
+// Place sections closer together where the overlapping scales are visible.
+face_q = hn/128;
+function hood_rows()=concat(band_c(.248+neck_start,1.02,13),band_c(1.02,3.83,166),
+    band_c(3.83,4.085,12),[4.085]);
+shield_steps=fn<=48?4:fn==64?6:10;
+ridge=folding?[for(z=hood_rows())flat_ring(z,2*(8*shield_steps+cq(16)))]:undef;
+module fan_link(){
+    translate(P) knuckle();
+    translate(Q)tongue();
+    difference(){
+        loft(ridge);
+        // Rounded shoulder relief leaves the back of the head free to roll.
+        translate(Q)scale([1,1.59,1])sphere(r=.370,$fn=64);
+    }
+}
+// Retain the standing cobra's eyelids, brow, jaw and crown. Ease the
+// lower nape inward so that it clears the hood during the 90 degree lift.
+// The same side contours feed both cheeks. The outer patch vertices are
+// shared with the horizontal sections; the inside rows follow the iris.
+function cq(n)=max(2,round(n*face_q));
+function band_c(a,b,n)=[for(i=[0:cq(n)-1])mix(a,b,i/cq(n))];
+cz0=4.195;
+cz1=4.523;
+jaw_rows=concat(band_c(4.039,4.125,7),band_c(4.125,cz0,10));
+cz=concat(jaw_rows,band_c(cz0,cz1,17),
+    [for(j=[0:cq(13)])cz1+(4.625-cz1)*sin(90*j/cq(13))]);
+ci=len(jaw_rows);
+ch=cq(17);
+cj=cq(24);
+cw=cq(14);
+cm=cj+cw+cq(16);
+function theta_c(z,x)=acos(sp(max(-1,min(1,(x-1.993-nc(z,1))/nc(z,2))),1/.91));
+function orbit_a(z,j)=let(
+  h=max(cz0,min(cz1,z)),
+  edge=smooth((z-4.039)/.156)*smooth((4.625-z)/.102),
+  a=theta_c(h,.700),b=theta_c(h,.352),
+  v=j<=cj?a*j/cj:j<cj+cw?theta_c(h,.70-.348*(j-cj)/cw):
+      mix(b,180,(j-cj-cw)/(cm-cj-cw)))
+  mix(180*j/cm,v,edge);
+function face_c(z,a)=let(
+    // Give the first layers under the chin a flatter start. Blend into
+    // the original muzzle below the eye, clear of the bearing pockets.
+    zjaw=z+.066*pow(max(0,(cz0-z)/(cz0-4.039)),2.22),
+    jaw_mix=smooth((-cos(a)-.05)/.61),
+    za=mix(z,zjaw,jaw_mix),
+    p=joined(za,a,nc(za,1),collar(za),nc(za,2),spread(za)),
+    h=z-4.287,x=p[0]+.93, peak=mx(1.993+nc(z,1)+nc(z,2))+.93,
+    limit=sqrt(max(0,.334*.334-pow(min(h,0),2))),
+    pull=smooth((x+.22)/max(.001,peak+.22)))
+    [x-(max(0,peak-.329)+max(0,.329-limit))*pull,
+     p[1]*(1-.175*smooth((4.15-z)/.115)),h];
+function orbit_pt(u,v)=let(z=4.359+.164*v)
+    face_c(z,theta_c(z,.526-.174*u));
+function flip_c(f,s)=s>0?f:[f[2],f[1],f[0]];
+function face_table()=let(
+    n=2*cm,m=len(cz),skip=cw-1,
+    frame=concat([for(i=[0:ch-1])[i,0]],[for(j=[0:cw-1])[ch,j]],
+                 [for(i=[ch:-1:1])[i,cw]],[for(j=[cw:-1:1])[0,j]]),
+    rays=[for(q=frame)[2*q[1]/cw-1,2*q[0]/ch-1]],
+    radii=concat(band_c(.066,.50,5),band_c(.50,.80,7),band_c(.80,1,6)),
+    l=len(frame),nr=len(radii),
+    patch=concat([orbit_pt(0,0)],[for(r=radii,v=rays)let(
+        a=v/norm(v),rho=r<.80?r:r+(norm(v)-1)*smooth((r-.80)/.20))
+        orbit_pt(a[0]*rho,a[1]*rho)]),
+    index=[for(i=[0:m-1])let(t=i*n-2*skip*max(0,min(i-ci-1,ch-1)),active=i>ci&&i<ci+ch)
+        [for(j=[0:n-1]) t+j-(active?skip*((j>=cj+cw?1:0)+(j>=n-cj?1:0)):0)]],
+    rows=[for(i=[0:m-1])each [for(j=[0:n-1])let(k=min(j,n-j))
+        if(i<=ci||i>=ci+ch||k<=cj||k>=cj+cw)
+        let(p=face_c(cz[i],orbit_a(cz[i],k))) [p[0],j>cm?-p[1]:p[1],p[2]]]],
+    pts=concat(rows,[for(s=[1,-1],p=patch)[p[0],s*p[1],p[2]]]),
+    shell=concat([[for(j=[0:n-1])j]],
+      [for(i=[0:m-2],j=[0:n-1])let(k=min(j,n-1-j))
+       if(i<ci||i>=ci+ch||k<cj||k>=cj+cw)
+       let(kk=(j+1)%n,a=index[i][j],b=index[i][kk],c=index[i+1][j],d=index[i+1][kk])
+       each (norm(pts[a]-pts[d])<norm(pts[b]-pts[c]) ?
+         [[a,c,d],[a,d,b]]:[[a,c,b],[b,c,d]])],
+      [[for(j=[n-1:-1:0])index[m-1][j]]]),
+    eyes=[for(s=[1,-1])let(base=len(rows)+(s==1?0:len(patch)),
+       rim=[for(q=frame)let(j=q[1]+cj)index[q[0]+ci][s==1?j:n-j]])
+       for(k=[0:nr],j=[0:l-1])let(o=(j+1)%l,
+       a=base+1+(k-1)*l+j,b=base+1+(k-1)*l+o,
+       u=k<nr?a+l:rim[j],v=k<nr?b+l:rim[o])
+       each (k==0?[flip_c([base,u,v],s)]:
+          [flip_c([a,u,v],s),flip_c([a,v,b],s)])])
+    [pts,concat(shell,eyes)];
+muzzle=folding?face_table():undef;
+module head_bearings(){
+    gap=web+running;
+    // Open only the underside and rear. The short ceiling bridges the slot.
+    translate([-.248-running,-gap,-.55])cube([1,2*gap,.742+running]);
+    for(s=[-1,1])translate([0,s*web,0])sphere(r=boss+running,$fn=48);
+}
+module free_head(){
+    translate(Q)difference(){
+        polyhedron(points=muzzle[0],faces=muzzle[1],convexity=12);
+        head_bearings();
+    }
+}
+module place_piece(i,angle){
+    if(i==0)children();
+    if(i==1)translate(P) rotate([0,angle-90,0])translate(-P)children();
+    if(i==2)translate(P+swivel(angle)-Q) children();
+}
+module mech(i){
+    if(i==0)foot();
+    if(i==1)fan_link();
+    if(i==2)free_head();
+}
+module fan_cream(e){
+    back_mark(true,e);
+    loft([for(j=[0:76])let(z=.576+j*3.39/76,w=.212+.169*spread(z)+.012*cos(360*z/.163)+e)
+        [[-2,-w,z],[P[0]-.071+e,-w,z],[P[0]-.071+e,w,z],[-2,w,z]]]);
+}
+module face_ink(k,e){
+    translate([nose_shift,0,Q[2]-4.287]) {
+        if(k==0)difference(){
+            translate([-3,-1,3.8])cube([4,2,1.35]);
+            lips(Mouth?.022:-.018); lens(.124);
+            if(Nostrils)dots(0);
+        }
+        if(k==1)lips(-.018+e,e);
+        if(k==3) {
+            if(Mouth)difference(){lips(.022+e,e);lips(-.018,e);}
+            if(Nostrils)dots(e);
+            lens(.069,e);
+        }
+        if(k==white_slot || channel==5) difference(){lens(.124,e);lens(.101);}
+        if(k==iris_slot || channel==4) difference(){lens(.101,e);lens(.069);}
+    }
+}
+module lips(delta,pad=0){
+    loft([for(i=[0:50])let(x=-.15+1.38*i/50,u=mx(x),a=jawline(x)+delta,w=.605+pad-.536*smooth((x-.555)/.48))
+      [[u,-w,3.7],[u,w,3.7],[u,w,a],[u,-w,a]]]);
+}
+module dots(e){
+    translate([mx(.188),0,4.311])rotate([90,0,0])
+        scale([.034+e,.024+e,1])cylinder(r=1,h=1.2,center=true,$fn=24);
+}
+module coat(i,k){
+    e=seam/D;
+    if(i==0){
+        if(k==0)translate([-2,-1,.176])cube([3,2,2]);
+        if(k==1)translate([-2,-1,-1])cube([3,2,1.176+e]);
+    }
+    if(i==1){
+        if(k==0)difference(){
+            translate([-3,-2,-1])cube([4,4,6]);
+            fan_cream(0); fan_dark(0);
+        }
+        if(k==1)difference(){fan_cream(e);fan_dark(0);}
+        if(k==3)fan_dark(e);
+    }
+    if(i==2)face_ink(k,e);
+}
+module hinged(angle){
+    scale(D) for(i=[0:2]) place_piece(i,angle)
+      if(!Use_colors && channel<0)mech(i);
+      else for(k=[0:5]) if(selected(k) && (k<2||k==3||i==2&&(k==iris_slot||k==white_slot||channel==k)))
+        color(ink(k))
+          if($preview)render(convexity=14) intersection(){mech(i);coat(i,k);}
+          else intersection(){mech(i);coat(i,k);}
+}
+
 module link(i,fast=false) {
-    if(channel<0 && !Use_colors) surface_link(i,fast);
+    if(i==0 && folding) hinged(Layout=="Raise"?Lift_angle:0);
+    else if(channel<0 && !Use_colors) surface_link(i,fast);
     else for(k=[0:5])
         if(selected(k) && (k<4 || (i==0 && (k==iris_slot || k==white_slot || channel==k))))
             color(ink(k))
@@ -1019,7 +1410,11 @@ function rect2(x1,x2,y1,y2)=[[x1,y1],[x1,y2],[x2,y2],[x2,y1]];
 function bounds2(ps)=let(xx=[for(q=ps)q[0]],yy=[for(q=ps)q[1]])
     [min(xx),max(xx),min(yy),max(yy)];
 function group_box(ps)=let(b=bounds2(ps)) rect2(b[0],b[1],b[2],b[3]);
-function head_outline(rs)=let(block=fn==32?3:fn==48?4:6) concat([[-D*(1.60*Head_length+.006),0]],
+// Reserve both the extended head and the wide part of the flat hood.
+function head_outline(rs)=folding?
+    concat(rect2(-D*(5.72+1.02*Head_length),.36*D,-.60*D,.60*D),
+           rect2(-4.75*D,-2.16*D,-D*(1.2*hood+.04),D*(1.2*hood+.04))):
+    let(block=fn==32?3:fn==48?4:6) concat([[-D*(1.60*Head_length+.006),0]],
     [for(j=[0:block:len(rs)-1]) each group_box(
     [for(k=[j:min(j+block-1,len(rs)-1)],v=rs[k])D*[v[0],v[1]]])]);
 function tail_outline(rs)=let(tb=fn==32?2:fn==48?3:4) concat(rect2(.32*tip_mm,.59*tip_mm,-.5*tip_mm,.5*tip_mm),
@@ -1431,10 +1826,10 @@ inner_patterns = [for(row=concat(hood>0?[
 
 // One result drives every layout, including single parts and joint tests.
 inner_enabled = Inner_tail && Tight_packing && Extra_limit>0;
-need_plate = Auto_max_links || Layout=="Plate" || inner_enabled;
+need_plate = !cobra_sample && (Auto_max_links || Layout=="Plate" || inner_enabled);
 head_sections = need_plate ? cached_rings : undef;
 tail_sections = need_plate ? tip_rings(tip_mm) : undef;
-requested = Auto_max_links ? 200 :
+requested = cobra_sample ? 12 : Auto_max_links ? 200 :
     assert(Link_count>=12 && Link_count<=200 && Link_count==floor(Link_count),
            "Link_count must be a whole number between 12 and 200.") Link_count;
 selection = !need_plate ? undef :
@@ -1442,13 +1837,14 @@ selection = !need_plate ? undef :
            "Plate dimensions must exceed both margins.")
     choose_count(requested,head_outline(head_sections),tail_outline(tail_sections),Auto_max_links);
 extra_count = need_plate && len(selection)>5 ? selection[5] : 0;
-if(inner_enabled) echo("Additional tail links",extra_count,"Total includes the tip");
-no_fit = Auto_max_links ? !selection[3] : false;
-N = Auto_max_links ? selection[0] : requested;
-if(Auto_max_links) echo(no_fit?"AUTO: No fit in 12-200. Showing minimum for reference":
+if(inner_enabled && !cobra_sample) echo("Additional tail links",extra_count,"Total includes the tip");
+no_fit = Auto_max_links && !cobra_sample ? !selection[3] : false;
+N = Auto_max_links && !cobra_sample ? selection[0] : requested;
+if(Auto_max_links && !cobra_sample) echo(no_fit?"AUTO: No fit in 12-200. Showing minimum for reference":
                        N==200?"AUTO: Model limit reached":"AUTO: Maximum fitting links",N);
-echo("Nominal rim gap, neck to tip (mm)",D*Segment_gap/100, tip_mm*Segment_gap/100);
-echo("Approx. centreline length (mm)",full_length(),"Joints",N,"Radial clearance (mm)",C);
+if(cobra_sample) echo("Articulated cobra sample with two links", "Lift angle", Layout=="Raise"?Lift_angle:0);
+else echo("Nominal rim gap, neck to tip (mm)",D*Segment_gap/100, tip_mm*Segment_gap/100);
+if(!cobra_sample) echo("Approx. centreline length (mm)",full_length(),"Joints",N,"Radial clearance (mm)",C);
 
 function up1(x)=ceil(x*10)/10;
 module bed(ok,w,h) {
@@ -1488,7 +1884,14 @@ module print_plate() {
     }
 }
 
-if(Layout=="Plate" || no_fit) print_plate();
+if(cobra_sample) {
+    test_length = 6.405*D + pitch(1) + pitch(2) + .36*dia(2);
+    if(Layout=="Cobra" && (test_length>Plate_width-2*Edge_margin ||
+        2.40*hood*D>Plate_depth-2*Edge_margin))
+        echo("CHECK FIT: the flat cobra test exceeds the available plate area.");
+    chain(0,2);
+}
+else if(Layout=="Plate" || no_fit) print_plate();
 else
 if(Layout=="Pose") display_pose();
 else if(Layout=="Part") link(min(N,Part_index));
@@ -1566,21 +1969,23 @@ module _pg_layout(cards,lo,hi){
     }
 }
 module _pg_annotations(){
-    _p=Layout=="Plate" || no_fit; _pose=Layout=="Pose"; _chain=Layout=="Straight" || Layout=="Wave"; _i=Layout=="Part"?min(N,Part_index):Layout=="Head"?0:1;
-        _y=_p?Plate_depth/2:_pose?D*2:D; _xmin=_p?-Plate_width/2:-2*D; _xmax=_p?Plate_width/2:_pose || _chain?full_length():2*D;
+    _p=Layout=="Plate" || no_fit; _pose=Layout=="Pose"; _chain=cobra_sample || Layout=="Straight" || Layout=="Wave"; _i=Layout=="Part"?min(N,Part_index):Layout=="Head"?0:1;
+        _y=_p?Plate_depth/2:_pose?D*2:D; _xmin=_p?-Plate_width/2:folding?-7*D:-2*D; _xmax=_p?Plate_width/2:cobra_sample?2*D:_pose || _chain?full_length():2*D;
         function _node(i,x,z)=_p?let(f=selection[2],plan=selection[1],q=f[2]+rot2(plan[0][max(0,i-1)],f[1]))
             [q.x,q.y,z]+xyz(x,plan[1][i]+f[1]):
             _pose?origin(i)+orient(i,x,z):_chain?(i==0?[0,0,z]:pos(i-1)+[0,0,z])+xyz(x,i==0?0:unit_angle(i)):
             _i==i?[x,0,z]:undef;
-        _mid=_p || _pose || _chain?floor(N/2):_i; _d=dia(_mid);
+        _mid=cobra_sample?1:_p || _pose || _chain?floor(N/2):_i; _d=dia(_mid);
     _pg_loc0=_p?[Plate_width/2-Edge_margin,0,0]:undef;
-    _pg_loc1=_node(N,Tip_length*tip_mm*.7,tip_mm*.38);
+    _pg_loc1=cobra_sample?undef:_node(N,Tip_length*tip_mm*.7,tip_mm*.38);
     _pg_loc2=_node(_mid,_d*.3,_d*.68);
     _pg_loc3=_node(_mid,_d*.6,_d*.74);
     _pg_loc4=_node(_mid,_d*.45,_d*.86);
-    _pg_loc5=_node(0,-.842*D*Head_length,.454*D);
-    _pg_loc6=_node(0,-.65*D*Head_length,.65*D);
-    _pg_loc7=_node(0,-1.47*D*Head_length,.36*D);
+    _angle=Layout=="Raise"?Lift_angle:0;
+    _pivot=P+swivel(_angle);
+    _pg_loc5=folding?_node(0,D*(_pivot.x-.16),D*(_pivot.z+.072)):_node(0,-.842*D*Head_length,.454*D);
+    _pg_loc6=folding?_node(0,D*_pivot.x,D*(_pivot.z+.26)):_node(0,-.65*D*Head_length,.65*D);
+    _pg_loc7=folding?_node(0,D*(_pivot.x-.72),D*_pivot.z):_node(0,-1.47*D*Head_length,.36*D);
     _pg_loc8=_node(max(1,_mid),0,.392*dia(max(0,_mid-1)));
     _pg_cards=[
         if(Labels_view) [undef,"View",[
@@ -1601,7 +2006,7 @@ module _pg_annotations(){
         if(Labels_print_plate_and_links) [_pg_loc2,"Body",[
             _pg_line("Link_count",Link_count)],1],
         if(Labels_snake_skin) [undef,"Snake skin",[
-            _pg_line("Species",Species)],2],
+            _pg_line("Species",cobra_sample?"Cobra":Species)],2],
         if(Labels_snake_skin) [_pg_loc3,"Skin",[
             _pg_line("Skin",Skin),
             _pg_line("Side_spots",Side_spots),
@@ -1650,7 +2055,14 @@ module _pg_annotations(){
             _pg_line("Wave_amount",Wave_amount)],6],
         if(Labels_body) [_pg_loc1,"Tail",[
             _pg_line("tip_mm",tip_mm)],6],
-        if(Labels_head) [undef,"Head",[
+        if(Labels_head && folding) [undef,"Articulated cobra",[
+            _pg_line("Hood_width",Hood_width),
+            _pg_line("Hood_relief",Hood_relief),
+            _pg_line("Lift_angle",_angle),
+            _pg_line("Head_gap",Head_gap),
+            _pg_line("Pivot_gap",Pivot_gap),
+            _pg_line("Lock_bore",Lock_bore)],7],
+        if(Labels_head && cobra && !folding) [undef,"Classic cobra",[
             _pg_line("Cobra_hood",Cobra_hood)],7],
         if(Labels_head) [_pg_loc6,"Head",[
             _pg_line("Head_length",Head_length),
